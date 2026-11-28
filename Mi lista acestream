@@ -374,6 +374,10 @@ http://127.0.0.1:6878/ace/getstream?id=fe6dead974cebbb7626458a763ff0e2150dffbe0
 http://127.0.0.1:6878/ace/getstream?id=007a97a0aff68eb9a76f7fb9d9643b1532ab0803
 #EXTINF:-1 tvg-id="M+ Acción HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Acci%C3%B3n.png" group-title="🎬 MOVISTAR",M+ ACCIÓN
 http://127.0.0.1:6878/ace/getstream?id=f3a6d058791f0818a3301f9d5eeb60cfb54d905d
+
+#EXTINF:-1 tvg-name="Somos" tvg-logo="https://canalsomos.es/wp-content/uploads/2017/06/somos.png" group-title="🎬 MOVISTAR",SOMOS
+acestream://33b4cf4720a162456e38766eba0528d2293da4f5
+
 #EXTINF:-1 tvg-id="M+ Cine Español" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Cine%20Espa%C3%B1ol.png" group-title="🎬 MOVISTAR",M+ CINE ESPAÑOL
 http://127.0.0.1:6878/ace/getstream?id=dc044c79fcde8ed69ed4c878643b09f09e7ccb72
 #EXTINF:-1 tvg-id="M+ Comedia HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Comedia.png" group-title="🎬 MOVISTAR",M+ COMEDIA
