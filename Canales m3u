@@ -321,6 +321,10 @@ http://100.90.204.66:6878/ace/getstream?id=3d4c3b9d44af0658a9ec6b29c92033f732b65
 http://100.90.204.66:6878/ace/getstream?id=623f9ce3c4adfcd9771da41a6cc433632cf2c680
 #EXTINF:-1 tvg-id="M+ LaLiga HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga.png" group-title="⚽ LA LIGA Y DAZN LIGA",⭐️ M+ LALIGA OP. 7
 http://100.90.204.66:6878/ace/getstream?id=8fea6e58c59d3c01bd842d30a9211a51ef48ae38
+
+#EXTINF:-1 tvg-id="M+ LaLiga HDR" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga%20HDR.png" group-title="⚽ LA LIGA Y DAZN LIGA",M+ LALIGA HDR OP. 2
+http://100.90.204.66:6878/ace/getstream?id=7108ad98920a87cc7dc857748e69a5d725890b98
+
 #EXTINF:-1 tvg-id="M+ LaLiga HDR" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga%20HDR.png" group-title="⚽ LA LIGA Y DAZN LIGA",M+ LALIGA HDR (SOLO EVENTOS)
 http://100.90.204.66:6878/ace/getstream?id=79c9dbec46dfa7de3acea6e5e05118e17dc0f065
 #EXTINF:-1 tvg-id="LaLiga TV BAR HD" tvg-name="LaLiga TV BAR" tvg-logo="https://i.ibb.co/pLPmnGg/liga-TVbar.png" group-title="⚽ LA LIGA Y DAZN LIGA",M+ LALIGA BAR 1080P *
