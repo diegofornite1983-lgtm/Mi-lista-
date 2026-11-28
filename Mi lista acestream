@@ -376,7 +376,8 @@ http://127.0.0.1:6878/ace/getstream?id=007a97a0aff68eb9a76f7fb9d9643b1532ab0803
 http://127.0.0.1:6878/ace/getstream?id=f3a6d058791f0818a3301f9d5eeb60cfb54d905d
 
 
-#EXTINF:-1 tvg-id="Somos.es" tvg-name="Somos" tvg-logo="https://canalsomos.es/wp-content/uploads/2017/06/somos.png" group-title="🎬 MOVISTAR",SOMOS
+
+#EXTINF:-1 tvg-id="Somos.es" tvg-name="Somos" tvg-logo="https://i.imgur.com/xAyOKCB.png" group-title="🎬 MOVISTAR",SOMOS
 http://127.0.0.1:6878/ace/getstream?id=33b4cf4720a162456e38766eba0528d2293da4f5
 
 #EXTINF:-1 tvg-id="M+ Cine Español" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Cine%20Espa%C3%B1ol.png" group-title="🎬 MOVISTAR",M+ CINE ESPAÑOL
