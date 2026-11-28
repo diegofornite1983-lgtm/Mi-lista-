@@ -1,30 +1,9 @@
-# Resumen de cambios ELCANO - 2026-11-28 23:56:24
+# Resumen de cambios ELCANO - 2026-11-29 00:56:33
 
-## Canales nuevos (2)
-- M+ LIGA DE CAMPEONES **
-- M+ LIGA DE CAMPEONES 5 1080P **
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (23)
-- DAZN 1 1080P **
-- DAZN 3 1080P *
-- DAZN F1 1080P *
-- DAZN LALIGA 2 *
-- EUROSPORT 2 **
-- M+ BALONCESTO 4 1080P **
-- M+ DEPORTES **
-- M+ DEPORTES 2 1080P **
-- M+ DEPORTES 3 1080P *
-- M+ DEPORTES 5 1080P **
-- M+ DEPORTES 6 1080P *
-- M+ DEPORTES 7 1080P *
-- M+ LALIGA 2 *
-- M+ LALIGA 3 1080P *
-- M+ LIGA DE CAMPEONES 2 **
-- M+ LIGA DE CAMPEONES 6 1080P *
-- M+ LIGA DE CAMPEONES 9 1080P **
-- M+ VAMOS 2 1080P *
-- M+ VAMOS 3 1080P *
-- M+ VAMOS 3 1080P **
-- MOVISTAR PLUS *
-- SPORT TV3 **
-- SPORT TV3 1080P *
+## Canales eliminados (3)
+- M+ DEPORTES 3 1080P **
+- M+ GOLF 1080P *
+- M+ GOLF 2 1080P *
