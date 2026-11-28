@@ -1,7 +1,20 @@
-# Resumen de cambios ELCANO - 2026-11-28 21:55:44
+# Resumen de cambios ELCANO - 2026-11-28 22:56:06
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (8)
+- M+ DEPORTES *
+- M+ DEPORTES 4 1080P *
+- M+ LALIGA 2 *
+- M+ LALIGA 3 1080P *
+- M+ LIGA DE CAMPEONES 2 1080P *
+- M+ LIGA DE CAMPEONES 6 1080P *
+- M+ VAMOS 2 *
+- MOVISTAR PLUS *
 
-## Canales eliminados (1)
-- M+ DEPORTES 7 *
+## Canales eliminados (7)
+- DAZN BALONCESTO *
+- M+ BALONCESTO 1080P **
+- M+ LALIGA **
+- M+ LIGA DE CAMPEONES **
+- NBA ESPN *
+- NBA LEAGUE PASS 1080P **
+- RFEF TV 1080P **
