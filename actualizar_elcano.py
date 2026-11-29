@@ -45,7 +45,7 @@ GROUP_TITLE = "⭐ ELCANO [MÁXIMA CALIDAD]"
 URLS_EPG = [
     "https://raw.githubusercontent.com/davidmuma/EPG_dobleM/refs/heads/master/guiatv.xml",
     "https://epgshare01.online/epgshare01/epg_ripper_US_SPORTS1.xml.gz",
-    "https://epgshare01.online/epgshare01/epg_ripper_US1.xml.gz",
+    "https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz",
     "https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz",
     "https://epgshare01.online/epgshare01/epg_ripper_PT1.xml.gz",
     "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
@@ -213,7 +213,7 @@ def cargar_ids_epg():
     ahora = time.time()
     try:
         cache = json.loads(CACHE_EPG.read_text(encoding="utf-8"))
-        if ahora - float(cache.get("timestamp", 0)) < 6 * 3600:
+        if cache.get("fuentes") == URLS_EPG and ahora - float(cache.get("timestamp", 0)) < 6 * 3600:
             return set(cache.get("ids", [])), dict(cache.get("nombres", {}))
     except Exception:
         pass
@@ -252,7 +252,7 @@ def cargar_ids_epg():
         try:
             CACHE_EPG.write_text(
                 json.dumps(
-                    {"timestamp": ahora, "ids": sorted(ids), "nombres": nombres},
+                    {"timestamp": ahora, "ids": sorted(ids), "nombres": nombres, "fuentes": URLS_EPG},
                     ensure_ascii=False,
                 ),
                 encoding="utf-8",
@@ -265,6 +265,17 @@ def cargar_ids_epg():
 def buscar_id_epg(nombre):
     """Busca el ID XMLTV por nombre exacto y después por alias controlados."""
     clave = clave_canal(nombre)
+
+    preferidos = {
+        "BEIN SPORTS TR": ("Beinsports.tr", "beIN.SPORTS.1.tr"),
+        "BEIN SPORTS 2 TR": ("Beinsports.2.tr", "beIN.SPORTS.2.tr"),
+        "BEIN SPORTS 3 TR": ("Beinsports.3.tr", "beIN.SPORTS.3.tr"),
+        "SPORT TV+": ("SPORT.TV+.HD.pt", "PT | Sport TV +"),
+        "NBA LEAGUE PASS": ("NBA.League.Pass.1.us2", "NBA.League.Pass.2.us2", "NBA.League.Pass.3.us2", "NBA.League.Pass.4.us2"),
+    }
+    for id_candidato in preferidos.get(clave, ()):
+        if id_candidato in IDS_EPG_DISPONIBLES:
+            return id_candidato
 
     if clave in MAPA_EPG_NOMBRE:
         return MAPA_EPG_NOMBRE[clave]
@@ -393,7 +404,7 @@ def ajustar_id_con_epg(linea, nombre):
 
     clave = clave_canal(nombre)
 
-    if clave in ("NBA LEAGUE PASS", "UFC", "BEIN SPORTS 3 TR", "BEIN SPORTS 2 TR"):
+    if clave in ("NBA LEAGUE PASS", "UFC", "BEIN SPORTS TR", "BEIN SPORTS 3 TR", "BEIN SPORTS 2 TR", "SPORT TV+"):
         id_real = buscar_id_epg(nombre)
         if id_real:
             linea = poner_atributo(linea, "tvg-id", id_real)
@@ -414,6 +425,17 @@ def ajustar_id_con_epg(linea, nombre):
 
 IDS_EPG_DISPONIBLES, MAPA_EPG_NOMBRE = cargar_ids_epg()
 MAPA_PERSONAL_ID = extraer_mapa_personal(cuerpo_personal)
+
+# Reutilizar el EPG NBA personal si coincide exactamente el ID AceStream.
+MAPA_NBA_PERSONAL_HASH = {}
+lineas_personales_nba = cuerpo_personal.splitlines()
+for pos, linea_nba in enumerate(lineas_personales_nba[:-1]):
+    if linea_nba.startswith("#EXTINF:") and "NBA LEAGUE PASS" in normalizar(linea_nba.rsplit(",", 1)[-1]):
+        id_nba = re.search(r'tvg-id="(NBA\.League\.Pass\.\d+\.us2)"', linea_nba, flags=re.IGNORECASE)
+        hash_nba = re.search(r"([0-9a-fA-F]{40})", lineas_personales_nba[pos + 1])
+        if id_nba and hash_nba:
+            MAPA_NBA_PERSONAL_HASH[hash_nba.group(1).lower()] = id_nba.group(1)
+
 
 
 def poner_atributo(linea, atributo, valor):
@@ -896,7 +918,8 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
             return poner_atributo(linea, "tvg-id", tvg_id)
         if "+" in nombre_norm or "PLUS" in nombre_norm:
             tvg_id = resolver_tvg_id(nombre_norm, nombre_original, "Sport TV+")
-            return poner_atributo(linea, "tvg-id", tvg_id)
+            linea = poner_atributo(linea, "tvg-id", tvg_id)
+            return poner_atributo(linea, "tvg-logo", "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/portugal/sport-tv-mais-pt.png")
         tvg_id = resolver_tvg_id(nombre_norm, nombre_original, "Sport TV")
         return poner_atributo(linea, "tvg-id", tvg_id)
 
@@ -1014,6 +1037,11 @@ while indice < len(lineas_elcano):
         url_final = "http://127.0.0.1:6878/ace/getstream?id=" + hash_id
     else:
         url_final = url
+
+    if clave_canal(nombre) == "NBA LEAGUE PASS" and coincidencia_hash:
+        epg_personal = MAPA_NBA_PERSONAL_HASH.get(coincidencia_hash.group(1).lower())
+        if epg_personal:
+            extinf_mod = poner_atributo(extinf_mod, "tvg-id", epg_personal)
 
     canales.append(
         {
