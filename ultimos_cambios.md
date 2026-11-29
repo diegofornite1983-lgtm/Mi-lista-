@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-11-29 14:46:25
+# Resumen de cambios ELCANO - 2026-11-29 15:01:31
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- BEIN SPORTS 3 TR *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
