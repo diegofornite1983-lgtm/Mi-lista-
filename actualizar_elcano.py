@@ -1387,6 +1387,7 @@ cuerpo_personal_limpio = "".join(
     normalizar_linea_personal(linea)
     for linea in cuerpo_personal.splitlines(keepends=True)
     if not re.match(r"^\s*#\s*Ultima sincronizacion:", linea, flags=re.IGNORECASE)
+    and not re.fullmatch(r"\s*\(Subida autom[aá]tica\)\s*", linea, flags=re.IGNORECASE)
 ).rstrip("\r\n")
 
 linea_sync = f"{salto}# Ultima sincronizacion: {timestamp_actual}"
