@@ -13,6 +13,13 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+if __name__ == "__main__" and os.environ.get("ELCANO_AREA_VERIFICADA") != str(Path(__file__).resolve().parent):
+    import subprocess
+    ejecutor = Path(os.environ["LOCALAPPDATA"]) / "Mi-lista-IPTV" / "operacion" / "elcano_seguro.py"
+    if not ejecutor.is_file():
+        sys.exit("No se encontró el ejecutor seguro de Elcano. Las listas se conservan.")
+    sys.exit(subprocess.call([sys.executable, "-B", str(ejecutor), str(Path(__file__).resolve().parent), "--solo-listas"]))
+
 # ==========================================================
 # CONFIGURACION
 # ==========================================================
