@@ -1359,6 +1359,20 @@ for canal in canales_ordenados:
         reporte.append(f"- {canal['nombre']}: sin programas vigentes confirmados ({m.group(1)})")
 reporte.append(f"- IDs EPG con programas vigentes: {len(EPG_VIGENTES)}")
 
+# Mantenimiento diario independiente: si falla, la actualizacion normal continua.
+estado_mantenimiento = None
+try:
+    import mantenimiento_iptv
+    auto_revisado, personal_revisado, estado_mantenimiento, informe_mantenimiento = mantenimiento_iptv.revisar(
+        texto_nuevo_elcano, cuerpo_personal, REGISTROS_EPG_AUTO, URLS_EPG,
+        EPG_VIGENTES, CARPETA_LOCAL, logo_automatico
+    )
+    texto_nuevo_elcano, cuerpo_personal = auto_revisado, personal_revisado
+    reporte.extend(informe_mantenimiento)
+except Exception as error:
+    print(f"AVISO mantenimiento: {error}")
+    reporte.extend(["", "## Mantenimiento diario", "- Revision no completada; se conserva el funcionamiento normal."])
+
 (CARPETA_LISTAS / "ultimos_cambios.md").write_text(
     "\n".join(reporte), encoding="utf-8"
 )
@@ -1464,6 +1478,12 @@ except OSError as error:
 archivo_casa.write_bytes(texto_final.encode("utf-8"))
 archivo_tailscale.write_bytes(texto_tailscale.encode("utf-8"))
 archivo_amigos.write_bytes(texto_amigos.encode("utf-8"))
+
+if estado_mantenimiento is not None:
+    try:
+        mantenimiento_iptv.finalizar(CARPETA_LOCAL, estado_mantenimiento)
+    except Exception as error:
+        print(f"AVISO guardando estado de mantenimiento: {error}")
 
 print("==========================================")
 print("SINCRONIZACION COMPLETADA CON TAILSCALE")
