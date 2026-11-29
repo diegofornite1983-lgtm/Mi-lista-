@@ -50,6 +50,7 @@ URLS_EPG = [
     "https://epgshare01.online/epgshare01/epg_ripper_PT1.xml.gz",
     "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
     "https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz",
+    "https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz",
 ]
 CACHE_EPG = CARPETA_LISTAS / "cache_ids_epg.json"
 
@@ -208,58 +209,97 @@ def extraer_mapa_personal(texto_personal):
     return mapa
 
 
+def clave_epg_segura(nombre):
+    # Conserva numeros, paises y signos + para no confundir canales hermanos.
+    n = clave_canal(nombre)
+    n = re.sub(r"\s+OP\.\s*\d+$", "", n)
+    return re.sub(r"[\s._-]+", "", n)
+
+
+def fecha_xmltv(valor):
+    try:
+        return datetime.datetime.strptime(valor.strip(), "%Y%m%d%H%M%S %z").timestamp()
+    except (ValueError, AttributeError):
+        return 0
+
+
 def cargar_ids_epg():
     """Lee IDs reales de XMLTV para completar tvg-id antes de escribir la M3U."""
     ahora = time.time()
+    cache = {}
     try:
         cache = json.loads(CACHE_EPG.read_text(encoding="utf-8"))
-        if cache.get("fuentes") == URLS_EPG and ahora - float(cache.get("timestamp", 0)) < 6 * 3600:
-            return set(cache.get("ids", [])), dict(cache.get("nombres", {}))
     except Exception:
         pass
+    anteriores = cache.get("por_fuente", {})
+    if cache.get("fuentes") == URLS_EPG and cache.get("version") == 2 and ahora - float(cache.get("timestamp", 0)) < 6 * 3600:
+        registros = anteriores
+    else:
+        registros = {}
+        for url in URLS_EPG:
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=35) as respuesta:
+                    datos = respuesta.read()
+                if datos[:2] == b"\x1f\x8b":
+                    datos = gzip.decompress(datos)
+                canales_epg = {}
+                vigencia = {}
+                raiz = None
+                for evento, elemento in ET.iterparse(io.BytesIO(datos), events=("start", "end")):
+                    if raiz is None:
+                        raiz = elemento
+                    if evento != "end":
+                        continue
+                    etiqueta = elemento.tag.rsplit("}", 1)[-1]
+                    if etiqueta == "channel":
+                        cid = (elemento.attrib.get("id") or "").strip()
+                        if cid:
+                            canales_epg[cid] = [" ".join("".join(d.itertext()).split()) for d in elemento if d.tag.rsplit("}", 1)[-1] == "display-name"]
+                        raiz.clear()
+                    elif etiqueta == "programme":
+                        cid = elemento.attrib.get("channel", "")
+                        inicio = fecha_xmltv(elemento.attrib.get("start", ""))
+                        fin = fecha_xmltv(elemento.attrib.get("stop", ""))
+                        if cid and fin > ahora and 0 < inicio < ahora + 48 * 3600 and fin > inicio:
+                            vigencia[cid] = max(vigencia.get(cid, 0), fin)
+                        raiz.clear()
+                if not canales_epg:
+                    raise ValueError("EPG sin canales")
+                registros[url] = {"canales": canales_epg, "vigencia": vigencia, "fecha": ahora}
+            except Exception as error:
+                print(f"AVISO EPG: {url}: {error}")
+                if url in anteriores:
+                    registros[url] = anteriores[url]
+        if registros:
+            try:
+                CACHE_EPG.write_text(json.dumps({"version": 2, "timestamp": ahora, "fuentes": URLS_EPG, "por_fuente": registros}, ensure_ascii=False), encoding="utf-8")
+            except Exception:
+                pass
 
     ids = set()
     nombres = {}
+    candidatos = {}
+    vigentes = set()
     for url in URLS_EPG:
-        try:
-            req = urllib.request.Request(
-                url,
-                headers={
-                    "User-Agent": "Mozilla/5.0",
-                    "Accept": "application/xml,text/xml,*/*",
-                },
-            )
-            with urllib.request.urlopen(req, timeout=35) as respuesta:
-                datos = respuesta.read()
-            if datos[:2] == b"\x1f\x8b":
-                datos = gzip.decompress(datos)
-            for _, elemento in ET.iterparse(io.BytesIO(datos), events=("end",)):
-                if elemento.tag.rsplit("}", 1)[-1] == "channel":
-                    canal_id = (elemento.attrib.get("id") or "").strip()
-                    if canal_id:
-                        ids.add(canal_id)
-                        for display in list(elemento):
-                            if display.tag.rsplit("}", 1)[-1] == "display-name":
-                                nombre_epg = " ".join("".join(display.itertext()).split())
-                                clave = clave_canal(nombre_epg)
-                                if clave:
-                                    nombres.setdefault(clave, canal_id)
-                    elemento.clear()
-        except Exception:
-            pass
-
-    if ids:
-        try:
-            CACHE_EPG.write_text(
-                json.dumps(
-                    {"timestamp": ahora, "ids": sorted(ids), "nombres": nombres, "fuentes": URLS_EPG},
-                    ensure_ascii=False,
-                ),
-                encoding="utf-8",
-            )
-        except Exception:
-            pass
-    return ids, nombres
+        registro = registros.get(url, {})
+        for cid, displays in registro.get("canales", {}).items():
+            ids.add(cid)
+            if registro.get("vigencia", {}).get(cid, 0) > ahora:
+                vigentes.add(cid)
+            for display in displays:
+                clave = clave_canal(display)
+                if clave:
+                    nombres.setdefault(clave, cid)
+                segura = clave_epg_segura(display)
+                if segura:
+                    candidatos.setdefault(segura, []).append(cid)
+    # Si alguna fuente falla, conserva los IDs conocidos: no borres metadatos por una caida.
+    if len(registros) < len(URLS_EPG):
+        ids.update(cache.get("ids", []))
+        for clave, cid in cache.get("nombres", {}).items():
+            nombres.setdefault(clave, cid)
+    return ids, nombres, candidatos, vigentes
 
 
 def buscar_id_epg(nombre):
@@ -277,6 +317,13 @@ def buscar_id_epg(nombre):
         if id_candidato in IDS_EPG_DISPONIBLES:
             return id_candidato
 
+    # Una coincidencia exacta normalizada con programas vigentes tiene prioridad.
+    exactos = list(dict.fromkeys(CANDIDATOS_EPG.get(clave_epg_segura(nombre), [])))
+    activos = [cid for cid in exactos if cid in EPG_VIGENTES]
+    if activos:
+        return activos[0]
+    if exactos:
+        return exactos[0]
     if clave in MAPA_EPG_NOMBRE:
         return MAPA_EPG_NOMBRE[clave]
 
@@ -375,18 +422,7 @@ def buscar_id_epg(nombre):
         if candidatos:
             return candidatos[0][1]
 
-    if clave not in ("UFC", "NBA ESPN"):
-        prefijos = (clave + " ",)
-        candidatos = sorted(
-            (
-                (k, v)
-                for k, v in MAPA_EPG_NOMBRE.items()
-                if any(k.startswith(prefijo) for prefijo in prefijos)
-            ),
-            key=lambda item: (len(item[0]), item[0]),
-        )
-        if candidatos:
-            return candidatos[0][1]
+    # No adivinar por prefijo: Canal 1 y Canal 2 pueden ser distintos.
 
     return None
 
@@ -419,11 +455,11 @@ def ajustar_id_con_epg(linea, nombre):
         linea = poner_atributo(linea, "tvg-id", id_real)
         return poner_atributo(linea, "tvg-name", nombre)
 
-    linea = quitar_atributo(linea, "tvg-id")
+    # Mantener el ID original si no se pudo confirmar otro.
     return poner_atributo(linea, "tvg-name", nombre)
 
 
-IDS_EPG_DISPONIBLES, MAPA_EPG_NOMBRE = cargar_ids_epg()
+IDS_EPG_DISPONIBLES, MAPA_EPG_NOMBRE, CANDIDATOS_EPG, EPG_VIGENTES = cargar_ids_epg()
 MAPA_PERSONAL_ID = extraer_mapa_personal(cuerpo_personal)
 
 # Reutilizar el EPG NBA personal si coincide exactamente el ID AceStream.
@@ -1125,6 +1161,16 @@ if eliminados:
 else:
     reporte.append("- Ninguno.")
 
+# Diagnostico de EPG sin alterar canales personales ni inventar programas.
+reporte.extend(["", "## Revision de EPG"])
+for canal in canales_ordenados:
+    m = re.search(r'tvg-id="([^"]+)"', canal["extinf"])
+    if not m:
+        reporte.append(f"- {canal['nombre']}: sin identificador")
+    elif m.group(1) not in EPG_VIGENTES:
+        reporte.append(f"- {canal['nombre']}: sin programas vigentes confirmados ({m.group(1)})")
+reporte.append(f"- IDs EPG con programas vigentes: {len(EPG_VIGENTES)}")
+
 (CARPETA_LISTAS / "ultimos_cambios.md").write_text(
     "\n".join(reporte), encoding="utf-8"
 )
@@ -1139,7 +1185,8 @@ cabecera_m3u = (
     'https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz,'
     'https://epgshare01.online/epgshare01/epg_ripper_PT1.xml.gz,'
     'https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz,'
-    'https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz" '
+    'https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz,'
+    'https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz" '
     'tvg-shift="0" refresh="3600"'
     + salto
     + "#EXTVLCOPT:network-caching=1000"
