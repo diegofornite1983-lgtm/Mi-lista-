@@ -96,16 +96,19 @@ def revisar(automatico, personal, registros, fuentes, vigentes, carpeta, logo_bu
                     incidencias.add(f"{etiqueta}: identificador EPG sin confirmar ({cid or 'vacio'})")
             if cid in por_id and cid not in vigentes:
                 incidencias.add(f"{etiqueta}: sin programas vigentes ({cid})")
-            if cid in por_id and tvg and clave(tvg) not in {clave(n) for n in por_id[cid] | {cid}}:
-                # No cambiar nombres ambiguos; solo informar.
-                incidencias.add(f"{etiqueta}: nombre EPG no coincide exactamente ({tvg})")
+            candidatos_nombre = alias.get(clave(tvg), set()) if tvg else set()
+            if cid in por_id and candidatos_nombre and cid not in candidatos_nombre:
+                incidencias.add(f"{etiqueta}: nombre EPG apunta a otro identificador ({tvg})")
             logo = atributo(l, "tvg-logo")
             if not logo or estados_logo.get(logo) == "roto":
                 alternativas = logos_id.get(cid, set()) - {logo}
                 candidato = next(iter(alternativas)) if len(alternativas) == 1 else None
                 if candidato is None and cid in por_id:
                     # Buscar por nombre oficial, no por el nombre visible abreviado.
-                    candidato = logo_buscar(cid)
+                    try:
+                        candidato = logo_buscar(cid)
+                    except Exception:
+                        candidato = None
                 if candidato and candidato != logo and comprobar_logo(candidato) == "ok":
                     nuevo = poner(nuevo, "tvg-logo", candidato)
                     cambios.add(f"{etiqueta}: logo reparado")
@@ -120,7 +123,8 @@ def revisar(automatico, personal, registros, fuentes, vigentes, carpeta, logo_bu
                 incidencias.add(f"Fuente EPG sin descarga reciente: {u}")
         estado = {"fecha": ahora, "reparaciones": reparaciones,
                   "incidencias": sorted(incidencias), "cambios": sorted(cambios),
-                  "canales": len(entradas), "avisado": estado.get("avisado", [])}
+                  "canales": len(entradas), "avisado": estado.get("avisado", []),
+                  "fecha_avisada": estado.get("fecha_avisada")}
     def aplicar(t):
         return "".join(reparaciones.get(l.rstrip("\r\n"), l.rstrip("\r\n")) + l[len(l.rstrip("\r\n")):] if l.startswith("#EXTINF:") else l for l in t.splitlines(keepends=True))
     informe = ["", "## Mantenimiento diario", f"- Canales revisados: {estado.get('canales', 0)}",
