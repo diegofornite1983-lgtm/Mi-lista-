@@ -55,7 +55,7 @@ def comprobar_logo(url):
 def revisar(automatico, personal, registros, fuentes, vigentes, carpeta, logo_buscar):
     estado = leer_json(carpeta / "mantenimiento.json")
     ahora = time.time()
-    diario = ahora - float(estado.get("fecha", 0)) >= 86400
+    diario = estado.get("version") != 2 or ahora - float(estado.get("fecha", 0)) >= 86400
     alias, por_id = {}, {}
     for url in fuentes:
         for cid, nombres in registros.get(url, {}).get("canales", {}).items():
@@ -97,7 +97,8 @@ def revisar(automatico, personal, registros, fuentes, vigentes, carpeta, logo_bu
             if cid in por_id and cid not in vigentes:
                 incidencias.add(f"{etiqueta}: sin programas vigentes ({cid})")
             candidatos_nombre = alias.get(clave(tvg), set()) if tvg else set()
-            if cid in por_id and candidatos_nombre and cid not in candidatos_nombre:
+            # Un ID exacto con programacion vigente tiene prioridad sobre alias de otras guias.
+            if cid in por_id and cid not in vigentes and candidatos_nombre and cid not in candidatos_nombre:
                 incidencias.add(f"{etiqueta}: nombre EPG apunta a otro identificador ({tvg})")
             logo = atributo(l, "tvg-logo")
             if not logo or estados_logo.get(logo) == "roto":
@@ -121,7 +122,7 @@ def revisar(automatico, personal, registros, fuentes, vigentes, carpeta, logo_bu
         for u in fuentes:
             if ahora - float(registros.get(u, {}).get("fecha", 0)) >= 8 * 3600:
                 incidencias.add(f"Fuente EPG sin descarga reciente: {u}")
-        estado = {"fecha": ahora, "reparaciones": reparaciones,
+        estado = {"version": 2, "fecha": ahora, "reparaciones": reparaciones,
                   "incidencias": sorted(incidencias), "cambios": sorted(cambios),
                   "canales": len(entradas), "avisado": estado.get("avisado", []),
                   "fecha_avisada": estado.get("fecha_avisada")}
