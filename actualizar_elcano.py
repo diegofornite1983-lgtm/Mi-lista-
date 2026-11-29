@@ -1212,6 +1212,10 @@ while indice < len(lineas_elcano):
 
 
     nombre = linea.rsplit(",", 1)[-1].strip()
+    # Excluir exclusivamente estos dos nombres de la fuente automatica.
+    if re.fullmatch(r"LUZ\s+\*{1,2}", nombre, flags=re.IGNORECASE):
+        indice = siguiente + 1
+        continue
     nombre = re.sub(r"\s*\b720p?\b\s*", " ", nombre, flags=re.IGNORECASE)
     nombre = re.sub(r"\s{2,}", " ", nombre).strip()
     nombre = nombre.upper()
@@ -1255,6 +1259,13 @@ while indice < len(lineas_elcano):
         epg_personal = MAPA_NBA_PERSONAL_HASH.get(coincidencia_hash.group(1).lower())
         if epg_personal:
             extinf_mod = poner_atributo(extinf_mod, "tvg-id", epg_personal)
+
+    # Alinear el nombre XMLTV con el identificador NBA realmente asignado.
+    # No repartir numeros por orden: no demuestra que sean emisiones distintas.
+    if clave_canal(nombre) == "NBA LEAGUE PASS":
+        id_nba_final = re.search(r'tvg-id="NBA\.League\.Pass\.(\d+)(?:\.HD)?\.us2"', extinf_mod)
+        if id_nba_final:
+            extinf_mod = poner_atributo(extinf_mod, "tvg-name", f"NBA League Pass {id_nba_final.group(1)}")
 
     canales.append(
         {
