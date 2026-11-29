@@ -1,4 +1,7 @@
 import datetime
+import os
+import shutil
+import urllib.parse
 import gzip
 import io
 import json
@@ -53,6 +56,18 @@ URLS_EPG = [
     "https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz",
 ]
 CACHE_EPG = CARPETA_LISTAS / "cache_ids_epg.json"
+URLS_EPG_BASE = tuple(URLS_EPG)
+BASE_EPG = "https://epgshare01.online/epgshare01/"
+CARPETA_LOCAL = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "Mi-lista-IPTV"
+CACHE_AUTO = CARPETA_LOCAL / "metadatos.json"
+try:
+    META_AUTO = json.loads(CACHE_AUTO.read_text(encoding="utf-8"))
+except Exception:
+    META_AUTO = {}
+for u in META_AUTO.get("fuentes", []):
+    if re.fullmatch(re.escape(BASE_EPG) + r"epg_ripper_[A-Z0-9_]+\.xml\.gz", u) and u not in URLS_EPG:
+        URLS_EPG.append(u)
+
 
 DOMINIOS_SUCIOS = (
     "adslzone.net",
@@ -221,6 +236,70 @@ def fecha_xmltv(valor):
         return datetime.datetime.strptime(valor.strip(), "%Y%m%d%H%M%S %z").timestamp()
     except (ValueError, AttributeError):
         return 0
+
+
+# Pistas de pais: no inferir un pais a partir de un nombre ambiguo.
+PAISES_EPG = {
+    "DE": ("DE", "GERMANY", "ALEMANIA", "DEUTSCHLAND"),
+    "UK": ("UK", "GB", "UNITED KINGDOM", "REINO UNIDO"),
+    "FR": ("FR", "FRANCE", "FRANCIA"),
+    "EG": ("EG", "EGYPT", "EGIPTO"),
+    "AR": ("AR", "ARGENTINA"), "BR": ("BR", "BRAZIL", "BRASIL"),
+    "MX": ("MX", "MEXICO"), "CA": ("CA", "CANADA"),
+    "AU": ("AU", "AUSTRALIA"), "BE": ("BE", "BELGIUM", "BELGICA"),
+    "CH": ("CH", "SWITZERLAND", "SUIZA"), "AT": ("AT", "AUSTRIA"),
+    "PL": ("PL", "POLAND", "POLONIA"), "SA": ("SA", "SAUDI ARABIA"),
+    "AE": ("AE", "UAE"), "MA": ("MA", "MOROCCO", "MARRUECOS"),
+    "GR": ("GR", "GREECE", "GRECIA"), "RO": ("RO", "ROMANIA", "RUMANIA"),
+    "IN": ("IN", "INDIA"), "JP": ("JP", "JAPAN", "JAPON"),
+    "ES": ("ES", "SPAIN", "ESPANA"), "PT": ("PT", "PORTUGAL"),
+    "IT": ("IT", "ITALY", "ITALIA"), "TR": ("TR", "TURKEY", "TURQUIA"),
+    "NL": ("NL", "NETHERLANDS", "HOLANDA"), "US": ("US", "USA"),
+}
+
+
+def pais_y_nombre(nombre):
+    n = normalizar(nombre)
+    n = re.sub(r"\b(1080P|720P|4K|FHD|HD|SD|UHD)\b|[*⭐️]", "", n).strip()
+    for codigo, alias in PAISES_EPG.items():
+        for a in sorted(alias, key=len, reverse=True):
+            patron = r"(?:\s+|\s*[\[(])" + re.escape(a) + r"[\])]?\s*$"
+            if re.search(patron, n):
+                return codigo, re.sub(patron, "", n).strip()
+    m = re.search(r"[\[(]([A-Z]{2})[\])]\s*$", n)
+    if m:
+        return m.group(1), n[:m.start()].strip()
+    return None, nombre
+
+
+def descubrir_fuentes():
+    paises = set()
+    for linea in fuente_elcano.splitlines():
+        if linea.startswith("#EXTINF:") and "," in linea:
+            pais, _ = pais_y_nombre(linea.rsplit(",", 1)[-1])
+            if pais:
+                paises.add(pais)
+    cubiertos = {m.group(1) for u in URLS_EPG if (m := re.search(r"epg_ripper_([A-Z]{2})", u))}
+    pendientes = paises - cubiertos
+    if not pendientes:
+        return
+    try:
+        req = urllib.request.Request(BASE_EPG, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as f:
+            catalogo = f.read(2_000_000).decode("utf-8", errors="replace")
+        archivos = set(re.findall(r"epg_ripper_[A-Z0-9_]+\.xml\.gz", catalogo))
+        for pais in sorted(pendientes):
+            codigos = ("UK", "GB") if pais == "UK" else (pais,)
+            opciones = sorted(a for a in archivos if any(re.fullmatch(r"epg_ripper_" + c + r"\d+\.xml\.gz", a) for c in codigos))
+            for archivo in opciones[:2]:
+                url = BASE_EPG + archivo
+                if url not in URLS_EPG:
+                    URLS_EPG.append(url)
+    except Exception as error:
+        print(f"AVISO catalogo EPG: {error}")
+
+
+descubrir_fuentes()
 
 
 def cargar_ids_epg():
@@ -460,7 +539,91 @@ def ajustar_id_con_epg(linea, nombre):
 
 
 IDS_EPG_DISPONIBLES, MAPA_EPG_NOMBRE, CANDIDATOS_EPG, EPG_VIGENTES = cargar_ids_epg()
+try:
+    REGISTROS_EPG_AUTO = json.loads(CACHE_EPG.read_text(encoding="utf-8")).get("por_fuente", {})
+except Exception:
+    REGISTROS_EPG_AUTO = {}
+
+
+def epg_internacional(nombre):
+    pais, nombre_limpio = pais_y_nombre(nombre)
+    if not pais:
+        return None
+    codigos = ("UK", "GB") if pais == "UK" else (pais,)
+    clave = clave_epg_segura(nombre_limpio)
+    encontrados = set()
+    for url, registro in REGISTROS_EPG_AUTO.items():
+        if url not in URLS_EPG or not any(re.search(r"epg_ripper_" + c + r"\d+\.xml\.gz$", url) for c in codigos):
+            continue
+        for cid, displays in registro.get("canales", {}).items():
+            if cid in EPG_VIGENTES and any(clave_epg_segura(d) == clave for d in displays):
+                encontrados.add(cid)
+    return next(iter(encontrados)) if len(encontrados) == 1 else None
+
 MAPA_PERSONAL_ID = extraer_mapa_personal(cuerpo_personal)
+MAPA_LOGOS_PERSONAL = {}
+for linea_p in cuerpo_personal.splitlines():
+    if linea_p.startswith("#EXTINF:"):
+        m = re.search(r'tvg-logo="([^"]+)"', linea_p)
+        if m:
+            MAPA_LOGOS_PERSONAL.setdefault(clave_epg_segura(linea_p.rsplit(",", 1)[-1]), m.group(1))
+CATALOGO_LOGOS = None
+LOGOS_MEMORIA = META_AUTO.get("logos", {})
+EPG_MEMORIA = META_AUTO.get("epg", {})
+
+
+def logo_automatico(nombre):
+    global CATALOGO_LOGOS
+    clave = clave_epg_segura(nombre)
+    if clave in MAPA_LOGOS_PERSONAL:
+        return MAPA_LOGOS_PERSONAL[clave]
+    if clave in LOGOS_MEMORIA:
+        return LOGOS_MEMORIA[clave]
+    if CATALOGO_LOGOS is None:
+        CATALOGO_LOGOS = {}
+        for repo, rama in (("davidmuma/picons_dobleM", "master"), ("tv-logo/tv-logos", "main")):
+            try:
+                req = urllib.request.Request(f"https://api.github.com/repos/{repo}/git/trees/{rama}?recursive=1", headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=20) as f:
+                    arbol = json.load(f)
+                if arbol.get("truncated"):
+                    continue
+                for item in arbol.get("tree", []):
+                    ruta = item.get("path", "")
+                    if not ruta.lower().endswith(".png"):
+                        continue
+                    if repo.startswith("davidmuma") and not ruta.startswith("icon/"):
+                        continue
+                    if repo.startswith("tv-logo") and not ruta.startswith("countries/"):
+                        continue
+                    base = Path(ruta).stem
+                    if repo.startswith("tv-logo"):
+                        base = re.sub(r"-[a-z]{2}$", "", base).replace("-", " ")
+                    k = clave_epg_segura(base)
+                    enlace = f"https://raw.githubusercontent.com/{repo}/{rama}/" + urllib.parse.quote(ruta, safe="/")
+                    CATALOGO_LOGOS.setdefault(k, []).append(enlace)
+            except Exception as error:
+                print(f"AVISO catalogo logos: {error}")
+    pais, limpio = pais_y_nombre(nombre)
+    opciones = list(dict.fromkeys(CATALOGO_LOGOS.get(clave, [])))
+    if not opciones and pais:
+        opciones = list(dict.fromkeys(CATALOGO_LOGOS.get(clave_epg_segura(limpio), [])))
+        carpetas = {"DE": "germany", "EG": "egypt", "UK": "united-kingdom", "FR": "france", "ES": "spain", "IT": "italy", "PT": "portugal", "TR": "turkey", "NL": "netherlands", "US": "united-states"}
+        carpeta = carpetas.get(pais)
+        opciones = [u for u in opciones if carpeta and f"/countries/{carpeta}/" in u]
+    if len(opciones) != 1:
+        return None
+    enlace = opciones[0]
+    try:
+        req = urllib.request.Request(enlace, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=10) as f:
+            if f.read(8) == b"\x89PNG\r\n\x1a\n":
+                LOGOS_MEMORIA[clave] = enlace
+                return enlace
+    except Exception:
+        pass
+    return None
+
 
 # Reutilizar el EPG NBA personal si coincide exactamente el ID AceStream.
 MAPA_NBA_PERSONAL_HASH = {}
@@ -1064,6 +1227,20 @@ while indice < len(lineas_elcano):
 
     extinf_mod = aplicar_logo_y_epg(linea, nombre_normalizado, nombre)
     extinf_mod = ajustar_id_con_epg(extinf_mod, nombre)
+    clave_auto = clave_epg_segura(nombre)
+    id_actual = re.search(r'tvg-id="([^"]+)"', extinf_mod)
+    if not id_actual or id_actual.group(1) not in EPG_VIGENTES:
+        recordado = EPG_MEMORIA.get(clave_auto)
+        candidato = epg_internacional(nombre)
+        if not candidato and recordado in EPG_VIGENTES:
+            candidato = recordado
+        if candidato:
+            extinf_mod = poner_atributo(extinf_mod, "tvg-id", candidato)
+            EPG_MEMORIA[clave_auto] = candidato
+    if not re.search(r'tvg-logo="[^"]+"', extinf_mod):
+        logo = logo_automatico(nombre)
+        if logo:
+            extinf_mod = poner_atributo(extinf_mod, "tvg-logo", logo)
     extinf_mod = poner_atributo(extinf_mod, "group-title", GROUP_TITLE)
 
     coincidencia_hash = re.search(r"([0-9a-fA-F]{40})", url)
@@ -1178,16 +1355,21 @@ reporte.append(f"- IDs EPG con programas vigentes: {len(EPG_VIGENTES)}")
 # ==========================================================
 # CABECERA M3U
 # ==========================================================
+# Conservar las ocho fuentes originales y solo las adicionales utilizadas.
+ids_usados = set(re.findall(r'tvg-id="([^"]+)"', texto_nuevo_elcano + cuerpo_personal))
+URLS_EPG[:] = [u for u in URLS_EPG if u in URLS_EPG_BASE or ids_usados.intersection(REGISTROS_EPG_AUTO.get(u, {}).get("canales", {}))]
+META_AUTO["fuentes"] = list(URLS_EPG)
+META_AUTO["logos"] = LOGOS_MEMORIA
+META_AUTO["epg"] = EPG_MEMORIA
+try:
+    CARPETA_LOCAL.mkdir(parents=True, exist_ok=True)
+    CACHE_AUTO.write_text(json.dumps(META_AUTO, ensure_ascii=False), encoding="utf-8")
+except OSError as error:
+    print(f"AVISO memoria local: {error}")
+
 cabecera_m3u = (
-    '#EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/refs/heads/master/guiatv.xml,'
-    'https://epgshare01.online/epgshare01/epg_ripper_US_SPORTS1.xml.gz,'
-    'https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz,'
-    'https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz,'
-    'https://epgshare01.online/epgshare01/epg_ripper_PT1.xml.gz,'
-    'https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz,'
-    'https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz,'
-    'https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz" '
-    'tvg-shift="0" refresh="3600"'
+    '#EXTM3U url-tvg="' + ",".join(URLS_EPG) + '" '
+    + 'tvg-shift="0" refresh="3600"'
     + salto
     + "#EXTVLCOPT:network-caching=1000"
     + salto
@@ -1255,6 +1437,17 @@ if f'tvg-id="{TGV_ID_MOVISTAR_UNIFICADO}"' not in texto_final:
 # ==========================================================
 # GUARDAR ARCHIVOS
 # ==========================================================
+
+# Copias locales fuera de GitHub, sin recuperar ni conservar canales retirados.
+carpeta_copia = CARPETA_LOCAL / "copias" / datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+try:
+    carpeta_copia.mkdir(parents=True, exist_ok=False)
+    for archivo in (archivo_casa, archivo_tailscale, archivo_amigos):
+        if archivo.is_file():
+            shutil.copy2(archivo, carpeta_copia / archivo.name)
+    print(f"Copia de seguridad: {carpeta_copia}")
+except OSError as error:
+    sys.exit(f"ERROR creando copia de seguridad: {error}. No se modifican las listas.")
 
 archivo_casa.write_bytes(texto_final.encode("utf-8"))
 archivo_tailscale.write_bytes(texto_tailscale.encode("utf-8"))
