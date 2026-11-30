@@ -9,9 +9,9 @@ http://100.90.204.66:6878/ace/getstream?id=13c69c7df19c8c323800d5a3dc6da20f38e29
 #EXTINF:-1 tvg-name="DAZN LALIGA 1080P **" tvg-id="DAZN LaLiga HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20LaLiga.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",DAZN LALIGA 1080P **
 http://100.90.204.66:6878/ace/getstream?id=f618df013e4ba903c1e006018fed19f44a66d0eb
 #EXTINF:-1 tvg-name="DAZN LALIGA 1080P **" tvg-id="DAZN LaLiga HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20LaLiga.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",DAZN LALIGA 1080P **
-http://100.90.204.66:6878/ace/getstream?id=9cec30664ffb87f00306dbc0270d1c1d5cddddc9
-#EXTINF:-1 tvg-name="DAZN LALIGA 1080P **" tvg-id="DAZN LaLiga HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20LaLiga.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",DAZN LALIGA 1080P **
 http://100.90.204.66:6878/ace/getstream?id=ff0999e4e6bfed81fc236b2a8283be63a0ba03f6
+#EXTINF:-1 tvg-name="DAZN LALIGA 1080P **" tvg-id="DAZN LaLiga HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20LaLiga.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",DAZN LALIGA 1080P **
+http://100.90.204.66:6878/ace/getstream?id=9cec30664ffb87f00306dbc0270d1c1d5cddddc9
 #EXTINF:-1 tvg-name="DAZN LALIGA *" tvg-id="DAZN LaLiga HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20LaLiga.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",DAZN LALIGA *
 http://100.90.204.66:6878/ace/getstream?id=474c09e3e2f551d97b6da4f08ba903799cf7e8e2
 #EXTINF:-1 tvg-name="DAZN LALIGA **" tvg-id="DAZN LaLiga HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20LaLiga.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",DAZN LALIGA **
@@ -58,8 +58,6 @@ http://100.90.204.66:6878/ace/getstream?id=bafcab6b8c64994f362e3683a096cc0d2eeda
 http://100.90.204.66:6878/ace/getstream?id=fdde7f38688aaf033eb05388915afc65b07db1d6
 #EXTINF:-1 tvg-name="M+ BALONCESTO 5 1080P *" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Baloncesto%205.png" tvg-id="M+ Baloncesto 5" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ BALONCESTO 5 1080P *
 http://100.90.204.66:6878/ace/getstream?id=604c09ed995f81adc86c32631517394f9efb1bbf
-#EXTINF:-1 tvg-name="M+ BALONCESTO 5 1080P **" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Baloncesto%205.png" tvg-id="M+ Baloncesto 5" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ BALONCESTO 5 1080P **
-http://100.90.204.66:6878/ace/getstream?id=443e47cd5c08a249b707e6c1fcddd20257e0daae
 # ==========================================
 # ZONA PERSONAL: TUS CATEGORÍAS Y LISTAS
 # ==========================================
@@ -366,4 +364,4 @@ http://100.90.204.66:6878/ace/getstream?id=3b2bd7daedec3ef9fb72de78ea05b58a26fd4
 http://100.90.204.66:6878/ace/getstream?id=6b1fae4ad99474bd8dde2113c9a0d36bf6717aa3
 #EXTINF:-1 tvg-id="Eurosport 2" tvg-logo="https://i.ibb.co/M6h4Qyd/euro2.png" group-title="🚴 EUROSPORT",EUROSPORT 2 HD (SPORT TV)
 http://100.90.204.66:6878/ace/getstream?id=6176281b9c46a5621a0e88524f8dc621f173b8e0
-# Ultima sincronizacion: 2026-11-30 09:16:28
+# Ultima sincronizacion: 2026-11-30 10:17:19
