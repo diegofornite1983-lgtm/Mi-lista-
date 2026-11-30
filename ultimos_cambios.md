@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-11-30 17:20:01
+# Resumen de cambios ELCANO - 2026-11-30 18:20:15
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- M+ BALONCESTO 2 1080P **
 
 ## Revision de EPG
 - IDs EPG con programas vigentes: 2495
