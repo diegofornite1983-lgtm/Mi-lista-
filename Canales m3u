@@ -138,10 +138,11 @@ http://100.90.204.66:6878/ace/getstream?id=887ac58d9ede35d19364c1959d9e78a78f288
 http://100.90.204.66:6878/ace/getstream?id=b331dcd389eaf6d4af356245cc0a02a3c478d3ed
 #EXTINF:-1 tvg-id="M+ Thriller" tvg-name="M+ Thriller" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Thriller.png" group-title="🎬 MOVISTAR",MOVISTAR THRILLER
 http://100.90.204.66:6878/ace/getstream?id=eb375b7b181c1a64f2e5d0c43cf4ade885d62925
-#EXTINF:-1 tvg-id="M+ Hits HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Hits.png" group-title="🎬 MOVISTAR",M+ HITS
-http://100.90.204.66:6878/ace/getstream?id=bb78482832c454dfbb932912d65726619f924873
-#EXTINF:-1 tvg-id="M+ Hits HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Hits.png" group-title="🎬 MOVISTAR",M+ HITS OP. 1
+#EXTINF:-1 tvg-id="M+ Hits HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Hits.png" group-title="🎬 MOVISTAR",M+ HITS 
 http://100.90.204.66:6878/ace/getstream?id=0bb012ac0e815b413831687a4a9b61777b3338f4
+#EXTINF:-1 tvg-id="M+ Hits HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Hits.png" group-title="🎬 MOVISTAR",M+ HITS OP. 1
+http://100.90.204.66:6878/ace/getstream?id=bb78482832c454dfbb932912d65726619f924873
+
 #EXTINF:-1 tvg-id="M+ Drama HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Drama.png" group-title="🎬 MOVISTAR",M+ DRAMA
 http://100.90.204.66:6878/ace/getstream?id=fc469b1e22f9a75bf7079995876955b9b293ef7e
 #EXTINF:-1 tvg-id="M+ Indie HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Indie.png" group-title="🎬 MOVISTAR",M+ INDIE
