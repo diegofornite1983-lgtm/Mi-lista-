@@ -135,6 +135,10 @@ def revisar(automatico, personal, registros, fuentes, vigentes, carpeta, logo_bu
     return aplicar(automatico), aplicar(personal), estado, informe
 
 def finalizar(carpeta, estado):
+    # La publicación verificada entrega los avisos mediante la cola de Elcano.
+    if os.environ.get("ELCANO_AREA_VERIFICADA"):
+        guardar_json(carpeta / "mantenimiento.json", estado)
+        return
     # Credenciales exclusivamente locales; nunca se escriben en GitHub.
     config = leer_json(carpeta / "telegram.json")
     token = os.environ.get("IPTV_TELEGRAM_TOKEN") or config.get("token")
