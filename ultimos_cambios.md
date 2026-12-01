@@ -1,13 +1,15 @@
-# Resumen de cambios ELCANO - 2026-12-01 17:34:50
+# Resumen de cambios ELCANO - 2026-12-01 18:36:37
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (2)
+- DAZN 2 **
+- DAZN 2 1080P **
 
-## Canales eliminados (1)
-- M+ BALONCESTO 1080P **
+## Canales eliminados (2)
+- DAZN 1 1080P **
+- DAZN 3 1080P *
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 2500
+- IDs EPG con programas vigentes: 2496
 
 ## Mantenimiento diario
 - Canales revisados: 192
