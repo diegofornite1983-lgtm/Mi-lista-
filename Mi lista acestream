@@ -159,6 +159,8 @@ http://127.0.0.1:6878/ace/getstream?id=8fea6e58c59d3c01bd842d30a9211a51ef48ae38
 http://127.0.0.1:6878/ace/getstream?id=7108ad98920a87cc7dc857748e69a5d725890b98
 #EXTINF:-1 tvg-id="M+ LaLiga HDR" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga%20HDR.png" group-title="⚽ LA LIGA Y DAZN LIGA",M+ LALIGA HDR (SOLO EVENTOS)
 http://127.0.0.1:6878/ace/getstream?id=79c9dbec46dfa7de3acea6e5e05118e17dc0f065
+#EXTINF:-1 tvg-id="M+ LaLiga 2 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga%202.png" group-title="⚽ LA LIGA Y DAZN LIGA",⭐️ M+ LALIGA 2
+http://127.0.0.1:6878/ace/getstream?id=b8eb9c9868d487402569bba2d97a8af113d033fe
 #EXTINF:-1 tvg-id="LaLiga TV BAR" tvg-name="LaLiga TV BAR" tvg-logo="https://i.ibb.co/pLPmnGg/liga-TVbar.png" group-title="⚽ LA LIGA Y DAZN LIGA",M+ LALIGA BAR 1080P *
 http://127.0.0.1:6878/ace/getstream?id=870b4b4d88a409d99f42f55fff09521e17eb8def
 #EXTINF:-1 tvg-id="LaLiga TV BAR" tvg-name="LaLiga TV BAR" tvg-logo="https://i.ibb.co/pLPmnGg/liga-TVbar.png" group-title="⚽ LA LIGA Y DAZN LIGA",M+ LALIGA BAR 1080P OP. 2 **
@@ -173,8 +175,6 @@ http://127.0.0.1:6878/ace/getstream?id=147635d4205d3be55c67d10e9f25ad6d093e5264
 http://127.0.0.1:6878/ace/getstream?id=db26cad444717c262dddb5ea37301ee779d4f5b9
 #EXTINF:-1 tvg-id="DAZN LaLiga 3" tvg-name="DAZN LaLiga 3" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20LaLiga%203.png" group-title="⚽ LA LIGA Y DAZN LIGA",DAZN LALIGA 3 1080P *
 http://127.0.0.1:6878/ace/getstream?id=a9fa209700bbd1e4572fdf68272480ad101b7a3e
-#EXTINF:-1 tvg-id="M+ LaLiga 2 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga%202.png" group-title="⚽ LA LIGA Y DAZN LIGA",⭐️ M+ LALIGA 2
-http://127.0.0.1:6878/ace/getstream?id=b8eb9c9868d487402569bba2d97a8af113d033fe
 #EXTINF:-1 tvg-id="beIN SPORTS XTRA ñ" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/beIN%20SPORTS%20XTRA%20%C3%B1.png" group-title="⚽ LA LIGA Y DAZN LIGA",BEIN SPORTS XTRA HD
 http://127.0.0.1:6878/ace/getstream?id=fd869f34346154ca7cd78d46cbf7a6b8671beab5
 # ==========================================
@@ -309,7 +309,7 @@ http://127.0.0.1:6878/ace/getstream?id=f57b01f2507e4ec4fad3cd81aece503d185120a7
 #EXTINF:-1 tvg-id="M+ Liga de Campeones 8" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones%208.png" group-title="🏆 CHAMPIONS",M+ LIGA DE CAMPEONES 8 1080P OP. 2
 http://127.0.0.1:6878/ace/getstream?id=282c37d1583e43ea2970a5d85ecb616b0960d048
 # ==========================================
-# CARPETA: 📺 DAZN 1
+# CARPETA: 📺 DAZN
 # ==========================================
 #EXTINF:-1 tvg-id="DAZN 1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%201.png" group-title="📺 DAZN",⭐️ DAZN 1
 http://127.0.0.1:6878/ace/getstream?id=d5b2c6b940cf3df5e8f9dc6f000f0ea23a10b151
@@ -394,22 +394,12 @@ http://127.0.0.1:6878/ace/getstream?id=c1e3479282920d097550ce68edbfb17888ea9474
 # ==========================================
 # CARPETA: 🏀 BALONCESTO Y NBA
 # ==========================================
-#EXTINF:-1 tvg-id="DAZN Baloncesto" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20Baloncesto.png" group-title="🏀 BALONCESTO Y NBA",DAZN BALONCESTO 1080P
-http://127.0.0.1:6878/ace/getstream?id=c6cc8cba09cf8aa2d5938320a1ebcfd89ac22d47
 #EXTINF:-1 tvg-id="M+ Baloncesto" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Baloncesto.png" group-title="🏀 BALONCESTO Y NBA",M+ BALONCESTO 1080P
 http://127.0.0.1:6878/ace/getstream?id=7d69b0c14741cacc0e851604cf34da0ca35b98d2
-#EXTINF:-1 tvg-id="DAZN Baloncesto" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20Baloncesto.png" group-title="🏀 BALONCESTO Y NBA",DAZN BALONCESTO 1080P OP. 2
-http://127.0.0.1:6878/ace/getstream?id=0f8c227759c6b28bc02c9d9166c3f120be79020f
 #EXTINF:-1 tvg-id="M+ Baloncesto 2" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Baloncesto%202.png" group-title="🏀 BALONCESTO Y NBA",M+ BALONCESTO 2 1080P
 http://127.0.0.1:6878/ace/getstream?id=3924a58c2fcc1f97c973a3320cc65bf69c5ac30f
 #EXTINF:-1 tvg-id="M+ Baloncesto 2" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Baloncesto%202.png" group-title="🏀 BALONCESTO Y NBA",M+ BALONCESTO 2 1080P OP. 2
 http://127.0.0.1:6878/ace/getstream?id=ff111347ca63e00527540c8457736dfd0a9134c2
-#EXTINF:-1 tvg-id="DAZN Baloncesto 2" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20Baloncesto%202.png" group-title="🏀 BALONCESTO Y NBA",DAZN BALONCESTO 2
-http://127.0.0.1:6878/ace/getstream?id=5ebe8c2bc85fb9c555403031b7af759b05aa4087
-#EXTINF:-1 tvg-id="DAZN Baloncesto 3" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20Baloncesto%203.png" group-title="🏀 BALONCESTO Y NBA",DAZN BALONCESTO 3
-http://127.0.0.1:6878/ace/getstream?id=57bcbd9728b5016e48438630b7e30627a68429bf
-#EXTINF:-1 tvg-id="DAZN Baloncesto 3" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20Baloncesto%203.png" group-title="🏀 BALONCESTO Y NBA",DAZN BALONCESTO 3 1080P OP. 2
-http://127.0.0.1:6878/ace/getstream?id=c6a47004a758074d38c28ae23c5b16ab2e516182
 #EXTINF:-1 tvg-id="M+ Baloncesto 3" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Baloncesto%203.png" group-title="🏀 BALONCESTO Y NBA",M+ BALONCESTO 3 1080P
 http://127.0.0.1:6878/ace/getstream?id=ae561eef41780388e1a69280027b79a9027eabe5
 #EXTINF:-1 tvg-id="M+ Baloncesto 4" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Baloncesto%204.png" group-title="🏀 BALONCESTO Y NBA",M+ BALONCESTO 4 1080P
@@ -418,18 +408,30 @@ http://127.0.0.1:6878/ace/getstream?id=067c48855642547ddac789239aec60c5910821c0
 http://127.0.0.1:6878/ace/getstream?id=71892f06a6186573476b2fb4ef543b1a44a1c78e
 #EXTINF:-1 tvg-id="M+ Baloncesto 5" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Baloncesto%205.png" group-title="🏀 BALONCESTO Y NBA",M+ BALONCESTO 5 1080P OP. 2
 http://127.0.0.1:6878/ace/getstream?id=a42e875cf6809d8995aeff48f5f10e9ab31b2a9a
-#EXTINF:-1 tvg-name="NBA League Pass 1" tvg-id="NBA.League.Pass.1.us2" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nba-league-pass-hz-us.png" group-title="🏀 BALONCESTO Y NBA",NBA LEAGUE PASS 1080P
+#EXTINF:-1 tvg-id="DAZN Baloncesto" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20Baloncesto.png" group-title="🏀 BALONCESTO Y NBA",DAZN BALONCESTO 1080P
+http://127.0.0.1:6878/ace/getstream?id=c6cc8cba09cf8aa2d5938320a1ebcfd89ac22d47
+#EXTINF:-1 tvg-id="DAZN Baloncesto" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20Baloncesto.png" group-title="🏀 BALONCESTO Y NBA",DAZN BALONCESTO 1080P OP. 2
+http://127.0.0.1:6878/ace/getstream?id=0f8c227759c6b28bc02c9d9166c3f120be79020f
+#EXTINF:-1 tvg-id="DAZN Baloncesto 2" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20Baloncesto%202.png" group-title="🏀 BALONCESTO Y NBA",DAZN BALONCESTO 2
+http://127.0.0.1:6878/ace/getstream?id=5ebe8c2bc85fb9c555403031b7af759b05aa4087
+#EXTINF:-1 tvg-id="DAZN Baloncesto 3" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20Baloncesto%203.png" group-title="🏀 BALONCESTO Y NBA",DAZN BALONCESTO 3
+http://127.0.0.1:6878/ace/getstream?id=57bcbd9728b5016e48438630b7e30627a68429bf
+#EXTINF:-1 tvg-id="DAZN Baloncesto 3" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20Baloncesto%203.png" group-title="🏀 BALONCESTO Y NBA",DAZN BALONCESTO 3 1080P OP. 2
+http://127.0.0.1:6878/ace/getstream?id=c6a47004a758074d38c28ae23c5b16ab2e516182
+#EXTINF:-1 tvg-name="NBA League Pass 1" tvg-id="NBA.League.Pass.1.us2" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nba-league-pass-hz-us.png" group-title="🏀 BALONCESTO Y NBA",NBA LEAGUE PASS 1 1080P
 http://127.0.0.1:6878/ace/getstream?id=181701bdaa643087bf99bf9916ede42df6eaf543
-#EXTINF:-1 tvg-name="NBA League Pass 2" tvg-id="NBA.League.Pass.2.us2" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nba-league-pass-hz-us.png" group-title="🏀 BALONCESTO Y NBA",NBA LEAGUE PASS 1080P OP. 2
+#EXTINF:-1 tvg-name="NBA League Pass 2" tvg-id="NBA.League.Pass.2.us2" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nba-league-pass-hz-us.png" group-title="🏀 BALONCESTO Y NBA",NBA LEAGUE PASS 2 1080P
 http://127.0.0.1:6878/ace/getstream?id=9821bfd262dd41a791b9cb5175314fa227dc139e
-#EXTINF:-1 tvg-name="NBA League Pass 3" tvg-id="NBA.League.Pass.3.us2" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nba-league-pass-hz-us.png" group-title="🏀 BALONCESTO Y NBA",NBA LEAGUE PASS 1080P OP. 3
+#EXTINF:-1 tvg-name="NBA League Pass 3" tvg-id="NBA.League.Pass.3.us2" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nba-league-pass-hz-us.png" group-title="🏀 BALONCESTO Y NBA",NBA LEAGUE PASS 3 1080P
 http://127.0.0.1:6878/ace/getstream?id=8a54321894a268fbc5a8622da77f8d2eed7b8c4d
-#EXTINF:-1 tvg-name="NBA League Pass 4" tvg-id="NBA.League.Pass.4.us2" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nba-league-pass-hz-us.png" group-title="🏀 BALONCESTO Y NBA",NBA LEAGUE PASS 1080P OP. 4
+#EXTINF:-1 tvg-name="NBA League Pass 4" tvg-id="NBA.League.Pass.4.us2" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nba-league-pass-hz-us.png" group-title="🏀 BALONCESTO Y NBA",NBA LEAGUE PASS 4 1080P
 http://127.0.0.1:6878/ace/getstream?id=4ac0d23de10fcce906eb152927e124526ba07b87
 #EXTINF:-1 tvg-name="NBA ESPN 720p *" tvg-id="ESPN" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/espn-us.png" group-title="🏀 BALONCESTO Y NBA",NBA ESPN
 http://127.0.0.1:6878/ace/getstream?id=cb5a1f48efe2c30db178955bdc2fddf89d547ab4
 # ==========================================
 # ⚽ PRIMERA FEDERACIÓN (RFEF)
+# ==========================================
+# CARPETA: ⚽ PRIMERA FEDERACIÓN
 # ==========================================
 #EXTINF:-1 tvg-id="Primera Federación" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Primera%20Federaci%C3%B3n.png" group-title="⚽ PRIMERA FEDERACIÓN",RFEF TV
 http://127.0.0.1:6878/ace/getstream?id=2042a3df45db52568fb629ca10b8b62b16c4f9d6
