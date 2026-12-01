@@ -1,13 +1,13 @@
-# Resumen de cambios ELCANO - 2026-12-01 23:13:24
+# Resumen de cambios ELCANO - 2026-12-02 00:14:43
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- MOVISTAR PLUS 1080P **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 2489
+- IDs EPG con programas vigentes: 2501
 
 ## Mantenimiento diario
 - Canales revisados: 192
