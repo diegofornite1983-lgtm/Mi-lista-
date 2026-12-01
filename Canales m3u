@@ -178,7 +178,7 @@ http://100.90.204.66:6878/ace/getstream?id=b8eb9c9868d487402569bba2d97a8af113d03
 #EXTINF:-1 tvg-id="beIN SPORTS XTRA ñ" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/beIN%20SPORTS%20XTRA%20%C3%B1.png" group-title="⚽ LA LIGA Y DAZN LIGA",BEIN SPORTS XTRA HD
 http://100.90.204.66:6878/ace/getstream?id=fd869f34346154ca7cd78d46cbf7a6b8671beab5
 # ==========================================
-# CARPETA: 🎬 MOVISTAR (CINE, SERIES Y DOCUMENTALES)
+# CARPETA: 📺 M+ VARIEDADES (CINE, SERIES, DOCUMENTALES Y ENTRETENIMIENTO)
 # ==========================================
 #EXTINF:-1 tvg-id="Movistar Plus HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Movistar%20Plus.png" group-title="📺 M+ VARIEDADES",MOVISTAR PLUS
 http://100.90.204.66:6878/ace/getstream?id=fa931cbc87dc9d66fdd30a9644e054b403960056
