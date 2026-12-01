@@ -1,14 +1,57 @@
-# Resumen de cambios ELCANO - 2026-12-01 00:51:00
+# Resumen de cambios ELCANO - 2026-12-01 01:34:22
 
-## Canales nuevos (0)
-- Ninguno.
-
-## Canales eliminados (2)
-- LALIGA TV HYPERMOTION 2 1080P **
+## Canales nuevos (33)
+- DAZN 1 *
+- DAZN 1 **
+- DAZN 2 **
+- DAZN 2 1080P *
+- DAZN 2 1080P **
+- DAZN MOTOGP *
+- DAZN MOTOGP **
+- DAZN MOTOGP 1080P *
+- DAZN MOTOGP 1080P **
+- ESPORT3 *
+- ESPORT3 1080P *
+- ESPORT3 1080P **
 - M+ BALONCESTO 1080P **
+- M+ BALONCESTO 2 1080P *
+- M+ BALONCESTO 2 1080P **
+- M+ BALONCESTO 3 1080P *
+- M+ LALIGA *
+- M+ LALIGA **
+- M+ LALIGA 1080P **
+- M+ LALIGA 2 *
+- M+ LALIGA 2 1080P **
+- M+ LALIGA 3 *
+- M+ LALIGA 3 **
+- M+ LALIGA 3 1080P *
+- M+ LALIGA 3 1080P **
+- M+ VAMOS 2 *
+- M+ VAMOS 2 1080P *
+- NBA ESPN *
+- NBA LEAGUE PASS 1080P *
+- SKY SPORT MOTOGP 1080P **
+- TELEDEPORTE **
+- TELEDEPORTE 1080P *
+- TELEDEPORTE 1080P **
+
+## Canales eliminados (13)
+- DAZN BALONCESTO **
+- DAZN BALONCESTO 2 1080P **
+- DAZN BALONCESTO 3 *
+- DAZN LALIGA *
+- DAZN LALIGA **
+- DAZN LALIGA 1080P *
+- DAZN LALIGA 1080P **
+- LALIGA TV HYPERMOTION *
+- LALIGA TV HYPERMOTION 1080P *
+- LALIGA TV HYPERMOTION 2 *
+- LALIGA TV HYPERMOTION 2 1080P *
+- M+ BALONCESTO 3 1080P **
+- M+ BALONCESTO 4 1080P *
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 2490
+- IDs EPG con programas vigentes: 2488
 
 ## Mantenimiento diario
 - Canales revisados: 161
