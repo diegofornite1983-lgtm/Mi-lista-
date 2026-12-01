@@ -1,16 +1,51 @@
-# Resumen de cambios ELCANO - 2026-12-01 11:23:03
+# Resumen de cambios ELCANO - 2026-12-01 12:15:26
 
-## Canales nuevos (0)
-- Ninguno.
-
-## Canales eliminados (2)
+## Canales nuevos (11)
+- DAZN 1 1080P **
 - DAZN 3 1080P *
+- DAZN BALONCESTO *
+- DAZN BALONCESTO **
 - DAZN BALONCESTO 2 *
+- DAZN BALONCESTO 2 1080P **
+- DAZN BALONCESTO 3 1080P **
+- M+ BALONCESTO 2 1080P *
+- M+ BALONCESTO 2 1080P **
+- M+ LIGA DE CAMPEONES **
+- M+ VAMOS 1080P *
+
+## Canales eliminados (29)
+- CUATRO 1080P **
+- DAZN 2 **
+- DAZN F1 **
+- DAZN F1 1080P **
+- DAZN LALIGA 2 1080P **
+- LA 1 TVE 1080P **
+- M+ DEPORTES 2 1080P **
+- M+ DEPORTES 3 **
+- M+ DEPORTES 3 1080P **
+- M+ DEPORTES 5 1080P **
+- M+ DEPORTES 6 1080P **
+- M+ DEPORTES 7 1080P **
+- M+ DEPORTES 8 1080P **
+- M+ LIGA DE CAMPEONES 3 **
+- M+ LIGA DE CAMPEONES 3 1080P **
+- M+ LIGA DE CAMPEONES 4 **
+- M+ LIGA DE CAMPEONES 4 1080P **
+- M+ LIGA DE CAMPEONES 6 1080P **
+- M+ LIGA DE CAMPEONES 8 1080P **
+- M+ LIGA DE CAMPEONES 9 1080P **
+- M+ VAMOS 3 **
+- M+ VAMOS 3 1080P *
+- M+ VAMOS 3 1080P **
+- REAL MADRID TV 1080P **
+- RFEF TV 1080P **
+- SKY SPORT TENNIS 1080P **
+- SPORT TV3 **
+- SPORT TV3 1080P **
+- TENNIS CHANNEL 1080P **
 
 ## Revision de EPG
-- M+ DEPORTES 7 1080P **: sin programas vigentes confirmados (M+ Deportes 7)
-- M+ DEPORTES 8 1080P **: sin programas vigentes confirmados (M+ Deportes 8)
-- IDs EPG con programas vigentes: 2500
+- IDs EPG con programas vigentes: 2499
 
 ## Mantenimiento diario
 - Canales revisados: 161
