@@ -1,14 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-02 06:35:29
+# Resumen de cambios ELCANO - 2026-12-02 07:35:50
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (5)
-- M+ LALIGA 3 **
-- M+ LALIGA 3 1080P *
-- M+ LALIGA 3 1080P **
-- M+ VAMOS *
-- MOVISTAR PLUS 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - IDs EPG con programas vigentes: 2481
