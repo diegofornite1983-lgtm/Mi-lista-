@@ -1,11 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-02 15:39:05
+# Resumen de cambios ELCANO - 2026-12-02 16:39:33
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (2)
-- DAZN 2 1080P **
-- M+ VAMOS **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - SKY SPORTS LALIGA 1080P **: sin programas vigentes confirmados (SKY Sports LaLiga)
