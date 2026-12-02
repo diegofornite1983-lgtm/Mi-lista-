@@ -1,30 +1,14 @@
-# Resumen de cambios ELCANO - 2026-12-02 13:38:11
+# Resumen de cambios ELCANO - 2026-12-02 14:38:38
 
-## Canales nuevos (9)
-- M+ VAMOS *
-- M+ VAMOS **
-- M+ VAMOS 1080P *
-- M+ VAMOS 2 *
-- M+ VAMOS 2 1080P *
-- M+ VAMOS 2 1080P **
-- M+ VAMOS 3 **
-- M+ VAMOS 3 1080P *
-- M+ VAMOS 3 1080P **
+## Canales nuevos (1)
+- SKY SPORTS LALIGA 1080P **
 
-## Canales eliminados (10)
-- DAZN MOTOGP *
-- DAZN MOTOGP **
-- DAZN MOTOGP 1080P **
-- LA 1 TVE 1080P **
-- LA 2 TVE 1080P **
-- LALIGA TV HYPERMOTION 3 1080P **
-- M+ LALIGA BAR 1080P *
-- M+ LIGA DE CAMPEONES 2 1080P **
-- SKY SPORT MOTOGP 1080P **
-- TELECINCO 1080P **
+## Canales eliminados (1)
+- M+ LALIGA 2 **
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 2495
+- SKY SPORTS LALIGA 1080P **: sin programas vigentes confirmados (SKY Sports LaLiga)
+- IDs EPG con programas vigentes: 2490
 
 ## Mantenimiento diario
 - Canales revisados: 192
