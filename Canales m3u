@@ -208,6 +208,8 @@ http://100.90.204.66:6878/ace/getstream?id=ae7b65c18564c37f9623e50cebb962aacb2f2
 http://100.90.204.66:6878/ace/getstream?id=dc044c79fcde8ed69ed4c878643b09f09e7ccb72
 #EXTINF:-1 tvg-id="M+ Cine Español" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Cine%20Espa%C3%B1ol.png" group-title="📺 M+ VARIEDADES",M+ CINE ESPAÑOL OP. 2
 http://100.90.204.66:6878/ace/getstream?id=f4e37b63fb042d90528585741a39851af543deca
+#EXTINF:-1 tvg-id="Historia" tvg-name="Historia" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Historia.png" group-title="📺 M+ VARIEDADES",HISTORIA (MULTIAUDIO)
+http://100.90.204.66:6878/ace/getstream?id=68982ec52a32a711a44625f6e1a835acd9032a74
 #EXTINF:-1 tvg-id="M+ Originales HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Originales.png" group-title="📺 M+ VARIEDADES",M+ ORIGINALES
 http://100.90.204.66:6878/ace/getstream?id=60a59a6259b6d4cb5b826e1847cd0af0a7ecc1ce
 #EXTINF:-1 tvg-id="M+ Originales HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Originales.png" group-title="📺 M+ VARIEDADES",M+ ORIGINALES OP. 2
@@ -220,8 +222,6 @@ http://100.90.204.66:6878/ace/getstream?id=039719b35e6987a9b5888a8f4b903b3d31d25
 http://100.90.204.66:6878/ace/getstream?id=3c1b00267a398093848ded743cfdb547e2232216
 #EXTINF:-1 tvg-id="M+ Documentales HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Documentales.png" group-title="📺 M+ VARIEDADES",M+ DOCUMENTALES OP. 2
 http://100.90.204.66:6878/ace/getstream?id=6317bdcbe852dce829e5c647cce4da04a7dcb7f5
-#EXTINF:-1 tvg-id="Historia" tvg-name="Historia" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Historia.png" group-title="📺 M+ VARIEDADES",HISTORIA (MULTIAUDIO)
-http://100.90.204.66:6878/ace/getstream?id=68982ec52a32a711a44625f6e1a835acd9032a74
 #EXTINF:-1 tvg-id="Caza y Pesca HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Caza%20y%20Pesca.png" group-title="📺 M+ VARIEDADES",CAZA Y PESCA FHD
 http://100.90.204.66:6878/ace/getstream?id=8b9e46eb3a9b4ef23b7d3d86c73a0851580f8caa
 #EXTINF:-1 tvg-id="Onetoro" tvg-name="Onetoro TV" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Onetoro.png" group-title="📺 M+ VARIEDADES",ONETORO TV 1080P
