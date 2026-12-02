@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-02 17:40:16
+# Resumen de cambios ELCANO - 2026-12-02 18:41:26
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -8,7 +8,7 @@
 
 ## Revision de EPG
 - SKY SPORTS LALIGA 1080P **: sin programas vigentes confirmados (SKY Sports LaLiga)
-- IDs EPG con programas vigentes: 2489
+- IDs EPG con programas vigentes: 2503
 
 ## Mantenimiento diario
 - Canales revisados: 183
