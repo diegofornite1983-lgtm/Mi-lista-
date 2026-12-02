@@ -1,13 +1,17 @@
-# Resumen de cambios ELCANO - 2026-12-02 05:34:13
+# Resumen de cambios ELCANO - 2026-12-02 06:35:29
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- DAZN BALONCESTO **
+## Canales eliminados (5)
+- M+ LALIGA 3 **
+- M+ LALIGA 3 1080P *
+- M+ LALIGA 3 1080P **
+- M+ VAMOS *
+- MOVISTAR PLUS 1080P *
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 2484
+- IDs EPG con programas vigentes: 2481
 
 ## Mantenimiento diario
 - Canales revisados: 192
