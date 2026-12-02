@@ -1,14 +1,13 @@
-# Resumen de cambios ELCANO - 2026-12-02 11:36:50
+# Resumen de cambios ELCANO - 2026-12-02 12:37:43
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (2)
-- M+ DEPORTES 4 1080P **
-- M+ VAMOS 2 *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 2479
+- IDs EPG con programas vigentes: 2496
 
 ## Mantenimiento diario
 - Canales revisados: 192
