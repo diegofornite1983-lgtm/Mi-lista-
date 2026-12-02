@@ -1,13 +1,18 @@
-# Resumen de cambios ELCANO - 2026-12-02 00:35:30
+# Resumen de cambios ELCANO - 2026-12-02 02:51:31
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (2)
+- EUROSPORT 1 1080P *
+- M+ LALIGA BAR 1080P *
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (5)
+- DAZN MOTOGP 1080P *
+- ESPORT3 *
+- ESPORT3 1080P *
+- M+ BALONCESTO 2 1080P *
+- M+ LALIGA 3 *
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 2501
+- IDs EPG con programas vigentes: 2496
 
 ## Mantenimiento diario
 - Canales revisados: 192
