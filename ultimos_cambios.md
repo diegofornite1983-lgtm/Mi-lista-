@@ -1,7 +1,16 @@
-# Resumen de cambios ELCANO - 2026-12-03 14:21:04
+# Resumen de cambios ELCANO - 2026-12-03 15:21:21
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (10)
+- M+ GOLF *
+- M+ GOLF 1080P **
+- M+ GOLF 2 1080P **
+- M+ LIGA DE CAMPEONES *
+- M+ LIGA DE CAMPEONES 1080P *
+- M+ LIGA DE CAMPEONES 2 1080P *
+- M+ LIGA DE CAMPEONES 3 *
+- M+ LIGA DE CAMPEONES 3 1080P *
+- M+ LIGA DE CAMPEONES 4 1080P *
+- M+ LIGA DE CAMPEONES 5 1080P *
 
 ## Canales eliminados (0)
 - Ninguno.
@@ -13,7 +22,7 @@
 - DAZN MOTOGP **: sin programas vigentes confirmados (DAZN MotoGP)
 - DAZN 4 **: sin programas vigentes confirmados (DAZN 4 HD)
 - OFF **: sin identificador
-- IDs EPG con programas vigentes: 2807
+- IDs EPG con programas vigentes: 2802
 
 ## Mantenimiento diario
 - Canales revisados: 183
