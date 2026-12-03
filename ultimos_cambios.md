@@ -1,14 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-03 12:20:27
+# Resumen de cambios ELCANO - 2026-12-03 13:20:47
 
-## Canales nuevos (4)
-- DAZN BALONCESTO 1080P *
-- DAZN BALONCESTO 2 *
-- M+ BALONCESTO 1080P *
-- M+ BALONCESTO 3 1080P *
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (2)
-- DAZN F1 1080P *
-- M+ LIGA DE CAMPEONES 4 **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - SKY SPORTS LALIGA 1080P **: sin programas vigentes confirmados (SKY Sports LaLiga)
@@ -17,7 +13,7 @@
 - DAZN MOTOGP **: sin programas vigentes confirmados (DAZN MotoGP)
 - DAZN 4 **: sin programas vigentes confirmados (DAZN 4 HD)
 - OFF **: sin identificador
-- IDs EPG con programas vigentes: 2812
+- IDs EPG con programas vigentes: 2809
 
 ## Mantenimiento diario
 - Canales revisados: 183
