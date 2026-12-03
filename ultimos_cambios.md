@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-03 20:17:22
+# Resumen de cambios ELCANO - 2026-12-03 20:23:47
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (1)
+- SPORT TV4 1080P *
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- SPORT TV+ 1080P *
 
 ## Revision de EPG
 - DAZN LALIGA 4 1080P **: sin programas vigentes confirmados (DAZN LaLiga 4)
