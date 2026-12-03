@@ -1,45 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-03 20:15:57
+# Resumen de cambios ELCANO - 2026-12-03 20:17:22
 
-## Canales nuevos (11)
-- DAZN 2 **
-- DAZN 2 1080P **
-- DAZN 3 1080P **
-- DAZN BALONCESTO **
-- DAZN BALONCESTO 2 1080P **
-- DAZN LALIGA 4 1080P **
-- M+ BALONCESTO 1080P **
-- M+ BALONCESTO 2 1080P **
-- M+ BALONCESTO 3 1080P **
-- M+ LALIGA 2 **
-- M+ LALIGA 4 1080P **
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (26)
-- BEIN SPORTS 2 TR 1080P *
-- BEIN SPORTS 3 TR *
-- DAZN 1 1080P *
-- DAZN 3 1080P *
-- DAZN BALONCESTO 3 *
-- DAZN F1 *
-- DAZN LALIGA *
-- DAZN LALIGA 1080P *
-- DAZN LALIGA 2 *
-- DAZN LALIGA 2 1080P *
-- EUROSPORT 1 1080P *
-- M+ BALONCESTO 1080P *
-- M+ BALONCESTO 3 1080P *
-- M+ DEPORTES 4 *
-- M+ DEPORTES 7 1080P *
-- M+ GOLF *
-- M+ GOLF 1080P *
-- M+ GOLF 2 1080P *
-- M+ LIGA DE CAMPEONES 2 *
-- M+ LIGA DE CAMPEONES 3 *
-- M+ LIGA DE CAMPEONES 5 1080P *
-- M+ LIGA DE CAMPEONES 8 1080P *
-- M+ VAMOS *
-- M+ VAMOS **
-- NBA ESPN *
-- SPORT TV3 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - DAZN LALIGA 4 1080P **: sin programas vigentes confirmados (DAZN LaLiga 4)
