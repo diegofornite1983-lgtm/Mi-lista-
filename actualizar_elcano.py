@@ -270,6 +270,7 @@ PAISES_EPG = {
 def pais_y_nombre(nombre):
     n = normalizar(nombre)
     n = re.sub(r"\b(1080P|720P|4K|FHD|HD|SD|UHD)\b|[*⭐️]", "", n).strip()
+    n = re.sub(r"\s+OP\.\s*\d+$", "", n).strip()
     prefijo = re.match(r"^(?:\[([A-Z]{2})\]|\(([A-Z]{2})\)|([A-Z]{2})\s*[:|])\s*(.+)$", n)
     if prefijo:
         codigo = next(x for x in prefijo.groups()[:3] if x)
@@ -557,6 +558,14 @@ def buscar_id_epg(nombre):
     return None
 
 
+BEIN_TURQUIA = {"BEIN SPORTS TR", "BEIN SPORTS 2 TR", "BEIN SPORTS 3 TR"}
+
+
+def pais_sin_regla_fija(nombre):
+    pais, _ = pais_y_nombre(nombre)
+    return pais and pais != "ES" and clave_canal(nombre) not in BEIN_TURQUIA
+
+
 def ajustar_id_con_epg(linea, nombre):
     """Asegura que tvg-id coincida con un channel id real de XMLTV."""
     if not IDS_EPG_DISPONIBLES:
@@ -569,6 +578,12 @@ def ajustar_id_con_epg(linea, nombre):
     )
 
     clave = clave_canal(nombre)
+    if pais_sin_regla_fija(nombre):
+        if not actual or actual.group(1) not in EPG_VIGENTES:
+            id_regional = epg_internacional(nombre)
+            if id_regional:
+                linea = poner_atributo(linea, "tvg-id", id_regional)
+        return poner_atributo(linea, "tvg-name", nombre)
 
     if clave in ("NBA LEAGUE PASS", "UFC", "BEIN SPORTS TR", "BEIN SPORTS 3 TR", "BEIN SPORTS 2 TR", "SPORT TV+"):
         id_real = buscar_id_epg(nombre)
@@ -884,15 +899,20 @@ def resolver_tvg_id(nombre_norm, nombre_original, id_por_defecto):
 
 def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
     linea = limpiar_logo_si_es_sucio(linea)
+    nombre = nombre_original or nombre_norm
+    if pais_sin_regla_fija(nombre):
+        return linea
+    pais, sin_pais = pais_y_nombre(nombre)
+    base_canal = re.sub(r"\s+OP\.\s*\d+$", "", clave_canal(sin_pais if pais == "ES" else nombre))
 
     if re.search(r"\bM\+\s*0\b", nombre_norm) or (
         nombre_norm.startswith("MOVISTAR PLUS") or nombre_norm.startswith("MOVISTAR+")
     ):
         return limpiar_y_forzar_movistar(linea)
 
-    if "CAMPEONES" in nombre_norm or "CHAMPIONS" in nombre_norm:
+    if re.fullmatch(r"(?:M\+\s*)?LIGA DE CAMPEONES(?: [2-9])?|M\+\s*CHAMPIONS(?: [2-9])?", base_canal):
         for num in range(9, 1, -1):
-            if re.search(rf"\b{num}\b", nombre_norm):
+            if base_canal.endswith(f" {num}"):
                 tvg_id = resolver_tvg_id(
                     nombre_norm, nombre_original, f"M+ Liga de Campeones {num}"
                 )
@@ -997,28 +1017,12 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
             f"{PICONS_BASE}/M%2B%20Vamos.png",
         )
 
-    if "DAZN" in nombre_norm and not any(
-        palabra in nombre_norm
-        for palabra in (
-            "LALIGA",
-            "LA LIGA",
-            "F1",
-            "FORMULA",
-            "MOTOGP",
-            "BALONCESTO",
-        )
-    ):
-        for num in range(10, 0, -1):
-            if re.search(rf"\b{num}\b", nombre_norm):
-                tvg_id = resolver_tvg_id(
-                    nombre_norm, nombre_original, f"DAZN {num} HD"
-                )
-                linea = poner_atributo(linea, "tvg-id", tvg_id)
-                return poner_atributo(
-                    linea,
-                    "tvg-logo",
-                    f"{PICONS_BASE}/DAZN%20{num}.png",
-                )
+    dazn = re.fullmatch(r"DAZN ([1-9]|10)", base_canal)
+    if dazn:
+        num = dazn[1]
+        tvg_id = resolver_tvg_id(nombre_norm, nombre_original, f"DAZN {num} HD")
+        linea = poner_atributo(linea, "tvg-id", tvg_id)
+        return poner_atributo(linea, "tvg-logo", f"{PICONS_BASE}/DAZN%20{num}.png")
 
     if "EUROSPORT" in nombre_norm:
         for num in range(10, 0, -1):
@@ -1039,9 +1043,9 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
             f"{PICONS_BASE}/Eurosport.png",
         )
 
-    if "DEPORTES" in nombre_norm:
+    if re.fullmatch(r"M\+\s*DEPORTES [1-8]", base_canal):
         for num in range(8, 0, -1):
-            if re.search(rf"\b{num}\b", nombre_norm):
+            if base_canal.endswith(f" {num}"):
                 defecto = (
                     f"M+ Deportes {num} HD" if num == 2 else f"M+ Deportes {num}"
                 )
@@ -1053,13 +1057,13 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
                     f"{PICONS_BASE}/M%2B%20Deportes%20{num}.png",
                 )
 
-    if re.search(r"\bGOLF\s*2\b", nombre_norm):
+    if re.fullmatch(r"(?:M\+\s*)?GOLF\s*2", base_canal):
         tvg_id = resolver_tvg_id(nombre_norm, nombre_original, "M+ Golf 2 HD")
         linea = poner_atributo(linea, "tvg-id", tvg_id)
         return poner_atributo(
             linea, "tvg-logo", f"{PICONS_BASE}/M%2B%20Golf%202.png"
         )
-    if "GOLF" in nombre_norm:
+    if re.fullmatch(r"(?:M\+\s*)?GOLF", base_canal):
         tvg_id = resolver_tvg_id(nombre_norm, nombre_original, "M+ Golf HD")
         linea = poner_atributo(linea, "tvg-id", tvg_id)
         return poner_atributo(linea, "tvg-logo", f"{PICONS_BASE}/M%2B%20Golf.png")
@@ -1136,11 +1140,11 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
         return poner_atributo(
             linea, "tvg-logo", f"{PICONS_BASE}/Primera%20Federaci%C3%B3n.png"
         )
-    if re.search(r"\bF1\b", nombre_norm) or "FORMULA 1" in nombre_norm:
+    if base_canal == "DAZN F1":
         tvg_id = resolver_tvg_id(nombre_norm, nombre_original, "DAZN F1 HD")
         linea = poner_atributo(linea, "tvg-id", tvg_id)
         return poner_atributo(linea, "tvg-logo", f"{PICONS_BASE}/DAZN%20F1.png")
-    if "MOTOGP" in nombre_norm and "SKY" not in nombre_norm:
+    if base_canal == "DAZN MOTOGP":
         tvg_id = resolver_tvg_id(nombre_norm, nombre_original, "DAZN MotoGP")
         linea = poner_atributo(linea, "tvg-id", tvg_id)
         return poner_atributo(linea, "tvg-logo", f"{PICONS_BASE}/DAZN%20MotoGP.png")
