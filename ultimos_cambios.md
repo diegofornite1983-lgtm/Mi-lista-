@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-03 03:54:16
+# Resumen de cambios ELCANO - 2026-12-03 04:08:33
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -11,7 +11,7 @@
 - SKY SPORTS LALIGA 1080P **: sin programas vigentes confirmados (SKY Sports LaLiga)
 - DAZN 3 1080P *: sin programas vigentes confirmados (DAZN 3 HD)
 - DAZN 4 1080P *: sin programas vigentes confirmados (DAZN 4 HD)
-- IDs EPG con programas vigentes: 2786
+- IDs EPG con programas vigentes: 2785
 
 ## Mantenimiento diario
 - Canales revisados: 183
