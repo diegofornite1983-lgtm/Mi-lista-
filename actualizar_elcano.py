@@ -66,6 +66,9 @@ CACHE_EPG = CARPETA_LISTAS / "cache_ids_epg.json"
 URLS_EPG_BASE = tuple(URLS_EPG)
 URL_EPG_ESPORT3 = "https://www.open-epg.com/files/spain.xml.gz"
 URLS_EPG.append(URL_EPG_ESPORT3)
+URL_EPG_SKY_MX = "https://www.open-epg.com/files/mexico.xml.gz"
+ID_EPG_SKY_MX = "SkySports16.mx"
+URLS_EPG.append(URL_EPG_SKY_MX)
 BASE_EPG = "https://epgshare01.online/epgshare01/"
 CARPETA_LOCAL = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "Mi-lista-IPTV"
 CACHE_AUTO = CARPETA_LOCAL / "metadatos.json"
@@ -384,8 +387,11 @@ def cargar_ids_epg():
     hubo_consulta = False
     for url in URLS_EPG:
         previo = anteriores.get(url, {})
+        es_guia_sky = url == URL_EPG_SKY_MX
+        intervalo = 86400 if es_guia_sky else 6 * 3600
+        ultima_consulta = previo.get("intento", previo.get("fecha", 0))
         if (cache.get("version") == 2 and previo.get("analisis") == 2
-                and 0 <= ahora - float(previo.get("fecha", 0)) < 6 * 3600):
+                and 0 <= ahora - float(ultima_consulta) < intervalo):
             registros[url] = previo
             continue
         hubo_consulta = True
@@ -393,11 +399,22 @@ def cargar_ids_epg():
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=35) as respuesta:
                 canales_epg, vigencia = descargar_guia_xmltv(respuesta, ahora)
+            if es_guia_sky:
+                if ID_EPG_SKY_MX not in canales_epg:
+                    raise ValueError("La fuente de México no devolvió el canal Sky Sports 16")
+                canales_epg = {ID_EPG_SKY_MX: canales_epg[ID_EPG_SKY_MX]}
+                vigencia = {ID_EPG_SKY_MX: vigencia[ID_EPG_SKY_MX]} if ID_EPG_SKY_MX in vigencia else {}
             registros[url] = {"canales": canales_epg, "vigencia": vigencia, "fecha": ahora, "analisis": 2}
         except Exception as error:
             print(f"AVISO EPG: {url}: {error}")
-            if previo:
+            if es_guia_sky:
+                # Open-EPG solicita una consulta diaria. Conservar la última guía válida.
+                registros[url] = {**previo, "intento": ahora, "analisis": 2}
+            elif previo:
                 registros[url] = previo if previo.get("analisis") == 2 else {**previo, "vigencia": {}}
+        if es_guia_sky:
+            registros[url]["frescura_maxima"] = intervalo
+            registros[url]["complementaria"] = True
     if registros and hubo_consulta:
         try:
             CACHE_EPG.write_text(json.dumps({"version": 2, "timestamp": ahora, "fuentes": URLS_EPG, "por_fuente": registros}, ensure_ascii=False), encoding="utf-8")
@@ -1180,6 +1197,8 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
             linea, "tvg-logo", f"{PICONS_BASE}/Tennis%20Channel.png"
         )
     if "SKY SPORTS LALIGA" in nombre_norm or "SKY SPORTS LA LIGA" in nombre_norm:
+        if re.fullmatch(r"SKY SPORTS LA\s*LIGA 1080P \*", nombre_norm) and ID_EPG_SKY_MX in IDS_EPG_DISPONIBLES:
+            return poner_atributo(linea, "tvg-id", ID_EPG_SKY_MX)
         tvg_id = resolver_tvg_id(nombre_norm, nombre_original, "SKY Sports LaLiga")
         return poner_atributo(linea, "tvg-id", tvg_id)
     if "SPORT TV" in nombre_norm:

@@ -66,6 +66,12 @@ def revisar(automatico, personal, registros, fuentes, vigentes, carpeta, logo_bu
     entradas = [l for t in textos for l in t.splitlines() if l.startswith("#EXTINF:")]
     reparaciones = estado.get("reparaciones", {}) if not diario else {}
     if diario:
+        desactualizadas = [
+            url for url in fuentes
+            if ahora - float(registros.get(url, {}).get("fecha", 0))
+            >= registros.get(url, {}).get("frescura_maxima", 8 * 3600)
+        ]
+        completas = all(registros.get(url, {}).get("complementaria") for url in desactualizadas)
         urls = sorted({atributo(l, "tvg-logo") for l in entradas} - {""})
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
             estados_logo = dict(zip(urls, pool.map(comprobar_logo, urls)))
@@ -86,7 +92,6 @@ def revisar(automatico, personal, registros, fuentes, vigentes, carpeta, logo_bu
             if cid not in por_id:
                 candidatos = alias.get(clave(tvg), set()) if tvg else set()
                 # No corregir si faltan fuentes o si el cache esta caducado.
-                completas = all(ahora - float(registros.get(u, {}).get("fecha", 0)) < 8 * 3600 for u in fuentes)
                 if completas and len(candidatos) == 1 and next(iter(candidatos)) in vigentes:
                     destino = next(iter(candidatos))
                     nuevo = poner(nuevo, "tvg-id", destino)
@@ -119,9 +124,8 @@ def revisar(automatico, personal, registros, fuentes, vigentes, carpeta, logo_bu
                 incidencias.add(f"{etiqueta}: logo no verificable (se conserva)")
             if nuevo != l:
                 reparaciones[l] = nuevo
-        for u in fuentes:
-            if ahora - float(registros.get(u, {}).get("fecha", 0)) >= 8 * 3600:
-                incidencias.add(f"Fuente EPG sin descarga reciente: {u}")
+        for url in desactualizadas:
+            incidencias.add(f"Fuente EPG sin descarga reciente: {url}")
         estado = {"version": 2, "fecha": ahora, "reparaciones": reparaciones,
                   "incidencias": sorted(incidencias), "cambios": sorted(cambios),
                   "canales": len(entradas), "avisado": estado.get("avisado", []),
