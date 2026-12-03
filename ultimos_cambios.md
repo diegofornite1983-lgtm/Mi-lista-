@@ -1,10 +1,26 @@
-# Resumen de cambios ELCANO - 2026-12-03 20:23:47
+# Resumen de cambios ELCANO - 2026-12-03 21:24:03
 
-## Canales nuevos (1)
-- SPORT TV4 1080P *
+## Canales nuevos (11)
+- DAZN LALIGA *
+- DAZN LALIGA 1080P *
+- DAZN LALIGA 2 *
+- DAZN LALIGA 2 1080P *
+- M+ BALONCESTO 4 1080P **
+- M+ DEPORTES 6 1080P **
+- M+ GOLF 2 1080P **
+- M+ LALIGA 4 1080P *
+- M+ LIGA DE CAMPEONES 4 **
+- M+ VAMOS **
+- OFF **
 
-## Canales eliminados (1)
-- SPORT TV+ 1080P *
+## Canales eliminados (7)
+- A PUNT 1080P *
+- M+ LALIGA 2 1080P *
+- M+ LALIGA 4 1080P **
+- M+ VAMOS 3 **
+- M+ VAMOS 3 1080P **
+- MOVISTAR PLUS 1080P *
+- NBA ESPN 1080P *
 
 ## Revision de EPG
 - DAZN LALIGA 4 1080P **: sin programas vigentes confirmados (DAZN LaLiga 4)
@@ -15,6 +31,8 @@
 - DAZN MOTOGP 1080P **: sin programas vigentes confirmados (DAZN MotoGP)
 - DAZN MOTOGP 1080P **: sin programas vigentes confirmados (DAZN MotoGP)
 - DAZN MOTOGP **: sin programas vigentes confirmados (DAZN MotoGP)
+- OFF **: sin identificador
+- OFF **: sin identificador
 - IDs EPG con programas vigentes: 2806
 
 ## Mantenimiento diario
