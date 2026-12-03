@@ -1,17 +1,15 @@
-# Resumen de cambios ELCANO - 2026-12-03 03:07:22
+# Resumen de cambios ELCANO - 2026-12-03 03:25:22
 
-## Canales nuevos (2)
-- M+ GOLF 2 1080P *
-- M+ GOLF 2 1080P **
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (1)
-- DAZN LALIGA 2 *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - SKY SPORTS LALIGA 1080P *: sin programas vigentes confirmados (SKY Sports LaLiga)
 - SKY SPORTS LALIGA 1080P **: sin programas vigentes confirmados (SKY Sports LaLiga)
-- ESPORT3 1080P **: sin programas vigentes confirmados (Esport3)
-- IDs EPG con programas vigentes: 2513
+- IDs EPG con programas vigentes: 2808
 
 ## Mantenimiento diario
 - Canales revisados: 183
