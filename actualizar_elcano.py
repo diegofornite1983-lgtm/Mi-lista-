@@ -1467,6 +1467,33 @@ except Exception as error:
     print(f"AVISO mantenimiento: {error}")
     reporte.extend(["", "## Mantenimiento diario", "- Revision no completada; se conserva el funcionamiento normal."])
 
+# Mantener el orden personal solicitado: DAZN, F1, MotoGP, HYPERMOTION.
+def restaurar_orden_personal(texto):
+    lineas = texto.splitlines(keepends=True)
+    cortes = [i for i, linea in enumerate(lineas) if marcador_personal.search(linea)]
+    if not cortes:
+        return texto
+    for j in range(len(cortes)):
+        while cortes[j] > 0 and (not lineas[cortes[j]-1].strip() or re.fullmatch(r"#\s*=+", lineas[cortes[j]-1].strip())):
+            cortes[j] -= 1
+    bloques = [lineas[a:b] for a,b in zip(cortes, cortes[1:] + [len(lineas)])]
+    def grupo(bloque):
+        grupos = {normalizar(m.group(1)) for linea in bloque if linea.startswith("#EXTINF:") for m in re.finditer(r'group-title="([^"]+)"', linea)}
+        if len(grupos) != 1:
+            return ""
+        return re.sub(r"[^A-Z0-9]", "", next(iter(grupos)))
+    nombres = [grupo(b) for b in bloques]
+    if all(nombres.count(n) == 1 for n in ("DAZN", "F1", "MOTOGP", "HYPERMOTION")):
+        d,f,m,h = (nombres.index(n) for n in ("DAZN", "F1", "MOTOGP", "HYPERMOTION"))
+        if d < h < f < m and m < len(bloques)-1:
+            bloque = bloques.pop(h)
+            bloques.insert(m, bloque)
+            print("Orden personal corregido: HYPERMOTION despues de MotoGP")
+            return "".join(lineas[:cortes[0]] + [linea for b in bloques for linea in b])
+    return texto
+
+cuerpo_personal = restaurar_orden_personal(cuerpo_personal)
+
 (CARPETA_LISTAS / "ultimos_cambios.md").write_text(
     "\n".join(reporte), encoding="utf-8"
 )
