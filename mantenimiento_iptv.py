@@ -52,10 +52,143 @@ def comprobar_logo(url):
     except Exception:
         return "desconocido"
 
-def revisar(automatico, personal, registros, fuentes, vigentes, carpeta, logo_buscar):
+CATALOGOS_LOGOS = {
+    "davidmuma/picons_dobleM": ("master", "icon/"),
+    "tv-logo/tv-logos": ("main", "countries/"),
+}
+
+
+def datos_github(url, *, etag="", limite=7_500_000):
+    cabeceras = {"User-Agent": "Mozilla/5.0", "Accept": "application/vnd.github+json"}
+    if etag:
+        cabeceras["If-None-Match"] = etag
+    try:
+        peticion = urllib.request.Request("https://api.github.com/repos/" + url, headers=cabeceras)
+        with urllib.request.urlopen(peticion, timeout=16) as respuesta:
+            datos = respuesta.read(limite + 1)
+            if len(datos) > limite:
+                raise ValueError("catálogo demasiado grande")
+            return json.loads(datos), respuesta.headers.get("ETag", "")
+    except urllib.error.HTTPError as error:
+        if error.code == 304 and etag:
+            return None, etag
+        raise
+
+
+def actualizar_catalogos_logos(anteriores, *, forzar=False):
+    ahora = time.time()
+    catalogos = {}
+    for repo, (rama, prefijo) in CATALOGOS_LOGOS.items():
+        previo = anteriores.get(repo, {})
+        if not forzar and 0 <= ahora - previo.get("intento", 0) < 86400:
+            catalogos[repo] = previo
+            continue
+        try:
+            revision, etag = datos_github(
+                f"{repo}/git/ref/heads/{rama}", etag=previo.get("etag", ""), limite=16_000
+            )
+            if revision is None:
+                if not previo.get("archivos"):
+                    raise ValueError("sin catálogo local")
+                catalogo = previo
+            else:
+                commit = revision["object"]["sha"]
+                if commit == previo.get("commit"):
+                    arbol = previo["arbol"]
+                else:
+                    datos_commit, _ = datos_github(f"{repo}/git/commits/{commit}", limite=128_000)
+                    if datos_commit["sha"] != commit:
+                        raise ValueError("commit de catálogo distinto")
+                    arbol = datos_commit["tree"]["sha"]
+                if not all(re.fullmatch(r"[a-f0-9]{40}", x) for x in (commit, arbol)):
+                    raise ValueError("identidad de catálogo no verificable")
+                if previo.get("arbol") == arbol and previo.get("archivos"):
+                    archivos = previo["archivos"]
+                else:
+                    inventario, _ = datos_github(f"{repo}/git/trees/{arbol}?recursive=1")
+                    if inventario.get("truncated") or inventario.get("sha") != arbol:
+                        raise ValueError("catálogo incompleto")
+                    archivos = {}
+                    for item in inventario.get("tree", []):
+                        ruta, huella = item.get("path", ""), item.get("sha", "")
+                        if item.get("type") == "blob" and ruta.startswith(prefijo) and ruta.lower().endswith(".png"):
+                            if re.fullmatch(r"[a-f0-9]{40}", huella) and not re.search(r'[\r\n"\\]|(?:^|/)\.\.?(?:/|$)', ruta):
+                                archivos[ruta] = huella
+                    if not archivos:
+                        raise ValueError("catálogo sin imágenes")
+                catalogo = {"commit": commit, "arbol": arbol, "archivos": archivos, "etag": etag}
+            catalogos[repo] = {**catalogo, "intento": ahora, "vigente": True}
+        except (OSError, ValueError, TypeError, KeyError) as error:
+            print(f"AVISO catalogo logos: {repo}: {type(error).__name__}")
+            catalogos[repo] = {**previo, "intento": ahora, "vigente": False}
+    return catalogos
+
+
+def url_logo_catalogado(repo, revision, ruta):
+    return f"https://raw.githubusercontent.com/{repo}/{revision}/" + urllib.parse.quote(ruta, safe="/")
+
+
+def referencia_logo(url, verificados):
+    if not url.startswith("https://raw.githubusercontent.com/"):
+        return None
+    partes = urllib.parse.urlsplit(url)
+    if partes.scheme != "https" or partes.netloc != "raw.githubusercontent.com" or partes.query or partes.fragment:
+        return None
+    piezas = urllib.parse.unquote(partes.path).lstrip("/").split("/", 3)
+    if len(piezas) != 4:
+        return None
+    propietario, nombre, revision, ruta = piezas
+    repo = f"{propietario}/{nombre}"
+    rama, prefijo = CATALOGOS_LOGOS.get(repo, ("", ""))
+    if not prefijo or not ruta.startswith(prefijo) or not ruta.lower().endswith(".png"):
+        return None
+    anterior = verificados.get(f"{repo}/{ruta}", {})
+    if revision == rama or (anterior.get("fijado") and revision == anterior.get("commit")):
+        return repo, ruta
+
+
+def revisar_logo_publico(url, catalogos, verificados):
+    ref = referencia_logo(url, verificados)
+    if not ref:
+        return url, comprobar_logo(url), None, None
+    repo, ruta = ref
+    clave = f"{repo}/{ruta}"
+    previo = verificados.get(clave)
+    catalogo = catalogos.get(repo, {})
+    if not catalogo.get("vigente"):
+        estado = "ok" if previo else comprobar_logo(url)
+        return url, estado, clave, previo
+    sha = catalogo.get("archivos", {}).get(ruta)
+    if previo and sha == previo["sha"]:
+        if previo["fijado"]:
+            url = url_logo_catalogado(repo, previo["commit"], ruta)
+        return url, "ok", clave, previo
+    if sha:
+        candidata = url_logo_catalogado(repo, catalogo["commit"], ruta)
+        if comprobar_logo(candidata) == "ok":
+            fijado = previo is not None
+            return candidata if fijado else url, "ok", clave, {
+                "sha": sha, "commit": catalogo["commit"], "fijado": fijado
+            }
+    if previo:
+        conservada = url_logo_catalogado(repo, previo["commit"], ruta)
+        return conservada, "ok", clave, {**previo, "fijado": True}
+    return url, comprobar_logo(url), clave, None
+
+
+def revisar(
+    automatico, personal, registros, fuentes, vigentes, carpeta, logo_buscar, *,
+    forzar=False, catalogos_buscar=None,
+):
     estado = leer_json(carpeta / "mantenimiento.json")
     ahora = time.time()
-    diario = estado.get("version") != 2 or ahora - float(estado.get("fecha", 0)) >= 86400
+    diario = (
+        forzar or estado.get("version") != 2 or ahora - float(estado.get("fecha", 0)) >= 86400
+        or (catalogos_buscar is not None and "logos_publicos" not in estado)
+    )
+    logos_previos = estado.get("logos_publicos", {})
+    logos_publicos = logos_previos
+    catalogos = catalogos_buscar() if diario and catalogos_buscar is not None else {}
     alias, por_id = {}, {}
     for url in fuentes:
         for cid, nombres in registros.get(url, {}).get("canales", {}).items():
@@ -63,25 +196,33 @@ def revisar(automatico, personal, registros, fuentes, vigentes, carpeta, logo_bu
             for n in [cid, *nombres]:
                 alias.setdefault(clave(n), set()).add(cid)
     textos = [automatico, personal]
-    entradas = [l for t in textos for l in t.splitlines() if l.startswith("#EXTINF:")]
+    entradas = [(l, es_personal) for t, es_personal in zip(textos, (False, True))
+                for l in t.splitlines() if l.startswith("#EXTINF:")]
     reparaciones = estado.get("reparaciones", {}) if not diario else {}
+    desactualizadas = {
+        url for url in fuentes
+        if not 0 <= ahora - float(registros.get(url, {}).get("fecha", 0)) < registros.get(url, {}).get("frescura_maxima", 8 * 3600)
+    }
+    completas = all(registros.get(url, {}).get("complementaria") for url in desactualizadas)
     if diario:
-        desactualizadas = [
-            url for url in fuentes
-            if ahora - float(registros.get(url, {}).get("fecha", 0))
-            >= registros.get(url, {}).get("frescura_maxima", 8 * 3600)
-        ]
-        completas = all(registros.get(url, {}).get("complementaria") for url in desactualizadas)
-        urls = sorted({atributo(l, "tvg-logo") for l in entradas} - {""})
-        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-            estados_logo = dict(zip(urls, pool.map(comprobar_logo, urls)))
+        urls = sorted({atributo(l, "tvg-logo") for l, _ in entradas} - {""})
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            resultado = dict(zip(urls, pool.map(
+                lambda url: revisar_logo_publico(url, catalogos, logos_previos), urls
+            )))
+        logos_publicos = {
+            **logos_publicos,
+            **{clave_logo: datos for _, _, clave_logo, datos in resultado.values() if clave_logo and datos},
+        }
+        comprobaciones_extra = {logo: estado for logo, estado, _, _ in resultado.values()}
         incidencias, cambios = set(), set()
         logos_id = {}
-        for l in entradas:
+        for l, _ in entradas:
             cid, logo = atributo(l, "tvg-id"), atributo(l, "tvg-logo")
-            if cid in por_id and estados_logo.get(logo) == "ok":
-                logos_id.setdefault(cid, set()).add(logo)
-        for l in entradas:
+            logo_valido, estado_logo, _, _ = resultado.get(logo, ("", "", None, None))
+            if cid in por_id and estado_logo == "ok":
+                logos_id.setdefault(cid, set()).add(logo_valido)
+        for l, es_personal in entradas:
             nombre = l.rsplit(",", 1)[-1].strip()
             zona = atributo(l, "group-title")
             etiqueta = f"{zona} / {nombre}"
@@ -97,46 +238,103 @@ def revisar(automatico, personal, registros, fuentes, vigentes, carpeta, logo_bu
                     nuevo = poner(nuevo, "tvg-id", destino)
                     cambios.add(f"{etiqueta}: EPG {cid or '(vacio)'} -> {destino}")
                     cid = destino
-                else:
-                    incidencias.add(f"{etiqueta}: identificador EPG sin confirmar ({cid or 'vacio'})")
-            if cid in por_id and cid not in vigentes:
-                incidencias.add(f"{etiqueta}: sin programas vigentes ({cid})")
-            candidatos_nombre = alias.get(clave(tvg), set()) if tvg else set()
-            # Un ID exacto con programacion vigente tiene prioridad sobre alias de otras guias.
-            if cid in por_id and cid not in vigentes and candidatos_nombre and cid not in candidatos_nombre:
-                incidencias.add(f"{etiqueta}: nombre EPG apunta a otro identificador ({tvg})")
+
             logo = atributo(l, "tvg-logo")
-            if not logo or estados_logo.get(logo) == "roto":
+            logo_revisado, estado_logo, referencia, _ = resultado.get(logo, ("", "", None, None))
+            if logo_revisado != logo:
+                nuevo = poner(nuevo, "tvg-logo", logo_revisado)
+                previo = logos_previos.get(referencia, {})
+                anterior_fijado = ""
+                if previo.get("fijado"):
+                    repo, ruta = referencia_logo(logo, logos_previos)
+                    anterior_fijado = url_logo_catalogado(repo, previo["commit"], ruta)
+                if logo_revisado != anterior_fijado:
+                    cambios.add(f"{etiqueta}: logo reparado")
+            elif es_personal and logo and not referencia:
+                if estado_logo != "ok":
+                    incidencias.add(f"{etiqueta}: logo no verificable (se conserva)")
+            elif not logo or estado_logo == "roto":
                 alternativas = logos_id.get(cid, set()) - {logo}
                 candidato = next(iter(alternativas)) if len(alternativas) == 1 else None
                 if candidato is None and cid in por_id:
                     # Buscar por nombre oficial, no por el nombre visible abreviado.
                     try:
-                        candidato = logo_buscar(cid)
+                        candidato = logo_buscar(cid, descartar=logo)
                     except Exception:
                         candidato = None
-                if candidato and candidato != logo and comprobar_logo(candidato) == "ok":
+                if candidato and candidato != logo and candidato not in comprobaciones_extra:
+                    comprobaciones_extra[candidato] = comprobar_logo(candidato)
+                if candidato and candidato != logo and comprobaciones_extra.get(candidato) == "ok":
                     nuevo = poner(nuevo, "tvg-logo", candidato)
                     cambios.add(f"{etiqueta}: logo reparado")
                 else:
                     incidencias.add(f"{etiqueta}: logo ausente o no encontrado")
-            elif estados_logo.get(logo) != "ok":
+            elif estado_logo != "ok":
                 incidencias.add(f"{etiqueta}: logo no verificable (se conserva)")
             if nuevo != l:
                 reparaciones[l] = nuevo
-        for url in desactualizadas:
-            incidencias.add(f"Fuente EPG sin descarga reciente: {url}")
         estado = {"version": 2, "fecha": ahora, "reparaciones": reparaciones,
-                  "incidencias": sorted(incidencias), "cambios": sorted(cambios),
+                  "logos_publicos": logos_publicos, "incidencias_logos": sorted(incidencias), "cambios": sorted(cambios),
                   "canales": len(entradas), "avisado": estado.get("avisado", []),
                   "fecha_avisada": estado.get("fecha_avisada")}
     def aplicar(t):
-        return "".join(reparaciones.get(l.rstrip("\r\n"), l.rstrip("\r\n")) + l[len(l.rstrip("\r\n")):] if l.startswith("#EXTINF:") else l for l in t.splitlines(keepends=True))
+        lineas = []
+        for linea in t.splitlines(keepends=True):
+            if not linea.startswith("#EXTINF:"):
+                lineas.append(linea)
+                continue
+            original = linea.rstrip("\r\n")
+            nueva = reparaciones.get(original, original)
+            ref = referencia_logo(atributo(nueva, "tvg-logo"), logos_publicos)
+            if ref:
+                repo, ruta = ref
+                datos = logos_publicos.get(f"{repo}/{ruta}", {})
+                if datos.get("fijado"):
+                    nueva = poner(nueva, "tvg-logo", url_logo_catalogado(repo, datos["commit"], ruta))
+            lineas.append(nueva + linea[len(original):])
+        return "".join(lineas)
+    auto_revisado, personal_revisado = aplicar(automatico), aplicar(personal)
+    # La programación se comprueba por ciclo usando la caché ya cargada.
+    # La revisión de logos y las reparaciones mantienen el calendario diario.
+    if "incidencias_logos" not in estado:
+        estado["incidencias_logos"] = [
+            detalle for detalle in estado.get("incidencias", [])
+            if detalle.endswith((": logo ausente o no encontrado", ": logo no verificable (se conserva)"))
+        ]
+    ids_recientes = {
+        cid for url in fuentes if url not in desactualizadas
+        for cid in registros.get(url, {}).get("canales", {})
+    }
+    incidencias_epg, etiquetas = set(), set()
+    for texto in (auto_revisado, personal_revisado):
+        for linea in texto.splitlines():
+            if not linea.startswith("#EXTINF:"):
+                continue
+            zona = atributo(linea, "group-title")
+            etiqueta = f"{zona} / {linea.rsplit(',', 1)[-1].strip()}"
+            etiquetas.add(etiqueta)
+            cid, tvg = atributo(linea, "tvg-id"), atributo(linea, "tvg-name")
+            if cid in vigentes:
+                continue
+            if cid not in por_id:
+                incidencias_epg.add(f"{etiqueta}: identificador EPG sin confirmar ({cid or 'vacio'})")
+            elif cid not in ids_recientes:
+                incidencias_epg.add(f"{etiqueta}: programación no verificable; falta una guía reciente ({cid})")
+            else:
+                incidencias_epg.add(f"{etiqueta}: sin programas vigentes confirmados en las guías consultadas ({cid})")
+                candidatos = alias.get(clave(tvg), set()) if tvg else set()
+                if candidatos and cid not in candidatos:
+                    incidencias_epg.add(f"{etiqueta}: nombre EPG apunta a otro identificador ({tvg})")
+    estado["incidencias"] = sorted(
+        incidencias_epg
+        | {detalle for detalle in estado["incidencias_logos"] if detalle.rsplit(": logo ", 1)[0] in etiquetas}
+        | {f"Fuente EPG sin descarga reciente: {url}" for url in desactualizadas}
+    )
     informe = ["", "## Mantenimiento diario", f"- Canales revisados: {estado.get('canales', 0)}",
                "- Ultima revision: " + time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(estado.get("fecha", ahora)))]
     informe += ["", "### Reparaciones"] + ["- " + x for x in estado.get("cambios", [])] if estado.get("cambios") else ["", "### Reparaciones", "- Ninguna."]
     informe += ["", "### Incidencias"] + ["- " + x for x in estado.get("incidencias", [])] if estado.get("incidencias") else ["", "### Incidencias", "- Ninguna."]
-    return aplicar(automatico), aplicar(personal), estado, informe
+    return auto_revisado, personal_revisado, estado, informe
 
 def finalizar(carpeta, estado):
     # La publicación verificada entrega los avisos mediante la cola de Elcano.

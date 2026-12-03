@@ -25,6 +25,7 @@ if __name__ == "__main__" and os.environ.get("ELCANO_AREA_VERIFICADA") != str(Pa
 # ==========================================================
 
 CARPETA_LISTAS = Path(__file__).resolve().parent
+FORZAR_METADATOS = os.environ.get("ELCANO_FORZAR_METADATOS") == "1"
 
 IPNS_HASH = "k51qzi5uqu5dh5qej4b9wlcr5i6vhc7rcfkekhrxqek5c9lk6gdaiik820fecs"
 
@@ -390,7 +391,8 @@ def cargar_ids_epg():
         es_guia_sky = url == URL_EPG_SKY_MX
         intervalo = 86400 if es_guia_sky else 6 * 3600
         ultima_consulta = previo.get("intento", previo.get("fecha", 0))
-        if (cache.get("version") == 2 and previo.get("analisis") == 2
+        if ((not FORZAR_METADATOS or es_guia_sky)
+                and cache.get("version") == 2 and previo.get("analisis") == 2
                 and 0 <= ahora - float(ultima_consulta) < intervalo):
             registros[url] = previo
             continue
@@ -661,44 +663,47 @@ for linea_p in cuerpo_personal.splitlines():
     if linea_p.startswith("#EXTINF:"):
         m = re.search(r'tvg-logo="([^"]+)"', linea_p)
         if m:
-            MAPA_LOGOS_PERSONAL.setdefault(clave_epg_segura(linea_p.rsplit(",", 1)[-1]), m.group(1))
+            MAPA_LOGOS_PERSONAL.setdefault(clave_epg_segura(linea_p.rsplit(",", 1)[-1]), set()).add(m.group(1))
 CATALOGO_LOGOS = None
+CATALOGOS_LOGOS_ACTUALES = None
 LOGOS_MEMORIA = META_AUTO.get("logos", {})
 EPG_MEMORIA = META_AUTO.get("epg", {})
 
 
-def logo_automatico(nombre):
+def catalogos_para_logos():
+    global CATALOGOS_LOGOS_ACTUALES
+    if CATALOGOS_LOGOS_ACTUALES is None:
+        from mantenimiento_iptv import actualizar_catalogos_logos
+        CATALOGOS_LOGOS_ACTUALES = actualizar_catalogos_logos(
+            META_AUTO.get("catalogos_logos", {}), forzar=FORZAR_METADATOS
+        )
+        META_AUTO["catalogos_logos"] = CATALOGOS_LOGOS_ACTUALES
+    return CATALOGOS_LOGOS_ACTUALES
+
+
+def logo_automatico(nombre, *, descartar=""):
     global CATALOGO_LOGOS
     clave = clave_epg_segura(nombre)
-    if clave in MAPA_LOGOS_PERSONAL:
-        return MAPA_LOGOS_PERSONAL[clave]
-    if clave in LOGOS_MEMORIA:
+    personales = MAPA_LOGOS_PERSONAL.get(clave, set()) - {descartar}
+    if personales:
+        return next(iter(personales)) if len(personales) == 1 else None
+    if clave in LOGOS_MEMORIA and LOGOS_MEMORIA[clave] != descartar:
         return LOGOS_MEMORIA[clave]
     if CATALOGO_LOGOS is None:
         CATALOGO_LOGOS = {}
-        for repo, rama in (("davidmuma/picons_dobleM", "master"), ("tv-logo/tv-logos", "main")):
-            try:
-                req = urllib.request.Request(f"https://api.github.com/repos/{repo}/git/trees/{rama}?recursive=1", headers={"User-Agent": "Mozilla/5.0"})
-                with urllib.request.urlopen(req, timeout=20) as f:
-                    arbol = json.load(f)
-                if arbol.get("truncated"):
-                    continue
-                for item in arbol.get("tree", []):
-                    ruta = item.get("path", "")
-                    if not ruta.lower().endswith(".png"):
-                        continue
-                    if repo.startswith("davidmuma") and not ruta.startswith("icon/"):
-                        continue
-                    if repo.startswith("tv-logo") and not ruta.startswith("countries/"):
-                        continue
-                    base = Path(ruta).stem
-                    if repo.startswith("tv-logo"):
-                        base = re.sub(r"-[a-z]{2}$", "", base).replace("-", " ")
-                    k = clave_epg_segura(base)
-                    enlace = f"https://raw.githubusercontent.com/{repo}/{rama}/" + urllib.parse.quote(ruta, safe="/")
-                    CATALOGO_LOGOS.setdefault(k, []).append(enlace)
-            except Exception as error:
-                print(f"AVISO catalogo logos: {error}")
+        try:
+            from mantenimiento_iptv import CATALOGOS_LOGOS, url_logo_catalogado
+            catalogos = catalogos_para_logos()
+        except ImportError:
+            catalogos = {}
+        for repo, catalogo in catalogos.items():
+            rama, _ = CATALOGOS_LOGOS[repo]
+            for ruta in catalogo.get("archivos", {}):
+                base = Path(ruta).stem
+                if repo.startswith("tv-logo"):
+                    base = re.sub(r"-[a-z]{2}$", "", base).replace("-", " ")
+                k = clave_epg_segura(base)
+                CATALOGO_LOGOS.setdefault(k, []).append(url_logo_catalogado(repo, rama, ruta))
     pais, limpio = pais_y_nombre(nombre)
     opciones = list(dict.fromkeys(CATALOGO_LOGOS.get(clave, [])))
     if pais:
@@ -710,6 +715,7 @@ def logo_automatico(nombre):
             if (m := re.search(r"-([a-z]{2})\.png$", urllib.parse.unquote(u), re.I))
             and "/tv-logo/tv-logos/" in u and m[1].lower() in codigos
         ))
+    opciones = [url for url in opciones if url != descartar]
     if len(opciones) != 1:
         return None
     enlace = opciones[0]
@@ -1452,7 +1458,8 @@ try:
     import mantenimiento_iptv
     auto_revisado, personal_revisado, estado_mantenimiento, informe_mantenimiento = mantenimiento_iptv.revisar(
         texto_nuevo_elcano, cuerpo_personal, REGISTROS_EPG_AUTO, URLS_EPG,
-        EPG_VIGENTES, CARPETA_LOCAL, logo_automatico
+        EPG_VIGENTES, CARPETA_LOCAL, logo_automatico, forzar=FORZAR_METADATOS,
+        catalogos_buscar=catalogos_para_logos,
     )
     texto_nuevo_elcano, cuerpo_personal = auto_revisado, personal_revisado
     reporte.extend(informe_mantenimiento)
