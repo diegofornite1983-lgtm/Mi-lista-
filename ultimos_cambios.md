@@ -1,14 +1,24 @@
-# Resumen de cambios ELCANO - 2026-12-03 10:19:37
+# Resumen de cambios ELCANO - 2026-12-03 11:19:55
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (2)
-- M+ BALONCESTO 2 1080P *
-- M+ DEPORTES 8 1080P **
+## Canales eliminados (13)
+- DAZN 1 1080P *
+- DAZN BALONCESTO 1080P *
+- DAZN BALONCESTO 2 *
+- M+ BALONCESTO 1080P *
+- M+ BALONCESTO 3 1080P *
+- M+ DEPORTES 2 *
+- M+ LALIGA 1080P *
+- M+ LALIGA 4 1080P **
+- M+ VAMOS *
+- M+ VAMOS 1080P *
+- NBA ESPN *
+- NBA ESPN 1080P *
+- SKY SPORTS LALIGA 1080P *
 
 ## Revision de EPG
-- SKY SPORTS LALIGA 1080P *: sin programas vigentes confirmados (SKY Sports LaLiga)
 - SKY SPORTS LALIGA 1080P **: sin programas vigentes confirmados (SKY Sports LaLiga)
 - M+ DEPORTES 7 1080P **: sin programas vigentes confirmados (M+ Deportes 7)
 - DAZN MOTOGP 1080P **: sin programas vigentes confirmados (DAZN MotoGP)
