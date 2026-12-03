@@ -64,6 +64,8 @@ URLS_EPG = [
 ]
 CACHE_EPG = CARPETA_LISTAS / "cache_ids_epg.json"
 URLS_EPG_BASE = tuple(URLS_EPG)
+URL_EPG_ESPORT3 = "https://www.open-epg.com/files/spain.xml.gz"
+URLS_EPG.append(URL_EPG_ESPORT3)
 BASE_EPG = "https://epgshare01.online/epgshare01/"
 CARPETA_LOCAL = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "Mi-lista-IPTV"
 CACHE_AUTO = CARPETA_LOCAL / "metadatos.json"
@@ -268,6 +270,10 @@ PAISES_EPG = {
 def pais_y_nombre(nombre):
     n = normalizar(nombre)
     n = re.sub(r"\b(1080P|720P|4K|FHD|HD|SD|UHD)\b|[*⭐️]", "", n).strip()
+    prefijo = re.match(r"^(?:\[([A-Z]{2})\]|\(([A-Z]{2})\)|([A-Z]{2})\s*[:|])\s*(.+)$", n)
+    if prefijo:
+        codigo = next(x for x in prefijo.groups()[:3] if x)
+        return ("UK" if codigo == "GB" else codigo), prefijo[4].strip()
     for codigo, alias in PAISES_EPG.items():
         for a in sorted(alias, key=len, reverse=True):
             patron = r"(?:\s+|\s*[\[(])" + re.escape(a) + r"[\])]?\s*$"
@@ -309,6 +315,61 @@ def descubrir_fuentes():
 descubrir_fuentes()
 
 
+TITULOS_SIN_PROGRAMACION = {
+    "SIN PROGRAMACION",
+    "PROGRAMACION NO DISPONIBLE",
+    "NO HAY PROGRAMACION",
+    "DISFRUTA DE DAZN EN MOVISTAR PLUS",
+}
+
+
+def leer_guia_xmltv(archivo, ahora):
+    canales, nombres, vigencia = {}, {}, {}
+    raiz = None
+    for evento, elemento in ET.iterparse(archivo, events=("start", "end")):
+        if raiz is None:
+            raiz = elemento
+        if evento != "end":
+            continue
+        etiqueta = elemento.tag.rsplit("}", 1)[-1]
+        if etiqueta == "channel":
+            cid = (elemento.attrib.get("id") or "").strip()
+            if cid:
+                displays = [" ".join("".join(d.itertext()).split()) for d in elemento
+                            if d.tag.rsplit("}", 1)[-1] == "display-name"]
+                canales[cid] = displays
+                nombres[cid] = {normalizar(texto) for texto in displays}
+        elif etiqueta == "programme":
+            cid = elemento.attrib.get("channel", "")
+            inicio = fecha_xmltv(elemento.attrib.get("start", ""))
+            fin = fecha_xmltv(elemento.attrib.get("stop", ""))
+            if cid and fin > ahora and 0 < inicio < ahora + 48 * 3600 and fin > inicio:
+                campos = {}
+                for hijo in elemento:
+                    campo = hijo.tag.rsplit("}", 1)[-1]
+                    if campo in ("title", "sub-title", "desc"):
+                        campos.setdefault(campo, set()).add(normalizar(" ".join("".join(hijo.itertext()).split())).strip(" ."))
+                titulos = campos.get("title", set()) - TITULOS_SIN_PROGRAMACION - {""}
+                etiquetas = nombres.get(cid, set())
+                metadatos = (campos.get("sub-title", set()) | campos.get("desc", set())) - etiquetas - titulos - {""}
+                if titulos - etiquetas or (titulos and metadatos):
+                    vigencia[cid] = max(vigencia.get(cid, 0), fin)
+        else:
+            continue
+        raiz.clear()
+    if not canales:
+        raise ValueError("EPG sin canales")
+    return canales, {cid: fin for cid, fin in vigencia.items() if cid in canales}
+
+
+def descargar_guia_xmltv(respuesta, ahora):
+    with io.BufferedReader(respuesta) as datos:
+        if datos.peek(2).startswith(b"\x1f\x8b"):
+            with gzip.GzipFile(fileobj=datos) as comprimido:
+                return leer_guia_xmltv(comprimido, ahora)
+        return leer_guia_xmltv(datos, ahora)
+
+
 def cargar_ids_epg():
     """Lee IDs reales de XMLTV para completar tvg-id antes de escribir la M3U."""
     ahora = time.time()
@@ -318,50 +379,29 @@ def cargar_ids_epg():
     except Exception:
         pass
     anteriores = cache.get("por_fuente", {})
-    if cache.get("fuentes") == URLS_EPG and cache.get("version") == 2 and ahora - float(cache.get("timestamp", 0)) < 6 * 3600:
-        registros = anteriores
-    else:
-        registros = {}
-        for url in URLS_EPG:
-            try:
-                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-                with urllib.request.urlopen(req, timeout=35) as respuesta:
-                    datos = respuesta.read()
-                if datos[:2] == b"\x1f\x8b":
-                    datos = gzip.decompress(datos)
-                canales_epg = {}
-                vigencia = {}
-                raiz = None
-                for evento, elemento in ET.iterparse(io.BytesIO(datos), events=("start", "end")):
-                    if raiz is None:
-                        raiz = elemento
-                    if evento != "end":
-                        continue
-                    etiqueta = elemento.tag.rsplit("}", 1)[-1]
-                    if etiqueta == "channel":
-                        cid = (elemento.attrib.get("id") or "").strip()
-                        if cid:
-                            canales_epg[cid] = [" ".join("".join(d.itertext()).split()) for d in elemento if d.tag.rsplit("}", 1)[-1] == "display-name"]
-                        raiz.clear()
-                    elif etiqueta == "programme":
-                        cid = elemento.attrib.get("channel", "")
-                        inicio = fecha_xmltv(elemento.attrib.get("start", ""))
-                        fin = fecha_xmltv(elemento.attrib.get("stop", ""))
-                        if cid and fin > ahora and 0 < inicio < ahora + 48 * 3600 and fin > inicio:
-                            vigencia[cid] = max(vigencia.get(cid, 0), fin)
-                        raiz.clear()
-                if not canales_epg:
-                    raise ValueError("EPG sin canales")
-                registros[url] = {"canales": canales_epg, "vigencia": vigencia, "fecha": ahora}
-            except Exception as error:
-                print(f"AVISO EPG: {url}: {error}")
-                if url in anteriores:
-                    registros[url] = anteriores[url]
-        if registros:
-            try:
-                CACHE_EPG.write_text(json.dumps({"version": 2, "timestamp": ahora, "fuentes": URLS_EPG, "por_fuente": registros}, ensure_ascii=False), encoding="utf-8")
-            except Exception:
-                pass
+    registros = {}
+    hubo_consulta = False
+    for url in URLS_EPG:
+        previo = anteriores.get(url, {})
+        if (cache.get("version") == 2 and previo.get("analisis") == 2
+                and 0 <= ahora - float(previo.get("fecha", 0)) < 6 * 3600):
+            registros[url] = previo
+            continue
+        hubo_consulta = True
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=35) as respuesta:
+                canales_epg, vigencia = descargar_guia_xmltv(respuesta, ahora)
+            registros[url] = {"canales": canales_epg, "vigencia": vigencia, "fecha": ahora, "analisis": 2}
+        except Exception as error:
+            print(f"AVISO EPG: {url}: {error}")
+            if previo:
+                registros[url] = previo if previo.get("analisis") == 2 else {**previo, "vigencia": {}}
+    if registros and hubo_consulta:
+        try:
+            CACHE_EPG.write_text(json.dumps({"version": 2, "timestamp": ahora, "fuentes": URLS_EPG, "por_fuente": registros}, ensure_ascii=False), encoding="utf-8")
+        except Exception:
+            pass
 
     ids = set()
     nombres = {}
@@ -406,10 +446,14 @@ def buscar_id_epg(nombre):
     # Una coincidencia exacta normalizada con programas vigentes tiene prioridad.
     exactos = list(dict.fromkeys(CANDIDATOS_EPG.get(clave_epg_segura(nombre), [])))
     activos = [cid for cid in exactos if cid in EPG_VIGENTES]
-    if activos:
+    if len(activos) == 1:
         return activos[0]
-    if exactos:
+    if len(activos) > 1:
+        return epg_internacional(nombre)
+    if len(exactos) == 1:
         return exactos[0]
+    if exactos:
+        return None
     if clave in MAPA_EPG_NOMBRE:
         return MAPA_EPG_NOMBRE[clave]
 
@@ -532,6 +576,14 @@ def ajustar_id_con_epg(linea, nombre):
             linea = poner_atributo(linea, "tvg-id", id_real)
             return poner_atributo(linea, "tvg-name", nombre)
 
+    if clave == "ESPORT3" and (not actual or actual.group(1) not in EPG_VIGENTES):
+        registro = REGISTROS_EPG_AUTO.get(URL_EPG_ESPORT3, {})
+        ahora = time.time()
+        if (0 <= ahora - float(registro.get("fecha", 0)) < 8 * 3600
+                and registro.get("vigencia", {}).get("Esport3.es", 0) > ahora):
+            linea = poner_atributo(linea, "tvg-id", "Esport3.es")
+            return poner_atributo(linea, "tvg-name", nombre)
+
     if actual and actual.group(1) in IDS_EPG_DISPONIBLES:
         return poner_atributo(linea, "tvg-name", nombre)
 
@@ -559,11 +611,15 @@ def epg_internacional(nombre):
     codigos = ("UK", "GB") if pais == "UK" else (pais,)
     clave = clave_epg_segura(nombre_limpio)
     encontrados = set()
+    ahora = time.time()
     for url, registro in REGISTROS_EPG_AUTO.items():
         if url not in URLS_EPG or not any(re.search(r"epg_ripper_" + c + r"\d+\.xml\.gz$", url) for c in codigos):
             continue
+        if not ahora - 8 * 3600 <= float(registro.get("fecha", 0)) <= ahora:
+            continue
+        vigencia = registro.get("vigencia", {})
         for cid, displays in registro.get("canales", {}).items():
-            if cid in EPG_VIGENTES and any(clave_epg_segura(d) == clave for d in displays):
+            if float(vigencia.get(cid, 0)) > ahora and any(clave_epg_segura(d) == clave for d in displays):
                 encontrados.add(cid)
     return next(iter(encontrados)) if len(encontrados) == 1 else None
 
@@ -613,11 +669,15 @@ def logo_automatico(nombre):
                 print(f"AVISO catalogo logos: {error}")
     pais, limpio = pais_y_nombre(nombre)
     opciones = list(dict.fromkeys(CATALOGO_LOGOS.get(clave, [])))
-    if not opciones and pais:
-        opciones = list(dict.fromkeys(CATALOGO_LOGOS.get(clave_epg_segura(limpio), [])))
-        carpetas = {"DE": "germany", "EG": "egypt", "UK": "united-kingdom", "FR": "france", "ES": "spain", "IT": "italy", "PT": "portugal", "TR": "turkey", "NL": "netherlands", "US": "united-states"}
-        carpeta = carpetas.get(pais)
-        opciones = [u for u in opciones if carpeta and f"/countries/{carpeta}/" in u]
+    if pais:
+        # El sufijo ISO del archivo identifica el pais, tambi?n en cat?logos
+        # con subcarpetas HD o pa?ses que no estaban en el mapa fijo.
+        codigos = {"uk", "gb"} if pais in ("UK", "GB") else {pais.lower()}
+        opciones = list(dict.fromkeys(
+            u for u in (*opciones, *CATALOGO_LOGOS.get(clave_epg_segura(limpio), []))
+            if (m := re.search(r"-([a-z]{2})\.png$", urllib.parse.unquote(u), re.I))
+            and "/tv-logo/tv-logos/" in u and m[1].lower() in codigos
+        ))
     if len(opciones) != 1:
         return None
     enlace = opciones[0]
@@ -1241,10 +1301,7 @@ while indice < len(lineas_elcano):
     clave_auto = clave_epg_segura(nombre)
     id_actual = re.search(r'tvg-id="([^"]+)"', extinf_mod)
     if not id_actual or id_actual.group(1) not in EPG_VIGENTES:
-        recordado = EPG_MEMORIA.get(clave_auto)
         candidato = epg_internacional(nombre)
-        if not candidato and recordado in EPG_VIGENTES:
-            candidato = recordado
         if candidato:
             extinf_mod = poner_atributo(extinf_mod, "tvg-id", candidato)
             EPG_MEMORIA[clave_auto] = candidato
