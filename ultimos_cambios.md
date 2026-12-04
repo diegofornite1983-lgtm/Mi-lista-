@@ -1,16 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-04 20:40:45
+# Resumen de cambios ELCANO - 2026-12-04 21:04:22
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (7)
-- DAZN 1 1080P *
-- DAZN MOTOGP 1080P *
-- M+ BALONCESTO 4 1080P *
-- M+ DEPORTES 4 *
-- MOVISTAR PLUS 1080P *
-- ONETORO TV 1080P *
-- TELECINCO 1080P **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - IDs EPG con programas vigentes: 2814
