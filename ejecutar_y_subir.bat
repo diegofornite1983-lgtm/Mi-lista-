@@ -1,23 +1,36 @@
 @echo off
 cd /d "%~dp0"
 setlocal
-set "PYTHON=C:\Users\diego\AppData\Local\Programs\Python\Python314\python.exe"
+set "PYTHON=%LOCALAPPDATA%\Programs\Python\Python314\python.exe"
 if not exist "%PYTHON%" set "PYTHON=python.exe"
 set "ELCANO_SEGURO=%LOCALAPPDATA%\Mi-lista-IPTV\operacion\elcano_seguro.py"
 if not exist "%ELCANO_SEGURO%" (
     echo ERROR: Falta el ejecutor seguro de Elcano. Las listas se conservan.
-    exit /b 1
+    set "ELCANO_EXIT=1"
+    goto finalizar
 )
 if /I "%~1"=="--forzar-metadatos" goto metadatos
 if not "%~1"=="" goto uso
 "%PYTHON%" -B "%ELCANO_SEGURO%" "%CD%"
-exit /b %errorlevel%
+set "ELCANO_EXIT=%errorlevel%"
+goto finalizar
 
 :metadatos
 if not "%~2"=="" goto uso
 "%PYTHON%" -B "%ELCANO_SEGURO%" "%CD%" --forzar-metadatos
-exit /b %errorlevel%
+set "ELCANO_EXIT=%errorlevel%"
+goto finalizar
 
 :uso
 echo Uso: ejecutar_y_subir.bat [--forzar-metadatos]
-exit /b 2
+set "ELCANO_EXIT=2"
+goto finalizar
+
+:finalizar
+if "%ELCANO_EXIT%"=="0" exit /b 0
+echo.
+echo Elcano termino con codigo %ELCANO_EXIT%.
+rem Conservar visible solo el error abierto por el Explorador.
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -NonInteractive -Command "$yo=Get-CimInstance Win32_Process -Filter ('ProcessId='+$PID); $cmd=Get-CimInstance Win32_Process -Filter ('ProcessId='+$yo.ParentProcessId); $origen=Get-CimInstance Win32_Process -Filter ('ProcessId='+$cmd.ParentProcessId); if($cmd.Name -ieq 'cmd.exe' -and $origen.Name -ieq 'explorer.exe'){exit 0}; exit 1" >nul 2>nul
+if not errorlevel 1 pause
+exit /b %ELCANO_EXIT%

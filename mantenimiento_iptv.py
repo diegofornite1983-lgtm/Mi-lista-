@@ -37,6 +37,10 @@ def poner(linea, nombre, valor):
 def clave(nombre):
     return " ".join(nombre.casefold().split())
 
+def epg_sin_identidad(nombre):
+    return re.fullmatch(r"OFF(?:\s*\*{1,2})?", nombre.strip(), re.IGNORECASE) is not None
+
+
 def comprobar_logo(url):
     if not url.startswith(("https://", "http://")):
         return "desconocido"
@@ -75,12 +79,17 @@ def datos_github(url, *, etag="", limite=7_500_000):
         raise
 
 
+def espera_metadatos(intervalo, fallos):
+    return min(intervalo, 3600 * 2 ** (min(fallos, 6) - 1)) if fallos else intervalo
+
+
 def actualizar_catalogos_logos(anteriores, *, forzar=False):
     ahora = time.time()
     catalogos = {}
     for repo, (rama, prefijo) in CATALOGOS_LOGOS.items():
         previo = anteriores.get(repo, {})
-        if not forzar and 0 <= ahora - previo.get("intento", 0) < 86400:
+        fallos = previo.get("fallos", int(previo.get("vigente") is False))
+        if (fallos or not forzar) and 0 <= ahora - previo.get("intento", 0) < espera_metadatos(86400, fallos):
             catalogos[repo] = previo
             continue
         try:
@@ -117,10 +126,10 @@ def actualizar_catalogos_logos(anteriores, *, forzar=False):
                     if not archivos:
                         raise ValueError("catálogo sin imágenes")
                 catalogo = {"commit": commit, "arbol": arbol, "archivos": archivos, "etag": etag}
-            catalogos[repo] = {**catalogo, "intento": ahora, "vigente": True}
+            catalogos[repo] = {**catalogo, "intento": ahora, "vigente": True, "fallos": 0}
         except (OSError, ValueError, TypeError, KeyError) as error:
             print(f"AVISO catalogo logos: {repo}: {type(error).__name__}")
-            catalogos[repo] = {**previo, "intento": ahora, "vigente": False}
+            catalogos[repo] = {**previo, "intento": ahora, "vigente": False, "fallos": min(fallos + 1, 6)}
     return catalogos
 
 
@@ -182,13 +191,19 @@ def revisar(
 ):
     estado = leer_json(carpeta / "mantenimiento.json")
     ahora = time.time()
+    fecha_diaria = float(estado.get("fecha_diaria", estado.get("fecha", 0)))
     diario = (
-        forzar or estado.get("version") != 2 or ahora - float(estado.get("fecha", 0)) >= 86400
+        forzar or estado.get("version") != 2 or ahora - fecha_diaria >= 86400
         or (catalogos_buscar is not None and "logos_publicos" not in estado)
     )
     logos_previos = estado.get("logos_publicos", {})
     logos_publicos = logos_previos
-    catalogos = catalogos_buscar() if diario and catalogos_buscar is not None else {}
+    catalogos = catalogos_buscar() if catalogos_buscar is not None else {}
+    aplicados = estado.get("catalogos_aplicados", {})
+    pendientes = set(estado.get("catalogos_pendientes", ()))
+    revisiones = {repo: cat["commit"] for repo, cat in catalogos.items() if cat.get("vigente") and cat.get("commit")}
+    revisar_catalogos = {repo for repo, rev in revisiones.items()
+                         if repo in pendientes or (repo in aplicados and aplicados[repo] != rev)}
     alias, por_id = {}, {}
     for url in fuentes:
         for cid, nombres in registros.get(url, {}).get("canales", {}).items():
@@ -203,9 +218,17 @@ def revisar(
         url for url in fuentes
         if not 0 <= ahora - float(registros.get(url, {}).get("fecha", 0)) < registros.get(url, {}).get("frescura_maxima", 8 * 3600)
     }
-    completas = all(registros.get(url, {}).get("complementaria") for url in desactualizadas)
-    if diario:
-        urls = sorted({atributo(l, "tvg-logo") for l, _ in entradas} - {""})
+    fallidas = {url for url in fuentes if registros.get(url, {}).get("fallo")
+                or registros.get(url, {}).get("intento", 0) > registros.get(url, {}).get("fecha", 0)}
+    sin_comprobar = desactualizadas | fallidas
+    vigentes_comprobados = {cid for url in fuentes if url not in sin_comprobar
+                           for cid, fin in registros.get(url, {}).get("vigencia", {}).items() if fin > ahora}
+    completas = all(registros.get(url, {}).get("complementaria") for url in sin_comprobar)
+    if diario or revisar_catalogos:
+        urls = {atributo(l, "tvg-logo") for l, _ in entradas} - {""}
+        if not diario:
+            urls = {url for url in urls if (ref := referencia_logo(url, logos_previos)) and ref[0] in revisar_catalogos}
+        urls = sorted(urls)
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
             resultado = dict(zip(urls, pool.map(
                 lambda url: revisar_logo_publico(url, catalogos, logos_previos), urls
@@ -215,25 +238,24 @@ def revisar(
             **{clave_logo: datos for _, _, clave_logo, datos in resultado.values() if clave_logo and datos},
         }
         comprobaciones_extra = {logo: estado for logo, estado, _, _ in resultado.values()}
-        incidencias, cambios = set(), set()
-        logos_id = {}
-        for l, _ in entradas:
-            cid, logo = atributo(l, "tvg-id"), atributo(l, "tvg-logo")
-            logo_valido, estado_logo, _, _ = resultado.get(logo, ("", "", None, None))
-            if cid in por_id and estado_logo == "ok":
-                logos_id.setdefault(cid, set()).add(logo_valido)
+        incidencias, cambios, revisadas = set(), set(), set()
         for l, es_personal in entradas:
+            if not diario and atributo(l, "tvg-logo") not in resultado:
+                continue
             nombre = l.rsplit(",", 1)[-1].strip()
             zona = atributo(l, "group-title")
             etiqueta = f"{zona} / {nombre}"
+            revisadas.add(etiqueta)
             cid, tvg = atributo(l, "tvg-id"), atributo(l, "tvg-name")
             nuevo = l
             # Un ID existente nunca se sustituye por falta temporal de programas.
             # Un ID inexistente solo se corrige si el nombre XMLTV es inequivoco.
-            if cid not in por_id:
+            if (diario and cid not in por_id and (not es_personal or not cid) and not epg_sin_identidad(nombre)
+                    and atributo(l, "epg-provisional") != "1"
+                    and atributo(l, "epg-senal-sin-verificar") != "1"):
                 candidatos = alias.get(clave(tvg), set()) if tvg else set()
                 # No corregir si faltan fuentes o si el cache esta caducado.
-                if completas and len(candidatos) == 1 and next(iter(candidatos)) in vigentes:
+                if completas and len(candidatos) == 1 and next(iter(candidatos)) in vigentes_comprobados:
                     destino = next(iter(candidatos))
                     nuevo = poner(nuevo, "tvg-id", destino)
                     cambios.add(f"{etiqueta}: EPG {cid or '(vacio)'} -> {destino}")
@@ -254,14 +276,10 @@ def revisar(
                 if estado_logo != "ok":
                     incidencias.add(f"{etiqueta}: logo no verificable (se conserva)")
             elif not logo or estado_logo == "roto":
-                alternativas = logos_id.get(cid, set()) - {logo}
-                candidato = next(iter(alternativas)) if len(alternativas) == 1 else None
-                if candidato is None and cid in por_id:
-                    # Buscar por nombre oficial, no por el nombre visible abreviado.
-                    try:
-                        candidato = logo_buscar(cid, descartar=logo)
-                    except Exception:
-                        candidato = None
+                try:
+                    candidato = logo_buscar(nombre, descartar=logo)
+                except Exception:
+                    candidato = None
                 if candidato and candidato != logo and candidato not in comprobaciones_extra:
                     comprobaciones_extra[candidato] = comprobar_logo(candidato)
                 if candidato and candidato != logo and comprobaciones_extra.get(candidato) == "ok":
@@ -273,10 +291,16 @@ def revisar(
                 incidencias.add(f"{etiqueta}: logo no verificable (se conserva)")
             if nuevo != l:
                 reparaciones[l] = nuevo
-        estado = {"version": 2, "fecha": ahora, "reparaciones": reparaciones,
-                  "logos_publicos": logos_publicos, "incidencias_logos": sorted(incidencias), "cambios": sorted(cambios),
-                  "canales": len(entradas), "avisado": estado.get("avisado", []),
-                  "fecha_avisada": estado.get("fecha_avisada")}
+        if not diario:
+            incidencias.update(d for d in estado.get("incidencias_logos", [])
+                               if d.rsplit(": logo ", 1)[0] not in revisadas)
+        if diario or cambios:
+            estado.update(fecha=ahora, cambios=sorted(cambios))
+        estado.update(version=2, fecha_diaria=ahora if diario else fecha_diaria,
+                      reparaciones=reparaciones, logos_publicos=logos_publicos,
+                      incidencias_logos=sorted(incidencias), canales=len(entradas))
+    estado["catalogos_aplicados"] = {**aplicados, **revisiones}
+    estado["catalogos_pendientes"] = sorted(repo for repo, cat in catalogos.items() if not cat.get("vigente"))
     def aplicar(t):
         lineas = []
         for linea in t.splitlines(keepends=True):
@@ -302,23 +326,28 @@ def revisar(
             if detalle.endswith((": logo ausente o no encontrado", ": logo no verificable (se conserva)"))
         ]
     ids_recientes = {
-        cid for url in fuentes if url not in desactualizadas
+        cid for url in fuentes if url not in sin_comprobar
         for cid in registros.get(url, {}).get("canales", {})
     }
+    ids_sin_comprobar = {cid for url in sin_comprobar for cid in registros.get(url, {}).get("canales", {})}
     incidencias_epg, etiquetas = set(), set()
     for texto in (auto_revisado, personal_revisado):
         for linea in texto.splitlines():
             if not linea.startswith("#EXTINF:"):
                 continue
             zona = atributo(linea, "group-title")
-            etiqueta = f"{zona} / {linea.rsplit(',', 1)[-1].strip()}"
+            nombre = linea.rsplit(",", 1)[-1].strip()
+            etiqueta = f"{zona} / {nombre}"
+            if epg_sin_identidad(nombre):
+                continue
             etiquetas.add(etiqueta)
             cid, tvg = atributo(linea, "tvg-id"), atributo(linea, "tvg-name")
-            if cid in vigentes:
+            if (cid in vigentes_comprobados or atributo(linea, "epg-provisional") == "1"
+                    or atributo(linea, "epg-senal-sin-verificar") == "1"):
                 continue
             if cid not in por_id:
                 incidencias_epg.add(f"{etiqueta}: identificador EPG sin confirmar ({cid or 'vacio'})")
-            elif cid not in ids_recientes:
+            elif cid not in ids_recientes or cid in ids_sin_comprobar:
                 incidencias_epg.add(f"{etiqueta}: programación no verificable; falta una guía reciente ({cid})")
             else:
                 incidencias_epg.add(f"{etiqueta}: sin programas vigentes confirmados en las guías consultadas ({cid})")
@@ -328,10 +357,11 @@ def revisar(
     estado["incidencias"] = sorted(
         incidencias_epg
         | {detalle for detalle in estado["incidencias_logos"] if detalle.rsplit(": logo ", 1)[0] in etiquetas}
-        | {f"Fuente EPG sin descarga reciente: {url}" for url in desactualizadas}
+        | {f"Fuente EPG sin descarga reciente: {url}" for url in desactualizadas - fallidas}
+        | {f"Fuente EPG: falló la última descarga ({url})" for url in fallidas}
     )
     informe = ["", "## Mantenimiento diario", f"- Canales revisados: {estado.get('canales', 0)}",
-               "- Ultima revision: " + time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(estado.get("fecha", ahora)))]
+               "- Ultima revision: " + time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(estado.get("fecha_diaria", estado.get("fecha", ahora))))]
     informe += ["", "### Reparaciones"] + ["- " + x for x in estado.get("cambios", [])] if estado.get("cambios") else ["", "### Reparaciones", "- Ninguna."]
     informe += ["", "### Incidencias"] + ["- " + x for x in estado.get("incidencias", [])] if estado.get("incidencias") else ["", "### Incidencias", "- Ninguna."]
     return auto_revisado, personal_revisado, estado, informe
@@ -345,11 +375,16 @@ def finalizar(carpeta, estado):
     config = leer_json(carpeta / "telegram.json")
     token = os.environ.get("IPTV_TELEGRAM_TOKEN") or config.get("token")
     chat = os.environ.get("IPTV_TELEGRAM_CHAT_ID") or config.get("chat_id")
-    actuales = set(estado.get("incidencias", []))
-    anteriores = set(estado.get("avisado", []))
+    # La cola persistente es la unica que acredita cambios y recuperaciones de EPG.
+    def incidencia_logo(detalle):
+        return (": logo " in detalle
+                and not epg_sin_identidad(detalle.split(": logo ", 1)[0].rsplit(" / ", 1)[-1]))
+
+    actuales = {d for d in estado.get("incidencias", []) if incidencia_logo(d)}
+    anteriores = {d for d in estado.get("avisado", []) if incidencia_logo(d)}
     novedades = sorted(actuales - anteriores)
     resueltas = sorted(anteriores - actuales)
-    cambios = estado.get("cambios", []) if estado.get("fecha") != estado.get("fecha_avisada") else []
+    cambios = [d for d in estado.get("cambios", []) if incidencia_logo(d)] if estado.get("fecha") != estado.get("fecha_avisada") else []
     if token and chat and (novedades or resueltas or cambios):
         mensaje = "\n".join(["Mantenimiento IPTV", *["Reparado: " + x for x in cambios], *["Aviso: " + x for x in novedades], *["Resuelto: " + x for x in resueltas]])
         try:

@@ -1,4 +1,5 @@
 import datetime
+import ipaddress
 import os
 import shutil
 import urllib.parse
@@ -12,6 +13,9 @@ import unicodedata
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from functools import lru_cache
+
+from mantenimiento_iptv import espera_metadatos
 
 if __name__ == "__main__" and os.environ.get("ELCANO_AREA_VERIFICADA") != str(Path(__file__).resolve().parent):
     import subprocess
@@ -25,6 +29,10 @@ if __name__ == "__main__" and os.environ.get("ELCANO_AREA_VERIFICADA") != str(Pa
 # ==========================================================
 
 CARPETA_LISTAS = Path(__file__).resolve().parent
+try:
+    HOST_TAILSCALE = str(ipaddress.IPv4Address(os.environ.get("ELCANO_TAILSCALE_HOST", "")))
+except ipaddress.AddressValueError:
+    sys.exit("Falta la direccion local de Tailscale. Las listas se conservan.")
 FORZAR_METADATOS = os.environ.get("ELCANO_FORZAR_METADATOS") == "1"
 
 IPNS_HASH = "k51qzi5uqu5dh5qej4b9wlcr5i6vhc7rcfkekhrxqek5c9lk6gdaiik820fecs"
@@ -222,26 +230,25 @@ def clave_canal(texto):
     return n
 
 
-def extraer_mapa_personal(texto_personal):
-    mapa = {}
-    for linea in texto_personal.splitlines():
-        if not linea.startswith("#EXTINF:") or "," not in linea:
-            continue
-        m_id = re.search(r'tvg-id="([^"]+)"', linea, flags=re.IGNORECASE)
-        if not m_id:
-            continue
-        nombre_c = linea.rsplit(",", 1)[-1].strip()
-        k = clave_canal(nombre_c)
-        if k and k not in mapa:
-            mapa[k] = m_id.group(1)
-    return mapa
-
-
+@lru_cache(maxsize=16384)
 def clave_epg_segura(nombre):
-    # Conserva numeros, paises y signos + para no confundir canales hermanos.
-    n = clave_canal(nombre)
-    n = re.sub(r"\s+OP\.\s*\d+$", "", n)
-    return re.sub(r"[\s._-]+", "", n)
+    """Normaliza variantes de calidad y conserva pais, numeros y senal."""
+    calidad = r"(?:2160P|1080P|720P|4K|FHD|UHD|HD|SD)"
+    nombre = normalizar(nombre).replace("*", "")
+    nombre = re.sub(r"\[\s*" + calidad + r"\s*\]|\(\s*" + calidad + r"\s*\)", " ", nombre)
+    nombre = re.sub(r"\b" + calidad + r"\b", " ", nombre)
+    nombre = " ".join(nombre.split())
+    opcion = re.search(r"\s+OP\.\s*(\d+)$", nombre)
+    pais, base = pais_y_nombre(nombre[:opcion.start()] if opcion else nombre)
+    base = base.replace("MOVISTAR+", "M+").replace("LA LIGA", "LALIGA")
+    base = re.sub(r"[._-]+", " ", base)
+    base = re.sub(r"(?<=[A-Z])(?=\d)|(?<=\d)(?=[A-Z])", " ", base)
+    base = " ".join(base.split())
+    if not base:
+        return ""
+    if opcion:
+        base += f" OP {opcion[1]}"
+    return f"{pais}|{base}" if pais else base
 
 
 def fecha_xmltv(valor):
@@ -292,8 +299,12 @@ def pais_y_nombre(nombre):
 
 def descubrir_fuentes():
     paises = set()
-    for linea in fuente_elcano.splitlines():
-        if linea.startswith("#EXTINF:") and "," in linea:
+    for texto, personal in ((fuente_elcano, False), (cuerpo_personal, True)):
+        for linea in texto.splitlines():
+            if not linea.startswith("#EXTINF:") or "," not in linea:
+                continue
+            if personal and re.search(r'\btvg-id="[^"]+"', linea, re.I):
+                continue
             pais, _ = pais_y_nombre(linea.rsplit(",", 1)[-1])
             if pais:
                 paises.add(pais)
@@ -301,20 +312,32 @@ def descubrir_fuentes():
     pendientes = paises - cubiertos
     if not pendientes:
         return
-    try:
-        req = urllib.request.Request(BASE_EPG, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=15) as f:
-            catalogo = f.read(2_000_000).decode("utf-8", errors="replace")
-        archivos = set(re.findall(r"epg_ripper_[A-Z0-9_]+\.xml\.gz", catalogo))
-        for pais in sorted(pendientes):
-            codigos = ("UK", "GB") if pais == "UK" else (pais,)
-            opciones = sorted(a for a in archivos if any(re.fullmatch(r"epg_ripper_" + c + r"\d+\.xml\.gz", a) for c in codigos))
-            for archivo in opciones[:2]:
-                url = BASE_EPG + archivo
-                if url not in URLS_EPG:
-                    URLS_EPG.append(url)
-    except Exception as error:
-        print(f"AVISO catalogo EPG: {error}")
+    ahora = time.time()
+    cache = META_AUTO.get("catalogo_epg", {})
+    archivos = set(cache.get("archivos", ()))
+    fallos = cache.get("fallos", 0)
+    intento = cache.get("intento", cache.get("fecha", 0))
+    if not 0 <= ahora - intento < espera_metadatos(86400, fallos):
+        try:
+            req = urllib.request.Request(BASE_EPG, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=15) as f:
+                catalogo = f.read(2_000_000).decode("utf-8", errors="replace")
+            hallados = set(re.findall(r"epg_ripper_[A-Z0-9_]+\.xml\.gz", catalogo))
+            if not hallados:
+                raise ValueError("indice EPG vacio")
+            archivos = hallados
+            cache = {"fecha": ahora}
+        except Exception as error:
+            print(f"AVISO catalogo EPG: {error}")
+            cache = {**cache, "fallos": min(fallos + 1, 6)}
+        META_AUTO["catalogo_epg"] = {**cache, "intento": ahora, "archivos": sorted(archivos)}
+    for pais in sorted(pendientes):
+        codigos = ("UK", "GB") if pais == "UK" else (pais,)
+        opciones = sorted(a for a in archivos if any(re.fullmatch(r"epg_ripper_" + c + r"\d+\.xml\.gz", a) for c in codigos))
+        for archivo in opciones[:2]:
+            url = BASE_EPG + archivo
+            if url not in URLS_EPG:
+                URLS_EPG.append(url)
 
 
 descubrir_fuentes()
@@ -389,11 +412,18 @@ def cargar_ids_epg():
     for url in URLS_EPG:
         previo = anteriores.get(url, {})
         es_guia_sky = url == URL_EPG_SKY_MX
-        intervalo = 86400 if es_guia_sky else 6 * 3600
+        diario = urllib.parse.urlsplit(url).hostname in {"open-epg.com", "www.open-epg.com"}
+        intervalo = 86400 if diario else 6 * 3600
+        fallos = previo.get("fallos", int(bool(previo.get("fallo"))))
+        espera = intervalo if diario else espera_metadatos(intervalo, fallos)
         ultima_consulta = previo.get("intento", previo.get("fecha", 0))
-        if ((not FORZAR_METADATOS or es_guia_sky)
-                and cache.get("version") == 2 and previo.get("analisis") == 2
-                and 0 <= ahora - float(ultima_consulta) < intervalo):
+        if diario:
+            previo = {**previo, "frescura_maxima": intervalo}
+        if url in (URL_EPG_SKY_MX, URL_EPG_ESPORT3):
+            previo = {**previo, "complementaria": True}
+        if ((diario or fallos or not FORZAR_METADATOS)
+                and (diario or (cache.get("version") == 2 and previo.get("analisis") == 2))
+                and 0 <= ahora - float(ultima_consulta) < espera):
             registros[url] = previo
             continue
         hubo_consulta = True
@@ -406,18 +436,17 @@ def cargar_ids_epg():
                     raise ValueError("La fuente de México no devolvió el canal Sky Sports 16")
                 canales_epg = {ID_EPG_SKY_MX: canales_epg[ID_EPG_SKY_MX]}
                 vigencia = {ID_EPG_SKY_MX: vigencia[ID_EPG_SKY_MX]} if ID_EPG_SKY_MX in vigencia else {}
-            registros[url] = {"canales": canales_epg, "vigencia": vigencia, "fecha": ahora, "analisis": 2}
+            registros[url] = {"canales": canales_epg, "vigencia": vigencia, "fecha": ahora, "intento": ahora, "analisis": 2}
         except Exception as error:
             print(f"AVISO EPG: {url}: {error}")
-            if es_guia_sky:
-                # Open-EPG solicita una consulta diaria. Conservar la última guía válida.
-                registros[url] = {**previo, "intento": ahora, "analisis": 2}
-            elif previo:
-                registros[url] = previo if previo.get("analisis") == 2 else {**previo, "vigencia": {}}
-        if es_guia_sky:
+            registros[url] = {**previo, "intento": ahora, "analisis": 2, "fallo": True, "fallos": min(fallos + 1, 6)}
+            if previo.get("analisis") != 2:
+                registros[url]["vigencia"] = {}
+        if diario:
             registros[url]["frescura_maxima"] = intervalo
+        if url in (URL_EPG_SKY_MX, URL_EPG_ESPORT3):
             registros[url]["complementaria"] = True
-    if registros and hubo_consulta:
+    if registros and (hubo_consulta or registros != anteriores):
         try:
             CACHE_EPG.write_text(json.dumps({"version": 2, "timestamp": ahora, "fuentes": URLS_EPG, "por_fuente": registros}, ensure_ascii=False), encoding="utf-8")
         except Exception:
@@ -441,7 +470,7 @@ def cargar_ids_epg():
                 if segura:
                     candidatos.setdefault(segura, []).append(cid)
     # Si alguna fuente falla, conserva los IDs conocidos: no borres metadatos por una caida.
-    if len(registros) < len(URLS_EPG):
+    if any(not registros.get(url, {}).get("canales") for url in URLS_EPG):
         ids.update(cache.get("ids", []))
         for clave, cid in cache.get("nombres", {}).items():
             nombres.setdefault(clave, cid)
@@ -463,19 +492,14 @@ def buscar_id_epg(nombre):
         if id_candidato in IDS_EPG_DISPONIBLES:
             return id_candidato
 
-    # Una coincidencia exacta normalizada con programas vigentes tiene prioridad.
-    exactos = list(dict.fromkeys(CANDIDATOS_EPG.get(clave_epg_segura(nombre), [])))
-    activos = [cid for cid in exactos if cid in EPG_VIGENTES]
-    if len(activos) == 1:
-        return activos[0]
-    if len(activos) > 1:
-        return epg_internacional(nombre)
+    exactos = set(CANDIDATOS_EPG.get(clave_epg_segura(nombre), ()))
+    regional = epg_internacional(nombre)
+    if regional:
+        return regional
     if len(exactos) == 1:
-        return exactos[0]
-    if exactos:
+        return next(iter(exactos))
+    if exactos or pais_y_nombre(nombre)[0]:
         return None
-    if clave in MAPA_EPG_NOMBRE:
-        return MAPA_EPG_NOMBRE[clave]
 
     alias = {
         "ESPORT3": (
@@ -598,7 +622,7 @@ def ajustar_id_con_epg(linea, nombre):
 
     clave = clave_canal(nombre)
     if pais_sin_regla_fija(nombre):
-        if not actual or actual.group(1) not in EPG_VIGENTES:
+        if not actual or actual.group(1) not in IDS_EPG_DISPONIBLES:
             id_regional = epg_internacional(nombre)
             if id_regional:
                 linea = poner_atributo(linea, "tvg-id", id_regional)
@@ -613,7 +637,8 @@ def ajustar_id_con_epg(linea, nombre):
     if clave == "ESPORT3" and (not actual or actual.group(1) not in EPG_VIGENTES):
         registro = REGISTROS_EPG_AUTO.get(URL_EPG_ESPORT3, {})
         ahora = time.time()
-        if (0 <= ahora - float(registro.get("fecha", 0)) < 8 * 3600
+        if (0 <= ahora - float(registro.get("fecha", 0)) < registro.get("frescura_maxima", 8 * 3600)
+                and not registro.get("fallo")
                 and registro.get("vigencia", {}).get("Esport3.es", 0) > ahora):
             linea = poner_atributo(linea, "tvg-id", "Esport3.es")
             return poner_atributo(linea, "tvg-name", nombre)
@@ -643,31 +668,53 @@ def epg_internacional(nombre):
     if not pais:
         return None
     codigos = ("UK", "GB") if pais == "UK" else (pais,)
-    clave = clave_epg_segura(nombre_limpio)
+    clave = clave_epg_segura(nombre).removeprefix(f"{pais}|")
     encontrados = set()
     ahora = time.time()
     for url, registro in REGISTROS_EPG_AUTO.items():
         if url not in URLS_EPG or not any(re.search(r"epg_ripper_" + c + r"\d+\.xml\.gz$", url) for c in codigos):
             continue
-        if not ahora - 8 * 3600 <= float(registro.get("fecha", 0)) <= ahora:
+        fecha = float(registro.get("fecha", 0))
+        if (registro.get("fallo") or registro.get("intento", fecha) > fecha
+                or not 0 <= ahora - fecha < registro.get("frescura_maxima", 8 * 3600)):
             continue
         vigencia = registro.get("vigencia", {})
         for cid, displays in registro.get("canales", {}).items():
-            if float(vigencia.get(cid, 0)) > ahora and any(clave_epg_segura(d) == clave for d in displays):
+            if float(vigencia.get(cid, 0)) > ahora and any(clave_epg_segura(d).removeprefix(f"{pais}|") == clave for d in displays):
                 encontrados.add(cid)
     return next(iter(encontrados)) if len(encontrados) == 1 else None
 
-MAPA_PERSONAL_ID = extraer_mapa_personal(cuerpo_personal)
-MAPA_LOGOS_PERSONAL = {}
-for linea_p in cuerpo_personal.splitlines():
-    if linea_p.startswith("#EXTINF:"):
-        m = re.search(r'tvg-logo="([^"]+)"', linea_p)
-        if m:
-            MAPA_LOGOS_PERSONAL.setdefault(clave_epg_segura(linea_p.rsplit(",", 1)[-1]), set()).add(m.group(1))
+EPG_VARIANTES, LOGOS_VARIANTES, EPG_PERSONALES = {}, {}, {}
+
+
+def registrar_metadatos_variantes(texto, *, logos=True, guias=None):
+    if guias is None:
+        guias = EPG_VARIANTES
+    for linea in texto.splitlines():
+        if not linea.startswith("#EXTINF:") or "," not in linea:
+            continue
+        cabecera, nombre = linea.rsplit(",", 1)
+        if re.fullmatch(r"OFF(?:\s*\*{1,2})?", nombre.strip(), re.IGNORECASE):
+            continue
+        clave = clave_epg_segura(nombre)
+        atributos = dict(re.findall(r'([\w-]+)="([^"]*)"', cabecera))
+        guia, logo = atributos.get("tvg-id"), atributos.get("tvg-logo")
+        if (guia in IDS_EPG_DISPONIBLES and atributos.get("epg-provisional") != "1"
+                and atributos.get("epg-senal-sin-verificar") != "1"):
+            guias.setdefault(clave, set()).add(guia)
+        if logos and logo and logo.startswith(("https://", "http://")):
+            LOGOS_VARIANTES.setdefault(clave, set()).add(logo)
+
+
+registrar_metadatos_variantes(contenido_casa)
+registrar_metadatos_variantes(cuerpo_personal, logos=False, guias=EPG_PERSONALES)
+registrar_metadatos_variantes(fuente_elcano, logos=False)
 CATALOGO_LOGOS = None
 CATALOGOS_LOGOS_ACTUALES = None
-LOGOS_MEMORIA = META_AUTO.get("logos", {})
-EPG_MEMORIA = META_AUTO.get("epg", {})
+LOGOS_MEMORIA = META_AUTO.get("logos_exactos", {})
+LOGOS_INTENTADOS = set()
+LOGOS_FALLIDOS = {url: datos for url, datos in META_AUTO.get("logos_fallidos", {}).items()
+                 if 0 <= time.time() - datos["intento"] < 2 * 86400}
 
 
 def catalogos_para_logos():
@@ -684,10 +731,12 @@ def catalogos_para_logos():
 def logo_automatico(nombre, *, descartar=""):
     global CATALOGO_LOGOS
     clave = clave_epg_segura(nombre)
-    personales = MAPA_LOGOS_PERSONAL.get(clave, set()) - {descartar}
-    if personales:
-        return next(iter(personales)) if len(personales) == 1 else None
-    if clave in LOGOS_MEMORIA and LOGOS_MEMORIA[clave] != descartar:
+    if not clave or re.fullmatch(r"OFF(?:\s*\*{1,2})?", nombre.strip(), re.IGNORECASE):
+        return None
+    equivalentes = LOGOS_VARIANTES.get(clave, set()) - {descartar}
+    if len(equivalentes) == 1:
+        return next(iter(equivalentes))
+    if not equivalentes and clave in LOGOS_MEMORIA and LOGOS_MEMORIA[clave] != descartar:
         return LOGOS_MEMORIA[clave]
     if CATALOGO_LOGOS is None:
         CATALOGO_LOGOS = {}
@@ -711,7 +760,7 @@ def logo_automatico(nombre, *, descartar=""):
         # con subcarpetas HD o pa?ses que no estaban en el mapa fijo.
         codigos = {"uk", "gb"} if pais in ("UK", "GB") else {pais.lower()}
         opciones = list(dict.fromkeys(
-            u for u in (*opciones, *CATALOGO_LOGOS.get(clave_epg_segura(limpio), []))
+            u for u in (*opciones, *CATALOGO_LOGOS.get(clave.removeprefix(f"{pais}|"), []))
             if (m := re.search(r"-([a-z]{2})\.png$", urllib.parse.unquote(u), re.I))
             and "/tv-logo/tv-logos/" in u and m[1].lower() in codigos
         ))
@@ -719,14 +768,27 @@ def logo_automatico(nombre, *, descartar=""):
     if len(opciones) != 1:
         return None
     enlace = opciones[0]
+    if enlace in LOGOS_INTENTADOS:
+        return None
+    from mantenimiento_iptv import referencia_logo
+    ref = referencia_logo(enlace, {})
+    revision = (CATALOGOS_LOGOS_ACTUALES or {}).get(ref[0], {}).get("commit") if ref else None
+    anterior = LOGOS_FALLIDOS.get(enlace, {})
+    fallos = anterior.get("fallos", 0) if anterior.get("revision") == revision else 0
+    ahora = time.time()
+    if fallos and 0 <= ahora - anterior["intento"] < espera_metadatos(86400, fallos):
+        return None
+    LOGOS_INTENTADOS.add(enlace)
     try:
         req = urllib.request.Request(enlace, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=10) as f:
             if f.read(8) == b"\x89PNG\r\n\x1a\n":
                 LOGOS_MEMORIA[clave] = enlace
+                LOGOS_FALLIDOS.pop(enlace, None)
                 return enlace
     except Exception:
         pass
+    LOGOS_FALLIDOS[enlace] = {"revision": revision, "intento": ahora, "fallos": min(fallos + 1, 6)}
     return None
 
 
@@ -755,6 +817,16 @@ def poner_atributo(linea, atributo, valor):
         )
 
     return linea.replace("#EXTINF:-1", f'#EXTINF:-1 {atributo}="{valor}"', 1)
+
+
+def asignar_epg_sky_laliga(linea, nombre):
+    if not re.fullmatch(r"SKY SPORTS LA\s*LIGA 1080P \*{1,2}", normalizar(nombre)):
+        return linea
+    linea = poner_atributo(linea, "tvg-id", ID_EPG_SKY_MX)
+    linea = re.sub(r'\s+epg-provisional="1"', "", linea, flags=re.IGNORECASE)
+    if nombre.rstrip().endswith("**"):
+        linea = poner_atributo(linea, "epg-senal-sin-verificar", "1")
+    return linea
 
 
 def quitar_atributo(linea, atributo):
@@ -914,10 +986,8 @@ TV_LOGOS_TR = "https://raw.githubusercontent.com/tv-logo/tv-logos/refs/heads/mai
 
 
 def resolver_tvg_id(nombre_norm, nombre_original, id_por_defecto):
-    clave = clave_canal(nombre_original or nombre_norm)
-    if clave and clave in MAPA_PERSONAL_ID:
-        return MAPA_PERSONAL_ID[clave]
-    return id_por_defecto
+    candidatos = EPG_PERSONALES.get(clave_epg_segura(nombre_original or nombre_norm), set())
+    return next(iter(candidatos)) if len(candidatos) == 1 else id_por_defecto
 
 
 def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
@@ -1245,10 +1315,24 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
         linea = poner_atributo(linea, "tvg-id", tvg_id)
         return poner_atributo(linea, "tvg-logo", f"{TV_LOGOS_ES}/a-punt-es.png")
 
-    k = clave_canal(nombre_original or nombre_norm)
-    if k in MAPA_PERSONAL_ID:
-        return poner_atributo(linea, "tvg-id", MAPA_PERSONAL_ID[k])
+    return linea
 
+
+def completar_metadatos(linea, nombre):
+    if re.fullmatch(r"OFF(?:\s*\*{1,2})?", nombre.strip(), re.IGNORECASE):
+        return linea
+    if not re.search(r'\btvg-id="[^"]+"', linea, re.I):
+        clave = clave_epg_segura(nombre)
+        candidatos = EPG_VARIANTES.get(clave, set())
+        guia = buscar_id_epg(nombre)
+        if not guia and len(candidatos) == 1:
+            guia = next(iter(candidatos))
+        if guia:
+            linea = poner_atributo(linea, "tvg-id", guia)
+    if not re.search(r'\btvg-logo="[^"]+"', linea, re.I):
+        logo = logo_automatico(nombre)
+        if logo:
+            linea = poner_atributo(linea, "tvg-logo", logo)
     return linea
 
 
@@ -1271,7 +1355,7 @@ def normalizar_linea_personal(linea):
         aplicada = poner_atributo(aplicada, "tvg-logo", logo_puesto.group(1))
     if id_puesto:
         aplicada = poner_atributo(aplicada, "tvg-id", id_puesto.group(1))
-    return aplicada
+    return completar_metadatos(aplicada, nombre)
 
 
 # ==========================================================
@@ -1327,17 +1411,6 @@ while indice < len(lineas_elcano):
 
     extinf_mod = aplicar_logo_y_epg(linea, nombre_normalizado, nombre)
     extinf_mod = ajustar_id_con_epg(extinf_mod, nombre)
-    clave_auto = clave_epg_segura(nombre)
-    id_actual = re.search(r'tvg-id="([^"]+)"', extinf_mod)
-    if not id_actual or id_actual.group(1) not in EPG_VIGENTES:
-        candidato = epg_internacional(nombre)
-        if candidato:
-            extinf_mod = poner_atributo(extinf_mod, "tvg-id", candidato)
-            EPG_MEMORIA[clave_auto] = candidato
-    if not re.search(r'tvg-logo="[^"]+"', extinf_mod):
-        logo = logo_automatico(nombre)
-        if logo:
-            extinf_mod = poner_atributo(extinf_mod, "tvg-logo", logo)
     extinf_mod = poner_atributo(extinf_mod, "group-title", GROUP_TITLE)
 
     coincidencia_hash = re.search(r"([0-9a-fA-F]{40})", url)
@@ -1347,6 +1420,8 @@ while indice < len(lineas_elcano):
         url_final = "http://127.0.0.1:6878/ace/getstream?id=" + hash_id
     else:
         url_final = url
+
+    extinf_mod = asignar_epg_sky_laliga(extinf_mod, nombre)
 
     if clave_canal(nombre) == "NBA LEAGUE PASS" and coincidencia_hash:
         epg_personal = MAPA_NBA_PERSONAL_HASH.get(coincidencia_hash.group(1).lower())
@@ -1381,6 +1456,9 @@ if not canales:
 # ORDEN SIN ELIMINAR CANALES NI DUPLICADOS
 # ==========================================================
 
+registrar_metadatos_variantes("\n".join(canal["extinf"] for canal in canales))
+for canal in canales:
+    canal["extinf"] = completar_metadatos(canal["extinf"], canal["nombre"])
 canales_ordenados = sorted(canales, key=prioridad_canal)
 
 # ==========================================================
@@ -1398,6 +1476,8 @@ for canal in canales_ordenados:
     bloque_automatico.append(canal["url"])
 
 texto_nuevo_elcano = salto.join(bloque_automatico)
+registrar_metadatos_variantes(texto_nuevo_elcano)
+cuerpo_personal = "".join(normalizar_linea_personal(linea) for linea in cuerpo_personal.splitlines(keepends=True))
 
 # ==========================================================
 # COMPARAR CANALES PARA EL INFORME
@@ -1444,13 +1524,35 @@ else:
 
 # Diagnostico de EPG sin alterar canales personales ni inventar programas.
 reporte.extend(["", "## Revision de EPG"])
+ahora_epg = time.time()
+ids_epg_revisados, ids_epg_no_comprobables, epg_programada = set(), set(), set()
+for fuente in REGISTROS_EPG_AUTO.values():
+    fecha = fuente.get("fecha", 0)
+    if (fuente.get("fallo") or fuente.get("intento", fecha) > fecha
+            or not 0 <= ahora_epg - fecha < fuente.get("frescura_maxima", 8 * 3600)):
+        ids_epg_no_comprobables.update(fuente.get("canales", {}))
+    else:
+        ids_epg_revisados.update(fuente.get("canales", {}))
+        epg_programada.update(cid for cid, fin in fuente.get("vigencia", {}).items() if fin > ahora_epg)
 for canal in canales_ordenados:
+    if re.fullmatch(r"OFF(?:\s*\*{1,2})?", canal["nombre"], re.IGNORECASE):
+        continue
     m = re.search(r'tvg-id="([^"]+)"', canal["extinf"])
+    if m and 'epg-senal-sin-verificar="1"' in canal["extinf"]:
+        reporte.append(f"- {canal['nombre']}: EPG fijo ({m.group(1)}) por nombre; se\u00f1al pendiente de verificar")
+        continue
     if not m:
         reporte.append(f"- {canal['nombre']}: sin identificador")
-    elif m.group(1) not in EPG_VIGENTES:
-        reporte.append(f"- {canal['nombre']}: sin programas vigentes confirmados ({m.group(1)})")
-reporte.append(f"- IDs EPG con programas vigentes: {len(EPG_VIGENTES)}")
+    elif m.group(1) not in epg_programada:
+        cid = m.group(1)
+        if cid in ids_epg_no_comprobables:
+            diagnostico = "programaci\u00f3n no verificable; falta una gu\u00eda reciente"
+        elif cid in ids_epg_revisados:
+            diagnostico = "sin programas vigentes confirmados"
+        else:
+            diagnostico = "identificador EPG sin confirmar"
+        reporte.append(f"- {canal['nombre']}: {diagnostico} ({cid})")
+reporte.append(f"- IDs EPG con programas vigentes: {len(epg_programada)}")
 
 # Mantenimiento diario independiente: si falla, la actualizacion normal continua.
 estado_mantenimiento = None
@@ -1505,8 +1607,8 @@ cuerpo_personal = restaurar_orden_personal(cuerpo_personal)
 ids_usados = set(re.findall(r'tvg-id="([^"]+)"', texto_nuevo_elcano + cuerpo_personal))
 URLS_EPG[:] = [u for u in URLS_EPG if u in URLS_EPG_BASE or ids_usados.intersection(REGISTROS_EPG_AUTO.get(u, {}).get("canales", {}))]
 META_AUTO["fuentes"] = list(URLS_EPG)
-META_AUTO["logos"] = LOGOS_MEMORIA
-META_AUTO["epg"] = EPG_MEMORIA
+META_AUTO["logos_exactos"] = LOGOS_MEMORIA
+META_AUTO["logos_fallidos"] = LOGOS_FALLIDOS
 try:
     CARPETA_LOCAL.mkdir(parents=True, exist_ok=True)
     CACHE_AUTO.write_text(json.dumps(META_AUTO, ensure_ascii=False), encoding="utf-8")
@@ -1530,7 +1632,7 @@ cabecera_m3u = (
 # ==========================================================
 
 cuerpo_personal_limpio = "".join(
-    normalizar_linea_personal(linea)
+    linea
     for linea in cuerpo_personal.splitlines(keepends=True)
     if not re.match(r"^\s*#\s*Ultima sincronizacion:", linea, flags=re.IGNORECASE)
     and not re.fullmatch(r"\s*\(Subida autom[aá]tica\)\s*", linea, flags=re.IGNORECASE)
@@ -1546,11 +1648,11 @@ texto_final = (
 )
 
 bloque_tailscale_elcano = texto_nuevo_elcano.replace(
-    "127.0.0.1:6878", "100.90.204.66:6878"
+    "127.0.0.1:6878", f"{HOST_TAILSCALE}:6878"
 )
 
 cuerpo_tailscale_personal = cuerpo_personal_con_fecha.replace(
-    "127.0.0.1:6878", "100.90.204.66:6878"
+    "127.0.0.1:6878", f"{HOST_TAILSCALE}:6878"
 )
 
 texto_tailscale = (
