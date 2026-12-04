@@ -1,13 +1,13 @@
-# Resumen de cambios ELCANO - 2026-12-04 15:37:55
+# Resumen de cambios ELCANO - 2026-12-04 16:38:12
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- M+ GOLF 2 1080P **
+## Canales eliminados (2)
+- DAZN LALIGA 4 1080P **
+- M+ LALIGA 1080P *
 
 ## Revision de EPG
-- DAZN LALIGA 4 1080P **: sin programas vigentes confirmados (DAZN LaLiga 4)
 - IDs EPG con programas vigentes: 2801
 
 ## Mantenimiento diario
@@ -20,4 +20,3 @@
 ### Incidencias
 - DEPORTES+VAMOS🎾⛳ / M+ DEPORTES 7: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - ⚽ LA LIGA Y DAZN LIGA / DAZN LALIGA 3 1080P *: sin programas vigentes confirmados en las guías consultadas (DAZN LaLiga 3)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN LALIGA 4 1080P **: sin programas vigentes confirmados en las guías consultadas (DAZN LaLiga 4)
