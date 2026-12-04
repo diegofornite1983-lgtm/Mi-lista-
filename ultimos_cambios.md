@@ -1,14 +1,13 @@
-# Resumen de cambios ELCANO - 2026-12-04 07:09:02
+# Resumen de cambios ELCANO - 2026-12-04 08:09:19
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- SKY SPORTS LALIGA 1080P **
 
 ## Revision de EPG
 - DAZN LALIGA 4 1080P **: sin programas vigentes confirmados (DAZN LaLiga 4)
-- SKY SPORTS LALIGA 1080P **: EPG fijo (SkySports16.mx) por nombre; señal pendiente de verificar
 - IDs EPG con programas vigentes: 2793
 
 ## Mantenimiento diario
