@@ -1,16 +1,19 @@
-# Resumen de cambios ELCANO - 2026-12-04 02:03:25
+# Resumen de cambios ELCANO - 2026-12-04 03:03:48
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (1)
+- OFF *
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (3)
+- ESPORT3 *
+- ESPORT3 1080P *
+- SPORT TV4 1080P *
 
 ## Revision de EPG
 - DAZN LALIGA 4 1080P **: sin programas vigentes confirmados (DAZN LaLiga 4)
 - SKY SPORTS LALIGA 1080P **: sin programas vigentes confirmados (SKY Sports LaLiga)
+- OFF *: sin identificador
 - OFF **: sin identificador
-- IDs EPG con programas vigentes: 2814
+- IDs EPG con programas vigentes: 2808
 
 ## Mantenimiento diario
 - Canales revisados: 218
@@ -25,4 +28,5 @@
 - ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN LALIGA 4 1080P **: sin programas vigentes confirmados en las guías consultadas (DAZN LaLiga 4)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / OFF **: identificador EPG sin confirmar (vacio)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / OFF **: logo ausente o no encontrado
+- ⭐ ELCANO [MÁXIMA CALIDAD] / OFF *: identificador EPG sin confirmar (vacio)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORTS LALIGA 1080P **: identificador EPG sin confirmar (SKY Sports LaLiga)
