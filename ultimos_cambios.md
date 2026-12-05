@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-05 06:49:50
+# Resumen de cambios ELCANO - 2026-12-05 07:50:08
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- DAZN BALONCESTO 3 *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - IDs EPG con programas vigentes: 2797
