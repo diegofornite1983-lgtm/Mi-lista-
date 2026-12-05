@@ -1,39 +1,41 @@
-# Resumen de cambios ELCANO - 2026-12-05 22:09:58
+# Resumen de cambios ELCANO - 2026-12-05 23:10:20
 
-## Canales nuevos (16)
+## Canales nuevos (0)
+- Ninguno.
+
+## Canales eliminados (29)
+- A PUNT 1080P *
+- A PUNT 1080P **
+- DAZN 2 1080P *
+- DAZN 2 1080P **
+- DAZN 3 1080P *
+- DAZN LALIGA 4 1080P **
+- DAZN MOTOGP 1080P *
+- DAZN MOTOGP 1080P **
+- LALIGA TV HYPERMOTION *
+- M+ BALONCESTO 1080P **
+- M+ BALONCESTO 3 1080P **
+- M+ DEPORTES **
 - M+ DEPORTES 2 1080P **
+- M+ DEPORTES 4 *
 - M+ DEPORTES 5 1080P **
 - M+ DEPORTES 7 1080P *
 - M+ DEPORTES 8 1080P **
 - M+ GOLF *
 - M+ GOLF 2 1080P *
+- M+ LALIGA 2 **
 - M+ LALIGA 2 1080P **
-- M+ LALIGA 4 1080P *
 - M+ LIGA DE CAMPEONES 3 *
 - M+ LIGA DE CAMPEONES 6 1080P **
 - M+ LIGA DE CAMPEONES 9 1080P **
-- M+ VAMOS 2 1080P *
-- M+ VAMOS 2 1080P **
 - M+ VAMOS 3 1080P *
+- MOVISTAR PLUS 1080P **
+- RFEF TV 1080P **
 - SKY SPORTS LALIGA 1080P *
 - SPORT TV3 **
 
-## Canales eliminados (8)
-- DAZN 3 1080P **
-- DAZN BALONCESTO **
-- DAZN LALIGA 2 **
-- LALIGA TV HYPERMOTION **
-- M+ BALONCESTO 3 1080P *
-- M+ DEPORTES 3 1080P **
-- M+ LIGA DE CAMPEONES *
-- RALLY TV **
-
 ## Revision de EPG
-- DAZN LALIGA 4 1080P **: sin programas vigentes confirmados (DAZN LaLiga 4)
-- M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
-- M+ DEPORTES 8 1080P **: sin programas vigentes confirmados (M+ Deportes 8)
-- DAZN 3 1080P *: sin programas vigentes confirmados (DAZN 3 HD)
-- IDs EPG con programas vigentes: 2815
+- IDs EPG con programas vigentes: 2824
 
 ## Mantenimiento diario
 - Canales revisados: 235
@@ -45,10 +47,6 @@
 ### Incidencias
 - DEPORTES+VAMOS🎾⛳ / M+ DEPORTES 7: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - ⚽ LA LIGA Y DAZN LIGA / DAZN LALIGA 3 1080P *: sin programas vigentes confirmados en las guías consultadas (DAZN LaLiga 3)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN 3 1080P *: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN LALIGA 4 1080P **: sin programas vigentes confirmados en las guías consultadas (DAZN LaLiga 4)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 7 1080P *: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 8 1080P **: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 8)
 - 📺 DAZN / ⭐️ DAZN 3: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
 - 📺 DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
 - 📺 TDT ESPAÑA / +24: identificador EPG sin confirmar (vacio)
