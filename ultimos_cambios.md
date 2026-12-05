@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-05 00:44:43
+# Resumen de cambios ELCANO - 2026-12-05 01:45:16
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- M+ GOLF *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - IDs EPG con programas vigentes: 2815
