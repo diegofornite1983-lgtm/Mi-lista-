@@ -1,13 +1,30 @@
-# Resumen de cambios ELCANO - 2026-12-06 04:08:35
+# Resumen de cambios ELCANO - 2026-12-06 05:53:20
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (12)
+- A PUNT 1080P *
+- A PUNT 1080P **
+- M+ GOLF *
+- M+ GOLF 1080P *
+- M+ GOLF 1080P **
+- M+ GOLF 2 1080P *
+- M+ VAMOS *
+- M+ VAMOS 3 1080P *
+- SKY SPORT GOLF **
+- SKY SPORTS LALIGA *
+- SKY SPORTS LALIGA 1080P *
+- UFC *
 
-## Canales eliminados (1)
-- M+ LALIGA 4 1080P *
+## Canales eliminados (5)
+- DAZN LALIGA 2 1080P *
+- M+ BALONCESTO 1080P *
+- M+ LALIGA **
+- M+ LIGA DE CAMPEONES 1080P **
+- M+ VAMOS 2 1080P **
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 3002
+- SKY SPORTS LALIGA *: identificador EPG sin confirmar (SKY Sports LaLiga)
+- SKY SPORTS LALIGA *: identificador EPG sin confirmar (SKY Sports LaLiga)
+- IDs EPG con programas vigentes: 2987
 
 ## Mantenimiento diario
 - Canales revisados: 280
@@ -19,6 +36,7 @@
 ### Incidencias
 - DEPORTES+VAMOS🎾⛳ / M+ DEPORTES 7: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - ⚽ LA LIGA Y DAZN LIGA / DAZN LALIGA 3 1080P *: sin programas vigentes confirmados en las guías consultadas (DAZN LaLiga 3)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORTS LALIGA *: identificador EPG sin confirmar (SKY Sports LaLiga)
 - 📺 DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
 - 📺 TDT ESPAÑA / +24: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: identificador EPG sin confirmar (vacio)
