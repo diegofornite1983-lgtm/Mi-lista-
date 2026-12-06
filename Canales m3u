@@ -545,19 +545,19 @@ https://fast-tailor.3catdirectes.cat/v1/channel/doraemon/hls.m3u8
 https://cdn-canalextremadura.watchity.net/fast2/master.m3u8
 #EXTINF:-1 tvg-name="Pequeradio TV" tvg-logo="https://graph.facebook.com/Pequeradio/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",Pequeradio TV
 https://vps-9f1e2662.vps.ovh.net/hls/antenitatv.m3u8
-#EXTINF:-1 tvg-id="RTVE_SomosCine.TV" tvg-name="Somos Cine (RTVE)" tvg-logo="https://graph.facebook.com/rtveplay/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",Somos Cine (RTVE)
+#EXTINF:-1 tvg-id="RTVE_SomosCine.TV" tvg-name="Somos Cine (RTVE)" tvg-logo="https://img.rtve.es/imagenes/rtve-play-lanza-play-somos-cine/1675675039576.jpg" group-title="📺 TDT ESPAÑA",Somos Cine (RTVE)
 https://ztnr.rtve.es/ztnr/6909845.m3u8
-#EXTINF:-1 tvg-id="RTVE_Cuentame.TV" tvg-name="Cuéntame (RTVE)" tvg-logo="https://graph.facebook.com/rtveplay/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",Cuéntame (RTVE)
+#EXTINF:-1 tvg-id="RTVE_Cuentame.TV" tvg-name="Cuéntame (RTVE)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/d/de/Logo_de_Cu%C3%A9ntame_c%C3%B3mo_pas%C3%B3_%282019%29.jpg" group-title="📺 TDT ESPAÑA",Cuéntame (RTVE)
 https://ztnr.rtve.es/ztnr/6909843.m3u8
-#EXTINF:-1 tvg-id="RTVE_Promesa.TV" tvg-name="La Promesa (RTVE)" tvg-logo="https://graph.facebook.com/rtveplay/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",La Promesa (RTVE)
+#EXTINF:-1 tvg-id="RTVE_Promesa.TV" tvg-name="La Promesa (RTVE)" tvg-logo="https://elpopular.cronosmedia.glr.pe/image/metadata-social-media/2024/04/22/9e224h306g-el-popular-93.jpg" group-title="📺 TDT ESPAÑA",La Promesa (RTVE)
 https://ztnr.rtve.es/ztnr/2472039.m3u8
-#EXTINF:-1 tvg-id="RTVE_Epoca.TV" tvg-name="La Revuelta (RTVE)" tvg-logo="https://graph.facebook.com/rtveplay/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",La Revuelta (RTVE)
+#EXTINF:-1 tvg-id="RTVE_Epoca.TV" tvg-name="La Revuelta (RTVE)" tvg-logo="https://img.rtve.es/im/16236164/?w=900" group-title="📺 TDT ESPAÑA",La Revuelta (RTVE)
 https://ztnr.rtve.es/ztnr/16464388.m3u8
-#EXTINF:-1 tvg-id="RTVE_Cocina.TV" tvg-name="Cocina (RTVE)" tvg-logo="https://graph.facebook.com/rtveplay/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",Cocina (RTVE)
+#EXTINF:-1 tvg-id="RTVE_Cocina.TV" tvg-name="Cocina (RTVE)" tvg-logo="https://img.rtve.es/imagenes/nuevo-portal-recetas-cocina-rtve/1591361079625.jpg" group-title="📺 TDT ESPAÑA",Cocina (RTVE)
 https://ztnr.rtve.es/ztnr/16656232.m3u8
-#EXTINF:-1 tvg-id="RTVE_PopUp.TV" tvg-name="Al cielo con ella (RTVE)" tvg-logo="https://graph.facebook.com/rtveplay/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",Al cielo con ella (RTVE)
+#EXTINF:-1 tvg-id="RTVE_PopUp.TV" tvg-name="Al cielo con ella (RTVE)" tvg-logo="https://is1-ssl.mzstatic.com/image/thumb/5CJLvoqC19i1YP_R9OWm_Q/1200x675.jpg" group-title="📺 TDT ESPAÑA",Al cielo con ella (RTVE)
 https://ztnr.rtve.es/ztnr/16862827.m3u8
-#EXTINF:-1 tvg-id="RTVE_PopUp2.TV" tvg-name="RTVE 70 años (RTVE)" tvg-logo="https://graph.facebook.com/rtveplay/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",RTVE 70 años (RTVE)
+#EXTINF:-1 tvg-id="RTVE_PopUp2.TV" tvg-name="RTVE 70 años (RTVE)" tvg-logo="https://img.rtve.es/imagenes/rtve-prepara-especial-70-anos-historia-television-espanola/01778240462820.jpg" group-title="📺 TDT ESPAÑA",RTVE 70 años (RTVE)
 https://ztnr.rtve.es/ztnr/17232941.m3u8
 #EXTINF:-1 tvg-id="HOLA_Play.TV" tvg-name="¡HOLA! Play" tvg-logo="https://yt3.ggpht.com/ytc/AMLnZu_Hd2WYs49wYCBMAphVpvvpBzd-EJFU8XFQgccPIw=s200" group-title="📺 TDT ESPAÑA",¡HOLA! Play
 https://hola-play-2108fd06-86d4-44e8-9867-c35b4895a1c1-es.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rtv-6433-playout/master.m3u8
