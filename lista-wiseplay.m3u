@@ -164,15 +164,15 @@ acestream://9b0546f8ef6d335f198b9b0f48de508c6c2c1245
 acestream://5e984c45f75dd46eef7c4f0b625faf130348d330
 #EXTINF:-1 tvg-name="M+ GOLF 1080P **" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Golf.png" tvg-id="M+ Golf HD" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ GOLF 1080P **
 acestream://6e5e44400c106735466c9f9219333ac138d09141
-#EXTINF:-1 tvg-name="SKY SPORTS GOLF 1080P *" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",SKY SPORTS GOLF 1080P *
+#EXTINF:-1 tvg-name="SKY SPORTS GOLF 1080P *" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Sky_Sports_Golf_-_Logo_2025.svg/330px-Sky_Sports_Golf_-_Logo_2025.svg.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",SKY SPORTS GOLF 1080P *
 acestream://e32ac07491f3165b0d641f44c8b6ef13dcd3f699
 #EXTINF:-1 tvg-name="M+ GOLF *" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Golf.png" tvg-id="M+ Golf HD" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ GOLF *
 acestream://4b03c7f4adff11a3a83952ef4daed1b46eda71f1
-#EXTINF:-1 tvg-name="SKY SPORT GOLF **" tvg-id="Sky.Sport.Golf.it" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",SKY SPORT GOLF **
+#EXTINF:-1 tvg-name="SKY SPORT GOLF **" tvg-id="Sky.Sport.Golf.it" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Sky_Sport_Golf_-_Logo_2026.svg/330px-Sky_Sport_Golf_-_Logo_2026.svg.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",SKY SPORT GOLF **
 acestream://091b7227fa105d93024fc03269907d8465ca2974
-#EXTINF:-1 tvg-name="SKY SPORT GOLF **" tvg-id="Sky.Sport.Golf.it" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",SKY SPORT GOLF **
+#EXTINF:-1 tvg-name="SKY SPORT GOLF **" tvg-id="Sky.Sport.Golf.it" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Sky_Sport_Golf_-_Logo_2026.svg/330px-Sky_Sport_Golf_-_Logo_2026.svg.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",SKY SPORT GOLF **
 acestream://5a5698d33144a89293d12eac4c2be0b4ecc80bab
-#EXTINF:-1 tvg-name="SKY SPORTS GOLF *" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",SKY SPORTS GOLF *
+#EXTINF:-1 tvg-name="SKY SPORTS GOLF *" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Sky_Sports_Golf_-_Logo_2025.svg/330px-Sky_Sports_Golf_-_Logo_2025.svg.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",SKY SPORTS GOLF *
 acestream://7ee8f2af36acc68561a6e7125c149fd629496f5e
 #EXTINF:-1 tvg-name="EUROSPORT 1 1080P *" tvg-id="Eurosport 1 HD" tvg-logo="https://lo1.in/sp/EUROSPORT%201.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",EUROSPORT 1 1080P *
 acestream://e1b859d6fdb5c9bc872bf6ba02c8cd21f1d4f6bf
