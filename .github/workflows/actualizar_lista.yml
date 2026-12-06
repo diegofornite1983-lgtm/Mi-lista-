@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'Mi lista acestream'
+      - '.github/workflows/actualizar_lista.yml'
   workflow_dispatch:
 
 permissions:
@@ -35,4 +36,41 @@ jobs:
             git push
           else
             echo "No hay cambios que guardar."
+          fi
+
+      - name: Generar lista Wiseplay (solo zona Elcano)
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          function convertir(texto) {
+            const lineas = texto.split(/\r?\n/);
+            const corte = lineas.findIndex(l => /^\s*#?\s*(CARPETA:|ZONA PERSONAL:|SECCI[ÓO]N:)/i.test(l));
+            if (corte < 0 || !/^#EXTM3U\b/.test(lineas[0])) throw new Error("No se reconoce la estructura M3U; se conserva Wiseplay.");
+            let entradas = 0, enlaces = 0, pendiente = false;
+            const salida = lineas.slice(0, corte).map(l => {
+              if (l.startsWith("#EXTINF:")) {
+                if (pendiente) throw new Error("Canal sin enlace; se conserva Wiseplay.");
+                entradas++; pendiente = true; return l;
+              }
+              if (!l.trim() || l.startsWith("#")) return l;
+              const m = l.match(/^http:\/\/127\.0\.0\.1:6878\/ace\/getstream\?id=([a-f0-9]{40})$/i);
+              if (!pendiente || !m) throw new Error("Enlace inesperado; se conserva Wiseplay.");
+              enlaces++; pendiente = false; return "acestream://" + m[1];
+            });
+            if (pendiente || !entradas || entradas !== enlaces) throw new Error("Lista incompleta; se conserva Wiseplay.");
+            return {contenido: salida.join("\n").trimEnd() + "\n", entradas};
+          }
+          const resultado = convertir(fs.readFileSync('Mi lista acestream', 'utf8'));
+          fs.writeFileSync('lista-wiseplay.m3u', resultado.contenido, 'utf8');
+          console.log('Wiseplay: ' + resultado.entradas + ' enlaces convertidos y validados.');
+          NODE
+
+      - name: Guardar lista Wiseplay
+        run: |
+          git add -- "lista-wiseplay.m3u"
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualizar lista Wiseplay"
+            git push
+          else
+            echo "Lista Wiseplay ya sincronizada."
           fi
