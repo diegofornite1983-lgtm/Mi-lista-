@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-06 22:32:25
+# Resumen de cambios ELCANO - 2026-12-06 22:36:02
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- RFEF TV 1080P **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - SKY SPORTS LALIGA *: identificador EPG sin confirmar (SKY Sports LaLiga)
