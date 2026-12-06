@@ -4,6 +4,7 @@ archivos = [
     "Canales m3u",
     "Mi lista acestream",
     "lista-amigos",
+    "lista-wiseplay.m3u",
 ]
 
 for nombre in archivos:

@@ -53,6 +53,7 @@ URLS_ELCANO = [
 archivo_casa = CARPETA_LISTAS / "Mi lista acestream"
 archivo_tailscale = CARPETA_LISTAS / "Canales m3u"
 archivo_amigos = CARPETA_LISTAS / "lista-amigos"
+archivo_wiseplay = CARPETA_LISTAS / "lista-wiseplay.m3u"
 
 # LOGOTIPO LIMPIO SIN ESPACIOS NI PARENTESIS (MOVISTAR PLUS Y M+ 0)
 URL_LOGO_PERSONAL = "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Movistar%20Plus.png"
@@ -1665,6 +1666,44 @@ texto_tailscale = (
 
 texto_amigos = texto_final
 
+def construir_wiseplay(texto):
+    """Derivar la lista completa de Casa, conservando metadatos y orden."""
+    lineas = texto.splitlines()
+    if not lineas or not re.match(r"^#EXTM3U(?:\s|$)", lineas[0]):
+        raise ValueError("Wiseplay: cabecera M3U invalida.")
+    salida = []
+    pendiente = False
+    entradas = enlaces = 0
+    for linea in lineas:
+        if not linea.strip():
+            continue
+        if linea.startswith("#EXTINF:"):
+            if pendiente:
+                raise ValueError("Wiseplay: canal sin enlace.")
+            entradas += 1
+            pendiente = True
+        elif not linea.startswith("#"):
+            if not pendiente:
+                raise ValueError("Wiseplay: enlace sin canal.")
+            m = re.fullmatch(r"http://127\.0\.0\.1:6878/ace/getstream\?id=([a-f0-9]{40})", linea, re.IGNORECASE)
+            if m:
+                linea = "acestream://" + m.group(1)
+            elif not re.fullmatch(r"(?:https?://[^\s]+|acestream://[a-f0-9]{40})", linea, re.IGNORECASE):
+                raise ValueError("Wiseplay: enlace inesperado.")
+            elif re.match(r"https?://(?:127\.0\.0\.1|localhost):6878/", linea, re.IGNORECASE):
+                raise ValueError("Wiseplay: enlace local AceStream no reconocido.")
+            pendiente = False
+            enlaces += 1
+        salida.append(linea)
+    if pendiente or not entradas or entradas != enlaces:
+        raise ValueError("Wiseplay: lista incompleta o vacia.")
+    return "\n".join(salida).rstrip() + "\n"
+
+try:
+    texto_wiseplay = construir_wiseplay(texto_final)
+except ValueError as error:
+    sys.exit(f"ERROR: {error} No se guardan las listas.")
+
 # ==========================================================
 # COMPROBACIONES FINALES ANTES DE ESCRIBIR
 # ==========================================================
@@ -1695,7 +1734,7 @@ if f'tvg-id="{TGV_ID_MOVISTAR_UNIFICADO}"' not in texto_final:
 carpeta_copia = CARPETA_LOCAL / "copias" / datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
 try:
     carpeta_copia.mkdir(parents=True, exist_ok=False)
-    for archivo in (archivo_casa, archivo_tailscale, archivo_amigos):
+    for archivo in (archivo_casa, archivo_tailscale, archivo_amigos, archivo_wiseplay):
         if archivo.is_file():
             shutil.copy2(archivo, carpeta_copia / archivo.name)
     print(f"Copia de seguridad: {carpeta_copia}")
@@ -1705,6 +1744,7 @@ except OSError as error:
 archivo_casa.write_bytes(texto_final.encode("utf-8"))
 archivo_tailscale.write_bytes(texto_tailscale.encode("utf-8"))
 archivo_amigos.write_bytes(texto_amigos.encode("utf-8"))
+archivo_wiseplay.write_bytes(texto_wiseplay.encode("utf-8"))
 
 if estado_mantenimiento is not None:
     try:
@@ -1721,5 +1761,5 @@ print(f"Canales eliminados: {len(eliminados)}")
 print("M+ 0 y Movistar Plus unificados con logo moderno y EPG")
 print("Onetoro y Primera Federacion configurados")
 print("Carpetas personales: adaptadas a Tailscale en Canales m3u")
-print("Casa, Tailscale y Amigos: actualizados")
+print("Casa, Tailscale, Amigos y Wiseplay: actualizados")
 print("==========================================")

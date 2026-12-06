@@ -38,31 +38,35 @@ jobs:
             echo "No hay cambios que guardar."
           fi
 
-      - name: Generar lista Wiseplay (solo zona Elcano)
+      - name: Generar lista Wiseplay completa
         run: |
           node <<'NODE'
           const fs = require('node:fs');
           function convertir(texto) {
             const lineas = texto.split(/\r?\n/);
-            const corte = lineas.findIndex(l => /^\s*#?\s*(CARPETA:|ZONA PERSONAL:|SECCI[ÓO]N:)/i.test(l));
-            if (corte < 0 || !/^#EXTM3U\b/.test(lineas[0])) throw new Error("No se reconoce la estructura M3U; se conserva Wiseplay.");
+            if (!/^#EXTM3U(?:\s|$)/.test(lineas[0])) throw new Error("Cabecera M3U invalida; se conserva Wiseplay.");
             let entradas = 0, enlaces = 0, pendiente = false;
-            const salida = lineas.slice(0, corte).map(l => {
+            const salida = [];
+            for (let l of lineas) {
+              if (!l.trim()) continue;
               if (l.startsWith("#EXTINF:")) {
                 if (pendiente) throw new Error("Canal sin enlace; se conserva Wiseplay.");
-                entradas++; pendiente = true; return l;
+                entradas++; pendiente = true;
+              } else if (!l.startsWith("#")) {
+                if (!pendiente) throw new Error("Enlace sin canal; se conserva Wiseplay.");
+                const m = l.match(/^http:\/\/127\.0\.0\.1:6878\/ace\/getstream\?id=([a-f0-9]{40})$/i);
+                if (m) l = "acestream://" + m[1];
+                else if (!/^(?:https?:\/\/[^\s]+|acestream:\/\/[a-f0-9]{40})$/i.test(l) || /^https?:\/\/(?:127\.0\.0\.1|localhost):6878\//i.test(l)) throw new Error("Enlace inesperado; se conserva Wiseplay.");
+                enlaces++; pendiente = false;
               }
-              if (!l.trim() || l.startsWith("#")) return l;
-              const m = l.match(/^http:\/\/127\.0\.0\.1:6878\/ace\/getstream\?id=([a-f0-9]{40})$/i);
-              if (!pendiente || !m) throw new Error("Enlace inesperado; se conserva Wiseplay.");
-              enlaces++; pendiente = false; return "acestream://" + m[1];
-            });
+              salida.push(l);
+            }
             if (pendiente || !entradas || entradas !== enlaces) throw new Error("Lista incompleta; se conserva Wiseplay.");
             return {contenido: salida.join("\n").trimEnd() + "\n", entradas};
           }
           const resultado = convertir(fs.readFileSync('Mi lista acestream', 'utf8'));
           fs.writeFileSync('lista-wiseplay.m3u', resultado.contenido, 'utf8');
-          console.log('Wiseplay: ' + resultado.entradas + ' enlaces convertidos y validados.');
+          console.log('Wiseplay: ' + resultado.entradas + ' canales validados.');
           NODE
 
       - name: Guardar lista Wiseplay
