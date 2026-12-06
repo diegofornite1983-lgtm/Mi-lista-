@@ -1601,6 +1601,82 @@ def restaurar_orden_personal(texto):
 
 cuerpo_personal = restaurar_orden_personal(cuerpo_personal)
 
+
+# Logos preferentes elegidos por Diego. Solo estas identidades; nunca Sky MotoGP.
+# Conservar el mantenimiento existente, EPG, orden y fuentes de cada canal.
+LOGOS_PREFERENTES = (
+    (r"DAZN MOTOGP", "https://autodromotermas.com/wp-content/uploads/2024/11/gp.jpeg", f"{PICONS_BASE}/DAZN%20MotoGP.png"),
+    (r"EUROSPORT 1", "https://lo1.in/sp/EUROSPORT%201.png", f"{PICONS_BASE}/Eurosport%201.png"),
+    (r"EUROSPORT 2", "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Eurosport_2_Logo_%282011-2015%29.svg/330px-Eurosport_2_Logo_%282011-2015%29.svg.png", f"{PICONS_BASE}/Eurosport%202.png"),
+    (r"(?:ONETORO|ONE TORO)(?: TV)?", "https://www.mundoplus.tv/wp-content/uploads/2023/07/onetoro.jpg", f"{PICONS_BASE}/Onetoro.png"),
+)
+
+
+def aplicar_logos_preferentes(automatico, personal):
+    # Probar como maximo una vez por URL y ciclo; cache de 24 h para logos validos.
+    # Si hay una incidencia, reintentar en el proximo ciclo sin bloquear las listas.
+    cache = META_AUTO.get("logos_preferentes", {})
+    if not isinstance(cache, dict):
+        cache = {}
+    ahora = time.time()
+    estados = {}
+    cambios = set()
+
+    def estado(url):
+        if url not in estados:
+            previo = cache.get(url, {})
+            if not isinstance(previo, dict):
+                previo = {}
+            try:
+                reciente = 0 <= ahora - float(previo.get("fecha", 0)) < 86400
+            except (TypeError, ValueError):
+                reciente = False
+            if reciente and previo.get("estado") == "ok" and not FORZAR_METADATOS:
+                resultado = "ok"
+            else:
+                try:
+                    from mantenimiento_iptv import comprobar_logo
+                    resultado = comprobar_logo(url)
+                except Exception:
+                    resultado = "desconocido"
+                cache[url] = {"fecha": ahora, "estado": resultado}
+            estados[url] = resultado
+        return estados[url]
+
+    def aplicar(texto):
+        lineas = []
+        for linea in texto.splitlines(keepends=True):
+            if linea.startswith("#EXTINF:") and "," in linea:
+                original = linea.rstrip("\r\n")
+                nombre = original.rsplit(",", 1)[-1].strip()
+                for base, url, respaldo in LOGOS_PREFERENTES:
+                    # No confundir canales numerados ni senales extranjeras.
+                    sufijos = r"(?:\s+(?:1080P|720P|2160P|4K|FHD|HD|SD|OP\.\s*\d+|\*{1,2}|\(SPORT TV\)))*"
+                    if not re.fullmatch(base + sufijos, nombre, re.IGNORECASE):
+                        continue
+                    resultado = estado(url)
+                    actual = re.search(r'\btvg-logo="([^"]*)"', original, re.I)
+                    actual = actual.group(1) if actual else ""
+                    elegido = url if resultado == "ok" else (respaldo if resultado == "roto" and actual == url else actual)
+                    if elegido and elegido != actual:
+                        linea = poner_atributo(original, "tvg-logo", elegido) + linea[len(original):]
+                        cambios.add(nombre)
+                    break
+            lineas.append(linea)
+        return "".join(lineas)
+
+    auto, pers = aplicar(automatico), aplicar(personal)
+    META_AUTO["logos_preferentes"] = {url: cache[url] for _, url, _ in LOGOS_PREFERENTES if url in cache}
+    for _, url, _ in LOGOS_PREFERENTES:
+        if url in estados and estados[url] != "ok":
+            reporte.append(f"- Logo preferente no validado ({estados[url]}): {url}; se conserva el logo anterior o respaldo.")
+    if cambios:
+        reporte.append(f"- Logos preferentes aplicados: {len(cambios)} nombres de canal.")
+    return auto, pers
+
+
+texto_nuevo_elcano, cuerpo_personal = aplicar_logos_preferentes(texto_nuevo_elcano, cuerpo_personal)
+
 (CARPETA_LISTAS / "ultimos_cambios.md").write_text(
     "\n".join(reporte), encoding="utf-8"
 )
