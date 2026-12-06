@@ -70,6 +70,7 @@ URLS_EPG = [
     "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
     "https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz",
     "https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz",
+    "https://www.tdtchannels.com/epg/TV.xml.gz",
 ]
 CACHE_EPG = CARPETA_LISTAS / "cache_ids_epg.json"
 URLS_EPG_BASE = tuple(URLS_EPG)
@@ -1346,6 +1347,9 @@ def normalizar_linea_personal(linea):
     if logo_puesto and id_puesto:
         return linea
 
+    # Los metadatos nunca deben eliminar el separador entre canal y fuente.
+    fin_linea = linea[len(linea.rstrip("\r\n")):]
+    linea = linea.rstrip("\r\n")
     nombre = linea.rsplit(",", 1)[-1].strip()
     nombre_norm = normalizar(nombre)
     sin_sucio = limpiar_logo_si_es_sucio(linea)
@@ -1355,7 +1359,7 @@ def normalizar_linea_personal(linea):
         aplicada = poner_atributo(aplicada, "tvg-logo", logo_puesto.group(1))
     if id_puesto:
         aplicada = poner_atributo(aplicada, "tvg-id", id_puesto.group(1))
-    return completar_metadatos(aplicada, nombre)
+    return completar_metadatos(aplicada, nombre).rstrip("\r\n") + fin_linea
 
 
 # ==========================================================
