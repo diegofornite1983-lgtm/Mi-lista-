@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-06 22:36:02
+# Resumen de cambios ELCANO - 2026-12-07 00:58:33
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -13,11 +13,11 @@
 - DAZN 3 1080P **: sin programas vigentes confirmados (DAZN 3 HD)
 - SKY SPORTS GOLF 1080P *: sin identificador
 - SKY SPORTS GOLF *: sin identificador
-- IDs EPG con programas vigentes: 2996
+- IDs EPG con programas vigentes: 2994
 
 ## Mantenimiento diario
-- Canales revisados: 280
-- Ultima revision: 2026-12-06 00:58:18
+- Canales revisados: 303
+- Ultima revision: 2026-12-07 00:58:33
 
 ### Reparaciones
 - Ninguna.
@@ -31,10 +31,16 @@
 - ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORTS GOLF *: identificador EPG sin confirmar (vacio)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORTS GOLF 1080P *: identificador EPG sin confirmar (vacio)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORTS LALIGA *: identificador EPG sin confirmar (SKY Sports LaLiga)
+- 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 2: logo no verificable (se conserva)
+- 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 3: logo no verificable (se conserva)
+- 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 4: logo no verificable (se conserva)
+- 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 5: logo no verificable (se conserva)
+- 🏎️ F1 Y MOTOGP / DAZN MOTOGP: logo no verificable (se conserva)
 - 📺 DAZN / ⭐️ DAZN 3: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
 - 📺 DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
 - 📺 TDT ESPAÑA / +24: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: identificador EPG sin confirmar (vacio)
+- 📺 TDT ESPAÑA / 3Cat Doraemon: logo no verificable (se conserva)
 - 📺 TDT ESPAÑA / Activa TV España: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Arabí TV: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Canal 1 Mar Menor Torre Pacheco: identificador EPG sin confirmar (vacio)
