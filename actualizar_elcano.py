@@ -1605,6 +1605,8 @@ cuerpo_personal = restaurar_orden_personal(cuerpo_personal)
 # Logos preferentes elegidos por Diego. Solo estas identidades; nunca Sky MotoGP.
 # Conservar el mantenimiento existente, EPG, orden y fuentes de cada canal.
 LOGOS_PREFERENTES = (
+    (r"SKY SPORTS GOLF", "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Sky_Sports_Golf_-_Logo_2025.svg/330px-Sky_Sports_Golf_-_Logo_2025.svg.png", "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-golf-uk.png"),
+    (r"SKY SPORT GOLF", "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Sky_Sport_Golf_-_Logo_2026.svg/330px-Sky_Sport_Golf_-_Logo_2026.svg.png", "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-golf-it.png"),
     (r"DAZN MOTOGP", "https://autodromotermas.com/wp-content/uploads/2024/11/gp.jpeg", f"{PICONS_BASE}/DAZN%20MotoGP.png"),
     (r"EUROSPORT 1", "https://lo1.in/sp/EUROSPORT%201.png", f"{PICONS_BASE}/Eurosport%201.png"),
     (r"EUROSPORT 2", "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Eurosport_2_Logo_%282011-2015%29.svg/330px-Eurosport_2_Logo_%282011-2015%29.svg.png", f"{PICONS_BASE}/Eurosport%202.png"),
