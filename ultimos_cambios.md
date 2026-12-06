@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-06 15:06:55
+# Resumen de cambios ELCANO - 2026-12-06 15:27:54
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- M+ LIGA DE CAMPEONES 8 1080P *
 
 ## Revision de EPG
 - DAZN LALIGA 4 1080P **: sin programas vigentes confirmados (DAZN LaLiga 4)
