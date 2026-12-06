@@ -675,5 +675,4 @@ https://cdn1.etbon.eus/etb1/index.m3u8
 https://cdn1.etbon.eus/etb2/index.m3u8
 #EXTINF:-1 tvg-name="M+ PRUEBA 1080P **" tvg-id="Movistar Plus HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Movistar%20Plus.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ PRUEBA 1080P **
 http://100.90.204.66:6878/ace/getstream?id=abcdef1234567890abcdef1234567890abcdef12
-
-# Ultima sincronizacion: 2026-12-06 15:50:49
+# Ultima sincronizacion: 2026-12-06 15:54:45
