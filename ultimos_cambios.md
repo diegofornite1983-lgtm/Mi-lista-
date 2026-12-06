@@ -1,19 +1,17 @@
-# Resumen de cambios ELCANO - 2026-12-06 17:56:24
+# Resumen de cambios ELCANO - 2026-12-06 19:00:24
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (3)
-- DAZN BALONCESTO 2 *
-- M+ DEPORTES 5 1080P *
-- M+ LIGA DE CAMPEONES 3 *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - SKY SPORTS LALIGA *: identificador EPG sin confirmar (SKY Sports LaLiga)
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - SKY SPORTS GOLF 1080P *: sin identificador
 - SKY SPORTS GOLF *: sin identificador
-- IDs EPG con programas vigentes: 3001
+- IDs EPG con programas vigentes: 2999
 
 ## Mantenimiento diario
 - Canales revisados: 280
