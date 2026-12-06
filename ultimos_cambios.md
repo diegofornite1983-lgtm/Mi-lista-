@@ -1,13 +1,23 @@
-# Resumen de cambios ELCANO - 2026-12-06 01:35:59
+# Resumen de cambios ELCANO - 2026-12-06 02:43:54
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (11)
+- DAZN BALONCESTO 3 *
+- DAZN LALIGA 1080P *
+- ESPORT3 *
+- ESPORT3 1080P *
+- LA 2 TVE 1080P *
+- M+ DEPORTES 1080P *
+- M+ GOLF 2 1080P **
+- M+ LALIGA *
+- M+ LIGA DE CAMPEONES 2 *
+- ONETORO TV 1080P *
+- UFC *
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 3012
+- IDs EPG con programas vigentes: 3007
 
 ## Mantenimiento diario
 - Canales revisados: 280
