@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-06 16:29:23
+# Resumen de cambios ELCANO - 2026-12-06 16:33:37
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- DAZN LALIGA 4 1080P **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - SKY SPORTS LALIGA *: identificador EPG sin confirmar (SKY Sports LaLiga)
@@ -41,4 +41,4 @@
 - 📺 TDT ESPAÑA / Pequeradio TV: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / TV Hellín: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Toros (Canal Extremadura): identificador EPG sin confirmar (vacio)
-- Logos preferentes aplicados: 15 nombres de canal.
+- Logos preferentes aplicados: 7 nombres de canal.
