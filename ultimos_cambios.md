@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-06 00:58:18
+# Resumen de cambios ELCANO - 2026-12-06 01:35:59
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -7,7 +7,7 @@
 - Ninguno.
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 2999
+- IDs EPG con programas vigentes: 3012
 
 ## Mantenimiento diario
 - Canales revisados: 280
@@ -19,7 +19,6 @@
 ### Incidencias
 - DEPORTES+VAMOS🎾⛳ / M+ DEPORTES 7: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - ⚽ LA LIGA Y DAZN LIGA / DAZN LALIGA 3 1080P *: sin programas vigentes confirmados en las guías consultadas (DAZN LaLiga 3)
-- 📺 DAZN / ⭐️ DAZN 3: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
 - 📺 DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
 - 📺 TDT ESPAÑA / +24: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: identificador EPG sin confirmar (vacio)
