@@ -478,11 +478,11 @@ http://100.90.204.66:6878/ace/getstream?id=6176281b9c46a5621a0e88524f8dc621f173b
 # ==========================================
 # CARPETA: 📺 TDT ESPAÑA
 # ==========================================
-#EXTINF:-1 tvg-id="La1.TV" tvg-name="La 1" tvg-logo="https://graph.facebook.com/la1detve/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",La 1
+#EXTINF:-1 tvg-id="La1.TV" tvg-name="La 1" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/La%201.png" group-title="📺 TDT ESPAÑA",La 1
 https://rtvelivestream.rtve.es/rtvesec/la1/la1_main_dvr.m3u8
 #EXTINF:-1 tvg-id="La 1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/La%201.png" group-title="📺 TDT ESPAÑA",LA 1
 http://100.90.204.66:6878/ace/getstream?id=9c079e1bbd01814c107e89187b8c24ba0ac306dd
-#EXTINF:-1 tvg-id="La2.TV" tvg-name="La 2" tvg-logo="https://graph.facebook.com/la2detve/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",La 2
+#EXTINF:-1 tvg-id="La2.TV" tvg-name="La 2" tvg-logo="https://img2.rtve.es/n/2220921" group-title="📺 TDT ESPAÑA",La 2
 https://rtvelivestream.rtve.es/rtvesec/la2/la2_main_dvr.m3u8
 #EXTINF:-1 tvg-id="La 2" tvg-logo="https://img2.rtve.es/n/2220921" group-title="📺 TDT ESPAÑA",LA 2 TVE 1080P
 http://100.90.204.66:6878/ace/getstream?id=44a0ce503eac925ba2a3edc64a65afa03b3cc654
