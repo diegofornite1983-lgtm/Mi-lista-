@@ -1,25 +1,33 @@
-# Resumen de cambios ELCANO - 2026-12-06 05:53:20
+# Resumen de cambios ELCANO - 2026-12-06 08:54:27
 
-## Canales nuevos (12)
-- A PUNT 1080P *
-- A PUNT 1080P **
+## Canales nuevos (17)
+- DAZN 2 1080P **
+- DAZN 3 1080P **
+- DAZN LALIGA 1080P *
+- DAZN LALIGA 2 1080P *
+- DAZN MOTOGP 1080P **
+- LA 2 TVE 1080P *
+- LALIGA TV HYPERMOTION *
+- LALIGA TV HYPERMOTION 2 1080P *
+- M+ LALIGA *
+- M+ LALIGA **
+- M+ LALIGA 4 1080P *
+- M+ LIGA DE CAMPEONES **
+- M+ LIGA DE CAMPEONES 1080P **
+- M+ LIGA DE CAMPEONES 2 1080P **
+- MOVISTAR PLUS 1080P **
+- RFEF TV 1080P **
+- SKY SPORT MOTOGP **
+
+## Canales eliminados (8)
+- DAZN 1 **
+- DAZN BALONCESTO 3 1080P **
+- M+ DEPORTES 3 **
 - M+ GOLF *
 - M+ GOLF 1080P *
 - M+ GOLF 1080P **
 - M+ GOLF 2 1080P *
-- M+ VAMOS *
-- M+ VAMOS 3 1080P *
 - SKY SPORT GOLF **
-- SKY SPORTS LALIGA *
-- SKY SPORTS LALIGA 1080P *
-- UFC *
-
-## Canales eliminados (5)
-- DAZN LALIGA 2 1080P *
-- M+ BALONCESTO 1080P *
-- M+ LALIGA **
-- M+ LIGA DE CAMPEONES 1080P **
-- M+ VAMOS 2 1080P **
 
 ## Revision de EPG
 - SKY SPORTS LALIGA *: identificador EPG sin confirmar (SKY Sports LaLiga)
