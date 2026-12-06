@@ -499,7 +499,7 @@ https://squirrel.cdn.plenitas.pro/squirreldos/hls/master.m3u8
 https://streaming-1.eltorotv.com/lb0/eltorotv-streaming-web/index.m3u8
 #EXTINF:-1 tvg-id="MTV España" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/MTV%20Espa%C3%B1a.png" group-title="📺 TDT ESPAÑA",MTV ESPAÑA
 http://127.0.0.1:6878/ace/getstream?id=9a84a44833e4b8dc39a296584d4f587b7ae3163c
-#EXTINF:-1 tvg-id="SolMusica.TV" tvg-name="Sol Música España" tvg-logo="https://graph.facebook.com/solmusica/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",Sol Música España
+#EXTINF:-1 tvg-id="SolMusica.TV" tvg-name="Sol Música España" tvg-logo="https://www.tvlogo.org/spain/sol-musica-es.png" group-title="📺 TDT ESPAÑA",Sol Música España
 https://d2glyu450vvghm.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-21u4g5cjglv02/sm.m3u8
 #EXTINF:-1 tvg-name="Activa TV España" tvg-logo="https://graph.facebook.com/activafm.radiomusical/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",Activa TV España
 https://streamtv.mediasector.es/hls/activatv/index.m3u8
@@ -519,7 +519,7 @@ https://amg17560-fcb-amg17560c2-samsung-es-9803.playouts.now.amagi.tv/ts-eu-w1-n
 https://directes-tv-es.3catdirectes.cat/live-origin/esport3-hls/master.m3u8
 #EXTINF:-1 tvg-name="Futsalmafer.tv" tvg-logo="https://graph.facebook.com/futsalmafer.tv/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",Futsalmafer.tv
 https://play.agenciastreaming.com:8081/futsalmafertv/index.m3u8
-#EXTINF:-1 tvg-id="Horse.TV" tvg-name="Horse TV" tvg-logo="https://graph.facebook.com/horsetvES/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",Horse TV
+#EXTINF:-1 tvg-id="Horse.TV" tvg-name="Horse TV" tvg-logo="https://www.tvlogo.org/spain/horse-tv-es.png" group-title="📺 TDT ESPAÑA",Horse TV
 https://squirrel.cdn.plenitas.pro/hprse-es/hls/master.m3u8
 #EXTINF:-1 tvg-name="Toros (Canal Extremadura)" tvg-logo="https://graph.facebook.com/CanalExtremadura/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",Toros (Canal Extremadura)
 https://cdn-canalextremadura.watchity.net/fast1/master.m3u8
@@ -527,17 +527,17 @@ https://cdn-canalextremadura.watchity.net/fast1/master.m3u8
 https://ztnr.rtve.es/ztnr/1694255.m3u8
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/24h-es.png" tvg-name="+24" group-title="📺 TDT ESPAÑA",+24
 https://ztnr.rtve.es/ztnr/6108696.m3u8
-#EXTINF:-1 tvg-id="324.TV" tvg-name="3CatInfo" tvg-logo="https://pbs.twimg.com/profile_images/1968163923477098496/blka6O_j_200x200.jpg" group-title="📺 TDT ESPAÑA",3CatInfo
+#EXTINF:-1 tvg-id="324.TV" tvg-name="3CatInfo" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/3CatInfo_logo.svg/960px-3CatInfo_logo.svg.png" group-title="📺 TDT ESPAÑA",3CatInfo
 https://directes-tv-es.3catdirectes.cat/live-content/canal324-hls/master.m3u8
 #EXTINF:-1 tvg-id="Euronews.TV" tvg-name="Euronews" tvg-logo="https://graph.facebook.com/es.euronews/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",Euronews
 https://69c8e7fb.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/WGlhb21pLWV1X0V1cm9uZXdzU3BhbmlzaF9ITFM/playlist.m3u8
-#EXTINF:-1 tvg-id="Negocios.TV" tvg-name="Negocios TV" tvg-logo="https://graph.facebook.com/Negociostele/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",Negocios TV
+#EXTINF:-1 tvg-id="Negocios.TV" tvg-name="Negocios TV" tvg-logo="https://www.tvlogo.org/spain/negocios-es.png" group-title="📺 TDT ESPAÑA",Negocios TV
 https://negociostv-negociostv-samsunges.amagi.tv/hls/amagi_hls_data_negociost-negociostv-samsunges/CDN/playlist.m3u8
 #EXTINF:-1 tvg-id="Clan.TV" tvg-name="Clan" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/clan-es.png" group-title="📺 TDT ESPAÑA",Clan
 https://ztnr.rtve.es/ztnr/5466990.m3u8
 #EXTINF:-1 tvg-id="Baby TV" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Baby%20TV.png" group-title="📺 TDT ESPAÑA",BABY TV
 http://127.0.0.1:6878/ace/getstream?id=d865b49d6ec5844e0bcf8e596ab90a7be8bb28fb
-#EXTINF:-1 tvg-id="SX3.TV" tvg-name="SX3" tvg-logo="https://graph.facebook.com/SomSX3/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",SX3
+#EXTINF:-1 tvg-id="SX3.TV" tvg-name="SX3" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/SX3_logo.svg/330px-SX3_logo.svg.png" group-title="📺 TDT ESPAÑA",SX3
 https://directes-tv-es.3catdirectes.cat/live-content/super3-hls/master.m3u8
 #EXTINF:-1 tvg-name="3Cat Doraemon" tvg-logo="https://graph.facebook.com/som3Cat/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",3Cat Doraemon
 https://fast-tailor.3catdirectes.cat/v1/channel/doraemon/hls.m3u8
@@ -569,7 +569,7 @@ https://directo.tuwebtv.es/canal1.m3u8
 https://streamtv2.elitecomunicacion.cloud:3628/live/arabitv2025live.m3u8
 #EXTINF:-1 tvg-name="TV Hellín" tvg-logo="https://graph.facebook.com/tvhellin/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",TV Hellín
 https://5940924978228.streamlock.net/directohellin/directohellin/playlist.m3u8
-#EXTINF:-1 tvg-id="TeleElx.TV" tvg-name="TeleElx" tvg-logo="https://graph.facebook.com/teleelx/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",TeleElx
+#EXTINF:-1 tvg-id="TeleElx.TV" tvg-name="TeleElx" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Logo_completo_TeleElx.png/960px-Logo_completo_TeleElx.png" group-title="📺 TDT ESPAÑA",TeleElx
 https://tvdirecto.teleelx.es/stream/teleelx.m3u8
 #EXTINF:-1 tvg-id="APUNT.TV" tvg-name="À Punt" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/a-punt-es.png" group-title="📺 TDT ESPAÑA",À Punt
 https://fastly.live.brightcove.com/1846756479408303045/eu-central-1/6057955885001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiZWFxNWh4LmVncmVzcy53YzQ3bTEiLCJhY2NvdW50X2lkIjoiNjA1Nzk1NTg4NTAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2MDU3OTU1ODg1MDAxIl0sImp0aSI6IjE4NDY3NTY0Nzk0MDgzMDMwNDUifQ.o6wb_VA-TVxl3ERgr7FKLlaTjY7smErmsf73QAydySE/playlist-hls-dvr.m3u8
@@ -577,15 +577,15 @@ https://fastly.live.brightcove.com/1846756479408303045/eu-central-1/605795588500
 https://especial7tv.gestec-video.com/hls/regional.m3u8
 #EXTINF:-1 tvg-id="TV3.TV" tvg-name="TV3" tvg-logo="https://pbs.twimg.com/profile_images/1269286508625891328/rVes9BS__200x200.png" group-title="📺 TDT ESPAÑA",TV3
 https://directes-tv-int-dev.3catdirectes.cat/live-content/tv3-uhd-cmaf/master.m3u8
-#EXTINF:-1 tvg-id="C33.TV" tvg-name="33" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/el-33-es.png" group-title="📺 TDT ESPAÑA",33
+#EXTINF:-1 tvg-id="C33.TV" tvg-name="33" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/33_%28CCMA%29.svg/330px-33_%28CCMA%29.svg.png" group-title="📺 TDT ESPAÑA",33
 https://directes-tv-es.3catdirectes.cat/live-content/c33-super3-hls/master.m3u8
 #EXTINF:-1 tvg-id="Extremadura.TV" tvg-name="Canal Extremadura" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-extremadura-es.png" group-title="📺 TDT ESPAÑA",Canal Extremadura
 https://d2ymuyhevki1a1.cloudfront.net/wct-ddd2992e-86fc-4611-a491-7f392259e9ba/continuous/9be76611-d2cd-474d-bf19-ef702ba31b02/index.m3u8
 #EXTINF:-1 tvg-name="EXN24 (Extremadura Noticias)" tvg-logo="https://graph.facebook.com/noticiasCEX/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",EXN24 (Extremadura Noticias)
 https://dsdhx5k1zli7y.cloudfront.net/wct-73d928aa-5bc9-408c-97c6-61d898009440/continuous/41fa7b5f-29f3-4b34-8dee-a68fa27a7080/index.m3u8
-#EXTINF:-1 tvg-id="TVGAL.TV" tvg-name="TVG" tvg-logo="https://graph.facebook.com/CRTVG/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",TVG
+#EXTINF:-1 tvg-id="TVGAL.TV" tvg-name="TVG" tvg-logo="https://www.tvlogo.org/spain/galicia-es.png" group-title="📺 TDT ESPAÑA",TVG
 https://crtvg-europa.flumotion.cloud/playlist_dvr.m3u8
-#EXTINF:-1 tvg-id="TVG2.TV" tvg-name="TVG 2" tvg-logo="https://graph.facebook.com/CRTVG/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",TVG 2
+#EXTINF:-1 tvg-id="TVG2.TV" tvg-name="TVG 2" tvg-logo="https://www.tvlogo.org/spain/galicia-2-es.png" group-title="📺 TDT ESPAÑA",TVG 2
 https://crtvg-tvg2.flumotion.cloud/playlist_dvr.m3u8
 #EXTINF:-1 tvg-id="ETB1.TV" tvg-name="ETB 1" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/etb1-es.png" group-title="📺 TDT ESPAÑA",ETB 1
 https://cdn1.etbon.eus/etb1/index.m3u8
