@@ -221,6 +221,8 @@ http://100.90.204.66:6878/ace/getstream?id=147635d4205d3be55c67d10e9f25ad6d093e5
 http://100.90.204.66:6878/ace/getstream?id=db26cad444717c262dddb5ea37301ee779d4f5b9
 #EXTINF:-1 tvg-id="DAZN LaLiga 3" tvg-name="DAZN LaLiga 3" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20LaLiga%203.png" group-title="⚽ LA LIGA Y DAZN LIGA",DAZN LALIGA 3 1080P *
 http://100.90.204.66:6878/ace/getstream?id=a9fa209700bbd1e4572fdf68272480ad101b7a3e
+#EXTINF:-1 tvg-id="LaLiga TV Hypermotion HD" tvg-logo="https://i.ibb.co/CBdGc9f/hypermotion1.png" group-title="⚽ LA LIGA Y DAZN LIGA",LALIGA TV HYPERMOTION
+http://100.90.204.66:6878/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c
 # ==========================================
 # CARPETA: 📺 M+ VARIEDADES (CINE, SERIES, DOCUMENTALES Y ENTRETENIMIENTO)
 # ==========================================
@@ -343,34 +345,26 @@ http://100.90.204.66:6878/ace/getstream?id=d1d9ec2361a6ac8edc0b2841866383768cc28
 #EXTINF:-1 tvg-id="DAZN 4 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%204.png" group-title="📺 DAZN",⭐️ DAZN 4
 http://100.90.204.66:6878/ace/getstream?id=7e90956539f4e1318a63f3960e4f75c7c7c5a3b8
 # ==========================================
-# CARPETA: 🏎️ F1
+# CARPETA: 🏎️ F1 Y MOTOGP
 # ==========================================
-#EXTINF:-1 tvg-id="DAZN F1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20F1.png" group-title="🏎️ F1",DAZN F1
+#EXTINF:-1 tvg-id="DAZN F1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20F1.png" group-title="🏎️ F1 Y MOTOGP",DAZN F1
 http://100.90.204.66:6878/ace/getstream?id=d65257bb934b73647374224fd62d836815804be2
-#EXTINF:-1 tvg-id="DAZN F1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20F1.png" group-title="🏎️ F1",DAZN F1 OP. 2
+#EXTINF:-1 tvg-id="DAZN F1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20F1.png" group-title="🏎️ F1 Y MOTOGP",DAZN F1 OP. 2
 http://100.90.204.66:6878/ace/getstream?id=91823ce98b319e417da089e4b977eaa6a90a2218
-#EXTINF:-1 tvg-id="DAZN F1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20F1.png" group-title="🏎️ F1",DAZN F1 OP. 3
+#EXTINF:-1 tvg-id="DAZN F1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20F1.png" group-title="🏎️ F1 Y MOTOGP",DAZN F1 OP. 3
 http://100.90.204.66:6878/ace/getstream?id=ff770f04b4d985193edf8dd02feec90ef8234282
-#EXTINF:-1 tvg-id="DAZN F1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20F1.png" group-title="🏎️ F1",DAZN F1 OP. 4
+#EXTINF:-1 tvg-id="DAZN F1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20F1.png" group-title="🏎️ F1 Y MOTOGP",DAZN F1 OP. 4
 http://100.90.204.66:6878/ace/getstream?id=ee4646aae30d862e0d9d453998a344a60aaa7cde
-# ==========================================
-# CARPETA: 🏍️ MotoGP
-# ==========================================
-#EXTINF:-1 tvg-id="DAZN MotoGP" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20MotoGP.png" group-title="🏍️ MotoGP",DAZN MOTOGP
+#EXTINF:-1 tvg-id="DAZN MotoGP" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20MotoGP.png" group-title="🏎️ F1 Y MOTOGP",DAZN MOTOGP
 http://100.90.204.66:6878/ace/getstream?id=2a05a020dfe97aaa0665bb7551022868b2a88b36
-#EXTINF:-1 tvg-id="DAZN MotoGP" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20MotoGP.png" group-title="🏍️ MotoGP",DAZN MOTOGP OP. 2
+#EXTINF:-1 tvg-id="DAZN MotoGP" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20MotoGP.png" group-title="🏎️ F1 Y MOTOGP",DAZN MOTOGP OP. 2
 http://100.90.204.66:6878/ace/getstream?id=9ad6aa4ed4683e7ea58bf1de241516e1fcd886ef
-#EXTINF:-1 tvg-id="DAZN MotoGP" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20MotoGP.png" group-title="🏍️ MotoGP",DAZN MOTOGP OP. 3
+#EXTINF:-1 tvg-id="DAZN MotoGP" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20MotoGP.png" group-title="🏎️ F1 Y MOTOGP",DAZN MOTOGP OP. 3
 http://100.90.204.66:6878/ace/getstream?id=4c5edd25e0b77512172aa1b06c55773ff0d8ceb1
-#EXTINF:-1 tvg-id="DAZN MotoGP" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20MotoGP.png" group-title="🏍️ MotoGP",DAZN MOTOGP OP. 4
+#EXTINF:-1 tvg-id="DAZN MotoGP" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20MotoGP.png" group-title="🏎️ F1 Y MOTOGP",DAZN MOTOGP OP. 4
 http://100.90.204.66:6878/ace/getstream?id=36e61c0f5bf9c83ef3bfe9777e3d2f7d9e8e62df
-#EXTINF:-1 tvg-id="DAZN MotoGP" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20MotoGP.png" group-title="🏍️ MotoGP",DAZN MOTOGP OP. 5
+#EXTINF:-1 tvg-id="DAZN MotoGP" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20MotoGP.png" group-title="🏎️ F1 Y MOTOGP",DAZN MOTOGP OP. 5
 http://100.90.204.66:6878/ace/getstream?id=3104d58909f284e949844fb6a39e0baf1a6fc3e4
-# ==========================================
-# CARPETA: ⚽ HYPERMOTION
-# ==========================================
-#EXTINF:-1 tvg-id="LaLiga TV Hypermotion HD" tvg-logo="https://i.ibb.co/CBdGc9f/hypermotion1.png" group-title="⚽ HYPERMOTION",LALIGA TV HYPERMOTION
-http://100.90.204.66:6878/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c
 # ==========================================
 # CARPETA:DEPORTES+VAMOS🎾⛳
 # ==========================================
