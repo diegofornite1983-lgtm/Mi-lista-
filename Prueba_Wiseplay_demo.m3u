@@ -1,0 +1,5 @@
+#EXTM3U
+#EXTINF:-1 group-title="PRUEBA WISEPLAY",AceStream - ejemplo de documentacion oficial (disponibilidad no verificada)
+acestream://acbfd1954084ffc68c65b0948485e5d0f82173e2
+#EXTINF:-1 group-title="PRUEBA WISEPLAY",HLS - video de prueba oficial Apple
+https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8
