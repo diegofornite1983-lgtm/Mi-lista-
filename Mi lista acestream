@@ -483,7 +483,7 @@ http://127.0.0.1:6878/ace/getstream?id=6fa8e5288e9b91c926134362f7c01320f3eb7ecf
 https://dfk2a268yviz9.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ddiii1m6jt6of/CanalSurAndaluciaES.m3u8
 #EXTINF:-1 tvg-id="CanalSurA.TV" tvg-name="Canal Sur 2 Accesible" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-sur-2-es.png" group-title="📺 TDT ESPAÑA",Canal Sur 2 Accesible
 https://rtva-channel22.flumotion.cloud/playlist.m3u8
-#EXTINF:-1 tvg-name="Canal Sur Más Noticias" tvg-logo="https://graph.facebook.com/CanalSurNoticias/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",Canal Sur Más Noticias
+#EXTINF:-1 tvg-name="Canal Sur Más Noticias" tvg-logo="https://tvonline.es/logos/ch/canal-sur-mas-noticias.jpg" group-title="📺 TDT ESPAÑA",Canal Sur Más Noticias
 https://rtva-channel42.flumotion.cloud/playlist.m3u8
 #EXTINF:-1 tvg-id="Canarias.TV" tvg-name="TV Canaria (RTVC)" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/television-canaria-es.png" group-title="📺 TDT ESPAÑA",TV Canaria (RTVC)
 https://d1oyt3v08gcy18.cloudfront.net/index-events.m3u8
@@ -501,9 +501,9 @@ https://streaming-1.eltorotv.com/lb0/eltorotv-streaming-web/index.m3u8
 http://127.0.0.1:6878/ace/getstream?id=9a84a44833e4b8dc39a296584d4f587b7ae3163c
 #EXTINF:-1 tvg-id="SolMusica.TV" tvg-name="Sol Música España" tvg-logo="https://www.tvlogo.org/spain/sol-musica-es.png" group-title="📺 TDT ESPAÑA",Sol Música España
 https://d2glyu450vvghm.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-21u4g5cjglv02/sm.m3u8
-#EXTINF:-1 tvg-name="Activa TV España" tvg-logo="https://graph.facebook.com/activafm.radiomusical/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",Activa TV España
+#EXTINF:-1 tvg-name="Activa TV España" tvg-logo="https://vercanalestv.online/logos/ch/activa-tv-espana.png" group-title="📺 TDT ESPAÑA",Activa TV España
 https://streamtv.mediasector.es/hls/activatv/index.m3u8
-#EXTINF:-1 tvg-name="Molahits TV España" tvg-logo="https://graph.facebook.com/molahitstv/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",Molahits TV España
+#EXTINF:-1 tvg-name="Molahits TV España" tvg-logo="https://vercanalestv.online/logos/ch/molahits-tv-espana.jpg" group-title="📺 TDT ESPAÑA",Molahits TV España
 https://ventdelnord.tv:8080/mola/directe.m3u8
 #EXTINF:-1 tvg-id="Teledeporte" tvg-name="Teledeporte" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" group-title="📺 TDT ESPAÑA",Teledeporte
 https://rtvelivestream.rtve.es/rtvesec/tdp/tdp_main.m3u8
@@ -517,11 +517,11 @@ https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8
 https://amg17560-fcb-amg17560c2-samsung-es-9803.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg17560-fcbarcelona-topbarcaspanish-samsunges/playlist.m3u8
 #EXTINF:-1 tvg-id="E3.TV" tvg-name="Esport3" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/esport-3-es.png" group-title="📺 TDT ESPAÑA",Esport3
 https://directes-tv-es.3catdirectes.cat/live-origin/esport3-hls/master.m3u8
-#EXTINF:-1 tvg-name="Futsalmafer.tv" tvg-logo="https://graph.facebook.com/futsalmafer.tv/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",Futsalmafer.tv
+#EXTINF:-1 tvg-name="Futsalmafer.tv" tvg-logo="https://vercanalestv.online/logos/ch/futsalmafer-tv.jpg" group-title="📺 TDT ESPAÑA",Futsalmafer.tv
 https://play.agenciastreaming.com:8081/futsalmafertv/index.m3u8
 #EXTINF:-1 tvg-id="Horse.TV" tvg-name="Horse TV" tvg-logo="https://www.tvlogo.org/spain/horse-tv-es.png" group-title="📺 TDT ESPAÑA",Horse TV
 https://squirrel.cdn.plenitas.pro/hprse-es/hls/master.m3u8
-#EXTINF:-1 tvg-name="Toros (Canal Extremadura)" tvg-logo="https://graph.facebook.com/CanalExtremadura/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",Toros (Canal Extremadura)
+#EXTINF:-1 tvg-name="Toros (Canal Extremadura)" tvg-logo="https://vercanalestv.online/logos/ch/toros-canal-extremadura.jpg" group-title="📺 TDT ESPAÑA",Toros (Canal Extremadura)
 https://cdn-canalextremadura.watchity.net/fast1/master.m3u8
 #EXTINF:-1 tvg-id="24Horas.TV" tvg-name="24h" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/24h-es.png" group-title="📺 TDT ESPAÑA",24h
 https://ztnr.rtve.es/ztnr/1694255.m3u8
@@ -541,7 +541,7 @@ http://127.0.0.1:6878/ace/getstream?id=d865b49d6ec5844e0bcf8e596ab90a7be8bb28fb
 https://directes-tv-es.3catdirectes.cat/live-content/super3-hls/master.m3u8
 #EXTINF:-1 tvg-name="3Cat Doraemon" tvg-logo="https://elmon.cat/app/uploads/sites/15/2026/06/doraemon-torna-al-super3.jpeg" group-title="📺 TDT ESPAÑA",3Cat Doraemon
 https://fast-tailor.3catdirectes.cat/v1/channel/doraemon/hls.m3u8
-#EXTINF:-1 tvg-name="Infantil (Canal Extremadura)" tvg-logo="https://graph.facebook.com/CanalExtremadura/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",Infantil (Canal Extremadura)
+#EXTINF:-1 tvg-name="Infantil (Canal Extremadura)" tvg-logo="https://vercanalestv.online/logos/ch/infantil-canal-extremadura.jpg" group-title="📺 TDT ESPAÑA",Infantil (Canal Extremadura)
 https://cdn-canalextremadura.watchity.net/fast2/master.m3u8
 #EXTINF:-1 tvg-name="Pequeradio TV" tvg-logo="https://static2.mytuner.mobi/media/tvos_radios/290/peque-radio-tv.0edf3e97.png" group-title="📺 TDT ESPAÑA",Pequeradio TV
 https://vps-9f1e2662.vps.ovh.net/hls/antenitatv.m3u8
@@ -563,11 +563,11 @@ https://ztnr.rtve.es/ztnr/17232941.m3u8
 https://hola-play-2108fd06-86d4-44e8-9867-c35b4895a1c1-es.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-hls-aes128-rtv-6433-playout/master.m3u8
 #EXTINF:-1 tvg-id="PopularMU.TV" tvg-name="Popular TV Murcia" tvg-logo="https://pbs.twimg.com/profile_images/2116849690226380800/JoFN9Vgz_200x200.jpg" group-title="📺 TDT ESPAÑA",Popular TV Murcia
 https://stream-us-east-1.getpublica.com/playlist.m3u8?network_id=12690&live=1
-#EXTINF:-1 tvg-name="Canal 1 Mar Menor Torre Pacheco" tvg-logo="https://graph.facebook.com/tuwebtv/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",Canal 1 Mar Menor Torre Pacheco
+#EXTINF:-1 tvg-name="Canal 1 Mar Menor Torre Pacheco" tvg-logo="https://vercanalestv.online/logos/ch/canal-1-mar-menor-torre-pacheco.jpg" group-title="📺 TDT ESPAÑA",Canal 1 Mar Menor Torre Pacheco
 https://directo.tuwebtv.es/canal1.m3u8
-#EXTINF:-1 tvg-name="Arabí TV" tvg-logo="https://graph.facebook.com/arabitvyecla/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",Arabí TV
+#EXTINF:-1 tvg-name="Arabí TV" tvg-logo="https://vercanalestv.online/logos/ch/arabi-tv.jpg" group-title="📺 TDT ESPAÑA",Arabí TV
 https://streamtv2.elitecomunicacion.cloud:3628/live/arabitv2025live.m3u8
-#EXTINF:-1 tvg-name="TV Hellín" tvg-logo="https://graph.facebook.com/tvhellin/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",TV Hellín
+#EXTINF:-1 tvg-name="TV Hellín" tvg-logo="https://vercanalestv.online/logos/ch/tv-hellin.jpg" group-title="📺 TDT ESPAÑA",TV Hellín
 https://5940924978228.streamlock.net/directohellin/directohellin/playlist.m3u8
 #EXTINF:-1 tvg-id="TeleElx.TV" tvg-name="TeleElx" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Logo_completo_TeleElx.png/960px-Logo_completo_TeleElx.png" group-title="📺 TDT ESPAÑA",TeleElx
 https://tvdirecto.teleelx.es/stream/teleelx.m3u8
@@ -581,7 +581,7 @@ https://directes-tv-int-dev.3catdirectes.cat/live-content/tv3-uhd-cmaf/master.m3
 https://directes-tv-es.3catdirectes.cat/live-content/c33-super3-hls/master.m3u8
 #EXTINF:-1 tvg-id="Extremadura.TV" tvg-name="Canal Extremadura" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/canal-extremadura-es.png" group-title="📺 TDT ESPAÑA",Canal Extremadura
 https://d2ymuyhevki1a1.cloudfront.net/wct-ddd2992e-86fc-4611-a491-7f392259e9ba/continuous/9be76611-d2cd-474d-bf19-ef702ba31b02/index.m3u8
-#EXTINF:-1 tvg-name="EXN24 (Extremadura Noticias)" tvg-logo="https://graph.facebook.com/noticiasCEX/picture?width=200&height=200" group-title="📺 TDT ESPAÑA",EXN24 (Extremadura Noticias)
+#EXTINF:-1 tvg-name="EXN24 (Extremadura Noticias)" tvg-logo="https://www.canalextremadura.es/sites/default/files/2026-09/Canal%20Extremadura%20lanza%20EXN24%2C%20su%20nuevo%20canal%20de%20informaci%C3%B3n%20continua%20en%20EXPlay.jpg" group-title="📺 TDT ESPAÑA",EXN24 (Extremadura Noticias)
 https://dsdhx5k1zli7y.cloudfront.net/wct-73d928aa-5bc9-408c-97c6-61d898009440/continuous/41fa7b5f-29f3-4b34-8dee-a68fa27a7080/index.m3u8
 #EXTINF:-1 tvg-id="TVGAL.TV" tvg-name="TVG" tvg-logo="https://www.tvlogo.org/spain/galicia-es.png" group-title="📺 TDT ESPAÑA",TVG
 https://crtvg-europa.flumotion.cloud/playlist_dvr.m3u8
