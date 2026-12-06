@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-06 19:00:24
+# Resumen de cambios ELCANO - 2026-12-06 19:03:35
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -11,7 +11,7 @@
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - SKY SPORTS GOLF 1080P *: sin identificador
 - SKY SPORTS GOLF *: sin identificador
-- IDs EPG con programas vigentes: 2999
+- IDs EPG con programas vigentes: 2998
 
 ## Mantenimiento diario
 - Canales revisados: 280
