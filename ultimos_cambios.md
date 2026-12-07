@@ -1,14 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-07 03:00:03
+# Resumen de cambios ELCANO - 2026-12-07 03:18:31
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (5)
-- LALIGA TV HYPERMOTION *
-- LALIGA TV HYPERMOTION 2 1080P *
-- M+ LALIGA *
-- M+ LIGA DE CAMPEONES 3 **
-- M+ VAMOS 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
@@ -26,20 +22,20 @@
 - Ninguna.
 
 ### Incidencias
-- DEPORTES+VAMOS🎾⛳ / M+ DEPORTES 7: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
-- ⚽ LA LIGA Y DAZN LIGA / DAZN LALIGA 3 1080P *: sin programas vigentes confirmados en las guías consultadas (DAZN LaLiga 3)
+- ⚽ LIGA, SEGUNDA Y RFEF / DAZN LALIGA 3 1080P *: sin programas vigentes confirmados en las guías consultadas (DAZN LaLiga 3)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN 3 1080P **: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN 3 1080P *: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 7 1080P *: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORTS GOLF *: identificador EPG sin confirmar (vacio)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORTS GOLF 1080P *: identificador EPG sin confirmar (vacio)
+- 🎾 DEPORTES Y DAZN / M+ DEPORTES 7: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
+- 🎾 DEPORTES Y DAZN / ⭐️ DAZN 3: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
+- 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
 - 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 2: logo no verificable (se conserva)
 - 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 3: logo no verificable (se conserva)
 - 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 4: logo no verificable (se conserva)
 - 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 5: logo no verificable (se conserva)
 - 🏎️ F1 Y MOTOGP / DAZN MOTOGP: logo no verificable (se conserva)
-- 📺 DAZN / ⭐️ DAZN 3: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
-- 📺 DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
 - 📺 TDT ESPAÑA / +24: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: logo no verificable (se conserva)
