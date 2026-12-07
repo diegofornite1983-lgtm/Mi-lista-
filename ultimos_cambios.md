@@ -1,13 +1,13 @@
-# Resumen de cambios ELCANO - 2026-12-07 17:02:03
+# Resumen de cambios ELCANO - 2026-12-07 18:02:23
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- M+ LALIGA **
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 2995
+- IDs EPG con programas vigentes: 2990
 
 ## Mantenimiento diario
 - Canales revisados: 303
