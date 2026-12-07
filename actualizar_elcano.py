@@ -81,6 +81,9 @@ URL_EPG_SKY_MX = "https://www.open-epg.com/files/mexico.xml.gz"
 ID_EPG_SKY_MX = "SkySports16.mx"
 URLS_EPG.append(URL_EPG_SKY_MX)
 BASE_EPG = "https://epgshare01.online/epgshare01/"
+URL_EPG_GOLF_UK = BASE_EPG + "epg_ripper_UK1.xml.gz"
+IDS_GOLF_UK = ("SkySp.Golf.HD.uk", "SkySp.Golf.uk")
+INTERVALO_EPG_GOLF_UK = 6 * 3600
 CARPETA_LOCAL = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "Mi-lista-IPTV"
 CACHE_AUTO = CARPETA_LOCAL / "metadatos.json"
 try:
@@ -299,6 +302,12 @@ def pais_y_nombre(nombre):
     return None, nombre
 
 
+def es_golf_uk(nombre):
+    # SPORTS (plural) es la marca britanica; SPORT (singular) es otra senal.
+    limpio = re.sub(r"\b(?:2160P|1080P|720P|4K|FHD|UHD|HD|SD)\b|[*⭐️]", " ", normalizar(nombre))
+    return bool(re.fullmatch(r"SKY SPORTS GOLF(?: (?:UK|GB))?", " ".join(limpio.split())))
+
+
 def descubrir_fuentes():
     paises = set()
     for texto, personal in ((fuente_elcano, False), (cuerpo_personal, True)):
@@ -342,6 +351,13 @@ def descubrir_fuentes():
                 URLS_EPG.append(url)
 
 
+# Una sola fuente britanica, solo si hay Golf UK o una necesidad UK existente.
+nombres_para_epg = [l.rsplit(",", 1)[-1] for texto in (fuente_elcano, cuerpo_personal)
+                    for l in texto.splitlines() if l.startswith("#EXTINF:") and "," in l]
+necesita_golf_uk = any(es_golf_uk(n) for n in nombres_para_epg)
+SOLO_GOLF_UK = necesita_golf_uk and not any(pais_y_nombre(n)[0] == "UK" and not es_golf_uk(n) for n in nombres_para_epg)
+if necesita_golf_uk and URL_EPG_GOLF_UK not in URLS_EPG:
+    URLS_EPG.append(URL_EPG_GOLF_UK)
 descubrir_fuentes()
 
 
@@ -353,7 +369,7 @@ TITULOS_SIN_PROGRAMACION = {
 }
 
 
-def leer_guia_xmltv(archivo, ahora):
+def leer_guia_xmltv(archivo, ahora, ids_objetivo=None):
     canales, nombres, vigencia = {}, {}, {}
     raiz = None
     for evento, elemento in ET.iterparse(archivo, events=("start", "end")):
@@ -364,13 +380,16 @@ def leer_guia_xmltv(archivo, ahora):
         etiqueta = elemento.tag.rsplit("}", 1)[-1]
         if etiqueta == "channel":
             cid = (elemento.attrib.get("id") or "").strip()
-            if cid:
+            if cid and (ids_objetivo is None or cid in ids_objetivo):
                 displays = [" ".join("".join(d.itertext()).split()) for d in elemento
                             if d.tag.rsplit("}", 1)[-1] == "display-name"]
                 canales[cid] = displays
                 nombres[cid] = {normalizar(texto) for texto in displays}
         elif etiqueta == "programme":
             cid = elemento.attrib.get("channel", "")
+            if ids_objetivo is not None and cid not in ids_objetivo:
+                raiz.clear()
+                continue
             inicio = fecha_xmltv(elemento.attrib.get("start", ""))
             fin = fecha_xmltv(elemento.attrib.get("stop", ""))
             if cid and fin > ahora and 0 < inicio < ahora + 48 * 3600 and fin > inicio:
@@ -392,12 +411,35 @@ def leer_guia_xmltv(archivo, ahora):
     return canales, {cid: fin for cid, fin in vigencia.items() if cid in canales}
 
 
-def descargar_guia_xmltv(respuesta, ahora):
+class LecturaEPGLimitada:
+    """Limita el XML descomprimido y el tiempo de lectura de la fuente UK."""
+    def __init__(self, archivo, limite, segundos):
+        self.archivo = archivo
+        self.restante = limite
+        self.fin = time.monotonic() + segundos
+
+    def read(self, n=-1):
+        if time.monotonic() >= self.fin:
+            raise TimeoutError("Tiempo maximo de lectura EPG UK superado")
+        datos = self.archivo.read(min(n if n >= 0 else 65536, self.restante + 1))
+        self.restante -= len(datos)
+        if self.restante < 0:
+            raise ValueError("Limite de tamano EPG UK superado")
+        if time.monotonic() >= self.fin:
+            raise TimeoutError("Tiempo maximo de lectura EPG UK superado")
+        return datos
+
+
+def descargar_guia_xmltv(respuesta, ahora, *, uk=False, ids_objetivo=None):
+    def leer(datos):
+        if uk:
+            datos = LecturaEPGLimitada(datos, 80 * 1024 * 1024, 25)
+        return leer_guia_xmltv(datos, ahora, ids_objetivo)
     with io.BufferedReader(respuesta) as datos:
         if datos.peek(2).startswith(b"\x1f\x8b"):
             with gzip.GzipFile(fileobj=datos) as comprimido:
-                return leer_guia_xmltv(comprimido, ahora)
-        return leer_guia_xmltv(datos, ahora)
+                return leer(comprimido)
+        return leer(datos)
 
 
 def cargar_ids_epg():
@@ -414,16 +456,20 @@ def cargar_ids_epg():
     for url in URLS_EPG:
         previo = anteriores.get(url, {})
         es_guia_sky = url == URL_EPG_SKY_MX
+        es_guia_uk = url == URL_EPG_GOLF_UK
+        alcance_uk = "golf" if SOLO_GOLF_UK else "completa"
         diario = urllib.parse.urlsplit(url).hostname in {"open-epg.com", "www.open-epg.com"}
         intervalo = 86400 if diario else 6 * 3600
         fallos = previo.get("fallos", int(bool(previo.get("fallo"))))
-        espera = intervalo if diario else espera_metadatos(intervalo, fallos)
+        espera = (INTERVALO_EPG_GOLF_UK if es_guia_uk else
+                  intervalo if diario else espera_metadatos(intervalo, fallos))
         ultima_consulta = previo.get("intento", previo.get("fecha", 0))
         if diario:
             previo = {**previo, "frescura_maxima": intervalo}
         if url in (URL_EPG_SKY_MX, URL_EPG_ESPORT3):
             previo = {**previo, "complementaria": True}
-        if ((diario or fallos or not FORZAR_METADATOS)
+        if ((es_guia_uk or diario or fallos or not FORZAR_METADATOS)
+                and (not es_guia_uk or previo.get("alcance_uk") == alcance_uk)
                 and (diario or (cache.get("version") == 2 and previo.get("analisis") == 2))
                 and 0 <= ahora - float(ultima_consulta) < espera):
             registros[url] = previo
@@ -431,8 +477,16 @@ def cargar_ids_epg():
         hubo_consulta = True
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=35) as respuesta:
-                canales_epg, vigencia = descargar_guia_xmltv(respuesta, ahora)
+            with urllib.request.urlopen(req, timeout=8 if es_guia_uk else 35) as respuesta:
+                if es_guia_uk:
+                    tamano = respuesta.headers.get("Content-Length")
+                    if tamano and int(tamano) > 12 * 1024 * 1024:
+                        raise ValueError("Fuente EPG UK demasiado grande")
+                canales_epg, vigencia = descargar_guia_xmltv(
+                    respuesta, ahora, uk=es_guia_uk,
+                    ids_objetivo=set(IDS_GOLF_UK) if es_guia_uk and SOLO_GOLF_UK else None)
+            if es_guia_uk and necesita_golf_uk and not any(cid in canales_epg for cid in IDS_GOLF_UK):
+                raise ValueError("No se encontro Sky Sports Golf UK; se conserva la cache anterior")
             if es_guia_sky:
                 if ID_EPG_SKY_MX not in canales_epg:
                     raise ValueError("La fuente de México no devolvió el canal Sky Sports 16")
@@ -444,6 +498,9 @@ def cargar_ids_epg():
             registros[url] = {**previo, "intento": ahora, "analisis": 2, "fallo": True, "fallos": min(fallos + 1, 6)}
             if previo.get("analisis") != 2:
                 registros[url]["vigencia"] = {}
+        if es_guia_uk:
+            registros[url]["alcance_uk"] = alcance_uk
+            registros[url]["frescura_maxima"] = 8 * 3600
         if diario:
             registros[url]["frescura_maxima"] = intervalo
         if url in (URL_EPG_SKY_MX, URL_EPG_ESPORT3):
@@ -482,6 +539,18 @@ def cargar_ids_epg():
 def buscar_id_epg(nombre):
     """Busca el ID XMLTV por nombre exacto y después por alias controlados."""
     clave = clave_canal(nombre)
+
+    if es_golf_uk(nombre):
+        # Nunca confundir con Sky Sport Golf Italia. Asignar solo con programas confirmados.
+        registro = REGISTROS_EPG_AUTO.get(URL_EPG_GOLF_UK, {})
+        ahora = time.time()
+        fecha = registro.get("fecha", 0)
+        if (not registro.get("fallo") and registro.get("intento", fecha) <= fecha
+                and 0 <= ahora - fecha < registro.get("frescura_maxima", 8 * 3600)):
+            for cid in IDS_GOLF_UK:
+                if cid in IDS_EPG_DISPONIBLES and registro.get("vigencia", {}).get(cid, 0) > ahora:
+                    return cid
+        return None
 
     preferidos = {
         "BEIN SPORTS TR": ("Beinsports.tr", "beIN.SPORTS.1.tr"),
@@ -869,11 +938,11 @@ def numero_canal(nombre):
 
 
 def calidad_canal(nombre):
-    if "4K" in nombre:
+    if re.search(r"\b(?:4K|2160P|UHD)\b", nombre):
         return 0
-    if "1080" in nombre:
+    if re.search(r"\b(?:1080P|1080|FHD)\b", nombre):
         return 1
-    if "720" in nombre:
+    if re.search(r"\b(?:720P|720|HD)\b", nombre):
         return 2
     return 3
 
@@ -883,83 +952,60 @@ def calidad_canal(nombre):
 # ==========================================================
 
 
+def identidad_orden(nombre):
+    n = normalizar(nombre)
+    n = re.sub(r"\b(?:2160P|1080P|720P|4K|FHD|UHD|HD|SD)\b|[*⭐️]", " ", n)
+    n = re.sub(r"\(\s*\)|\[\s*\]", " ", n)
+    return " ".join(n.replace("LA LIGA", "LALIGA").replace("FORMULA 1", "F1").split())
+
+
+def orden_natural(nombre):
+    return tuple((1, int(p)) if p.isdigit() else (0, p) for p in re.split(r"(\d+)", nombre) if p)
+
+
 def prioridad_canal(canal):
-    nombre_original = canal["nombre"]
-    nombre = normalizar(nombre_original)
-
-    numero = numero_canal(nombre)
+    nombre = normalizar(canal["nombre"])
+    base = identidad_orden(nombre)
     calidad = calidad_canal(nombre)
+    estrellas = len(re.search(r"\*+$", nombre).group()) if re.search(r"\*+$", nombre) else 0
+    def clave(familia, cadena=0):
+        return (familia, cadena, orden_natural(base), calidad, estrellas, canal["indice"])
 
-    if nombre.startswith("MOVISTAR PLUS") or nombre.startswith("MOVISTAR+"):
-        return (0, 0, calidad, canal["indice"])
-
+    if nombre.startswith(("MOVISTAR PLUS", "MOVISTAR+")):
+        return clave(0)
     if re.search(r"\bM\+\s*0\b", nombre):
-        return (1, 0, calidad, canal["indice"])
-
-    if (
-        "LALIGA" in nombre or "LA LIGA" in nombre or "DAZN LALIGA" in nombre
-    ) and "HYPERMOTION" not in nombre:
-        if nombre.startswith("M+"):
-            suborden = 0
-        elif "DAZN" in nombre:
-            suborden = 1
-        else:
-            suborden = 2
-        return (2, suborden, numero, calidad, canal["indice"])
-
+        return clave(1)
+    if ("LALIGA" in nombre or "LA LIGA" in nombre) and "HYPERMOTION" not in nombre:
+        return clave(2, 0 if nombre.startswith("M+") else 1 if "DAZN" in nombre else 2)
     if "CAMPEONES" in nombre or "CHAMPIONS" in nombre:
-        return (3, numero, calidad, canal["indice"])
-
+        return clave(3)
     if "DEPORTES" in nombre and "BALONCESTO" not in nombre:
-        return (4, numero, calidad, canal["indice"])
-
+        return clave(4)
     if re.search(r"\bF1\b", nombre) or "FORMULA 1" in nombre:
-        return (5, 0, calidad, canal["indice"])
-
+        return clave(5, 0)
     if "MOTOGP" in nombre:
-        return (5, 1, calidad, canal["indice"])
-
-    if "DAZN" in nombre and not any(
-        palabra in nombre
-        for palabra in ("F1", "FORMULA", "MOTOGP", "LALIGA", "BALONCESTO")
-    ):
-        return (6, numero, calidad, canal["indice"])
-
+        return clave(5, 1 if nombre.startswith("DAZN") else 2 if nombre.startswith("SKY") else 3)
+    if "DAZN" in nombre and not any(p in nombre for p in ("F1", "FORMULA", "MOTOGP", "LALIGA", "LA LIGA", "BALONCESTO")):
+        return clave(6)
     if "VAMOS" in nombre:
-        return (7, 0, numero, calidad, canal["indice"])
-
+        return clave(7)
     if "HYPERMOTION" in nombre:
-        return (8, 0, numero, calidad, canal["indice"])
-
+        return clave(8)
     if "RFEF" in nombre or "PRIMERA FEDERACION" in nombre:
-        return (9, 0, nombre, calidad, canal["indice"])
-
+        return clave(9)
     if "GOLF" in nombre:
-        return (10, 0, numero, calidad, canal["indice"])
-
+        return clave(10, 0 if nombre.startswith("M+") else 1 if nombre.startswith("SKY SPORTS ") else 2 if nombre.startswith("SKY SPORT ") else 3)
     if "EUROSPORT" in nombre:
-        return (10, 1, numero, calidad, canal["indice"])
-
+        return clave(10, 4)
     if "TENIS" in nombre or "TENNIS" in nombre:
-        return (10, 2, numero, calidad, canal["indice"])
-
+        return clave(10, 5)
     if "SPORT TV" in nombre:
-        return (10, 3, numero, calidad, canal["indice"])
-
-    if (
-        "BALONCESTO" not in nombre
-        and not nombre.startswith("NBA")
-        and not es_tdt_abierto(nombre)
-    ):
-        return (11, 0, nombre, calidad, canal["indice"])
-
+        return clave(10, 6)
     if "BALONCESTO" in nombre or nombre.startswith("NBA"):
-        return (12, numero, calidad, canal["indice"])
-
+        return clave(12, 0 if nombre.startswith("M+") else 1 if nombre.startswith("DAZN") else 2 if nombre.startswith("NBA") else 3)
     if es_tdt_abierto(nombre):
-        return (13, 0, nombre, calidad, canal["indice"])
-
-    return (11, 0, nombre, calidad, canal["indice"])
+        return clave(13)
+    return clave(11)
 
 
 def es_tdt_abierto(nombre):
