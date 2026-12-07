@@ -1,10 +1,13 @@
-# Resumen de cambios ELCANO - 2026-12-07 13:03:16
+# Resumen de cambios ELCANO - 2026-12-07 13:17:21
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (4)
+- LALIGA TV HYPERMOTION 2 1080P **
+- M+ GOLF 2 1080P **
+- M+ VAMOS 1080P *
+- SKY SPORT GOLF **
 
 ## Revision de EPG
 - M+ LALIGA 1080P **: programación no verificable; falta una guía reciente (M+ LaLiga HD)
@@ -16,14 +19,12 @@
 - M+ LIGA DE CAMPEONES 1080P **: programación no verificable; falta una guía reciente (M+ Liga de Campeones HD)
 - M+ LIGA DE CAMPEONES 1080P **: programación no verificable; falta una guía reciente (M+ Liga de Campeones HD)
 - M+ LIGA DE CAMPEONES **: programación no verificable; falta una guía reciente (M+ Liga de Campeones HD)
-- M+ VAMOS 1080P *: programación no verificable; falta una guía reciente (M+ Vamos HD)
 - M+ VAMOS *: programación no verificable; falta una guía reciente (M+ Vamos HD)
 - M+ VAMOS 2 1080P **: programación no verificable; falta una guía reciente (M+ Vamos 2)
 - M+ VAMOS 2 *: programación no verificable; falta una guía reciente (M+ Vamos 2)
 - LALIGA TV HYPERMOTION 1080P *: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion HD)
 - LALIGA TV HYPERMOTION 1080P **: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion HD)
 - LALIGA TV HYPERMOTION 2 1080P *: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion 2)
-- LALIGA TV HYPERMOTION 2 1080P **: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion 2)
 - LALIGA TV HYPERMOTION 2 *: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion 2)
 - RFEF TV 1080P *: programación no verificable; falta una guía reciente (Primera Federación)
 - RFEF TV 1080P *: programación no verificable; falta una guía reciente (Primera Federación)
@@ -31,10 +32,8 @@
 - M+ GOLF 1080P **: programación no verificable; falta una guía reciente (M+ Golf HD)
 - M+ GOLF *: programación no verificable; falta una guía reciente (M+ Golf HD)
 - M+ GOLF 2 1080P *: programación no verificable; falta una guía reciente (M+ Golf 2 HD)
-- M+ GOLF 2 1080P **: programación no verificable; falta una guía reciente (M+ Golf 2 HD)
-- SKY SPORTS GOLF 1080P *: sin identificador
-- SKY SPORTS GOLF *: sin identificador
-- SKY SPORT GOLF **: programación no verificable; falta una guía reciente (Sky.Sport.Golf.it)
+- SKY SPORTS GOLF 1080P *: programación no verificable; falta una guía reciente (SkySp.Golf.HD.uk)
+- SKY SPORTS GOLF *: programación no verificable; falta una guía reciente (SkySp.Golf.HD.uk)
 - M+ BALONCESTO 1080P *: programación no verificable; falta una guía reciente (M+ Baloncesto)
 - M+ BALONCESTO 1080P **: programación no verificable; falta una guía reciente (M+ Baloncesto)
 - M+ BALONCESTO 2 1080P *: programación no verificable; falta una guía reciente (M+ Baloncesto 2)
@@ -106,7 +105,6 @@
 - ⭐ ELCANO [MÁXIMA CALIDAD] / LALIGA TV HYPERMOTION 1080P **: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion HD)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / LALIGA TV HYPERMOTION 1080P *: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion HD)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / LALIGA TV HYPERMOTION 2 *: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion 2)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / LALIGA TV HYPERMOTION 2 1080P **: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion 2)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / LALIGA TV HYPERMOTION 2 1080P *: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion 2)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ BALONCESTO 1080P **: programación no verificable; falta una guía reciente (M+ Baloncesto)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ BALONCESTO 1080P *: programación no verificable; falta una guía reciente (M+ Baloncesto)
@@ -116,7 +114,6 @@
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ BALONCESTO 3 1080P *: programación no verificable; falta una guía reciente (M+ Baloncesto 3)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ GOLF *: programación no verificable; falta una guía reciente (M+ Golf HD)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ GOLF 1080P **: programación no verificable; falta una guía reciente (M+ Golf HD)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ GOLF 2 1080P **: programación no verificable; falta una guía reciente (M+ Golf 2 HD)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ GOLF 2 1080P *: programación no verificable; falta una guía reciente (M+ Golf 2 HD)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LALIGA **: programación no verificable; falta una guía reciente (M+ LaLiga HD)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LALIGA 1080P **: programación no verificable; falta una guía reciente (M+ LaLiga HD)
@@ -125,15 +122,13 @@
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LIGA DE CAMPEONES 1080P **: programación no verificable; falta una guía reciente (M+ Liga de Campeones HD)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LIGA DE CAMPEONES 1080P *: programación no verificable; falta una guía reciente (M+ Liga de Campeones HD)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ VAMOS *: programación no verificable; falta una guía reciente (M+ Vamos HD)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ VAMOS 1080P *: programación no verificable; falta una guía reciente (M+ Vamos HD)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ VAMOS 2 *: programación no verificable; falta una guía reciente (M+ Vamos 2)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ VAMOS 2 1080P **: programación no verificable; falta una guía reciente (M+ Vamos 2)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / NBA LEAGUE PASS 1080P *: programación no verificable; falta una guía reciente (NBA.League.Pass.1.us2)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / RFEF TV 1080P **: programación no verificable; falta una guía reciente (Primera Federación)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / RFEF TV 1080P *: programación no verificable; falta una guía reciente (Primera Federación)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORT GOLF **: programación no verificable; falta una guía reciente (Sky.Sport.Golf.it)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORTS GOLF *: identificador EPG sin confirmar (vacio)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORTS GOLF 1080P *: identificador EPG sin confirmar (vacio)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORTS GOLF *: programación no verificable; falta una guía reciente (SkySp.Golf.HD.uk)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORTS GOLF 1080P *: programación no verificable; falta una guía reciente (SkySp.Golf.HD.uk)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / TELEDEPORTE 1080P **: programación no verificable; falta una guía reciente (Teledeporte)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / TELEDEPORTE 1080P *: programación no verificable; falta una guía reciente (Teledeporte)
 - 🎬 CINE Y SERIES / AXN MOVIES: programación no verificable; falta una guía reciente (AXN Movies HD)
