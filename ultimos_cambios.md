@@ -1,100 +1,59 @@
-# Resumen de cambios ELCANO - 2026-12-07 06:01:07
+# Resumen de cambios ELCANO - 2026-12-07 13:03:16
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (88)
-- A PUNT 1080P *
-- A PUNT 1080P **
-- BEIN SPORTS TR 1080P *
-- DAZN 1 *
-- DAZN 2 **
-- DAZN 2 1080P *
-- DAZN 2 1080P **
-- DAZN 3 1080P *
-- DAZN 3 1080P **
-- DAZN BALONCESTO *
-- DAZN BALONCESTO 1080P *
-- DAZN BALONCESTO 1080P **
-- DAZN BALONCESTO 2 1080P **
-- DAZN BALONCESTO 3 *
-- DAZN F1 1080P **
-- DAZN LALIGA **
-- DAZN LALIGA 1080P **
-- DAZN MOTOGP **
-- DAZN MOTOGP 1080P *
-- DAZN MOTOGP 1080P **
-- ESPORT3 *
-- ESPORT3 1080P *
-- ESPORT3 1080P **
-- EUROSPORT 1 1080P *
-- EUROSPORT 1 1080P **
-- EUROSPORT 2 **
-- EUROSPORT 2 1080P *
-- LALIGA TV HYPERMOTION 1080P *
-- LALIGA TV HYPERMOTION 1080P **
-- LALIGA TV HYPERMOTION 2 *
-- LALIGA TV HYPERMOTION 2 1080P **
-- LALIGA TV HYPERMOTION 3 1080P **
-- M+ 0 1080P **
-- M+ BALONCESTO 2 1080P **
-- M+ BALONCESTO 3 1080P *
-- M+ BALONCESTO 3 1080P **
-- M+ DEPORTES **
-- M+ DEPORTES 2 *
-- M+ DEPORTES 2 1080P **
-- M+ DEPORTES 3 **
-- M+ DEPORTES 3 1080P **
-- M+ DEPORTES 4 *
-- M+ DEPORTES 5 1080P **
-- M+ DEPORTES 6 1080P **
-- M+ DEPORTES 7 1080P *
-- M+ GOLF *
-- M+ GOLF 1080P **
-- M+ LALIGA 1080P **
-- M+ LALIGA 2 **
-- M+ LALIGA 2 1080P **
-- M+ LALIGA 3 **
-- M+ LALIGA 3 1080P **
-- M+ LALIGA 4 **
-- M+ LALIGA 4 1080P **
-- M+ LIGA DE CAMPEONES **
-- M+ LIGA DE CAMPEONES 1080P *
-- M+ LIGA DE CAMPEONES 1080P **
-- M+ LIGA DE CAMPEONES 2 1080P *
-- M+ LIGA DE CAMPEONES 2 1080P **
-- M+ LIGA DE CAMPEONES 3 1080P *
-- M+ LIGA DE CAMPEONES 3 1080P **
-- M+ LIGA DE CAMPEONES 4 1080P **
-- M+ LIGA DE CAMPEONES 6 1080P **
-- M+ LIGA DE CAMPEONES 8 1080P **
-- M+ VAMOS *
-- M+ VAMOS 2 *
-- MOVISTAR PLUS 1080P **
-- RALLY TV **
-- RALLY TV 1080P *
-- REAL MADRID TV 1080P *
-- REAL MADRID TV 1080P **
-- RFEF TV 1080P *
-- SKY SPORT GOLF **
-- SKY SPORT MOTOGP **
-- SKY SPORT MOTOGP 1080P **
-- SKY SPORT TENNIS 1080P **
-- SKY SPORTS GOLF *
-- SKY SPORTS GOLF 1080P *
-- SPORT TV3 **
-- SPORT TV3 1080P *
-- SPORT TV3 1080P **
-- TELEDEPORTE **
-- TELEDEPORTE 1080P *
-- TELEDEPORTE 1080P **
-- TENNIS CHANNEL 1080P *
-- TENNIS CHANNEL 1080P **
-- UFC *
-- UFC **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 3359
+- M+ LALIGA 1080P **: programación no verificable; falta una guía reciente (M+ LaLiga HD)
+- M+ LALIGA 1080P **: programación no verificable; falta una guía reciente (M+ LaLiga HD)
+- M+ LALIGA 1080P **: programación no verificable; falta una guía reciente (M+ LaLiga HD)
+- M+ LALIGA **: programación no verificable; falta una guía reciente (M+ LaLiga HD)
+- M+ LALIGA 2 **: programación no verificable; falta una guía reciente (M+ LaLiga 2 HD)
+- M+ LIGA DE CAMPEONES 1080P *: programación no verificable; falta una guía reciente (M+ Liga de Campeones HD)
+- M+ LIGA DE CAMPEONES 1080P **: programación no verificable; falta una guía reciente (M+ Liga de Campeones HD)
+- M+ LIGA DE CAMPEONES 1080P **: programación no verificable; falta una guía reciente (M+ Liga de Campeones HD)
+- M+ LIGA DE CAMPEONES **: programación no verificable; falta una guía reciente (M+ Liga de Campeones HD)
+- M+ VAMOS 1080P *: programación no verificable; falta una guía reciente (M+ Vamos HD)
+- M+ VAMOS *: programación no verificable; falta una guía reciente (M+ Vamos HD)
+- M+ VAMOS 2 1080P **: programación no verificable; falta una guía reciente (M+ Vamos 2)
+- M+ VAMOS 2 *: programación no verificable; falta una guía reciente (M+ Vamos 2)
+- LALIGA TV HYPERMOTION 1080P *: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion HD)
+- LALIGA TV HYPERMOTION 1080P **: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion HD)
+- LALIGA TV HYPERMOTION 2 1080P *: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion 2)
+- LALIGA TV HYPERMOTION 2 1080P **: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion 2)
+- LALIGA TV HYPERMOTION 2 *: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion 2)
+- RFEF TV 1080P *: programación no verificable; falta una guía reciente (Primera Federación)
+- RFEF TV 1080P *: programación no verificable; falta una guía reciente (Primera Federación)
+- RFEF TV 1080P **: programación no verificable; falta una guía reciente (Primera Federación)
+- M+ GOLF 1080P **: programación no verificable; falta una guía reciente (M+ Golf HD)
+- M+ GOLF *: programación no verificable; falta una guía reciente (M+ Golf HD)
+- M+ GOLF 2 1080P *: programación no verificable; falta una guía reciente (M+ Golf 2 HD)
+- M+ GOLF 2 1080P **: programación no verificable; falta una guía reciente (M+ Golf 2 HD)
+- SKY SPORTS GOLF 1080P *: sin identificador
+- SKY SPORTS GOLF *: sin identificador
+- SKY SPORT GOLF **: programación no verificable; falta una guía reciente (Sky.Sport.Golf.it)
+- M+ BALONCESTO 1080P *: programación no verificable; falta una guía reciente (M+ Baloncesto)
+- M+ BALONCESTO 1080P **: programación no verificable; falta una guía reciente (M+ Baloncesto)
+- M+ BALONCESTO 2 1080P *: programación no verificable; falta una guía reciente (M+ Baloncesto 2)
+- M+ BALONCESTO 2 1080P **: programación no verificable; falta una guía reciente (M+ Baloncesto 2)
+- M+ BALONCESTO 3 1080P *: programación no verificable; falta una guía reciente (M+ Baloncesto 3)
+- M+ BALONCESTO 3 1080P **: programación no verificable; falta una guía reciente (M+ Baloncesto 3)
+- DAZN BALONCESTO 1080P *: programación no verificable; falta una guía reciente (DAZN Baloncesto)
+- DAZN BALONCESTO 1080P **: programación no verificable; falta una guía reciente (DAZN Baloncesto)
+- DAZN BALONCESTO *: programación no verificable; falta una guía reciente (DAZN Baloncesto)
+- DAZN BALONCESTO 2 *: programación no verificable; falta una guía reciente (DAZN Baloncesto 2)
+- DAZN BALONCESTO 3 1080P **: programación no verificable; falta una guía reciente (DAZN Baloncesto 3)
+- DAZN BALONCESTO 3 *: programación no verificable; falta una guía reciente (DAZN Baloncesto 3)
+- NBA LEAGUE PASS 1080P *: programación no verificable; falta una guía reciente (NBA.League.Pass.1.us2)
+- A PUNT 1080P *: programación no verificable; falta una guía reciente (APUNT.TV)
+- ESPORT3 1080P *: programación no verificable; falta una guía reciente (E3.TV)
+- ESPORT3 *: programación no verificable; falta una guía reciente (E3.TV)
+- TELEDEPORTE 1080P *: programación no verificable; falta una guía reciente (Teledeporte)
+- TELEDEPORTE 1080P **: programación no verificable; falta una guía reciente (Teledeporte)
+- IDs EPG con programas vigentes: 356
 
 ## Mantenimiento diario
 - Canales revisados: 303
@@ -104,26 +63,250 @@
 - Ninguna.
 
 ### Incidencias
-- ⚽ LIGA, SEGUNDA Y RFEF / DAZN LALIGA 3 1080P *: sin programas vigentes confirmados en las guías consultadas (DAZN LaLiga 3)
-- 🎾 DEPORTES Y DAZN / M+ DEPORTES 7: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
-- 🎾 DEPORTES Y DAZN / ⭐️ DAZN 3: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
-- 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
+- Fuente EPG: falló la última descarga (https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz)
+- Fuente EPG: falló la última descarga (https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz)
+- Fuente EPG: falló la última descarga (https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz)
+- Fuente EPG: falló la última descarga (https://epgshare01.online/epgshare01/epg_ripper_PT1.xml.gz)
+- Fuente EPG: falló la última descarga (https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz)
+- Fuente EPG: falló la última descarga (https://epgshare01.online/epgshare01/epg_ripper_UK1.xml.gz)
+- Fuente EPG: falló la última descarga (https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz)
+- Fuente EPG: falló la última descarga (https://epgshare01.online/epgshare01/epg_ripper_US_SPORTS1.xml.gz)
+- Fuente EPG: falló la última descarga (https://raw.githubusercontent.com/davidmuma/EPG_dobleM/refs/heads/master/guiatv.xml)
+- Fuente EPG: falló la última descarga (https://www.tdtchannels.com/epg/TV.xml.gz)
+- ⚽ LIGA, SEGUNDA Y RFEF / DAZN LALIGA 1080P OP. 2: programación no verificable; falta una guía reciente (DAZN LaLiga HD)
+- ⚽ LIGA, SEGUNDA Y RFEF / DAZN LALIGA 2 1080P: programación no verificable; falta una guía reciente (DAZN LaLiga 2 HD)
+- ⚽ LIGA, SEGUNDA Y RFEF / DAZN LALIGA 2 OP. 2: programación no verificable; falta una guía reciente (DAZN LaLiga 2 HD)
+- ⚽ LIGA, SEGUNDA Y RFEF / DAZN LALIGA 3 1080P *: programación no verificable; falta una guía reciente (DAZN LaLiga 3)
+- ⚽ LIGA, SEGUNDA Y RFEF / DAZN LALIGA: programación no verificable; falta una guía reciente (DAZN LaLiga HD)
+- ⚽ LIGA, SEGUNDA Y RFEF / LALIGA TV HYPERMOTION: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion HD)
+- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA BAR 1080P *: programación no verificable; falta una guía reciente (LaLiga TV BAR)
+- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA BAR 1080P OP. 2 **: programación no verificable; falta una guía reciente (LaLiga TV BAR)
+- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA HDR (SOLO EVENTOS): programación no verificable; falta una guía reciente (M+ LaLiga HDR)
+- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA HDR: programación no verificable; falta una guía reciente (M+ LaLiga HDR)
+- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA OP. 2: programación no verificable; falta una guía reciente (M+ LaLiga HD)
+- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA OP. 3: programación no verificable; falta una guía reciente (M+ LaLiga HD)
+- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA OP. 4: programación no verificable; falta una guía reciente (M+ LaLiga HD)
+- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA OP. 5: programación no verificable; falta una guía reciente (M+ LaLiga HD)
+- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA OP. 6: programación no verificable; falta una guía reciente (M+ LaLiga HD)
+- ⚽ LIGA, SEGUNDA Y RFEF / RFEF TV 1080P OP. 2: programación no verificable; falta una guía reciente (Primera Federación)
+- ⚽ LIGA, SEGUNDA Y RFEF / RFEF TV 1080P OP. 3: programación no verificable; falta una guía reciente (Primera Federación)
+- ⚽ LIGA, SEGUNDA Y RFEF / RFEF TV: programación no verificable; falta una guía reciente (Primera Federación)
+- ⚽ LIGA, SEGUNDA Y RFEF / ⭐️ M+ LALIGA 2: programación no verificable; falta una guía reciente (M+ LaLiga 2 HD)
+- ⚽ LIGA, SEGUNDA Y RFEF / ⭐️ M+ LALIGA OP. 7: programación no verificable; falta una guía reciente (M+ LaLiga HD)
+- ⚽ LIGA, SEGUNDA Y RFEF / ⭐️ M+ LALIGA: programación no verificable; falta una guía reciente (M+ LaLiga HD)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / A PUNT 1080P *: programación no verificable; falta una guía reciente (APUNT.TV)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN BALONCESTO *: programación no verificable; falta una guía reciente (DAZN Baloncesto)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN BALONCESTO 1080P **: programación no verificable; falta una guía reciente (DAZN Baloncesto)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN BALONCESTO 1080P *: programación no verificable; falta una guía reciente (DAZN Baloncesto)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN BALONCESTO 2 *: programación no verificable; falta una guía reciente (DAZN Baloncesto 2)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN BALONCESTO 3 *: programación no verificable; falta una guía reciente (DAZN Baloncesto 3)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN BALONCESTO 3 1080P **: programación no verificable; falta una guía reciente (DAZN Baloncesto 3)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / ESPORT3 *: programación no verificable; falta una guía reciente (E3.TV)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / ESPORT3 1080P *: programación no verificable; falta una guía reciente (E3.TV)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / LALIGA TV HYPERMOTION 1080P **: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion HD)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / LALIGA TV HYPERMOTION 1080P *: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion HD)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / LALIGA TV HYPERMOTION 2 *: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion 2)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / LALIGA TV HYPERMOTION 2 1080P **: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion 2)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / LALIGA TV HYPERMOTION 2 1080P *: programación no verificable; falta una guía reciente (LaLiga TV Hypermotion 2)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ BALONCESTO 1080P **: programación no verificable; falta una guía reciente (M+ Baloncesto)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ BALONCESTO 1080P *: programación no verificable; falta una guía reciente (M+ Baloncesto)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ BALONCESTO 2 1080P **: programación no verificable; falta una guía reciente (M+ Baloncesto 2)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ BALONCESTO 2 1080P *: programación no verificable; falta una guía reciente (M+ Baloncesto 2)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ BALONCESTO 3 1080P **: programación no verificable; falta una guía reciente (M+ Baloncesto 3)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ BALONCESTO 3 1080P *: programación no verificable; falta una guía reciente (M+ Baloncesto 3)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ GOLF *: programación no verificable; falta una guía reciente (M+ Golf HD)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ GOLF 1080P **: programación no verificable; falta una guía reciente (M+ Golf HD)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ GOLF 2 1080P **: programación no verificable; falta una guía reciente (M+ Golf 2 HD)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ GOLF 2 1080P *: programación no verificable; falta una guía reciente (M+ Golf 2 HD)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LALIGA **: programación no verificable; falta una guía reciente (M+ LaLiga HD)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LALIGA 1080P **: programación no verificable; falta una guía reciente (M+ LaLiga HD)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LALIGA 2 **: programación no verificable; falta una guía reciente (M+ LaLiga 2 HD)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LIGA DE CAMPEONES **: programación no verificable; falta una guía reciente (M+ Liga de Campeones HD)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LIGA DE CAMPEONES 1080P **: programación no verificable; falta una guía reciente (M+ Liga de Campeones HD)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LIGA DE CAMPEONES 1080P *: programación no verificable; falta una guía reciente (M+ Liga de Campeones HD)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ VAMOS *: programación no verificable; falta una guía reciente (M+ Vamos HD)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ VAMOS 1080P *: programación no verificable; falta una guía reciente (M+ Vamos HD)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ VAMOS 2 *: programación no verificable; falta una guía reciente (M+ Vamos 2)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ VAMOS 2 1080P **: programación no verificable; falta una guía reciente (M+ Vamos 2)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / NBA LEAGUE PASS 1080P *: programación no verificable; falta una guía reciente (NBA.League.Pass.1.us2)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / RFEF TV 1080P **: programación no verificable; falta una guía reciente (Primera Federación)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / RFEF TV 1080P *: programación no verificable; falta una guía reciente (Primera Federación)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORT GOLF **: programación no verificable; falta una guía reciente (Sky.Sport.Golf.it)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORTS GOLF *: identificador EPG sin confirmar (vacio)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORTS GOLF 1080P *: identificador EPG sin confirmar (vacio)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / TELEDEPORTE 1080P **: programación no verificable; falta una guía reciente (Teledeporte)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / TELEDEPORTE 1080P *: programación no verificable; falta una guía reciente (Teledeporte)
+- 🎬 CINE Y SERIES / AXN MOVIES: programación no verificable; falta una guía reciente (AXN Movies HD)
+- 🎬 CINE Y SERIES / CAZA Y PESCA FHD: programación no verificable; falta una guía reciente (Caza y Pesca HD)
+- 🎬 CINE Y SERIES / FLIXOLÉ 1: programación no verificable; falta una guía reciente (Canal FlixOlé 1)
+- 🎬 CINE Y SERIES / FLIXOLÉ 2: programación no verificable; falta una guía reciente (Canal FlixOlé 2)
+- 🎬 CINE Y SERIES / HBO MAX AVANCES: programación no verificable; falta una guía reciente (HBO Max Avances)
+- 🎬 CINE Y SERIES / HISTORIA (MULTIAUDIO): programación no verificable; falta una guía reciente (Historia)
+- 🎬 CINE Y SERIES / M+ ACCIÓN: programación no verificable; falta una guía reciente (M+ Acción HD)
+- 🎬 CINE Y SERIES / M+ CINE ESPAÑOL OP. 2: programación no verificable; falta una guía reciente (M+ Cine Español)
+- 🎬 CINE Y SERIES / M+ CINE ESPAÑOL: programación no verificable; falta una guía reciente (M+ Cine Español)
+- 🎬 CINE Y SERIES / M+ COMEDIA: programación no verificable; falta una guía reciente (M+ Comedia HD)
+- 🎬 CINE Y SERIES / M+ DOCUMENTALES OP. 2: programación no verificable; falta una guía reciente (M+ Documentales HD)
+- 🎬 CINE Y SERIES / M+ DOCUMENTALES: programación no verificable; falta una guía reciente (M+ Documentales HD)
+- 🎬 CINE Y SERIES / M+ DRAMA: programación no verificable; falta una guía reciente (M+ Drama HD)
+- 🎬 CINE Y SERIES / M+ ESTRENOS OP. 2: programación no verificable; falta una guía reciente (M+ Estrenos HD)
+- 🎬 CINE Y SERIES / M+ ESTRENOS: programación no verificable; falta una guía reciente (M+ Estrenos HD)
+- 🎬 CINE Y SERIES / M+ HITS OP. 2: programación no verificable; falta una guía reciente (M+ Hits HD)
+- 🎬 CINE Y SERIES / M+ HITS: programación no verificable; falta una guía reciente (M+ Hits HD)
+- 🎬 CINE Y SERIES / M+ INDIE: programación no verificable; falta una guía reciente (M+ Indie HD)
+- 🎬 CINE Y SERIES / M+ ORIGINALES OP. 2: programación no verificable; falta una guía reciente (M+ Originales HD)
+- 🎬 CINE Y SERIES / M+ ORIGINALES: programación no verificable; falta una guía reciente (M+ Originales HD)
+- 🎬 CINE Y SERIES / M+ THRILLER: programación no verificable; falta una guía reciente (M+ Thriller)
+- 🎬 CINE Y SERIES / MOVISTAR PLUS 1080P OP. 3: programación no verificable; falta una guía reciente (Movistar Plus HD)
+- 🎬 CINE Y SERIES / MOVISTAR PLUS 1080P OP. 6: programación no verificable; falta una guía reciente (Movistar Plus HD)
+- 🎬 CINE Y SERIES / MOVISTAR PLUS OP. 2: programación no verificable; falta una guía reciente (Movistar Plus HD)
+- 🎬 CINE Y SERIES / MOVISTAR PLUS OP. 4: programación no verificable; falta una guía reciente (Movistar Plus HD)
+- 🎬 CINE Y SERIES / MOVISTAR PLUS OP. 5: programación no verificable; falta una guía reciente (Movistar Plus HD)
+- 🎬 CINE Y SERIES / MOVISTAR PLUS OP. 7: programación no verificable; falta una guía reciente (Movistar Plus HD)
+- 🎬 CINE Y SERIES / MOVISTAR PLUS OP. 8: programación no verificable; falta una guía reciente (Movistar Plus HD)
+- 🎬 CINE Y SERIES / MOVISTAR PLUS: programación no verificable; falta una guía reciente (Movistar Plus HD)
+- 🎬 CINE Y SERIES / NAVIDAD POR M+ OP. 2: programación no verificable; falta una guía reciente (M+ Navidad)
+- 🎬 CINE Y SERIES / NAVIDAD POR M+: programación no verificable; falta una guía reciente (M+ Navidad)
+- 🎬 CINE Y SERIES / ONETORO TV 1080P: programación no verificable; falta una guía reciente (Onetoro)
+- 🎬 CINE Y SERIES / SKYSHOWTIME 1: programación no verificable; falta una guía reciente (SkyShowtime)
+- 🎬 CINE Y SERIES / SOMOS: programación no verificable; falta una guía reciente (Somos)
+- 🎾 DEPORTES Y DAZN / EUROSPORT 1 1080P: programación no verificable; falta una guía reciente (Eurosport 1 HD)
+- 🎾 DEPORTES Y DAZN / EUROSPORT 2 HD (SPORT TV): programación no verificable; falta una guía reciente (Eurosport 2)
+- 🎾 DEPORTES Y DAZN / EUROSPORT 2: programación no verificable; falta una guía reciente (Eurosport 2)
+- 🎾 DEPORTES Y DAZN / M+ DEPORTES 1080P OP. 3 **: programación no verificable; falta una guía reciente (M+ Deportes HD)
+- 🎾 DEPORTES Y DAZN / M+ DEPORTES 5 OP. 2: programación no verificable; falta una guía reciente (M+ Deportes 5)
+- 🎾 DEPORTES Y DAZN / M+ DEPORTES 6 OP. 2: programación no verificable; falta una guía reciente (M+ Deportes 6)
+- 🎾 DEPORTES Y DAZN / M+ DEPORTES 7: programación no verificable; falta una guía reciente (M+ Deportes 7)
+- 🎾 DEPORTES Y DAZN / M+ DEPORTES OP. 4 *: programación no verificable; falta una guía reciente (M+ Deportes HD)
+- 🎾 DEPORTES Y DAZN / M+ DEPORTES: programación no verificable; falta una guía reciente (M+ Deportes HD)
+- 🎾 DEPORTES Y DAZN / M+ GOLF OP. 2: programación no verificable; falta una guía reciente (M+ Golf HD)
+- 🎾 DEPORTES Y DAZN / M+ VAMOS 2 1080P **: programación no verificable; falta una guía reciente (M+ Vamos 2)
+- 🎾 DEPORTES Y DAZN / M+ VAMOS 3 **: programación no verificable; falta una guía reciente (M+ Vamos 3)
+- 🎾 DEPORTES Y DAZN / M+ VAMOS OP. 2: programación no verificable; falta una guía reciente (M+ Vamos HD)
+- 🎾 DEPORTES Y DAZN / M+ VAMOS: programación no verificable; falta una guía reciente (M+ Vamos HD)
+- 🎾 DEPORTES Y DAZN / TENNIS CHANNEL 1080P OP. 2: programación no verificable; falta una guía reciente (Tennis Channel)
+- 🎾 DEPORTES Y DAZN / TENNIS CHANNEL 1080P: programación no verificable; falta una guía reciente (Tennis Channel)
+- 🎾 DEPORTES Y DAZN / ⭐️ DAZN 1: programación no verificable; falta una guía reciente (DAZN 1 HD)
+- 🎾 DEPORTES Y DAZN / ⭐️ DAZN 2: programación no verificable; falta una guía reciente (DAZN 2 HD)
+- 🎾 DEPORTES Y DAZN / ⭐️ DAZN 3: programación no verificable; falta una guía reciente (DAZN 3 HD)
+- 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: programación no verificable; falta una guía reciente (DAZN 4 HD)
+- 🎾 DEPORTES Y DAZN / ⭐️ M+ DEPORTES 2: programación no verificable; falta una guía reciente (M+ Deportes 2 HD)
+- 🎾 DEPORTES Y DAZN / ⭐️ M+ DEPORTES 3: programación no verificable; falta una guía reciente (M+ Deportes 3)
+- 🎾 DEPORTES Y DAZN / ⭐️ M+ DEPORTES 4: programación no verificable; falta una guía reciente (M+ Deportes 4)
+- 🎾 DEPORTES Y DAZN / ⭐️ M+ DEPORTES 5: programación no verificable; falta una guía reciente (M+ Deportes 5)
+- 🎾 DEPORTES Y DAZN / ⭐️ M+ DEPORTES 6: programación no verificable; falta una guía reciente (M+ Deportes 6)
+- 🎾 DEPORTES Y DAZN / ⭐️ M+ DEPORTES OP. 2: programación no verificable; falta una guía reciente (M+ Deportes HD)
+- 🎾 DEPORTES Y DAZN / ⭐️ M+ GOLF: programación no verificable; falta una guía reciente (M+ Golf HD)
+- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 1080P OP. 2: programación no verificable; falta una guía reciente (DAZN Baloncesto)
+- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 1080P: programación no verificable; falta una guía reciente (DAZN Baloncesto)
+- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 2: programación no verificable; falta una guía reciente (DAZN Baloncesto 2)
+- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 3 1080P OP. 2: programación no verificable; falta una guía reciente (DAZN Baloncesto 3)
+- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 3: programación no verificable; falta una guía reciente (DAZN Baloncesto 3)
+- 🏀 BALONCESTO Y NBA / M+ BALONCESTO 1080P: programación no verificable; falta una guía reciente (M+ Baloncesto)
+- 🏀 BALONCESTO Y NBA / M+ BALONCESTO 2 1080P OP. 2: programación no verificable; falta una guía reciente (M+ Baloncesto 2)
+- 🏀 BALONCESTO Y NBA / M+ BALONCESTO 2 1080P: programación no verificable; falta una guía reciente (M+ Baloncesto 2)
+- 🏀 BALONCESTO Y NBA / M+ BALONCESTO 3 1080P: programación no verificable; falta una guía reciente (M+ Baloncesto 3)
+- 🏀 BALONCESTO Y NBA / M+ BALONCESTO 4 1080P: programación no verificable; falta una guía reciente (M+ Baloncesto 4)
+- 🏀 BALONCESTO Y NBA / M+ BALONCESTO 5 1080P OP. 2: programación no verificable; falta una guía reciente (M+ Baloncesto 5)
+- 🏀 BALONCESTO Y NBA / M+ BALONCESTO 5 1080P: programación no verificable; falta una guía reciente (M+ Baloncesto 5)
+- 🏀 BALONCESTO Y NBA / NBA ESPN: programación no verificable; falta una guía reciente (ESPN)
+- 🏀 BALONCESTO Y NBA / NBA LEAGUE PASS 1 1080P: programación no verificable; falta una guía reciente (NBA.League.Pass.1.us2)
+- 🏀 BALONCESTO Y NBA / NBA LEAGUE PASS 2 1080P: programación no verificable; falta una guía reciente (NBA.League.Pass.2.us2)
+- 🏀 BALONCESTO Y NBA / NBA LEAGUE PASS 3 1080P: programación no verificable; falta una guía reciente (NBA.League.Pass.3.us2)
+- 🏀 BALONCESTO Y NBA / NBA LEAGUE PASS 4 1080P: programación no verificable; falta una guía reciente (NBA.League.Pass.4.us2)
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 1080P OP. 2: programación no verificable; falta una guía reciente (M+ Liga de Campeones HD)
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 2 1080P OP. 2: programación no verificable; falta una guía reciente (M+ Liga de Campeones 2 HD)
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 2 1080P: programación no verificable; falta una guía reciente (M+ Liga de Campeones 2 HD)
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 5 1080P OP. 2: programación no verificable; falta una guía reciente (M+ Liga de Campeones 5)
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 5 1080P: programación no verificable; falta una guía reciente (M+ Liga de Campeones 5)
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 6 1080P OP. 2: programación no verificable; falta una guía reciente (M+ Liga de Campeones 6)
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 6 1080P OP. 3: programación no verificable; falta una guía reciente (M+ Liga de Campeones 6)
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 6 1080P: programación no verificable; falta una guía reciente (M+ Liga de Campeones 6)
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 7 1080P OP. 2: programación no verificable; falta una guía reciente (M+ Liga de Campeones 7)
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 7 1080P: programación no verificable; falta una guía reciente (M+ Liga de Campeones 7)
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 8 1080P OP. 2: programación no verificable; falta una guía reciente (M+ Liga de Campeones 8)
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 8 1080P: programación no verificable; falta una guía reciente (M+ Liga de Campeones 8)
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES OP. 3: programación no verificable; falta una guía reciente (M+ Liga de Campeones HD)
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES OP. 4: programación no verificable; falta una guía reciente (M+ Liga de Campeones HD)
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES: programación no verificable; falta una guía reciente (M+ Liga de Campeones HD)
+- 🏆 CHAMPIONS / ⭐️ M+ LIGA DE CAMPEONES 2 OP. 3: programación no verificable; falta una guía reciente (M+ Liga de Campeones 2 HD)
+- 🏆 CHAMPIONS / ⭐️ M+ LIGA DE CAMPEONES 3: programación no verificable; falta una guía reciente (M+ Liga de Campeones 3 HD)
+- 🏆 CHAMPIONS / ⭐️ M+ LIGA DE CAMPEONES 4: programación no verificable; falta una guía reciente (M+ Liga de Campeones 4)
+- 🏎️ F1 Y MOTOGP / DAZN F1 OP. 2: programación no verificable; falta una guía reciente (DAZN F1 HD)
+- 🏎️ F1 Y MOTOGP / DAZN F1 OP. 3: programación no verificable; falta una guía reciente (DAZN F1 HD)
+- 🏎️ F1 Y MOTOGP / DAZN F1 OP. 4: programación no verificable; falta una guía reciente (DAZN F1 HD)
+- 🏎️ F1 Y MOTOGP / DAZN F1: programación no verificable; falta una guía reciente (DAZN F1 HD)
 - 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 2: logo no verificable (se conserva)
+- 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 2: programación no verificable; falta una guía reciente (DAZN MotoGP)
 - 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 3: logo no verificable (se conserva)
+- 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 3: programación no verificable; falta una guía reciente (DAZN MotoGP)
 - 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 4: logo no verificable (se conserva)
+- 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 4: programación no verificable; falta una guía reciente (DAZN MotoGP)
 - 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 5: logo no verificable (se conserva)
+- 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 5: programación no verificable; falta una guía reciente (DAZN MotoGP)
 - 🏎️ F1 Y MOTOGP / DAZN MOTOGP: logo no verificable (se conserva)
+- 🏎️ F1 Y MOTOGP / DAZN MOTOGP: programación no verificable; falta una guía reciente (DAZN MotoGP)
 - 📺 TDT ESPAÑA / +24: identificador EPG sin confirmar (vacio)
+- 📺 TDT ESPAÑA / +tdp: programación no verificable; falta una guía reciente (Teledeporte)
+- 📺 TDT ESPAÑA / 24h: programación no verificable; falta una guía reciente (24Horas.TV)
+- 📺 TDT ESPAÑA / 33: programación no verificable; falta una guía reciente (C33.TV)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: logo no verificable (se conserva)
+- 📺 TDT ESPAÑA / 3CatInfo: programación no verificable; falta una guía reciente (324.TV)
+- 📺 TDT ESPAÑA / 7TV Andalucía: programación no verificable; falta una guía reciente (7TV_Andalucía.TV)
 - 📺 TDT ESPAÑA / Activa TV España: identificador EPG sin confirmar (vacio)
+- 📺 TDT ESPAÑA / Al cielo con ella (RTVE): programación no verificable; falta una guía reciente (RTVE_PopUp.TV)
 - 📺 TDT ESPAÑA / Arabí TV: identificador EPG sin confirmar (vacio)
+- 📺 TDT ESPAÑA / BABY TV: programación no verificable; falta una guía reciente (Baby TV)
+- 📺 TDT ESPAÑA / BOM Cine: programación no verificable; falta una guía reciente (BOM.TV)
+- 📺 TDT ESPAÑA / CUATRO 1080P: programación no verificable; falta una guía reciente (Cuatro HD)
 - 📺 TDT ESPAÑA / Canal 1 Mar Menor Torre Pacheco: identificador EPG sin confirmar (vacio)
+- 📺 TDT ESPAÑA / Canal Extremadura: programación no verificable; falta una guía reciente (Extremadura.TV)
+- 📺 TDT ESPAÑA / Canal Sur 2 Accesible: programación no verificable; falta una guía reciente (CanalSurA.TV)
+- 📺 TDT ESPAÑA / Canal Sur Andalucía: programación no verificable; falta una guía reciente (CanalSurA.TV)
 - 📺 TDT ESPAÑA / Canal Sur Más Noticias: identificador EPG sin confirmar (vacio)
+- 📺 TDT ESPAÑA / Clan: programación no verificable; falta una guía reciente (Clan.TV)
+- 📺 TDT ESPAÑA / Cocina (RTVE): programación no verificable; falta una guía reciente (RTVE_Cocina.TV)
+- 📺 TDT ESPAÑA / Cuéntame (RTVE): programación no verificable; falta una guía reciente (RTVE_Cuentame.TV)
+- 📺 TDT ESPAÑA / ETB 1: programación no verificable; falta una guía reciente (ETB1.TV)
+- 📺 TDT ESPAÑA / ETB 2: programación no verificable; falta una guía reciente (ETB2.TV)
 - 📺 TDT ESPAÑA / EXN24 (Extremadura Noticias): identificador EPG sin confirmar (vacio)
+- 📺 TDT ESPAÑA / El Toro TV: programación no verificable; falta una guía reciente (ElToroTV.TV)
+- 📺 TDT ESPAÑA / Esport3: programación no verificable; falta una guía reciente (E3.TV)
+- 📺 TDT ESPAÑA / Euronews: programación no verificable; falta una guía reciente (Euronews.TV)
 - 📺 TDT ESPAÑA / Futsalmafer.tv: identificador EPG sin confirmar (vacio)
+- 📺 TDT ESPAÑA / Horse TV: programación no verificable; falta una guía reciente (Horse.TV)
 - 📺 TDT ESPAÑA / Infantil (Canal Extremadura): identificador EPG sin confirmar (vacio)
+- 📺 TDT ESPAÑA / LA 1: programación no verificable; falta una guía reciente (La 1 HD)
+- 📺 TDT ESPAÑA / LA 2 TVE 1080P: programación no verificable; falta una guía reciente (La 2)
+- 📺 TDT ESPAÑA / LA SEXTA: programación no verificable; falta una guía reciente (La Sexta HD)
+- 📺 TDT ESPAÑA / La 1: programación no verificable; falta una guía reciente (La1.TV)
+- 📺 TDT ESPAÑA / La 2: programación no verificable; falta una guía reciente (La2.TV)
+- 📺 TDT ESPAÑA / La Promesa (RTVE): programación no verificable; falta una guía reciente (RTVE_Promesa.TV)
+- 📺 TDT ESPAÑA / La Revuelta (RTVE): programación no verificable; falta una guía reciente (RTVE_Epoca.TV)
+- 📺 TDT ESPAÑA / MTV ESPAÑA: programación no verificable; falta una guía reciente (MTV España)
 - 📺 TDT ESPAÑA / Molahits TV España: identificador EPG sin confirmar (vacio)
+- 📺 TDT ESPAÑA / Negocios TV: programación no verificable; falta una guía reciente (Negocios.TV)
 - 📺 TDT ESPAÑA / Pequeradio TV: identificador EPG sin confirmar (vacio)
+- 📺 TDT ESPAÑA / Popular TV Murcia: programación no verificable; falta una guía reciente (PopularMU.TV)
+- 📺 TDT ESPAÑA / RTVE 70 años (RTVE): programación no verificable; falta una guía reciente (RTVE_PopUp2.TV)
+- 📺 TDT ESPAÑA / Real Madrid TV: programación no verificable; falta una guía reciente (RMTV.TV)
+- 📺 TDT ESPAÑA / SX3: programación no verificable; falta una guía reciente (SX3.TV)
+- 📺 TDT ESPAÑA / Sol Música España: programación no verificable; falta una guía reciente (SolMusica.TV)
+- 📺 TDT ESPAÑA / Somos Cine (RTVE): programación no verificable; falta una guía reciente (RTVE_SomosCine.TV)
+- 📺 TDT ESPAÑA / Squirrel2: programación no verificable; falta una guía reciente (Squirrel2.TV)
+- 📺 TDT ESPAÑA / Squirrel: programación no verificable; falta una guía reciente (Squirrel.TV)
+- 📺 TDT ESPAÑA / TELECINCO 1080P: programación no verificable; falta una guía reciente (Telecinco HD)
+- 📺 TDT ESPAÑA / TELEDEPORTE 1080P: programación no verificable; falta una guía reciente (Teledeporte)
+- 📺 TDT ESPAÑA / TRECE: programación no verificable; falta una guía reciente (13.TV)
+- 📺 TDT ESPAÑA / TV Canaria (RTVC): programación no verificable; falta una guía reciente (Canarias.TV)
 - 📺 TDT ESPAÑA / TV Hellín: identificador EPG sin confirmar (vacio)
+- 📺 TDT ESPAÑA / TV3: programación no verificable; falta una guía reciente (TV3.TV)
+- 📺 TDT ESPAÑA / TVG 2: programación no verificable; falta una guía reciente (TVG2.TV)
+- 📺 TDT ESPAÑA / TVG: programación no verificable; falta una guía reciente (TVGAL.TV)
+- 📺 TDT ESPAÑA / TeleElx: programación no verificable; falta una guía reciente (TeleElx.TV)
+- 📺 TDT ESPAÑA / Teledeporte: programación no verificable; falta una guía reciente (Teledeporte)
+- 📺 TDT ESPAÑA / Top Barça: programación no verificable; falta una guía reciente (Top_Barça.TV)
 - 📺 TDT ESPAÑA / Toros (Canal Extremadura): identificador EPG sin confirmar (vacio)
+- 📺 TDT ESPAÑA / ¡HOLA! Play: programación no verificable; falta una guía reciente (HOLA_Play.TV)
+- 📺 TDT ESPAÑA / À Punt: programación no verificable; falta una guía reciente (APUNT.TV)
