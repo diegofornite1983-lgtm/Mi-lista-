@@ -5,11 +5,11 @@
 # ZONA AUTOMATICA: ⭐ ELCANO [MÁXIMA CALIDAD]
 # ==========================================
 #EXTINF:-1 tvg-name="M+ LALIGA 1080P **" tvg-id="M+ LaLiga HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ LALIGA 1080P **
-acestream://c041c5dd05618566ef47dd30338775cc651cc3db
+acestream://90e5a8dbd129a9a50e6cb83ac8484677985fbff4
 #EXTINF:-1 tvg-name="M+ LALIGA 1080P **" tvg-id="M+ LaLiga HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ LALIGA 1080P **
 acestream://4e82faeab71cc424d211394281d86899cbaa19ee
 #EXTINF:-1 tvg-name="M+ LALIGA 1080P **" tvg-id="M+ LaLiga HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ LALIGA 1080P **
-acestream://90e5a8dbd129a9a50e6cb83ac8484677985fbff4
+acestream://c041c5dd05618566ef47dd30338775cc651cc3db
 #EXTINF:-1 tvg-name="M+ LALIGA **" tvg-id="M+ LaLiga HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ LALIGA **
 acestream://39016e498bcd8cf6d5f23572e91e6c069b3393d8
 #EXTINF:-1 tvg-name="M+ LALIGA 2 **" tvg-id="M+ LaLiga 2 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga%202.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ LALIGA 2 **
@@ -17,9 +17,9 @@ acestream://fc1b403c32a8c255e6ae336fb4491f616ccd843a
 #EXTINF:-1 tvg-name="M+ LIGA DE CAMPEONES 1080P *" tvg-id="M+ Liga de Campeones HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ LIGA DE CAMPEONES 1080P *
 acestream://e880ab7163b092526a6c85c578d04a5a66658b9e
 #EXTINF:-1 tvg-name="M+ LIGA DE CAMPEONES 1080P **" tvg-id="M+ Liga de Campeones HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ LIGA DE CAMPEONES 1080P **
-acestream://d5ead78367b0f9427ffbf2d6e32f340b65c46b13
-#EXTINF:-1 tvg-name="M+ LIGA DE CAMPEONES 1080P **" tvg-id="M+ Liga de Campeones HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ LIGA DE CAMPEONES 1080P **
 acestream://a04015db1c03bf7b0f58702fb253da3c3f375f65
+#EXTINF:-1 tvg-name="M+ LIGA DE CAMPEONES 1080P **" tvg-id="M+ Liga de Campeones HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ LIGA DE CAMPEONES 1080P **
+acestream://d5ead78367b0f9427ffbf2d6e32f340b65c46b13
 #EXTINF:-1 tvg-name="M+ LIGA DE CAMPEONES **" tvg-id="M+ Liga de Campeones HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ LIGA DE CAMPEONES **
 acestream://ac21a32b6a6eaded381caa508d1a83c796b36cba
 #EXTINF:-1 tvg-name="M+ VAMOS *" tvg-id="M+ Vamos HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Vamos.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ VAMOS *
@@ -48,6 +48,8 @@ acestream://0a4c66b985bb363736f0a72d65caf18af5fa8a0f
 acestream://562b99e0b5d6877682a539423fb4e4bae48eeb47
 #EXTINF:-1 tvg-name="M+ GOLF 2 1080P *" tvg-id="M+ Golf 2 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Golf%202.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ GOLF 2 1080P *
 acestream://34b61541bb2fe8f27a76ad94329be434a4090d32
+#EXTINF:-1 tvg-name="M+ GOLF 2 1080P **" tvg-id="M+ Golf 2 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Golf%202.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ GOLF 2 1080P **
+acestream://d5315aa825153e19f6062e611b3e097bf745621d
 #EXTINF:-1 tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Sky_Sports_Golf_-_Logo_2025.svg/330px-Sky_Sports_Golf_-_Logo_2025.svg.png" tvg-id="SkySp.Golf.HD.uk" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",SKY SPORTS GOLF 1080P *
 acestream://45bed4b957d50e097d0331f8dbb906f4f1311d55
 #EXTINF:-1 tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Sky_Sports_Golf_-_Logo_2025.svg/330px-Sky_Sports_Golf_-_Logo_2025.svg.png" tvg-id="SkySp.Golf.HD.uk" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",SKY SPORTS GOLF *
@@ -489,4 +491,4 @@ https://crtvg-tvg2.flumotion.cloud/playlist_dvr.m3u8
 https://cdn1.etbon.eus/etb1/index.m3u8
 #EXTINF:-1 tvg-id="ETB2.TV" tvg-name="ETB 2" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/etb2-es.png" group-title="📺 TDT ESPAÑA",ETB 2
 https://cdn1.etbon.eus/etb2/index.m3u8
-# Ultima sincronizacion: 2026-12-07 13:17:21
+# Ultima sincronizacion: 2026-12-07 14:01:09
