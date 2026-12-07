@@ -1,12 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-07 01:58:58
+# Resumen de cambios ELCANO - 2026-12-07 02:09:21
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (3)
-- M+ DEPORTES 3 *
-- SKY SPORTS LALIGA *
-- SKY SPORTS LALIGA 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
