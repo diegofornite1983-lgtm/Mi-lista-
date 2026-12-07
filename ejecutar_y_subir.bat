@@ -37,8 +37,4 @@ goto finalizar
 if "%ELCANO_EXIT%"=="0" exit /b 0
 echo.
 echo Elcano termino con codigo %ELCANO_EXIT%.
-if "%ELCANO_AUTOMATICO%"=="1" exit /b %ELCANO_EXIT%
-rem Conservar visible solo el error abierto por el Explorador.
-"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -NonInteractive -Command "$yo=Get-CimInstance Win32_Process -Filter ('ProcessId='+$PID); $cmd=Get-CimInstance Win32_Process -Filter ('ProcessId='+$yo.ParentProcessId); $origen=Get-CimInstance Win32_Process -Filter ('ProcessId='+$cmd.ParentProcessId); if($cmd.Name -ieq 'cmd.exe' -and $origen.Name -ieq 'explorer.exe'){exit 0}; exit 1" >nul 2>nul
-if not errorlevel 1 pause
 exit /b %ELCANO_EXIT%

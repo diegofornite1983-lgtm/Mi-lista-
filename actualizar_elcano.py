@@ -1,4 +1,5 @@
 import datetime
+import errno
 import ipaddress
 import os
 import shutil
@@ -82,7 +83,8 @@ ID_EPG_SKY_MX = "SkySports16.mx"
 URLS_EPG.append(URL_EPG_SKY_MX)
 BASE_EPG = "https://epgshare01.online/epgshare01/"
 URL_EPG_GOLF_UK = BASE_EPG + "epg_ripper_UK1.xml.gz"
-IDS_GOLF_UK = ("SkySp.Golf.HD.uk", "SkySp.Golf.uk")
+ID_EPG_GOLF_UK = "SkySp.Golf.HD.uk"
+IDS_GOLF_UK = (ID_EPG_GOLF_UK, "SkySp.Golf.uk")
 INTERVALO_EPG_GOLF_UK = 6 * 3600
 CARPETA_LOCAL = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "Mi-lista-IPTV"
 CACHE_AUTO = CARPETA_LOCAL / "metadatos.json"
@@ -442,6 +444,26 @@ def descargar_guia_xmltv(respuesta, ahora, *, uk=False, ids_objetivo=None):
         return leer(datos)
 
 
+def red_no_accesible(error):
+    """Detecta errores de ruta del sistema, incluso envueltos por urllib."""
+    pendientes = [error]
+    vistos = set()
+    while pendientes:
+        actual = pendientes.pop()
+        if id(actual) in vistos:
+            continue
+        vistos.add(id(actual))
+        if isinstance(actual, OSError):
+            if (getattr(actual, "winerror", None) in (10050, 10051)
+                    or getattr(actual, "errno", None) in (10050, 10051, errno.ENETDOWN, errno.ENETUNREACH)):
+                return True
+        for atributo in ("reason", "__cause__", "__context__"):
+            siguiente = getattr(actual, atributo, None)
+            if isinstance(siguiente, BaseException):
+                pendientes.append(siguiente)
+    return False
+
+
 def cargar_ids_epg():
     """Lee IDs reales de XMLTV para completar tvg-id antes de escribir la M3U."""
     ahora = time.time()
@@ -453,6 +475,7 @@ def cargar_ids_epg():
     anteriores = cache.get("por_fuente", {})
     registros = {}
     hubo_consulta = False
+    destinos_sin_red = set()
     for url in URLS_EPG:
         previo = anteriores.get(url, {})
         es_guia_sky = url == URL_EPG_SKY_MX
@@ -492,9 +515,16 @@ def cargar_ids_epg():
                     raise ValueError("La fuente de México no devolvió el canal Sky Sports 16")
                 canales_epg = {ID_EPG_SKY_MX: canales_epg[ID_EPG_SKY_MX]}
                 vigencia = {ID_EPG_SKY_MX: vigencia[ID_EPG_SKY_MX]} if ID_EPG_SKY_MX in vigencia else {}
+            destinos_sin_red.clear()
             registros[url] = {"canales": canales_epg, "vigencia": vigencia, "fecha": ahora, "intento": ahora, "analisis": 2}
         except Exception as error:
-            print(f"AVISO EPG: {url}: {error}")
+            print(f"AVISO EPG: {url}: {error}", flush=True)
+            if red_no_accesible(error):
+                destinos_sin_red.add(urllib.parse.urlsplit(url).hostname)
+                if len(destinos_sin_red) >= 2:
+                    sys.exit("ERROR DE RED: Windows no tiene ruta hacia dos servidores EPG distintos. "
+                             "Se cancela esta actualizacion antes de guardar listas o cache. "
+                             "Comprueba la conexion a Internet; el siguiente ciclo volvera a intentarlo.")
             registros[url] = {**previo, "intento": ahora, "analisis": 2, "fallo": True, "fallos": min(fallos + 1, 6)}
             if previo.get("analisis") != 2:
                 registros[url]["vigencia"] = {}
@@ -541,16 +571,9 @@ def buscar_id_epg(nombre):
     clave = clave_canal(nombre)
 
     if es_golf_uk(nombre):
-        # Nunca confundir con Sky Sport Golf Italia. Asignar solo con programas confirmados.
-        registro = REGISTROS_EPG_AUTO.get(URL_EPG_GOLF_UK, {})
-        ahora = time.time()
-        fecha = registro.get("fecha", 0)
-        if (not registro.get("fallo") and registro.get("intento", fecha) <= fecha
-                and 0 <= ahora - fecha < registro.get("frescura_maxima", 8 * 3600)):
-            for cid in IDS_GOLF_UK:
-                if cid in IDS_EPG_DISPONIBLES and registro.get("vigencia", {}).get(cid, 0) > ahora:
-                    return cid
-        return None
+        # Identidad UK ya comprobada en el reproductor. Una guia temporalmente
+        # inaccesible no invalida el ID del canal ni autoriza mezclar Italia.
+        return ID_EPG_GOLF_UK
 
     preferidos = {
         "BEIN SPORTS TR": ("Beinsports.tr", "beIN.SPORTS.1.tr"),
@@ -682,6 +705,8 @@ def pais_sin_regla_fija(nombre):
 
 def ajustar_id_con_epg(linea, nombre):
     """Asegura que tvg-id coincida con un channel id real de XMLTV."""
+    if es_golf_uk(nombre):
+        return poner_atributo(linea, "tvg-id", ID_EPG_GOLF_UK)
     if not IDS_EPG_DISPONIBLES:
         return linea
 
@@ -1531,6 +1556,17 @@ if not canales:
         "No se modifica ningun archivo."
     )
 
+# Una respuesta IPFS incompleta no debe sustituir masivamente la lista valida.
+# Con 10 o mas entradas anteriores, una caida del 80% o mas requiere otro ciclo.
+entradas_auto_anteriores = sum(
+    1 for linea in lineas_casa[:inicio_personal]
+    if linea.startswith("#EXTINF:") and f'group-title="{GROUP_TITLE}"' in linea
+)
+if entradas_auto_anteriores >= 10 and 5 * len(canales) <= entradas_auto_anteriores:
+    sys.exit(f"ERROR DE SEGURIDAD: Elcano devolvio {len(canales)} entradas frente a "
+             f"{entradas_auto_anteriores} anteriores. Posible fuente incompleta. "
+             "Se conservan las cuatro listas; el siguiente ciclo volvera a intentarlo.")
+
 # ==========================================================
 # ORDEN SIN ELIMINAR CANALES NI DUPLICADOS
 # ==========================================================
@@ -1773,7 +1809,10 @@ def asegurar_epg_sky_final(texto):
         if linea.startswith("#EXTINF:") and "," in linea:
             original = linea.rstrip("\r\n")
             nombre = original.rsplit(",", 1)[-1].strip()
-            linea = asignar_epg_sky_laliga(original, nombre) + linea[len(original):]
+            corregida = asignar_epg_sky_laliga(original, nombre)
+            if es_golf_uk(nombre):
+                corregida = poner_atributo(corregida, "tvg-id", ID_EPG_GOLF_UK)
+            linea = corregida + linea[len(original):]
         salida.append(linea)
     return "".join(salida)
 
@@ -1790,7 +1829,10 @@ cuerpo_personal = asegurar_epg_sky_final(cuerpo_personal)
 # ==========================================================
 # Conservar las ocho fuentes originales y solo las adicionales utilizadas.
 ids_usados = set(re.findall(r'tvg-id="([^"]+)"', texto_nuevo_elcano + cuerpo_personal))
+if ID_EPG_GOLF_UK in ids_usados and URL_EPG_GOLF_UK not in URLS_EPG:
+    URLS_EPG.append(URL_EPG_GOLF_UK)
 URLS_EPG[:] = [u for u in URLS_EPG if u in URLS_EPG_BASE
+    or (u == URL_EPG_GOLF_UK and ID_EPG_GOLF_UK in ids_usados)
     or (u == URL_EPG_SKY_MX and ID_EPG_SKY_MX in ids_usados)
     or ids_usados.intersection(REGISTROS_EPG_AUTO.get(u, {}).get("canales", {}))]
 META_AUTO["fuentes"] = list(URLS_EPG)
