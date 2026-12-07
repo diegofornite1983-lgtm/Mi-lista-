@@ -821,8 +821,13 @@ def poner_atributo(linea, atributo, valor):
     return linea.replace("#EXTINF:-1", f'#EXTINF:-1 {atributo}="{valor}"', 1)
 
 
+def es_sky_laliga(nombre):
+    # Solo esta identidad: no incluye otros canales SKY, paises ni numeraciones.
+    return clave_epg_segura(nombre) == "SKY SPORTS LALIGA"
+
+
 def asignar_epg_sky_laliga(linea, nombre):
-    if not re.fullmatch(r"SKY SPORTS LA\s*LIGA 1080P \*{1,2}", normalizar(nombre)):
+    if not es_sky_laliga(nombre):
         return linea
     linea = poner_atributo(linea, "tvg-id", ID_EPG_SKY_MX)
     linea = re.sub(r'\s+epg-provisional="1"', "", linea, flags=re.IGNORECASE)
@@ -1275,7 +1280,7 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
             linea, "tvg-logo", f"{PICONS_BASE}/Tennis%20Channel.png"
         )
     if "SKY SPORTS LALIGA" in nombre_norm or "SKY SPORTS LA LIGA" in nombre_norm:
-        if re.fullmatch(r"SKY SPORTS LA\s*LIGA 1080P \*", nombre_norm) and ID_EPG_SKY_MX in IDS_EPG_DISPONIBLES:
+        if es_sky_laliga(nombre_original or nombre_norm):
             return poner_atributo(linea, "tvg-id", ID_EPG_SKY_MX)
         tvg_id = resolver_tvg_id(nombre_norm, nombre_original, "SKY Sports LaLiga")
         return poner_atributo(linea, "tvg-id", tvg_id)
@@ -1317,6 +1322,29 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
         linea = poner_atributo(linea, "tvg-id", tvg_id)
         return poner_atributo(linea, "tvg-logo", f"{TV_LOGOS_ES}/a-punt-es.png")
 
+    return linea
+
+
+def reutilizar_epg_confirmada(linea, nombre, vigentes_confirmados):
+    """Repara IDs ausentes o inexistentes, sin sustituir IDs validos por cortes de EPG."""
+    if re.fullmatch(r"OFF(?:\s*\*{1,2})?", nombre.strip(), re.IGNORECASE):
+        return linea
+    if es_sky_laliga(nombre):
+        return asignar_epg_sky_laliga(linea, nombre)
+    if re.search(r'\b(?:epg-provisional|epg-senal-sin-verificar)="1"', linea, re.I):
+        return linea
+    clave = clave_epg_segura(nombre)
+    if not clave or re.search(r"\b(?:NBA LEAGUE PASS|UFC)\b", clave):
+        return linea
+    actual = re.search(r'\btvg-id="([^"\r\n]*)"', linea, re.I)
+    if actual and actual.group(1) in IDS_EPG_DISPONIBLES:
+        return linea
+    # La clave conserva pais, numeros y OP. No resolver conflictos por orden.
+    candidatos = set(CANDIDATOS_EPG.get(clave, ())) | set(EPG_VARIANTES.get(clave, ()))
+    if len(candidatos) == 1:
+        destino = next(iter(candidatos))
+        if destino in vigentes_confirmados:
+            return poner_atributo(linea, "tvg-id", destino)
     return linea
 
 
@@ -1462,7 +1490,19 @@ if not canales:
 # ==========================================================
 
 registrar_metadatos_variantes("\n".join(canal["extinf"] for canal in canales))
+# No provocar descargas adicionales: usar las guias de este ciclo ya disponibles.
+ahora_reutilizacion = time.time()
+ids_reutilizables = {
+    cid
+    for registro in REGISTROS_EPG_AUTO.values()
+    if not registro.get("fallo")
+    and registro.get("intento", registro.get("fecha", 0)) <= registro.get("fecha", 0)
+    and 0 <= ahora_reutilizacion - registro.get("fecha", 0) < registro.get("frescura_maxima", 8 * 3600)
+    for cid, fin in registro.get("vigencia", {}).items()
+    if fin > ahora_reutilizacion
+}
 for canal in canales:
+    canal["extinf"] = reutilizar_epg_confirmada(canal["extinf"], canal["nombre"], ids_reutilizables)
     canal["extinf"] = completar_metadatos(canal["extinf"], canal["nombre"])
 canales_ordenados = sorted(canales, key=prioridad_canal)
 
@@ -1679,6 +1719,22 @@ def aplicar_logos_preferentes(automatico, personal):
 
 texto_nuevo_elcano, cuerpo_personal = aplicar_logos_preferentes(texto_nuevo_elcano, cuerpo_personal)
 
+
+def asegurar_epg_sky_final(texto):
+    # No permitir que una reparacion antigua de mantenimiento restaure el ID erroneo.
+    salida = []
+    for linea in texto.splitlines(keepends=True):
+        if linea.startswith("#EXTINF:") and "," in linea:
+            original = linea.rstrip("\r\n")
+            nombre = original.rsplit(",", 1)[-1].strip()
+            linea = asignar_epg_sky_laliga(original, nombre) + linea[len(original):]
+        salida.append(linea)
+    return "".join(salida)
+
+
+texto_nuevo_elcano = asegurar_epg_sky_final(texto_nuevo_elcano)
+cuerpo_personal = asegurar_epg_sky_final(cuerpo_personal)
+
 (CARPETA_LISTAS / "ultimos_cambios.md").write_text(
     "\n".join(reporte), encoding="utf-8"
 )
@@ -1688,7 +1744,9 @@ texto_nuevo_elcano, cuerpo_personal = aplicar_logos_preferentes(texto_nuevo_elca
 # ==========================================================
 # Conservar las ocho fuentes originales y solo las adicionales utilizadas.
 ids_usados = set(re.findall(r'tvg-id="([^"]+)"', texto_nuevo_elcano + cuerpo_personal))
-URLS_EPG[:] = [u for u in URLS_EPG if u in URLS_EPG_BASE or ids_usados.intersection(REGISTROS_EPG_AUTO.get(u, {}).get("canales", {}))]
+URLS_EPG[:] = [u for u in URLS_EPG if u in URLS_EPG_BASE
+    or (u == URL_EPG_SKY_MX and ID_EPG_SKY_MX in ids_usados)
+    or ids_usados.intersection(REGISTROS_EPG_AUTO.get(u, {}).get("canales", {}))]
 META_AUTO["fuentes"] = list(URLS_EPG)
 META_AUTO["logos_exactos"] = LOGOS_MEMORIA
 META_AUTO["logos_fallidos"] = LOGOS_FALLIDOS
