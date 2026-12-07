@@ -1,19 +1,20 @@
-# Resumen de cambios ELCANO - 2026-12-07 00:58:33
+# Resumen de cambios ELCANO - 2026-12-07 01:58:58
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (3)
+- M+ DEPORTES 3 *
+- SKY SPORTS LALIGA *
+- SKY SPORTS LALIGA 1080P *
 
 ## Revision de EPG
-- SKY SPORTS LALIGA *: identificador EPG sin confirmar (SKY Sports LaLiga)
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - DAZN 3 1080P *: sin programas vigentes confirmados (DAZN 3 HD)
 - DAZN 3 1080P **: sin programas vigentes confirmados (DAZN 3 HD)
 - SKY SPORTS GOLF 1080P *: sin identificador
 - SKY SPORTS GOLF *: sin identificador
-- IDs EPG con programas vigentes: 2994
+- IDs EPG con programas vigentes: 2993
 
 ## Mantenimiento diario
 - Canales revisados: 303
@@ -30,7 +31,6 @@
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 7 1080P *: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORTS GOLF *: identificador EPG sin confirmar (vacio)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORTS GOLF 1080P *: identificador EPG sin confirmar (vacio)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORTS LALIGA *: identificador EPG sin confirmar (SKY Sports LaLiga)
 - 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 2: logo no verificable (se conserva)
 - 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 3: logo no verificable (se conserva)
 - 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 4: logo no verificable (se conserva)
