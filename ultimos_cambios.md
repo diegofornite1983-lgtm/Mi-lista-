@@ -1,18 +1,16 @@
-# Resumen de cambios ELCANO - 2026-12-07 03:18:31
+# Resumen de cambios ELCANO - 2026-12-07 03:35:26
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- M+ VAMOS 2 1080P **
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - DAZN 3 1080P *: sin programas vigentes confirmados (DAZN 3 HD)
 - DAZN 3 1080P **: sin programas vigentes confirmados (DAZN 3 HD)
-- SKY SPORTS GOLF 1080P *: sin identificador
-- SKY SPORTS GOLF *: sin identificador
-- IDs EPG con programas vigentes: 2989
+- IDs EPG con programas vigentes: 2991
 
 ## Mantenimiento diario
 - Canales revisados: 303
@@ -26,8 +24,6 @@
 - ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN 3 1080P **: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN 3 1080P *: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 7 1080P *: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORTS GOLF *: identificador EPG sin confirmar (vacio)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORTS GOLF 1080P *: identificador EPG sin confirmar (vacio)
 - 🎾 DEPORTES Y DAZN / M+ DEPORTES 7: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 3: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
