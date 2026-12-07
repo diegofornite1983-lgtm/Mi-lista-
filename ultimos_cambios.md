@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-07 16:45:09
+# Resumen de cambios ELCANO - 2026-12-07 16:57:52
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -7,9 +7,7 @@
 - Ninguno.
 
 ## Revision de EPG
-- SKY SPORTS GOLF 1080P *: programación no verificable; falta una guía reciente (SkySp.Golf.HD.uk)
-- SKY SPORTS GOLF *: programación no verificable; falta una guía reciente (SkySp.Golf.HD.uk)
-- IDs EPG con programas vigentes: 2993
+- IDs EPG con programas vigentes: 2995
 
 ## Mantenimiento diario
 - Canales revisados: 303
@@ -19,10 +17,7 @@
 - Ninguna.
 
 ### Incidencias
-- Fuente EPG: falló la última descarga (https://epgshare01.online/epgshare01/epg_ripper_UK1.xml.gz)
 - ⚽ LIGA, SEGUNDA Y RFEF / DAZN LALIGA 3 1080P *: sin programas vigentes confirmados en las guías consultadas (DAZN LaLiga 3)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORTS GOLF *: programación no verificable; falta una guía reciente (SkySp.Golf.HD.uk)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / SKY SPORTS GOLF 1080P *: programación no verificable; falta una guía reciente (SkySp.Golf.HD.uk)
 - 🎾 DEPORTES Y DAZN / M+ DEPORTES 7: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 3: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
