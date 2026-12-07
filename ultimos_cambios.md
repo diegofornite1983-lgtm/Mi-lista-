@@ -1,16 +1,16 @@
-# Resumen de cambios ELCANO - 2026-12-07 04:00:18
+# Resumen de cambios ELCANO - 2026-12-07 05:00:40
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- DAZN F1 1080P *
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - DAZN 3 1080P *: sin programas vigentes confirmados (DAZN 3 HD)
 - DAZN 3 1080P **: sin programas vigentes confirmados (DAZN 3 HD)
-- IDs EPG con programas vigentes: 2991
+- IDs EPG con programas vigentes: 2989
 
 ## Mantenimiento diario
 - Canales revisados: 303
