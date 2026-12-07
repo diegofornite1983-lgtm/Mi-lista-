@@ -1,7 +1,7 @@
-# Resumen de cambios ELCANO - 2026-12-07 14:01:09
+# Resumen de cambios ELCANO - 2026-12-07 15:01:29
 
-## Canales nuevos (1)
-- M+ GOLF 2 1080P **
+## Canales nuevos (0)
+- Ninguno.
 
 ## Canales eliminados (0)
 - Ninguno.
@@ -9,7 +9,7 @@
 ## Revision de EPG
 - SKY SPORTS GOLF 1080P *: programación no verificable; falta una guía reciente (SkySp.Golf.HD.uk)
 - SKY SPORTS GOLF *: programación no verificable; falta una guía reciente (SkySp.Golf.HD.uk)
-- IDs EPG con programas vigentes: 2995
+- IDs EPG con programas vigentes: 2994
 
 ## Mantenimiento diario
 - Canales revisados: 303
