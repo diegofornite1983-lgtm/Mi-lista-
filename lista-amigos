@@ -5,11 +5,11 @@
 # ZONA AUTOMATICA: ⭐ ELCANO [MÁXIMA CALIDAD]
 # ==========================================
 #EXTINF:-1 tvg-name="M+ LALIGA 1080P **" tvg-id="M+ LaLiga HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ LALIGA 1080P **
+http://127.0.0.1:6878/ace/getstream?id=90e5a8dbd129a9a50e6cb83ac8484677985fbff4
+#EXTINF:-1 tvg-name="M+ LALIGA 1080P **" tvg-id="M+ LaLiga HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ LALIGA 1080P **
 http://127.0.0.1:6878/ace/getstream?id=c041c5dd05618566ef47dd30338775cc651cc3db
 #EXTINF:-1 tvg-name="M+ LALIGA 1080P **" tvg-id="M+ LaLiga HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ LALIGA 1080P **
 http://127.0.0.1:6878/ace/getstream?id=4e82faeab71cc424d211394281d86899cbaa19ee
-#EXTINF:-1 tvg-name="M+ LALIGA 1080P **" tvg-id="M+ LaLiga HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ LALIGA 1080P **
-http://127.0.0.1:6878/ace/getstream?id=90e5a8dbd129a9a50e6cb83ac8484677985fbff4
 #EXTINF:-1 tvg-name="M+ LALIGA 2 **" tvg-id="M+ LaLiga 2 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga%202.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ LALIGA 2 **
 http://127.0.0.1:6878/ace/getstream?id=fc1b403c32a8c255e6ae336fb4491f616ccd843a
 #EXTINF:-1 tvg-name="M+ LIGA DE CAMPEONES 1080P *" tvg-id="M+ Liga de Campeones HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ LIGA DE CAMPEONES 1080P *
@@ -35,9 +35,9 @@ http://127.0.0.1:6878/ace/getstream?id=55df1b623b34e431df8a1b3fa85599629e6f8c66
 #EXTINF:-1 tvg-name="LALIGA TV HYPERMOTION 2 *" tvg-id="LaLiga TV Hypermotion 2" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/LaLiga%20TV%20Hypermotion%202.png" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",LALIGA TV HYPERMOTION 2 *
 http://127.0.0.1:6878/ace/getstream?id=030fad49ad68d8ba4ab08a46a84e36b85b679bd1
 #EXTINF:-1 tvg-name="RFEF TV 1080P *" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Primera%20Federaci%C3%B3n.png" tvg-id="Primera Federación" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",RFEF TV 1080P *
-http://127.0.0.1:6878/ace/getstream?id=86153335e0add10d241c3c88983b8a54a14aa574
-#EXTINF:-1 tvg-name="RFEF TV 1080P *" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Primera%20Federaci%C3%B3n.png" tvg-id="Primera Federación" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",RFEF TV 1080P *
 http://127.0.0.1:6878/ace/getstream?id=465ce25ecfdde3c0dfc0bbe9ee2e67a0122af8ed
+#EXTINF:-1 tvg-name="RFEF TV 1080P *" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Primera%20Federaci%C3%B3n.png" tvg-id="Primera Federación" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",RFEF TV 1080P *
+http://127.0.0.1:6878/ace/getstream?id=86153335e0add10d241c3c88983b8a54a14aa574
 #EXTINF:-1 tvg-name="RFEF TV 1080P **" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Primera%20Federaci%C3%B3n.png" tvg-id="Primera Federación" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",RFEF TV 1080P **
 http://127.0.0.1:6878/ace/getstream?id=64b6821813c0a169dfae4a26080d8bc552088dc3
 #EXTINF:-1 tvg-name="M+ GOLF 1080P **" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Golf.png" tvg-id="M+ Golf HD" group-title="⭐ ELCANO [MÁXIMA CALIDAD]",M+ GOLF 1080P **
@@ -489,4 +489,4 @@ https://crtvg-tvg2.flumotion.cloud/playlist_dvr.m3u8
 https://cdn1.etbon.eus/etb1/index.m3u8
 #EXTINF:-1 tvg-id="ETB2.TV" tvg-name="ETB 2" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/etb2-es.png" group-title="📺 TDT ESPAÑA",ETB 2
 https://cdn1.etbon.eus/etb2/index.m3u8
-# Ultima sincronizacion: 2026-12-07 19:31:06
+# Ultima sincronizacion: 2026-12-07 20:32:27
