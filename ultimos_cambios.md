@@ -1,15 +1,67 @@
-# Resumen de cambios ELCANO - 2026-12-08 05:03:30
+# Resumen de cambios ELCANO - 2026-12-08 06:04:02
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (55)
+- A PUNT 1080P *
+- BEIN SPORTS 2 TR 1080P *
+- BEIN SPORTS 3 TR *
+- BEIN SPORTS TR 1080P *
+- DAZN 1 *
+- DAZN 1 1080P *
+- DAZN 2 1080P *
+- DAZN 3 1080P *
+- DAZN BALONCESTO *
+- DAZN BALONCESTO 1080P *
+- DAZN BALONCESTO 2 *
+- DAZN BALONCESTO 3 *
+- DAZN F1 *
+- DAZN F1 1080P *
+- DAZN LALIGA *
+- DAZN LALIGA 2 *
+- DAZN LALIGA 2 1080P *
+- DAZN MOTOGP 1080P *
+- ESPORT3 *
+- ESPORT3 1080P *
+- EUROSPORT 1 1080P *
+- EUROSPORT 2 1080P *
+- LALIGA TV HYPERMOTION **
+- LALIGA TV HYPERMOTION 1080P *
+- LALIGA TV HYPERMOTION 2 *
+- M+ BALONCESTO 1080P *
+- M+ BALONCESTO 3 1080P *
+- M+ DEPORTES 2 *
+- M+ DEPORTES 3 *
+- M+ DEPORTES 4 *
+- M+ DEPORTES 4 1080P *
+- M+ DEPORTES 5 1080P *
+- M+ DEPORTES 7 1080P *
+- M+ GOLF *
+- M+ GOLF 2 1080P *
+- M+ LALIGA *
+- M+ LALIGA 4 1080P *
+- M+ LIGA DE CAMPEONES 2 1080P *
+- M+ LIGA DE CAMPEONES 3 *
+- M+ LIGA DE CAMPEONES 3 1080P *
+- M+ VAMOS *
+- M+ VAMOS 2 *
+- M+ VAMOS 2 1080P *
+- MOVISTAR PLUS *
+- NBA LEAGUE PASS 1080P *
+- RALLY TV 1080P *
+- REAL MADRID TV 1080P *
+- RFEF TV 1080P *
+- SKY SPORTS GOLF *
+- SKY SPORTS LALIGA *
+- SKY SPORTS LALIGA 1080P *
+- SPORT TV3 1080P *
+- SPORT TV4 1080P *
+- TENNIS CHANNEL 1080P *
+- UFC *
 
 ## Revision de EPG
-- M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
-- DAZN 3 1080P *: sin programas vigentes confirmados (DAZN 3 HD)
-- IDs EPG con programas vigentes: 2993
+- IDs EPG con programas vigentes: 3364
 
 ## Mantenimiento diario
 - Canales revisados: 245
@@ -20,8 +72,6 @@
 
 ### Incidencias
 - ⚽ LIGA, SEGUNDA Y RFEF / DAZN LALIGA 3 1080P *: sin programas vigentes confirmados en las guías consultadas (DAZN LaLiga 3)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN 3 1080P *: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 7 1080P *: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - 🎾 DEPORTES Y DAZN / M+ DEPORTES 7: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 3: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
@@ -39,4 +89,3 @@
 - 📺 TDT ESPAÑA / Pequeradio TV: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / TV Hellín: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Toros (Canal Extremadura): identificador EPG sin confirmar (vacio)
-- Logos preferentes aplicados: 3 nombres de canal.
