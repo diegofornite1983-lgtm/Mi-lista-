@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-08 18:09:51
+# Resumen de cambios ELCANO - 2026-12-08 19:11:24
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- M+ LIGA DE CAMPEONES 4 **
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P **: sin programas vigentes confirmados (M+ Deportes 7)
