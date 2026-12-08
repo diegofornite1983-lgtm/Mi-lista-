@@ -1,60 +1,21 @@
-# Resumen de cambios ELCANO - 2026-12-08 09:06:09
+# Resumen de cambios ELCANO - 2026-12-08 10:06:30
 
-## Canales nuevos (41)
-- DAZN 2 **
-- DAZN 3 1080P **
-- DAZN 4 **
-- DAZN F1 **
-- DAZN F1 1080P **
-- DAZN LALIGA **
-- DAZN LALIGA 1080P **
+## Canales nuevos (3)
+- DAZN BALONCESTO **
+- DAZN BALONCESTO 3 1080P **
+- M+ BALONCESTO 1080P **
+
+## Canales eliminados (3)
+- DAZN 1 **
 - DAZN LALIGA 2 **
 - DAZN LALIGA 2 1080P **
-- DAZN MOTOGP **
-- DAZN MOTOGP 1080P **
-- EUROSPORT 1 1080P **
-- EUROSPORT 2 **
-- LA 1 TVE 1080P **
-- M+ 0 1080P **
-- M+ DEPORTES **
-- M+ DEPORTES 3 **
-- M+ DEPORTES 3 1080P **
-- M+ DEPORTES 4 1080P **
-- M+ DEPORTES 5 1080P **
-- M+ DEPORTES 7 1080P **
-- M+ DEPORTES 8 1080P **
-- M+ LALIGA 3 **
-- M+ LALIGA 3 1080P **
-- M+ LALIGA 4 **
-- M+ LALIGA 4 1080P **
-- M+ LIGA DE CAMPEONES 2 *
-- M+ LIGA DE CAMPEONES 3 **
-- M+ LIGA DE CAMPEONES 4 1080P *
-- M+ LIGA DE CAMPEONES 5 1080P *
-- M+ LIGA DE CAMPEONES 5 1080P **
-- M+ LIGA DE CAMPEONES 6 **
-- M+ LIGA DE CAMPEONES 6 1080P *
-- M+ LIGA DE CAMPEONES 7 1080P *
-- M+ LIGA DE CAMPEONES 7 1080P **
-- M+ VAMOS 3 1080P **
-- SKY SPORT GOLF **
-- SKY SPORT TENNIS 1080P **
-- SPORT TV3 **
-- SPORT TV3 1080P **
-- TENNIS CHANNEL 1080P **
-
-## Canales eliminados (4)
-- M+ BALONCESTO 1080P **
-- M+ LALIGA *
-- SKY SPORTS LALIGA *
-- SKY SPORTS LALIGA 1080P *
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P **: sin programas vigentes confirmados (M+ Deportes 7)
 - M+ DEPORTES 8 1080P **: sin programas vigentes confirmados (M+ Deportes 8)
 - DAZN 3 1080P **: sin programas vigentes confirmados (DAZN 3 HD)
 - DAZN 4 **: sin programas vigentes confirmados (DAZN 4 HD)
-- IDs EPG con programas vigentes: 3002
+- IDs EPG con programas vigentes: 3001
 
 ## Mantenimiento diario
 - Canales revisados: 245
@@ -86,4 +47,4 @@
 - 📺 TDT ESPAÑA / Pequeradio TV: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / TV Hellín: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Toros (Canal Extremadura): identificador EPG sin confirmar (vacio)
-- Logos preferentes aplicados: 7 nombres de canal.
+- Logos preferentes aplicados: 6 nombres de canal.
