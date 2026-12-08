@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-08 16:09:14
+# Resumen de cambios ELCANO - 2026-12-08 17:09:29
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -11,7 +11,7 @@
 - M+ DEPORTES 8 1080P **: sin programas vigentes confirmados (M+ Deportes 8)
 - DAZN 3 1080P **: sin programas vigentes confirmados (DAZN 3 HD)
 - DAZN 4 **: sin programas vigentes confirmados (DAZN 4 HD)
-- IDs EPG con programas vigentes: 2995
+- IDs EPG con programas vigentes: 2993
 
 ## Mantenimiento diario
 - Canales revisados: 245
@@ -43,4 +43,5 @@
 - 📺 TDT ESPAÑA / Pequeradio TV: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / TV Hellín: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Toros (Canal Extremadura): identificador EPG sin confirmar (vacio)
-- Logos preferentes aplicados: 6 nombres de canal.
+- Logo preferente no validado (desconocido): https://autodromotermas.com/wp-content/uploads/2024/11/gp.jpeg; se conserva el logo anterior o respaldo.
+- Logos preferentes aplicados: 4 nombres de canal.
