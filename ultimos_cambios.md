@@ -1,17 +1,30 @@
-# Resumen de cambios ELCANO - 2026-12-08 19:11:24
+# Resumen de cambios ELCANO - 2026-12-08 21:17:52
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (1)
+- MOVISTAR PLUS *
 
-## Canales eliminados (1)
-- M+ LIGA DE CAMPEONES 4 **
+## Canales eliminados (16)
+- DAZN 1 1080P *
+- DAZN 4 **
+- DAZN F1 **
+- M+ BALONCESTO 1080P **
+- M+ BALONCESTO 2 1080P **
+- M+ DEPORTES **
+- M+ DEPORTES 3 1080P **
+- M+ DEPORTES 7 1080P **
+- M+ LALIGA **
+- M+ LALIGA 3 **
+- M+ LALIGA 3 1080P **
+- M+ LIGA DE CAMPEONES **
+- M+ LIGA DE CAMPEONES 2 *
+- M+ LIGA DE CAMPEONES 4 1080P *
+- SKY SPORT GOLF **
+- SPORT TV3 **
 
 ## Revision de EPG
-- M+ DEPORTES 7 1080P **: sin programas vigentes confirmados (M+ Deportes 7)
 - M+ DEPORTES 8 1080P **: sin programas vigentes confirmados (M+ Deportes 8)
 - DAZN 3 1080P **: sin programas vigentes confirmados (DAZN 3 HD)
-- DAZN 4 **: sin programas vigentes confirmados (DAZN 4 HD)
-- IDs EPG con programas vigentes: 2993
+- IDs EPG con programas vigentes: 3001
 
 ## Mantenimiento diario
 - Canales revisados: 245
@@ -23,8 +36,6 @@
 ### Incidencias
 - ⚽ LIGA, SEGUNDA Y RFEF / DAZN LALIGA 3 1080P *: sin programas vigentes confirmados en las guías consultadas (DAZN LaLiga 3)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN 3 1080P **: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN 4 **: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 7 1080P **: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 8 1080P **: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 8)
 - 🎾 DEPORTES Y DAZN / M+ DEPORTES 7: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 3: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
@@ -43,5 +54,4 @@
 - 📺 TDT ESPAÑA / Pequeradio TV: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / TV Hellín: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Toros (Canal Extremadura): identificador EPG sin confirmar (vacio)
-- Logo preferente no validado (desconocido): https://autodromotermas.com/wp-content/uploads/2024/11/gp.jpeg; se conserva el logo anterior o respaldo.
-- Logos preferentes aplicados: 4 nombres de canal.
+- Logos preferentes aplicados: 6 nombres de canal.
