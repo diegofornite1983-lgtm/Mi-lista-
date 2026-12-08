@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-08 03:14:19
+# Resumen de cambios ELCANO - 2026-12-08 03:35:40
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- M+ VAMOS 3 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
