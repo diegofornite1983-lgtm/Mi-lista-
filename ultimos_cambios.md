@@ -1,25 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-08 21:17:52
+# Resumen de cambios ELCANO - 2026-12-08 22:19:12
 
-## Canales nuevos (1)
-- MOVISTAR PLUS *
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (16)
-- DAZN 1 1080P *
-- DAZN 4 **
-- DAZN F1 **
-- M+ BALONCESTO 1080P **
-- M+ BALONCESTO 2 1080P **
-- M+ DEPORTES **
-- M+ DEPORTES 3 1080P **
-- M+ DEPORTES 7 1080P **
-- M+ LALIGA **
-- M+ LALIGA 3 **
-- M+ LALIGA 3 1080P **
-- M+ LIGA DE CAMPEONES **
-- M+ LIGA DE CAMPEONES 2 *
-- M+ LIGA DE CAMPEONES 4 1080P *
-- SKY SPORT GOLF **
-- SPORT TV3 **
+## Canales eliminados (1)
+- M+ LIGA DE CAMPEONES 3 *
 
 ## Revision de EPG
 - M+ DEPORTES 8 1080P **: sin programas vigentes confirmados (M+ Deportes 8)
