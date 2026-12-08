@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-08 00:33:46
+# Resumen de cambios ELCANO - 2026-12-08 01:34:11
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -9,11 +9,11 @@
 ## Revision de EPG
 - DAZN 3 1080P *: sin programas vigentes confirmados (DAZN 3 HD)
 - DAZN 4 1080P *: sin programas vigentes confirmados (DAZN 4 HD)
-- IDs EPG con programas vigentes: 2987
+- IDs EPG con programas vigentes: 2994
 
 ## Mantenimiento diario
-- Canales revisados: 303
-- Ultima revision: 2026-12-07 00:58:33
+- Canales revisados: 245
+- Ultima revision: 2026-12-08 01:34:11
 
 ### Reparaciones
 - Ninguna.
@@ -25,11 +25,6 @@
 - 🎾 DEPORTES Y DAZN / M+ DEPORTES 7: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 3: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
-- 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 2: logo no verificable (se conserva)
-- 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 3: logo no verificable (se conserva)
-- 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 4: logo no verificable (se conserva)
-- 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 5: logo no verificable (se conserva)
-- 🏎️ F1 Y MOTOGP / DAZN MOTOGP: logo no verificable (se conserva)
 - 📺 TDT ESPAÑA / +24: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: logo no verificable (se conserva)
