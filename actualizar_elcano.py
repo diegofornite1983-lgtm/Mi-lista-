@@ -85,7 +85,7 @@ BASE_EPG = "https://epgshare01.online/epgshare01/"
 URL_EPG_GOLF_UK = BASE_EPG + "epg_ripper_UK1.xml.gz"
 ID_EPG_GOLF_UK = "SkySp.Golf.HD.uk"
 IDS_GOLF_UK = (ID_EPG_GOLF_UK, "SkySp.Golf.uk")
-INTERVALO_EPG_GOLF_UK = 6 * 3600
+INTERVALO_EPG_GOLF_UK = 3600
 CARPETA_LOCAL = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "Mi-lista-IPTV"
 CACHE_AUTO = CARPETA_LOCAL / "metadatos.json"
 try:
@@ -484,7 +484,9 @@ def cargar_ids_epg():
         diario = urllib.parse.urlsplit(url).hostname in {"open-epg.com", "www.open-epg.com"}
         intervalo = 86400 if diario else 6 * 3600
         fallos = previo.get("fallos", int(bool(previo.get("fallo"))))
-        espera = (INTERVALO_EPG_GOLF_UK if es_guia_uk else
+        # UK: una hora si funciona; reintentos de 15, 30 y 60 minutos si falla.
+        espera = (min(INTERVALO_EPG_GOLF_UK, 900 * 2 ** min(max(fallos - 1, 0), 2))
+                  if es_guia_uk and fallos else INTERVALO_EPG_GOLF_UK if es_guia_uk else
                   intervalo if diario else espera_metadatos(intervalo, fallos))
         ultima_consulta = previo.get("intento", previo.get("fecha", 0))
         if diario:
