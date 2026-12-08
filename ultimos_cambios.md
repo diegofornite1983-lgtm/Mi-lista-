@@ -1,15 +1,19 @@
-# Resumen de cambios ELCANO - 2026-12-08 22:19:12
+# Resumen de cambios ELCANO - 2026-12-08 23:19:32
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (2)
+- M+ DEPORTES 2 *
+- M+ DEPORTES 2 1080P **
 
-## Canales eliminados (1)
-- M+ LIGA DE CAMPEONES 3 *
+## Canales eliminados (4)
+- DAZN F1 1080P **
+- DAZN LALIGA **
+- EUROSPORT 2 **
+- M+ DEPORTES 3 **
 
 ## Revision de EPG
 - M+ DEPORTES 8 1080P **: sin programas vigentes confirmados (M+ Deportes 8)
 - DAZN 3 1080P **: sin programas vigentes confirmados (DAZN 3 HD)
-- IDs EPG con programas vigentes: 3001
+- IDs EPG con programas vigentes: 3000
 
 ## Mantenimiento diario
 - Canales revisados: 245
@@ -39,4 +43,4 @@
 - 📺 TDT ESPAÑA / Pequeradio TV: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / TV Hellín: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Toros (Canal Extremadura): identificador EPG sin confirmar (vacio)
-- Logos preferentes aplicados: 6 nombres de canal.
+- Logos preferentes aplicados: 5 nombres de canal.
