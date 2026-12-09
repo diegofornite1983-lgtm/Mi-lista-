@@ -1522,8 +1522,8 @@ while indice < len(lineas_elcano):
 
 
     nombre = linea.rsplit(",", 1)[-1].strip()
-    # Excluir exclusivamente estos dos nombres de la fuente automatica.
-    if re.fullmatch(r"LUZ\s+\*{1,2}", nombre, flags=re.IGNORECASE):
+    # Excluir exclusivamente LUZ, AYUDANOS y OFF SIEMPRE (* y **) de la fuente automatica.
+    if re.fullmatch(r"(?:LUZ|AY[UÚ]DANOS|OFF\s+SIEMPRE)\s+\*{1,2}", nombre, flags=re.IGNORECASE):
         indice = siguiente + 1
         continue
     nombre = re.sub(r"\s*\b720p?\b\s*", " ", nombre, flags=re.IGNORECASE)
