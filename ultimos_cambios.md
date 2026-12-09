@@ -1,15 +1,7 @@
-# Resumen de cambios ELCANO - 2026-12-09 01:20:00
+# Resumen de cambios ELCANO - 2026-12-09 01:32:24
 
-## Canales nuevos (9)
-- LALIGA TV HYPERMOTION 1080P *
-- LALIGA TV HYPERMOTION 1080P **
-- LALIGA TV HYPERMOTION 2 *
-- LALIGA TV HYPERMOTION 2 1080P **
-- LALIGA TV HYPERMOTION 3 1080P **
-- M+ BALONCESTO 1080P **
-- M+ BALONCESTO 2 1080P *
-- MOVISTAR PLUS 1080P *
-- MOVISTAR PLUS 1080P **
+## Canales nuevos (0)
+- Ninguno.
 
 ## Canales eliminados (0)
 - Ninguno.
