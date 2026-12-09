@@ -1,11 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-09 16:46:50
+# Resumen de cambios ELCANO - 2026-12-09 16:48:01
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (2)
-- AYUDANOS *
-- AYUDANOS **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - DAZN LALIGA 4 1080P **: sin programas vigentes confirmados (DAZN LaLiga 4)
