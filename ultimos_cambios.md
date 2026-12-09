@@ -1,14 +1,102 @@
-# Resumen de cambios ELCANO - 2026-12-09 08:07:32
+# Resumen de cambios ELCANO - 2026-12-09 15:58:56
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (74)
+- AYUDANOS *
+- AYUDANOS **
+- BEIN SPORTS 2 TR 1080P *
+- BEIN SPORTS 3 TR *
+- BEIN SPORTS TR 1080P *
+- DAZN 1 1080P *
+- DAZN 3 1080P *
+- DAZN 4 **
+- DAZN 4 1080P *
+- DAZN BALONCESTO *
+- DAZN BALONCESTO 1080P *
+- DAZN F1 *
+- DAZN F1 **
+- DAZN F1 1080P *
+- DAZN F1 1080P **
+- DAZN LALIGA *
+- DAZN LALIGA **
+- DAZN LALIGA 2 *
+- DAZN LALIGA 2 **
+- DAZN LALIGA 2 1080P *
+- DAZN LALIGA 2 1080P **
+- DAZN LALIGA 4 1080P **
+- DAZN MOTOGP 1080P *
+- ESPORT3 1080P **
+- EUROSPORT 2 **
+- LALIGA TV HYPERMOTION *
+- LALIGA TV HYPERMOTION 2 1080P *
+- M+ BALONCESTO 2 1080P *
+- M+ BALONCESTO 4 1080P **
+- M+ BALONCESTO 5 1080P *
+- M+ DEPORTES **
+- M+ DEPORTES 3 *
+- M+ DEPORTES 3 **
+- M+ DEPORTES 3 1080P **
+- M+ DEPORTES 4 *
+- M+ DEPORTES 4 1080P **
+- M+ DEPORTES 5 1080P *
+- M+ DEPORTES 7 1080P *
+- M+ DEPORTES 7 1080P **
+- M+ GOLF *
+- M+ GOLF 1080P *
+- M+ GOLF 1080P **
+- M+ GOLF 2 1080P *
+- M+ GOLF 2 1080P **
+- M+ LALIGA *
+- M+ LALIGA **
+- M+ LALIGA 2 **
+- M+ LALIGA 2 1080P **
+- M+ LALIGA 3 **
+- M+ LALIGA 3 1080P **
+- M+ LALIGA 4 1080P *
+- M+ LALIGA 4 1080P **
+- M+ LIGA DE CAMPEONES **
+- M+ LIGA DE CAMPEONES 2 *
+- M+ LIGA DE CAMPEONES 3 *
+- M+ LIGA DE CAMPEONES 3 **
+- M+ LIGA DE CAMPEONES 4 **
+- M+ LIGA DE CAMPEONES 4 1080P *
+- M+ LIGA DE CAMPEONES 8 1080P *
+- M+ VAMOS *
+- M+ VAMOS 2 1080P **
+- M+ VAMOS 3 1080P *
+- M+ VAMOS 3 1080P **
+- OFF SIEMPRE *
+- RFEF TV 1080P *
+- RFEF TV 1080P **
+- SKY SPORT MOTOGP **
+- SKY SPORT MOTOGP 1080P **
+- SKY SPORTS LALIGA *
+- SKY SPORTS LALIGA 1080P *
+- SPORT TV3 **
+- SPORT TV3 1080P *
+- SPORT TV4 1080P *
+- TELEDEPORTE **
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (8)
+- DAZN 2 1080P *
+- LALIGA TV HYPERMOTION 3 1080P **
+- M+ 0 1080P **
+- M+ BALONCESTO 3 1080P *
+- M+ DEPORTES 6 1080P *
+- M+ LIGA DE CAMPEONES 9 1080P **
+- SKY SPORT TENNIS 1080P **
+- TENNIS CHANNEL 1080P **
 
 ## Revision de EPG
+- DAZN LALIGA 4 1080P **: sin programas vigentes confirmados (DAZN LaLiga 4)
+- M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
+- M+ DEPORTES 7 1080P **: sin programas vigentes confirmados (M+ Deportes 7)
 - M+ DEPORTES 8 1080P **: sin programas vigentes confirmados (M+ Deportes 8)
-- IDs EPG con programas vigentes: 2975
+- DAZN 4 1080P *: sin programas vigentes confirmados (DAZN 4 HD)
+- DAZN 4 **: sin programas vigentes confirmados (DAZN 4 HD)
+- AYUDANOS *: sin identificador
+- AYUDANOS **: sin identificador
+- OFF SIEMPRE *: sin identificador
+- IDs EPG con programas vigentes: 2992
 
 ## Mantenimiento diario
 - Canales revisados: 260
@@ -19,7 +107,15 @@
 
 ### Incidencias
 - ⚽ LIGA, SEGUNDA Y RFEF / DAZN LALIGA 3 1080P *: sin programas vigentes confirmados en las guías consultadas (DAZN LaLiga 3)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / AYUDANOS **: identificador EPG sin confirmar (vacio)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / AYUDANOS *: identificador EPG sin confirmar (vacio)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN 4 **: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN 4 1080P *: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN LALIGA 4 1080P **: sin programas vigentes confirmados en las guías consultadas (DAZN LaLiga 4)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 7 1080P **: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 7 1080P *: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 8 1080P **: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 8)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / OFF SIEMPRE *: identificador EPG sin confirmar (vacio)
 - 🎾 DEPORTES Y DAZN / M+ DEPORTES 7: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
 - 📺 TDT ESPAÑA / +24: identificador EPG sin confirmar (vacio)
@@ -36,4 +132,4 @@
 - 📺 TDT ESPAÑA / Pequeradio TV: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / TV Hellín: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Toros (Canal Extremadura): identificador EPG sin confirmar (vacio)
-- Logos preferentes aplicados: 5 nombres de canal.
+- Logos preferentes aplicados: 7 nombres de canal.
