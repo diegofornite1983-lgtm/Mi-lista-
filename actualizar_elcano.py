@@ -174,6 +174,28 @@ cuerpo_personal = "".join(lineas_casa[inicio_personal:])
 # DESCARGAR ELCANO (PROBANDO VARIAS URLS)
 # ==========================================================
 
+# Comprobar la cantidad antes de aceptar una URL, no despues de elegirla.
+# Mantener el mismo umbral de seguridad que se aplica al resultado final.
+entradas_auto_anteriores = sum(
+    1 for linea in lineas_casa[:inicio_personal]
+    if linea.startswith("#EXTINF:") and f'group-title="{GROUP_TITLE}"' in linea
+)
+
+
+def contar_entradas_fuente(texto):
+    total = 0
+    pendiente = None
+    for linea in texto.splitlines():
+        linea = linea.strip()
+        if linea.startswith("#EXTINF:"):
+            pendiente = linea.rsplit(",", 1)[-1].strip()
+        elif linea and not linea.startswith("#") and pendiente is not None:
+            if not re.fullmatch(r"LUZ\s+\*{1,2}", pendiente, flags=re.IGNORECASE):
+                total += 1
+            pendiente = None
+    return total
+
+
 fuente_elcano = None
 errores_descarga = []
 
@@ -189,14 +211,18 @@ for url_intento in URLS_ELCANO:
 
         with urllib.request.urlopen(peticion, timeout=30) as respuesta:
             texto_leido = respuesta.read().decode("utf-8-sig", errors="replace")
-            if "#EXTINF:" in texto_leido or "acestream://" in texto_leido:
-                fuente_elcano = texto_leido
-                print(f"Fuente cargada desde: {url_intento}")
-                break
+            cantidad = contar_entradas_fuente(texto_leido)
+            if not cantidad:
+                motivo = "Respuesta sin entradas M3U validas."
+            elif entradas_auto_anteriores >= 10 and 5 * cantidad <= entradas_auto_anteriores:
+                motivo = (f"Fuente incompleta: {cantidad} entradas frente a "
+                          f"{entradas_auto_anteriores} anteriores.")
             else:
-                errores_descarga.append(
-                    f"{url_intento} -> Respuesta sin formato M3U (#EXTINF:)"
-                )
+                fuente_elcano = texto_leido
+                print(f"Fuente cargada desde: {url_intento} ({cantidad} entradas)")
+                break
+            errores_descarga.append(f"{url_intento} -> {motivo}")
+            print(f"Elcano: {motivo} Probando siguiente URL.", flush=True)
     except Exception as error:
         errores_descarga.append(f"{url_intento} -> {error}")
 
