@@ -1,22 +1,24 @@
-# Resumen de cambios ELCANO - 2026-12-09 21:27:03
+# Resumen de cambios ELCANO - 2026-12-09 22:28:23
 
-## Canales nuevos (1)
-- DAZN 1 **
+## Canales nuevos (3)
+- M+ LIGA DE CAMPEONES 4 1080P *
+- M+ LIGA DE CAMPEONES 6 **
+- M+ LIGA DE CAMPEONES 9 1080P **
 
-## Canales eliminados (6)
-- DAZN 1 *
-- LALIGA TV HYPERMOTION *
-- LALIGA TV HYPERMOTION 3 *
-- M+ DEPORTES 4 1080P **
-- M+ LIGA DE CAMPEONES 3 **
-- TELEDEPORTE 1080P *
+## Canales eliminados (7)
+- DAZN BALONCESTO 1080P *
+- M+ BALONCESTO 1080P **
+- M+ BALONCESTO 3 1080P *
+- M+ DEPORTES 4 *
+- M+ DEPORTES 8 1080P **
+- M+ LIGA DE CAMPEONES 3 *
+- SPORT TV3 **
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - M+ DEPORTES 7 1080P **: sin programas vigentes confirmados (M+ Deportes 7)
-- M+ DEPORTES 8 1080P **: sin programas vigentes confirmados (M+ Deportes 8)
 - DAZN 4 **: sin programas vigentes confirmados (DAZN 4 HD)
-- IDs EPG con programas vigentes: 2978
+- IDs EPG con programas vigentes: 2990
 
 ## Mantenimiento diario
 - Canales revisados: 260
@@ -30,7 +32,6 @@
 - ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN 4 **: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 7 1080P **: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 7 1080P *: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 8 1080P **: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 8)
 - 🎾 DEPORTES Y DAZN / M+ DEPORTES 7: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
 - 📺 TDT ESPAÑA / +24: identificador EPG sin confirmar (vacio)
