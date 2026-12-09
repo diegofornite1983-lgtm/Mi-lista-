@@ -484,9 +484,7 @@ def cargar_ids_epg():
         diario = urllib.parse.urlsplit(url).hostname in {"open-epg.com", "www.open-epg.com"}
         intervalo = 86400 if diario else 6 * 3600
         fallos = previo.get("fallos", int(bool(previo.get("fallo"))))
-        # UK: una hora si funciona; reintentos de 15, 30 y 60 minutos si falla.
-        espera = (min(INTERVALO_EPG_GOLF_UK, 900 * 2 ** min(max(fallos - 1, 0), 2))
-                  if es_guia_uk and fallos else INTERVALO_EPG_GOLF_UK if es_guia_uk else
+        espera = (INTERVALO_EPG_GOLF_UK if es_guia_uk else
                   intervalo if diario else espera_metadatos(intervalo, fallos))
         ultima_consulta = previo.get("intento", previo.get("fecha", 0))
         if diario:
