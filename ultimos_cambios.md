@@ -1,17 +1,16 @@
-# Resumen de cambios ELCANO - 2026-12-10 03:12:28
+# Resumen de cambios ELCANO - 2026-12-10 04:13:04
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (2)
-- M+ BALONCESTO 5 1080P *
-- M+ DEPORTES 2 *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - M+ DEPORTES 7 1080P **: sin programas vigentes confirmados (M+ Deportes 7)
 - DAZN 4 **: sin programas vigentes confirmados (DAZN 4 HD)
-- IDs EPG con programas vigentes: 2982
+- IDs EPG con programas vigentes: 2980
 
 ## Mantenimiento diario
 - Canales revisados: 263
@@ -47,3 +46,7 @@
 - 📺 TDT ESPAÑA / TV Hellín: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Toros (Canal Extremadura): identificador EPG sin confirmar (vacio)
 - Logos preferentes aplicados: 6 nombres de canal.
+
+## Organizacion por carpetas
+- Enlaces de Elcano incorporados a la vista: 65
+- Repeticiones exactas omitidas en la vista: 23
