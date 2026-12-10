@@ -327,8 +327,6 @@ http://127.0.0.1:6878/ace/getstream?id=3230cdca852a10325222e3c546e499e31d547a90
 http://127.0.0.1:6878/ace/getstream?id=8f982a0d6e3196c12d0034142b65008321150f7c
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="M+ DEPORTES 7 1080P *" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Deportes%207.png" tvg-id="M+ Deportes 7" group-title="🎾 DEPORTES Y DAZN",M+ DEPORTES 7 1080P *
 http://127.0.0.1:6878/ace/getstream?id=7878030d1396ed355b5fb8408d9c5a9725d993c4
-#EXTINF:-1 tvg-id="M+ Deportes 7" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Deportes%207.png" group-title="🎾 DEPORTES Y DAZN",M+ DEPORTES 7
-http://127.0.0.1:6878/ace/getstream?id=2d549bbcd898b09c4b736e6e3e83e8e8c19fcbda
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="M+ DEPORTES 8 1080P **" tvg-id="M+ Deportes 8" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Deportes%208.png" group-title="🎾 DEPORTES Y DAZN",M+ DEPORTES 8 1080P **
 http://127.0.0.1:6878/ace/getstream?id=b580884f29af0436b01a2f7789fb5bc6ef60baeb
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="M+ VAMOS *" tvg-id="M+ Vamos HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Vamos.png" group-title="🎾 DEPORTES Y DAZN",M+ VAMOS *
@@ -345,12 +343,6 @@ http://127.0.0.1:6878/ace/getstream?id=8fc14c8588755f6205799c6d49e843a89f2c42c6
 http://127.0.0.1:6878/ace/getstream?id=2b1f041d801921baec9c4dd6d22b281dc0d5fd4d
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Tennis%20Channel.png" tvg-id="Tennis Channel" group-title="🎾 DEPORTES Y DAZN",TENNIS CHANNEL 1080P
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
-#EXTINF:-1 elcano-nombre-original-v1="VEVOTklTIENIQU5ORUwgMTA4MFAgT1AuIDI=" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Tennis%20Channel.png" tvg-id="Tennis Channel" group-title="🎾 DEPORTES Y DAZN",TENNIS CHANNEL 1080P
-http://127.0.0.1:6878/ace/getstream?id=c1e3479282920d097550ce68edbfb17888ea9474
-#EXTINF:-1 tvg-id="Eurosport 1 HD" tvg-logo="https://lo1.in/sp/EUROSPORT%201.png" group-title="🎾 DEPORTES Y DAZN",EUROSPORT 1 1080P
-http://127.0.0.1:6878/ace/getstream?id=6eb46f8c6239307901166d84139f6aa67a921226
-#EXTINF:-1 tvg-id="Eurosport 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Eurosport_2_Logo_%282011-2015%29.svg/330px-Eurosport_2_Logo_%282011-2015%29.svg.png" group-title="🎾 DEPORTES Y DAZN",EUROSPORT 2
-http://127.0.0.1:6878/ace/getstream?id=6b1fae4ad99474bd8dde2113c9a0d36bf6717aa3
 #EXTINF:-1 tvg-id="Eurosport 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Eurosport_2_Logo_%282011-2015%29.svg/330px-Eurosport_2_Logo_%282011-2015%29.svg.png" group-title="🎾 DEPORTES Y DAZN",EUROSPORT 2 HD (SPORT TV)
 http://127.0.0.1:6878/ace/getstream?id=6176281b9c46a5621a0e88524f8dc621f173b8e0
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="M+ GOLF 1080P **" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Golf.png" tvg-id="M+ Golf HD" group-title="🎾 DEPORTES Y DAZN",M+ GOLF 1080P **
