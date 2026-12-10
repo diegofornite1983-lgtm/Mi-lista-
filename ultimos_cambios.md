@@ -1,15 +1,15 @@
-# Resumen de cambios ELCANO - 2026-12-10 14:18:19
+# Resumen de cambios ELCANO - 2026-12-10 15:19:03
 
 ## Canales nuevos (0)
 - Ninguno.
 
 ## Canales eliminados (1)
-- M+ DEPORTES 3 *
+- M+ VAMOS 2 *
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - M+ DEPORTES 8 1080P **: sin programas vigentes confirmados (M+ Deportes 8)
-- IDs EPG con programas vigentes: 2994
+- IDs EPG con programas vigentes: 2990
 
 ## Mantenimiento diario
 - Canales revisados: 263
@@ -19,16 +19,10 @@
 - Ninguna.
 
 ### Incidencias
-- ⚽ LIGA, SEGUNDA Y RFEF / DAZN LALIGA 3 1080P *: sin programas vigentes confirmados en las guías consultadas (DAZN LaLiga 3)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 7 1080P *: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 8 1080P **: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 8)
 - 🎾 DEPORTES Y DAZN / M+ DEPORTES 7: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
-- 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 2: logo no verificable (se conserva)
-- 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 3: logo no verificable (se conserva)
-- 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 4: logo no verificable (se conserva)
-- 🏎️ F1 Y MOTOGP / DAZN MOTOGP OP. 5: logo no verificable (se conserva)
-- 🏎️ F1 Y MOTOGP / DAZN MOTOGP: logo no verificable (se conserva)
 - 📺 TDT ESPAÑA / +24: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: logo no verificable (se conserva)
@@ -45,5 +39,5 @@
 - 📺 TDT ESPAÑA / Toros (Canal Extremadura): identificador EPG sin confirmar (vacio)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 52
+- Enlaces de Elcano incorporados a la vista: 51
 - Repeticiones exactas omitidas en la vista: 16
