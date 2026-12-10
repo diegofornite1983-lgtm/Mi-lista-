@@ -301,10 +301,6 @@ http://100.90.204.66:6878/ace/getstream?id=db6bc2e657fc351e8edbd8aedf91fbbf53e01
 http://100.90.204.66:6878/ace/getstream?id=761bf1528c3dfc1ecc22ca495dd37cd6ba1053a7
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="M+ LIGA DE CAMPEONES 8 1080P **" tvg-id="M+ Liga de Campeones 8" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones%208.png" group-title="🏆 CHAMPIONS",M+ LIGA DE CAMPEONES 8 1080P **
 http://100.90.204.66:6878/ace/getstream?id=2293c2daea2fd2e0a114c35ac6162a83b96c9335
-#EXTINF:-1 tvg-id="M+ Liga de Campeones 8" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones%208.png" group-title="🏆 CHAMPIONS",M+ LIGA DE CAMPEONES 8 1080P
-http://100.90.204.66:6878/ace/getstream?id=f57b01f2507e4ec4fad3cd81aece503d185120a7
-#EXTINF:-1 elcano-nombre-original-v1="TSsgTElHQSBERSBDQU1QRU9ORVMgOCAxMDgwUCBPUC4gMg==" tvg-id="M+ Liga de Campeones 8" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones%208.png" group-title="🏆 CHAMPIONS",M+ LIGA DE CAMPEONES 8 1080P
-http://100.90.204.66:6878/ace/getstream?id=282c37d1583e43ea2970a5d85ecb616b0960d048
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="M+ LIGA DE CAMPEONES 9 1080P **" tvg-id="M+ Liga de Campeones 9" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones%209.png" group-title="🏆 CHAMPIONS",M+ LIGA DE CAMPEONES 9 1080P **
 http://100.90.204.66:6878/ace/getstream?id=af94c3b25bd2e4e5fa96e177c6a96bced83d225c
 # ==========================================
