@@ -1,8 +1,7 @@
-# Resumen de cambios ELCANO - 2026-12-10 22:17:43
+# Resumen de cambios ELCANO - 2026-12-10 23:17:57
 
-## Canales nuevos (2)
-- M+ DEPORTES 2 *
-- M+ DEPORTES 5 1080P *
+## Canales nuevos (0)
+- Ninguno.
 
 ## Canales eliminados (0)
 - Ninguno.
@@ -10,7 +9,7 @@
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - M+ DEPORTES 8 1080P **: sin programas vigentes confirmados (M+ Deportes 8)
-- IDs EPG con programas vigentes: 2988
+- IDs EPG con programas vigentes: 2979
 
 ## Mantenimiento diario
 - Canales revisados: 263
