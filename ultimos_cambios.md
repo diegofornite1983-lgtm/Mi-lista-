@@ -1,15 +1,27 @@
-# Resumen de cambios ELCANO - 2026-12-10 19:18:03
+# Resumen de cambios ELCANO - 2026-12-10 20:17:07
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (13)
+- BEIN SPORTS 2 TR 1080P *
+- DAZN 2 **
+- DAZN 2 1080P *
+- DAZN BALONCESTO *
+- DAZN BALONCESTO 1080P **
+- DAZN F1 *
+- DAZN F1 **
+- DAZN LALIGA *
+- M+ DEPORTES 2 1080P **
+- M+ GOLF 2 1080P *
+- M+ LALIGA 3 **
+- M+ LIGA DE CAMPEONES 4 **
+- NBA LEAGUE PASS 1080P *
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - M+ DEPORTES 8 1080P **: sin programas vigentes confirmados (M+ Deportes 8)
-- IDs EPG con programas vigentes: 2997
+- IDs EPG con programas vigentes: 2993
 
 ## Mantenimiento diario
 - Canales revisados: 263
@@ -38,5 +50,5 @@
 - Logos preferentes aplicados: 6 nombres de canal.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 103
-- Repeticiones exactas omitidas en la vista: 4
+- Enlaces de Elcano incorporados a la vista: 88
+- Repeticiones exactas omitidas en la vista: 3
