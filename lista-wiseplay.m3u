@@ -216,8 +216,6 @@ acestream://0364449064d322a1bc0f97d568452053810ef8bc
 acestream://d98f8926ec3c7c403cec32530f2ab7725cf88bcf
 #EXTINF:-1 tvg-id="HBO Max Avances" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/HBO%20Max%20Avances.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",HBO MAX AVANCES
 acestream://039719b35e6987a9b5888a8f4b903b3d31d2552d
-#EXTINF:-1 tvg-id="Caza y Pesca HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Caza%20y%20Pesca.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",CAZA Y PESCA FHD
-acestream://8b9e46eb3a9b4ef23b7d3d86c73a0851580f8caa
 #EXTINF:-1 tvg-id="Onetoro" tvg-name="Onetoro TV" tvg-logo="https://www.mundoplus.tv/wp-content/uploads/2023/07/onetoro.jpg" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",ONETORO TV 1080P
 acestream://8b6daf481a4c2eed0c1b6a473a841aea980d188c
 # ==========================================
