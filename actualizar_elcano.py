@@ -97,6 +97,40 @@ def recuperar_origen_elcano(texto):
     return origen
 
 
+
+# Presentacion reversible V1: datos personales y origen intactos.
+FORMATO_PRESENTACION_ELCANO_V1 = 1
+CARPETAS_PRESENTACION_V1 = {
+    '🎬 CINE Y SERIES': '🎬 MOVISTAR PLUS, CINE Y SERIES',
+    '🏎️ F1 Y MOTOGP': '🏎️ FÓRMULA 1 Y MOTOGP',
+}
+ATR_NOMBRE_PERSONAL_V1 = 'elcano-nombre-original-v1'
+
+
+def restaurar_presentacion_personal_v1(texto):
+    """Restaura solo nombre y grupo visibles; conserva metadatos y enlace actuales."""
+    resultado = []
+    inversas = {v: k for k, v in CARPETAS_PRESENTACION_V1.items()}
+    for linea in texto.splitlines(keepends=True):
+        fin = linea[len(linea.rstrip('\r\n')):]
+        l = linea.rstrip('\r\n')
+        if l.startswith('#EXTINF:'):
+            h, nombre = l.rsplit(',', 1)
+            m = re.search(r'\s+' + ATR_NOMBRE_PERSONAL_V1 + r'="([^"\r\n]+)"', h)
+            if m:
+                nombre = base64.b64decode(m[1], validate=True).decode('utf-8')
+                if not nombre or '\r' in nombre or '\n' in nombre or ',' in nombre:
+                    raise ValueError('Nombre personal interno invalido.')
+                h = h[:m.start()] + h[m.end():]
+            for visible, original in inversas.items():
+                h = h.replace('group-title="' + visible + '"', 'group-title="' + original + '"')
+            l = h + ',' + nombre
+        elif l.startswith('# CARPETA: '):
+            l = '# CARPETA: ' + inversas.get(l[len('# CARPETA: '):], l[len('# CARPETA: '):])
+        resultado.append(l + fin)
+    return ''.join(resultado)
+
+
 def expandir_origen_elcano(texto):
     """Vista logica anterior a la migracion: fuente original + personales reales."""
     origen = recuperar_origen_elcano(texto)
@@ -114,7 +148,7 @@ def expandir_origen_elcano(texto):
     if any(l.startswith((ELCANO_MARCA, ELCANO_PREFIJO)) for l in lineas[corte:]):
         raise ValueError('Origen interno fuera de su posicion.')
     cabecera = ''.join(l for l in lineas[:corte] if not l.startswith((ELCANO_MARCA, ELCANO_PREFIJO)))
-    personal = sin_generados_elcano(''.join(lineas[corte:]))
+    personal = restaurar_presentacion_personal_v1(sin_generados_elcano(''.join(lineas[corte:])))
     salto = '\r\n' if '\r\n' in texto else '\n'
     return cabecera.rstrip('\r\n') + salto + origen.replace('\n', salto) + personal
 
@@ -298,6 +332,50 @@ def ordenar_vista_elcano(automatico, personal, grupos_origen, salto='\n'):
     return vista, nuevos, deduplicados, avisos
 
 
+
+def presentar_vista_elcano_v1(vista, automatico):
+    """Solo cambia la presentacion. No cambia enlaces, EPG, logos ni origen."""
+    lineas, fichas = entradas_formato_elcano(vista)
+    _, origen = entradas_formato_elcano(automatico)
+    por_id = {clave_enlace_elcano(f[3]): f for f in reversed(origen)}
+    for i, j, h, url, nombre, grupo in fichas:
+        personal = ELCANO_GENERADO not in h
+        original = nombre
+        f = por_id.get(clave_enlace_elcano(url))
+        if (f is not None and identidad_orden_elcano(f[4]) == identidad_orden_elcano(nombre)
+                and clasificar_elcano_v1(f[4], grupo)[0] == grupo):
+            nombre = f[4]
+        if identidad_orden_elcano(nombre) == 'MOVISTAR PLUS':
+            nombre = re.sub(r'^M\+ 0(?=\s|$)', 'MOVISTAR PLUS', nombre, flags=re.I)
+        nombre = re.sub(r'\s+OP\.\s*\d+(?=\s|$)', '', nombre, flags=re.I)
+        nombre = re.sub(r'\s*\b720p?\b\s*', ' ', nombre, flags=re.I)
+        nombre = re.sub(r'\s{2,}', ' ', nombre).strip()
+        cabecera = h.rsplit(',', 1)[0]
+        if personal and nombre != original:
+            if ATR_NOMBRE_PERSONAL_V1 + '="' in cabecera:
+                raise ValueError('Nombre personal interno duplicado.')
+            valor = base64.b64encode(original.encode('utf-8')).decode('ascii')
+            cabecera = cabecera.replace('#EXTINF:-1', '#EXTINF:-1 ' + ATR_NOMBRE_PERSONAL_V1 + '="' + valor + '"', 1)
+            if ATR_NOMBRE_PERSONAL_V1 + '="' not in cabecera:
+                raise ValueError('No se pudo proteger el nombre personal.')
+        if grupo in CARPETAS_PRESENTACION_V1:
+            cabecera = cabecera.replace('group-title="' + grupo + '"', 'group-title="' + CARPETAS_PRESENTACION_V1[grupo] + '"')
+        fin = lineas[i][len(lineas[i].rstrip('\r\n')):]
+        lineas[i] = cabecera + ',' + nombre + fin
+    for i, l in enumerate(lineas):
+        if l.startswith('# CARPETA: '):
+            fin = l[len(l.rstrip('\r\n')):]
+            g = l.rstrip('\r\n')[len('# CARPETA: '):]
+            lineas[i] = '# CARPETA: ' + CARPETAS_PRESENTACION_V1.get(g, g) + fin
+    salida = ''.join(lineas)
+    if restaurar_presentacion_personal_v1(sin_generados_elcano(salida)) != sin_generados_elcano(vista):
+        raise ValueError('La presentacion no conserva las fichas personales originales.')
+    _, visibles = entradas_formato_elcano(salida)
+    if [clave_enlace_elcano(f[3]) for f in fichas] != [clave_enlace_elcano(f[3]) for f in visibles]:
+        raise ValueError('La presentacion altero los enlaces o el orden.')
+    return salida
+
+
 def renovar_personales_elcano(anterior, actual, personal):
     """Solo una renovacion inequivoca del mismo nombre de origen e identidad/EPG."""
     _, antes = entradas_formato_elcano(anterior)
@@ -456,6 +534,9 @@ except UnicodeDecodeError:
 
 # Solo el ejecutor seguro compatible puede activar la nueva vista.
 REORGANIZACION_V1 = os.environ.get("ELCANO_REORGANIZACION_V1") == "1"
+PRESENTACION_V1 = REORGANIZACION_V1 and os.environ.get("ELCANO_PRESENTACION_V1") == "1"
+if not PRESENTACION_V1 and (ATR_NOMBRE_PERSONAL_V1 + '="' in contenido_casa or any('group-title="' + g + '"' in contenido_casa for g in CARPETAS_PRESENTACION_V1.values())):
+    sys.exit("Presentacion nueva sin ejecutor y cola compatibles. Se conservan las listas.")
 if recuperar_origen_elcano(contenido_casa) is not None:
     if not REORGANIZACION_V1:
         sys.exit("Formato organizado detectado sin ejecutor compatible. Se conservan las listas.")
@@ -1431,6 +1512,21 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
     pais, sin_pais = pais_y_nombre(nombre)
     base_canal = re.sub(r"\s+OP\.\s*\d+$", "", clave_canal(sin_pais if pais == "ES" else nombre))
 
+    # Nuevas numeraciones: no heredar el EPG/logo del canal principal por
+    # una regla historica con rango limitado. Se mantiene la ficha de origen
+    # y el buscador posterior solo completa por identidad exacta.
+    limites_manuales = (
+        (r'DAZN BALONCESTO', 3), (r'M\+ BALONCESTO', 10),
+        (r'M\+ LIGA DE CAMPEONES', 9), (r'M\+ DEPORTES', 8),
+        (r'M\+ LALIGA', 10), (r'DAZN LALIGA', 10),
+        (r'LALIGA TV HYPERMOTION', 10), (r'M\+ VAMOS', 10),
+        (r'EUROSPORT', 10), (r'M\+ GOLF', 2),
+    )
+    for familia, limite in limites_manuales:
+        numerado = re.fullmatch(familia + r' (\d+)', base_canal)
+        if numerado and int(numerado[1]) > limite:
+            return linea
+
     if re.search(r"\bM\+\s*0\b", nombre_norm) or (
         nombre_norm.startswith("MOVISTAR PLUS") or nombre_norm.startswith("MOVISTAR+")
     ):
@@ -2329,6 +2425,16 @@ if f'tvg-id="{TGV_ID_MOVISTAR_UNIFICADO}"' not in texto_final:
         "ERROR: No se ha aplicado el tvg-id unificado a Movistar. "
         "No se guardan los archivos."
     )
+
+# Aplicar la presentacion exclusivamente despues de las comprobaciones canonicas.
+if PRESENTACION_V1:
+    vista_limpia = presentar_vista_elcano_v1(vista_personal, texto_nuevo_elcano)
+    texto_final = cabecera_visible + empaquetar_origen_elcano(texto_nuevo_elcano, salto) + separador + vista_limpia
+    texto_tailscale = texto_final.replace("127.0.0.1:6878", f"{HOST_TAILSCALE}:6878")
+    texto_amigos = texto_final
+    texto_wiseplay = construir_wiseplay(texto_final)
+    if personal_validado not in expandir_origen_elcano(texto_final):
+        sys.exit("ERROR: La presentacion no conserva la zona personal. No se guardan las listas.")
 
 # ==========================================================
 # GUARDAR ARCHIVOS
