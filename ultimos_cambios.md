@@ -1,12 +1,11 @@
-# Resumen de cambios ELCANO - 2026-12-10 01:45:14
+# Resumen de cambios ELCANO - 2026-12-10 02:11:59
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (3)
-- LALIGA TV HYPERMOTION 3 1080P **
-- M+ DEPORTES 3 *
-- M+ LALIGA 2 1080P **
+## Canales eliminados (2)
+- M+ GOLF 1080P *
+- M+ VAMOS 3 1080P **
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
