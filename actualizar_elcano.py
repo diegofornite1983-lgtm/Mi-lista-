@@ -18,6 +18,329 @@ from functools import lru_cache
 
 from mantenimiento_iptv import espera_metadatos
 
+# FORMATO DE ORGANIZACION ELCANO V1. Los comentarios no son canales reproducibles.
+import base64
+import binascii
+import hashlib
+
+FORMATO_ELCANO_V1 = 1
+ELCANO_MARCA = '# ELCANO-ORIGEN-V1-SHA256: '
+ELCANO_PREFIJO = '# ELCANO-ORIGEN-V1: '
+ELCANO_GENERADO = 'elcano-gestion="auto-v1"'
+ELCANO_GRUPO = '⭐ ELCANO [MÁXIMA CALIDAD]'
+
+
+def entradas_formato_elcano(texto):
+    """Devuelve fichas completas con sus posiciones; no confunde comentarios con enlaces."""
+    lineas = texto.splitlines(keepends=True)
+    fichas = []
+    pendiente = None
+    for i, linea in enumerate(lineas):
+        s = linea.strip()
+        if s.startswith('#EXTINF:'):
+            if pendiente is not None:
+                raise ValueError('Entrada M3U anterior sin enlace.')
+            pendiente = i
+        elif s and not s.startswith('#'):
+            if pendiente is None:
+                raise ValueError('Enlace M3U sin ficha.')
+            h = lineas[pendiente].rstrip('\r\n')
+            if ',' not in h:
+                raise ValueError('Ficha M3U sin nombre.')
+            nombre = h.rsplit(',', 1)[1].strip()
+            grupo = re.search(r'\bgroup-title="([^"]*)"', h)
+            if not grupo:
+                raise ValueError('Ficha M3U sin grupo.')
+            fichas.append((pendiente, i+1, h, s, nombre, grupo[1]))
+            pendiente = None
+    if pendiente is not None:
+        raise ValueError('Ultima entrada M3U incompleta.')
+    return lineas, fichas
+
+
+def sin_generados_elcano(texto):
+    lineas, fichas = entradas_formato_elcano(texto)
+    excluir = set()
+    for i, j, h, *_ in fichas:
+        if ELCANO_GENERADO in h:
+            excluir.update(range(i, j))
+    return ''.join(l for i,l in enumerate(lineas) if i not in excluir)
+
+
+def empaquetar_origen_elcano(texto, salto='\n'):
+    bruto = ('\n'.join(texto.splitlines()) + '\n').encode('utf-8')
+    digest = hashlib.sha256(bruto).hexdigest()
+    # Una linea de comentario por linea de la lista original. Sin URL activa.
+    return salto.join([ELCANO_MARCA + digest] + [ELCANO_PREFIJO + base64.b64encode(l.encode('utf-8')).decode('ascii') for l in bruto.decode('utf-8').splitlines()])
+
+
+def recuperar_origen_elcano(texto):
+    lineas = texto.splitlines()
+    marcas = [l[len(ELCANO_MARCA):] for l in lineas if l.startswith(ELCANO_MARCA)]
+    trozos = [l[len(ELCANO_PREFIJO):] for l in lineas if l.startswith(ELCANO_PREFIJO)]
+    if not marcas and not trozos:
+        return None
+    if len(marcas) != 1 or not trozos or not re.fullmatch(r'[a-f0-9]{64}', marcas[0]):
+        raise ValueError('Origen interno Elcano incompleto.')
+    try:
+        restaurado = b'\n'.join(base64.b64decode(t, validate=True) for t in trozos) + b'\n'
+        origen = restaurado.decode('utf-8')
+    except (ValueError, UnicodeError, binascii.Error) as e:
+        raise ValueError('Origen interno Elcano ilegible.') from e
+    if hashlib.sha256(restaurado).hexdigest() != marcas[0]:
+        raise ValueError('Origen interno Elcano: huella incorrecta.')
+    if sum(l.startswith('# ZONA AUTOMATICA:') for l in origen.splitlines()) != 1:
+        raise ValueError('Origen interno Elcano sin marcador automatico.')
+    _, fichas = entradas_formato_elcano(origen)
+    if not fichas or any(f[5] != ELCANO_GRUPO for f in fichas):
+        raise ValueError('Origen interno Elcano sin fichas validas.')
+    return origen
+
+
+def expandir_origen_elcano(texto):
+    """Vista logica anterior a la migracion: fuente original + personales reales."""
+    origen = recuperar_origen_elcano(texto)
+    if origen is None:
+        return texto
+    lineas = texto.splitlines(keepends=True)
+    indices = [i for i,l in enumerate(lineas) if l.startswith('# ZONA PERSONAL:')]
+    if len(indices) != 1:
+        raise ValueError('Falta el marcador personal.')
+    corte = indices[0]
+    while corte > 0 and (not lineas[corte-1].strip() or re.fullmatch(r'#\s*=+', lineas[corte-1].strip())):
+        corte -= 1
+    if any(l.startswith('#EXTINF:') for l in lineas[:corte]):
+        raise ValueError('Formato nuevo mezclado con zona visible anterior.')
+    if any(l.startswith((ELCANO_MARCA, ELCANO_PREFIJO)) for l in lineas[corte:]):
+        raise ValueError('Origen interno fuera de su posicion.')
+    cabecera = ''.join(l for l in lineas[:corte] if not l.startswith((ELCANO_MARCA, ELCANO_PREFIJO)))
+    personal = sin_generados_elcano(''.join(lineas[corte:]))
+    salto = '\r\n' if '\r\n' in texto else '\n'
+    return cabecera.rstrip('\r\n') + salto + origen.replace('\n', salto) + personal
+
+
+def clave_enlace_elcano(url):
+    m = re.fullmatch(r'(?:acestream://|https?://[^\s]+?[?&]id=)([a-f0-9]{40})(?:[?&#]\S*)?', url, re.I)
+    return ('ace', m[1].lower()) if m else ('url', url)
+
+# Clasificacion V1: identidades completas antes de usar la categoria de origen.
+CARPETAS_ELCANO_V1 = (
+    '⚽ LIGA, SEGUNDA Y RFEF', '🎬 CINE Y SERIES', '🏆 CHAMPIONS',
+    '🏎️ F1 Y MOTOGP', '🎾 DEPORTES Y DAZN', '🏀 BALONCESTO Y NBA', '📺 TDT ESPAÑA',
+)
+
+
+def identidad_orden_elcano(nombre):
+    nombre = unicodedata.normalize('NFKD', nombre.upper())
+    nombre = ''.join(c for c in nombre if not unicodedata.combining(c))
+    nombre = nombre.replace('⭐', '').replace('\ufe0f','').strip()
+    while True:
+        nuevo = re.sub(r'(?:\s*\*+|\s+(?:2160P|1080P|720P|4K|UHD|FHD|HD|SD)|\s+OP\.\s*\d+)\s*$', '', nombre).strip()
+        if nuevo == nombre:
+            break
+        nombre = nuevo
+    nombre = re.sub(r'\s+', ' ', nombre)
+    if nombre == 'M+ 0':
+        return 'MOVISTAR PLUS'
+    if nombre in ('LA 1 TVE', 'LA 1'):
+        return 'LA 1'
+    if nombre in ('LA 2 TVE', 'LA 2'):
+        return 'LA 2'
+    if nombre in ('ONE TORO', 'ONE TORO TV', 'ONETORO', 'ONETORO TV'):
+        return 'ONETORO TV'
+    return nombre
+
+
+def excluido_elcano_v1(nombre):
+    return identidad_orden_elcano(nombre) in {'LUZ','AYUDANOS','AYUDAME','OFF','OFF SIEMPRE'}
+
+
+# Los numeros de canal son identidad, no opciones. No se suprimen paises ni HDR.
+REGLAS_CARPETA_V1 = (
+    (0, r'(?:M\+ LALIGA|DAZN LALIGA|LALIGA TV HYPERMOTION|HYPERMOTION)(?: \d+)?(?: HDR(?: \(SOLO EVENTOS\))?| BAR)?|RFEF TV(?: \d+)?|PRIMERA FEDERACION(?: \d+)?|SKY SPORTS LALIGA(?: \d+)?'),
+    (1, r'MOVISTAR PLUS|ONETORO TV|M\+ (?:ESTRENOS|ACCION|COMEDIA|THRILLER|DRAMA|HITS|INDIE|CINE ESPANOL|DOCUMENTALES|ORIGINALES)(?: \d+)?|NAVIDAD POR M\+|AXN MOVIES|SOMOS|FLIXOLE \d+|SKYSHOWTIME(?: \d+)?|HBO MAX AVANCES|CAZA Y PESCA|HISTORIA(?: \(MULTIAUDIO\))?'),
+    (2, r'M\+ LIGA DE CAMPEONES(?: \d+)?|(?:UEFA )?CHAMPIONS LEAGUE(?: \d+)?'),
+    (3, r'DAZN (?:F1|MOTOGP)(?: \d+)?|SKY SPORTS? (?:MOTOGP|F1)(?: \d+)?|RALLY TV(?: \d+)?|F1 TV(?: PRO)?'),
+    (5, r'(?:M\+|DAZN) BALONCESTO(?: \d+)?|NBA(?: LEAGUE PASS(?: \d+)?| ESPN)?|(?:EURO|EURO )LIGA(?: \d+)?'),
+    (6, r'LA [12]|CUATRO|TELECINCO|A PUNT|ANTENA 3|LA SEXTA|LASEXTA|ESPORT3|TELEDEPORTE|REAL MADRID TV|NEOX|NOVA|MEGA|ENERGY|FDF|DIVINITY|BE MAD|CLAN|TV3|33|24H|CANAL SUR(?: ANDALUCIA| 2 ACCESIBLE| MAS NOTICIAS)?|TVG(?: 2)?|ETB [12]|CANAL EXTREMADURA|7TV ANDALUCIA|TV CANARIA(?: \(RTVC\))?'),
+    (4, r'DAZN \d+|M\+ (?:DEPORTES|VAMOS|GOLF)(?: \d+)?|EUROSPORT \d+(?: \(SPORT TV\))?|SKY SPORTS? (?:GOLF|TENNIS)(?: \d+)?|TENNIS CHANNEL(?: \d+)?|UFC(?: \d+)?|SPORT TV\s*\+|SPORT TV\s*\d+|BEIN SPORTS(?: \d+)? TR'),
+)
+ORIGEN_CARPETA_V1 = {
+    'LA LIGA': 0, 'LALIGA': 0, 'RFEF': 0, 'HYPERMOTION': 0,
+    'LIGA DE CAMPEONES': 2, 'CHAMPIONS': 2,
+    'MOTOR': 3, 'F1': 3, 'MOTOGP': 3,
+    'BALONCESTO': 5, 'NBA': 5,
+    'TDT': 6, 'TDT ESPANA': 6, 'GENERALISTAS': 6,
+    'MOVISTAR': 1, 'CINE': 1, 'SERIES': 1, 'CINE Y SERIES': 1,
+    'DAZN': 4, 'DEPORTES': 4, 'EUROSPORT': 4, 'GOLF': 4, 'TENIS': 4,
+}
+
+
+def clasificar_elcano_v1(nombre, grupo_origen=''):
+    if excluido_elcano_v1(nombre):
+        return None, 'excluido'
+    identidad = identidad_orden_elcano(nombre)
+    for indice, patron in REGLAS_CARPETA_V1:
+        if re.fullmatch(patron, identidad):
+            return CARPETAS_ELCANO_V1[indice], 'identidad'
+    origen = identidad_orden_elcano(grupo_origen.replace('_', ' '))
+    if origen in ORIGEN_CARPETA_V1:
+        return CARPETAS_ELCANO_V1[ORIGEN_CARPETA_V1[origen]], 'categoria de origen'
+    return CARPETAS_ELCANO_V1[4], 'provisional sin categoria conocida'
+
+
+FAMILIAS_NUMERADAS_V1 = (
+    'M+ LALIGA', 'DAZN LALIGA', 'LALIGA TV HYPERMOTION', 'M+ LIGA DE CAMPEONES',
+    'M+ BALONCESTO', 'DAZN BALONCESTO', 'M+ DEPORTES', 'M+ VAMOS', 'M+ GOLF',
+    'DAZN F1', 'DAZN MOTOGP', 'EUROSPORT', 'DAZN', 'NBA LEAGUE PASS',
+)
+
+
+def familia_orden_elcano(nombre):
+    k = identidad_orden_elcano(nombre)
+    for base in FAMILIAS_NUMERADAS_V1:
+        m = re.fullmatch(re.escape(base) + r'(?: (\d+))?', k)
+        if m:
+            return base, int(m[1] or 1)
+    return k, 1
+
+
+def ordenar_vista_elcano(automatico, personal, grupos_origen, salto='\n'):
+    """Prioridad Elcano por identidad; conserva las fichas personales completas."""
+    lineas, propias = entradas_formato_elcano(personal)
+    _, fuente = entradas_formato_elcano(automatico)
+    grupos = list(dict.fromkeys(f[5] for f in propias))
+    if grupos != list(CARPETAS_ELCANO_V1):
+        raise ValueError('Las siete carpetas personales o su orden han cambiado. Se conserva la lista anterior.')
+    vistos = {}
+    for f in propias:
+        k = clave_enlace_elcano(f[3])
+        if k in vistos:
+            raise ValueError('Duplicado entre canales personales; no se elimina una ficha personal sin verificar.')
+        vistos[k] = f
+    propias_por_id = dict(vistos)
+    procesados = set()
+    desplazadas = set()
+    inserciones = {}
+    nuevos, deduplicados, avisos = [], [], []
+    for indice, f in enumerate(fuente):
+        _, _, h, url, nombre, _ = f
+        k = clave_enlace_elcano(url)
+        grupo, motivo = clasificar_elcano_v1(nombre, grupos_origen.get(k, ''))
+        if grupo is None:
+            raise ValueError('El origen contiene un canal que debia estar excluido.')
+        if k in procesados:
+            deduplicados.append(nombre)
+            continue
+        procesados.add(k)
+        vistas = [x for x in propias if x[5] == grupo]
+        identidad = identidad_orden_elcano(nombre)
+        exactas = [x for x in vistas if identidad_orden_elcano(x[4]) == identidad]
+        familia, numero = familia_orden_elcano(nombre)
+        misma_familia = [x for x in vistas if familia_orden_elcano(x[4])[0] == familia]
+        if exactas:
+            ancla = exactas[0][0]
+        elif misma_familia:
+            anteriores = [x for x in misma_familia if familia_orden_elcano(x[4])[1] <= numero]
+            ancla = anteriores[-1][1] if anteriores else misma_familia[0][0]
+        else:
+            ancla = vistas[-1][1]
+        # 1080P/FHD primero; otras calidades y variantes en orden estable.
+        calidad = calidad_canal(nombre.upper())
+        prioridad = {1: 0, 0: 1, 2: 2, 3: 3}[calidad]
+        orden = (1 if exactas else 0, familia, numero, identidad, prioridad, indice)
+        if k in propias_por_id:
+            anterior = propias_por_id[k]
+            deduplicados.append(nombre)
+            if identidad_orden_elcano(anterior[4]) != identidad or anterior[5] != grupo:
+                avisos.append('ID compartido con otra identidad/carpeta: ' + nombre + ' / ' + anterior[4] + '; se conserva la ficha anterior.')
+                continue
+            # Un ID compartido se muestra una sola vez, conservando nombre, EPG,
+            # logo y URL personales. Su posicion se decide por la calidad de origen.
+            i, j = anterior[:2]
+            bloque = ''.join(lineas[i:j])
+            desplazadas.update(range(i, j))
+        else:
+            h = poner_atributo(h, 'group-title', grupo)
+            h = poner_atributo(h, 'elcano-gestion', 'auto-v1')
+            if identidad == 'MOVISTAR PLUS' and re.match(r'^M\+ 0(?:\s|$)', nombre, re.I):
+                nombre = re.sub(r'^M\+ 0(?=\s|$)', 'MOVISTAR PLUS', nombre, flags=re.I)
+                h = h.rsplit(',', 1)[0] + ',' + nombre
+            bloque = h + salto + url + salto
+            vistos[k] = (0, 0, h, url, nombre, grupo)
+            nuevos.append(nombre)
+        inserciones.setdefault(ancla, []).append((orden, bloque))
+        if motivo != 'identidad':
+            avisos.append(nombre + ' -> ' + grupo + ' (' + motivo + ')')
+    salida = []
+    for i in range(len(lineas)+1):
+        salida.extend(x[1] for x in sorted(inserciones.get(i, []), key=lambda x:x[0]))
+        if i < len(lineas) and i not in desplazadas:
+            salida.append(lineas[i])
+    vista = ''.join(salida)
+    # Comprobar cada ficha personal completa, no su posicion (que ahora puede variar).
+    # Tambien conservar todos los comentarios y el orden de las alternativas no compartidas.
+    def firma_personal(texto):
+        ls, fs = entradas_formato_elcano(texto)
+        ocupadas = {i for f in fs for i in range(f[0], f[1])}
+        bloques = {clave_enlace_elcano(f[3]): ''.join(ls[f[0]:f[1]]) for f in fs}
+        comentarios = [l for i, l in enumerate(ls) if i not in ocupadas]
+        alternativas = [clave_enlace_elcano(f[3]) for f in fs if clave_enlace_elcano(f[3]) not in procesados]
+        return bloques, comentarios, alternativas
+    if firma_personal(sin_generados_elcano(vista)) != firma_personal(personal):
+        raise ValueError('Se modifico o perdio una ficha personal durante la organizacion.')
+    _, visibles = entradas_formato_elcano(vista)
+    claves = [clave_enlace_elcano(f[3]) for f in visibles]
+    if len(claves) != len(set(claves)) or set(claves) != set(vistos):
+        raise ValueError('La vista contiene duplicados o ha perdido enlaces.')
+    if list(dict.fromkeys(f[5] for f in visibles)) != grupos:
+        raise ValueError('La vista no conserva las siete carpetas en orden.')
+    return vista, nuevos, deduplicados, avisos
+
+
+def renovar_personales_elcano(anterior, actual, personal):
+    """Solo una renovacion inequivoca del mismo nombre de origen e identidad/EPG."""
+    _, antes = entradas_formato_elcano(anterior)
+    _, despues = entradas_formato_elcano(actual)
+    lineas, propias = entradas_formato_elcano(personal)
+    anteriores = {}
+    actuales = {}
+    for f in antes:
+        anteriores.setdefault(f[4].casefold(), {})[clave_enlace_elcano(f[3])] = f
+    for f in despues:
+        actuales.setdefault(f[4].casefold(), {})[clave_enlace_elcano(f[3])] = f
+    ids_act = {clave_enlace_elcano(f[3]) for f in despues}
+    ids_ant = {clave_enlace_elcano(f[3]) for f in antes}
+    ids_propios = {clave_enlace_elcano(f[3]) for f in propias}
+    candidatos = {}
+    for nombre in anteriores.keys() & actuales.keys():
+        a, b = anteriores[nombre], actuales[nombre]
+        bajas = set(a) - ids_act
+        altas = set(b) - ids_ant
+        if len(bajas) == len(altas) == 1:
+            viejo, nuevo = next(iter(bajas)), next(iter(altas))
+            if viejo[0] == nuevo[0] == 'ace':
+                candidatos.setdefault(viejo, []).append((a[viejo],b[nuevo],nuevo))
+    renovados = []
+    for f in propias:
+        k = clave_enlace_elcano(f[3])
+        opciones = candidatos.get(k, [])
+        if len(opciones) != 1:
+            continue
+        viejo, nuevo, destino = opciones[0]
+        if destino in ids_propios or identidad_orden_elcano(f[4]) != identidad_orden_elcano(viejo[4]):
+            continue
+        guia = lambda x: (re.search(r'\btvg-id="([^"]+)"', x[2]) or [None, ''])[1]
+        if not guia(f) or guia(f) != guia(viejo) or guia(f) != guia(nuevo):
+            continue
+        i = f[1]-1
+        lineas[i] = lineas[i].replace(k[1], destino[1], 1)
+        ids_propios.remove(k)
+        ids_propios.add(destino)
+        renovados.append(f[4])
+    return ''.join(lineas), renovados
+
+
 if __name__ == "__main__" and os.environ.get("ELCANO_AREA_VERIFICADA") != str(Path(__file__).resolve().parent):
     import subprocess
     ejecutor = Path(os.environ["LOCALAPPDATA"]) / "Mi-lista-IPTV" / "operacion" / "elcano_seguro.py"
@@ -131,6 +454,12 @@ except UnicodeDecodeError:
     except Exception as error:
         sys.exit(f"ERROR leyendo la lista principal: {error}")
 
+# Solo el ejecutor seguro compatible puede activar la nueva vista.
+REORGANIZACION_V1 = os.environ.get("ELCANO_REORGANIZACION_V1") == "1"
+if recuperar_origen_elcano(contenido_casa) is not None:
+    if not REORGANIZACION_V1:
+        sys.exit("Formato organizado detectado sin ejecutor compatible. Se conservan las listas.")
+    contenido_casa = expandir_origen_elcano(contenido_casa)
 salto = "\r\n" if "\r\n" in contenido_casa else "\n"
 
 # ==========================================================
@@ -190,7 +519,7 @@ def contar_entradas_fuente(texto):
         if linea.startswith("#EXTINF:"):
             pendiente = linea.rsplit(",", 1)[-1].strip()
         elif linea and not linea.startswith("#") and pendiente is not None:
-            if not re.fullmatch(r"LUZ\s+\*{1,2}", pendiente, flags=re.IGNORECASE):
+            if not (excluido_elcano_v1(pendiente) if REORGANIZACION_V1 else re.fullmatch(r"LUZ\s+\*{1,2}", pendiente, flags=re.IGNORECASE)):
                 total += 1
             pendiente = None
     return total
@@ -1494,6 +1823,7 @@ def normalizar_linea_personal(linea):
 
 lineas_elcano = fuente_elcano.splitlines()
 canales = []
+grupos_origen_v1 = {}
 
 indice = 0
 
@@ -1523,7 +1853,7 @@ while indice < len(lineas_elcano):
 
     nombre = linea.rsplit(",", 1)[-1].strip()
     # Excluir LUZ (* y **), AYUDANOS, AYUDAME, OFF y OFF SIEMPRE (con o sin asteriscos).
-    if re.fullmatch(r"(?:LUZ\s+\*{1,2}|(?:AY[UÚ]DANOS|AY[UÚ]DAME|OFF(?:\s+SIEMPRE)?)(?:\s*\*{1,2})?)", nombre, flags=re.IGNORECASE):
+    if re.fullmatch(r"(?:LUZ\s+\*{1,2}|(?:AY[UÚ]DANOS|AY[UÚ]DAME|OFF(?:\s+SIEMPRE)?)(?:\s*\*{1,2})?)", nombre, flags=re.IGNORECASE) or (REORGANIZACION_V1 and excluido_elcano_v1(nombre)):
         indice = siguiente + 1
         continue
     nombre = re.sub(r"\s*\b720p?\b\s*", " ", nombre, flags=re.IGNORECASE)
@@ -1564,6 +1894,10 @@ while indice < len(lineas_elcano):
         id_nba_final = re.search(r'tvg-id="NBA\.League\.Pass\.(\d+)(?:\.HD)?\.us2"', extinf_mod)
         if id_nba_final:
             extinf_mod = poner_atributo(extinf_mod, "tvg-name", f"NBA League Pass {id_nba_final.group(1)}")
+
+    if REORGANIZACION_V1:
+        grupo_fuente = re.search(r'\bgroup-title="([^"]*)"', linea)
+        grupos_origen_v1.setdefault(clave_enlace_elcano(url_final), grupo_fuente[1] if grupo_fuente else "")
 
     canales.append(
         {
@@ -1845,6 +2179,12 @@ def asegurar_epg_sky_final(texto):
 
 texto_nuevo_elcano = asegurar_epg_sky_final(texto_nuevo_elcano)
 cuerpo_personal = asegurar_epg_sky_final(cuerpo_personal)
+if REORGANIZACION_V1:
+    cuerpo_personal, renovaciones_personales_v1 = renovar_personales_elcano(
+        zona_anterior, texto_nuevo_elcano, cuerpo_personal
+    )
+    if renovaciones_personales_v1:
+        reporte.extend(["", "## Renovaciones personales inequivocas"] + ["- " + n for n in renovaciones_personales_v1])
 
 (CARPETA_LISTAS / "ultimos_cambios.md").write_text(
     "\n".join(reporte), encoding="utf-8"
@@ -1914,6 +2254,18 @@ texto_tailscale = (
     cabecera_m3u + bloque_tailscale_elcano + separador + cuerpo_tailscale_personal
 )
 
+if REORGANIZACION_V1:
+    # El origen se conserva completo en comentarios autenticados; no es una segunda entrada reproducible.
+    vista_personal, incorporados_v1, duplicados_v1, avisos_v1 = ordenar_vista_elcano(
+        texto_nuevo_elcano, cuerpo_personal_con_fecha, grupos_origen_v1, salto
+    )
+    cabecera_visible = "".join(l for l in cabecera_m3u.splitlines(keepends=True) if not l.startswith("#EXTGRP:"))
+    texto_final = cabecera_visible + empaquetar_origen_elcano(texto_nuevo_elcano, salto) + separador + vista_personal
+    texto_tailscale = texto_final.replace("127.0.0.1:6878", f"{HOST_TAILSCALE}:6878")
+    reporte.extend(["", "## Organizacion por carpetas", f"- Enlaces de Elcano incorporados a la vista: {len(incorporados_v1)}",
+                    f"- Repeticiones exactas omitidas en la vista: {len(duplicados_v1)}"])
+    reporte.extend("- " + a for a in avisos_v1)
+    (CARPETA_LISTAS / "ultimos_cambios.md").write_text("\n".join(reporte), encoding="utf-8")
 texto_amigos = texto_final
 
 def construir_wiseplay(texto):
@@ -1958,13 +2310,15 @@ except ValueError as error:
 # COMPROBACIONES FINALES ANTES DE ESCRIBIR
 # ==========================================================
 
-if cuerpo_personal_limpio not in texto_final:
+personal_validado = sin_generados_elcano(vista_personal) if REORGANIZACION_V1 else cuerpo_personal_limpio
+personal_tailscale_validado = personal_validado.replace("127.0.0.1:6878", f"{HOST_TAILSCALE}:6878") if REORGANIZACION_V1 else cuerpo_tailscale_personal
+if personal_validado not in (expandir_origen_elcano(texto_final) if REORGANIZACION_V1 else texto_final):
     sys.exit(
         "ERROR: La comprobacion de la zona personal ha fallado. "
         "No se guardan los archivos."
     )
 
-if cuerpo_tailscale_personal not in texto_tailscale:
+if personal_tailscale_validado not in (expandir_origen_elcano(texto_tailscale) if REORGANIZACION_V1 else texto_tailscale):
     sys.exit(
         "ERROR: La zona personal de Tailscale no coincide. "
         "No se guardan los archivos."
