@@ -1,28 +1,16 @@
-# Resumen de cambios ELCANO - 2026-12-10 21:17:26
+# Resumen de cambios ELCANO - 2026-12-10 22:17:43
 
-## Canales nuevos (5)
-- DAZN BALONCESTO *
-- DAZN BALONCESTO **
-- DAZN BALONCESTO 1080P **
-- M+ BALONCESTO 1080P *
-- M+ BALONCESTO 1080P **
+## Canales nuevos (2)
+- M+ DEPORTES 2 *
+- M+ DEPORTES 5 1080P *
 
-## Canales eliminados (10)
-- DAZN F1 1080P **
-- DAZN MOTOGP 1080P *
-- DAZN MOTOGP 1080P **
-- M+ DEPORTES 4 1080P **
-- M+ GOLF *
-- M+ GOLF 1080P **
-- M+ LIGA DE CAMPEONES **
-- M+ LIGA DE CAMPEONES 3 1080P **
-- M+ LIGA DE CAMPEONES 6 **
-- SKY SPORT MOTOGP 1080P **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - M+ DEPORTES 8 1080P **: sin programas vigentes confirmados (M+ Deportes 8)
-- IDs EPG con programas vigentes: 2992
+- IDs EPG con programas vigentes: 2988
 
 ## Mantenimiento diario
 - Canales revisados: 263
@@ -51,5 +39,5 @@
 - Logos preferentes aplicados: 4 nombres de canal.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 79
+- Enlaces de Elcano incorporados a la vista: 81
 - Repeticiones exactas omitidas en la vista: 3
