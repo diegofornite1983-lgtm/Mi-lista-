@@ -390,7 +390,7 @@ http://100.90.204.66:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e62
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Tennis%20Channel.png" tvg-id="Tennis Channel" group-title="🎾 DEPORTES Y DAZN",TENNIS CHANNEL 1080P OP. 2
 http://100.90.204.66:6878/ace/getstream?id=c1e3479282920d097550ce68edbfb17888ea9474
 #EXTINF:-1 tvg-id="Eurosport 1 HD" tvg-logo="https://lo1.in/sp/EUROSPORT%201.png" group-title="🎾 DEPORTES Y DAZN",EUROSPORT 1 1080P
-http://100.90.204.66:6878/ace/getstream?id=3b2bd7daedec3ef9fb72de78ea05b58a26fd452b
+http://100.90.204.66:6878/ace/getstream?id=6eb46f8c6239307901166d84139f6aa67a921226
 #EXTINF:-1 tvg-id="Eurosport 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Eurosport_2_Logo_%282011-2015%29.svg/330px-Eurosport_2_Logo_%282011-2015%29.svg.png" group-title="🎾 DEPORTES Y DAZN",EUROSPORT 2
 http://100.90.204.66:6878/ace/getstream?id=6b1fae4ad99474bd8dde2113c9a0d36bf6717aa3
 #EXTINF:-1 tvg-id="Eurosport 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Eurosport_2_Logo_%282011-2015%29.svg/330px-Eurosport_2_Logo_%282011-2015%29.svg.png" group-title="🎾 DEPORTES Y DAZN",EUROSPORT 2 HD (SPORT TV)
