@@ -1,13 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-11 21:32:54
+# Resumen de cambios ELCANO - 2026-12-11 22:01:47
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (4)
-- DAZN 1 1080P *
-- M+ GOLF 1080P *
-- M+ LALIGA **
-- TYSON FURY VS ANTHONY JOSHUA NETFLIX **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
