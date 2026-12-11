@@ -1,17 +1,25 @@
-# Resumen de cambios ELCANO - 2026-12-11 07:24:09
+# Resumen de cambios ELCANO - 2026-12-11 08:24:27
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (8)
+- DAZN F1 1080P **
+- DAZN LALIGA 4 1080P **
+- DAZN MOTOGP **
+- LALIGA TV HYPERMOTION 3 1080P **
+- M+ DEPORTES 3 **
+- M+ GOLF 2 1080P **
+- M+ LALIGA 2 1080P **
+- M+ LIGA DE CAMPEONES 3 1080P **
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- NBA LEAGUE PASS 1080P *
 
 ## Revision de EPG
+- DAZN LALIGA 4 1080P **: sin programas vigentes confirmados (DAZN LaLiga 4)
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - M+ DEPORTES 8 1080P **: sin programas vigentes confirmados (M+ Deportes 8)
 - DAZN 1 1080P *: sin programas vigentes confirmados (DAZN 1 HD)
 - DAZN 1 *: sin programas vigentes confirmados (DAZN 1 HD)
-- IDs EPG con programas vigentes: 2976
+- IDs EPG con programas vigentes: 2974
 
 ## Mantenimiento diario
 - Canales revisados: 227
@@ -23,6 +31,7 @@
 ### Incidencias
 - ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN 1 *: sin programas vigentes confirmados en las guías consultadas (DAZN 1 HD)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN 1 1080P *: sin programas vigentes confirmados en las guías consultadas (DAZN 1 HD)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN LALIGA 4 1080P **: sin programas vigentes confirmados en las guías consultadas (DAZN LaLiga 4)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 7 1080P *: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 8 1080P **: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 8)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 1: sin programas vigentes confirmados en las guías consultadas (DAZN 1 HD)
@@ -44,5 +53,5 @@
 - Logos preferentes aplicados: 4 nombres de canal.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 88
+- Enlaces de Elcano incorporados a la vista: 98
 - Repeticiones exactas omitidas en la vista: 3
