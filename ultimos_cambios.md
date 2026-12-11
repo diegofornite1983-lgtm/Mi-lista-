@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-11 22:24:33
+# Resumen de cambios ELCANO - 2026-12-11 22:28:11
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -9,7 +9,7 @@
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - TYSON FURY VS ANTHONY JOSHUA **: sin identificador
-- IDs EPG con programas vigentes: 2998
+- IDs EPG con programas vigentes: 2997
 
 ## Mantenimiento diario
 - Canales revisados: 227
