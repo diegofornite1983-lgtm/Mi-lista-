@@ -354,8 +354,50 @@ def ordenar_vista_elcano(automatico, personal, grupos_origen, salto='\n'):
     grupos_visibles = list(dict.fromkeys(f[5] for f in visibles))
     if grupos_visibles != [g for g in CARPETAS_ELCANO_V1 if g in grupos_visibles]:
         raise ValueError('La vista no conserva el orden autorizado de las carpetas presentes.')
-    return vista, nuevos, deduplicados, avisos
+    return regenerar_encabezados_elcano(vista, salto), nuevos, deduplicados, avisos
 
+
+
+def regenerar_encabezados_elcano(vista, salto):
+    "Reconstruye los encabezados de las carpetas con fichas visibles."
+    lineas, fichas = entradas_formato_elcano(vista)
+    prefijo = '# CARPETA: '
+    separador = '# =========================================='
+    primeras = {}
+    ocupadas = set()
+    fin_anterior = 0
+    for inicio, fin, _, _, _, grupo in fichas:
+        primeras.setdefault(grupo, (fin_anterior, inicio))
+        ocupadas.update(range(inicio, fin))
+        fin_anterior = fin
+
+    def es_separador(i):
+        return (0 <= i < len(lineas) and i not in ocupadas
+                and lineas[i].rstrip('\r\n') == separador)
+
+    reutilizables = {}
+    retirar = set()
+    for i, linea in enumerate(lineas):
+        if i in ocupadas or not linea.startswith(prefijo):
+            continue
+        grupo = linea[len(prefijo):].rstrip('\r\n')
+        if grupo not in CARPETAS_ELCANO_V1:
+            continue
+        inicio = i - es_separador(i - 1)
+        fin = i + 1 + es_separador(i + 1)
+        retirar.update(range(inicio, fin))
+        if grupo in primeras:
+            anterior, primera = primeras[grupo]
+            if anterior <= inicio and fin <= primera:
+                reutilizables.setdefault(grupo, inicio)
+
+    insertar = {}
+    for grupo, (_, primera) in primeras.items():
+        inicio = reutilizables.get(grupo, primera)
+        encabezado = salto.join((separador, prefijo + grupo, separador, ''))
+        insertar.setdefault(inicio, []).append(encabezado)
+    return ''.join(''.join(insertar.get(i, ())) + ('' if i in retirar else linea)
+                   for i, linea in enumerate(lineas))
 
 
 def presentar_vista_elcano_v1(vista, automatico):
