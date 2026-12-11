@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-11 05:48:17
+# Resumen de cambios ELCANO - 2026-12-11 06:04:23
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -11,7 +11,7 @@
 - M+ DEPORTES 8 1080P **: sin programas vigentes confirmados (M+ Deportes 8)
 - DAZN 1 1080P *: sin programas vigentes confirmados (DAZN 1 HD)
 - DAZN 1 *: sin programas vigentes confirmados (DAZN 1 HD)
-- IDs EPG con programas vigentes: 2970
+- IDs EPG con programas vigentes: 2966
 
 ## Mantenimiento diario
 - Canales revisados: 227
