@@ -375,16 +375,27 @@ def regenerar_encabezados_elcano(vista, salto):
         return (0 <= i < len(lineas) and i not in ocupadas
                 and lineas[i].rstrip('\r\n') == separador)
 
+    # Los separadores decorativos de carpetas se reconstruyen una sola vez.
+    # Conservamos el marco de la zona personal y de otros encabezados ajenos.
+    reservados = set()
+    for i, linea in enumerate(lineas):
+        etiqueta = linea.rstrip('\n\r')
+        if i not in ocupadas and (
+            etiqueta.startswith(('# ZONA PERSONAL:', '# SECCION:', '# SECCIÓN:'))
+            or (etiqueta.startswith(prefijo) and etiqueta[len(prefijo):] not in CARPETAS_ELCANO_V1)
+        ):
+            reservados.update(j for j in (i - 1, i + 1) if es_separador(j))
+
     reutilizables = {}
-    retirar = set()
+    retirar = {i for i in range(len(lineas)) if es_separador(i) and i not in reservados}
     for i, linea in enumerate(lineas):
         if i in ocupadas or not linea.startswith(prefijo):
             continue
         grupo = linea[len(prefijo):].rstrip('\r\n')
         if grupo not in CARPETAS_ELCANO_V1:
             continue
-        inicio = i - es_separador(i - 1)
-        fin = i + 1 + es_separador(i + 1)
+        inicio = i - (i - 1 in retirar)
+        fin = i + 1 + (i + 1 in retirar)
         retirar.update(range(inicio, fin))
         if grupo in primeras:
             anterior, primera = primeras[grupo]
