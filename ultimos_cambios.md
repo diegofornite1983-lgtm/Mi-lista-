@@ -1,19 +1,18 @@
-# Resumen de cambios ELCANO - 2026-12-11 20:32:31
+# Resumen de cambios ELCANO - 2026-12-11 21:32:54
 
-## Canales nuevos (2)
-- TYSON FURY VS ANTHONY JOSHUA **
+## Canales nuevos (0)
+- Ninguno.
+
+## Canales eliminados (4)
+- DAZN 1 1080P *
+- M+ GOLF 1080P *
+- M+ LALIGA **
 - TYSON FURY VS ANTHONY JOSHUA NETFLIX **
-
-## Canales eliminados (3)
-- DAZN 2 1080P **
-- M+ DEPORTES 3 1080P **
-- RFEF TV 1080P **
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - TYSON FURY VS ANTHONY JOSHUA **: sin identificador
-- TYSON FURY VS ANTHONY JOSHUA NETFLIX **: sin identificador
-- IDs EPG con programas vigentes: 3002
+- IDs EPG con programas vigentes: 3000
 
 ## Mantenimiento diario
 - Canales revisados: 227
@@ -25,7 +24,6 @@
 ### Incidencias
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 7 1080P *: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / TYSON FURY VS ANTHONY JOSHUA **: identificador EPG sin confirmar (vacio)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / TYSON FURY VS ANTHONY JOSHUA NETFLIX **: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / +24: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: logo no verificable (se conserva)
@@ -44,7 +42,6 @@
 - Logos preferentes aplicados: 4 nombres de canal.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 79
+- Enlaces de Elcano incorporados a la vista: 75
 - Repeticiones exactas omitidas en la vista: 3
 - TYSON FURY VS ANTHONY JOSHUA ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
-- TYSON FURY VS ANTHONY JOSHUA NETFLIX ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
