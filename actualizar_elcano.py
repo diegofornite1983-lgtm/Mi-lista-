@@ -191,12 +191,12 @@ def excluido_elcano_v1(nombre):
 
 # Los numeros de canal son identidad, no opciones. No se suprimen paises ni HDR.
 REGLAS_CARPETA_V1 = (
-    (0, r'(?:M\+ LALIGA|DAZN LALIGA|LALIGA TV HYPERMOTION|HYPERMOTION)(?: \d+)?(?: HDR(?: \(SOLO EVENTOS\))?| BAR)?|RFEF TV(?: \d+)?|PRIMERA FEDERACION(?: \d+)?|SKY SPORTS LALIGA(?: \d+)?'),
-    (1, r'MOVISTAR PLUS|ONETORO TV|M\+ (?:ESTRENOS|ACCION|COMEDIA|THRILLER|DRAMA|HITS|INDIE|CINE ESPANOL|DOCUMENTALES|ORIGINALES)(?: \d+)?|NAVIDAD POR M\+|AXN MOVIES|SOMOS|FLIXOLE \d+|SKYSHOWTIME(?: \d+)?|HBO MAX AVANCES|CAZA Y PESCA|HISTORIA(?: \(MULTIAUDIO\))?'),
+    (0, r'(?:M\+ LALIGA|DAZN LALIGA|LALIGA TV HYPERMOTION|HYPERMOTION)(?: \d+)?(?: HDR(?: \(SOLO EVENTOS\))?| BAR)?|RFEF(?: TV)?(?: \d+)?|PRIMERA FEDERACION(?: \d+)?|SKY SPORTS LALIGA(?: \d+)?'),
+    (1, r'MOVISTAR PLUS|ONETORO TV|M\+ (?:ESTRENOS|ACCION|COMEDIA|THRILLER|DRAMA|HITS|INDIE|CINE ESPANOL|DOCUMENTALES|ORIGINALES)(?: \d+)?|NAVIDAD POR M\+|ESTRENOS|ACCION|COMEDIA|AXN MOVIES|SOMOS|FLIXOLE \d+|SKYSHOWTIME(?: \d+)?|HBO MAX AVANCES|CAZA Y PESCA|HISTORIA(?: \(MULTIAUDIO\))?'),
     (2, r'M\+ LIGA DE CAMPEONES(?: \d+)?|(?:UEFA )?CHAMPIONS LEAGUE(?: \d+)?'),
-    (3, r'DAZN (?:F1|MOTOGP)(?: \d+)?|SKY SPORTS? (?:MOTOGP|F1)(?: \d+)?|RALLY TV(?: \d+)?|F1 TV(?: PRO)?'),
+    (3, r'DAZN (?:F1|FORMULA 1|MOTOGP)(?: \d+)?|SKY (?:SPORTS? )?(?:MOTOGP|F1)(?: \d+)?|RALLY TV(?: \d+)?|F1 TV(?: PRO)?'),
     (5, r'(?:M\+|DAZN) BALONCESTO(?: \d+)?|NBA(?: LEAGUE PASS(?: \d+)?| ESPN)?|(?:EURO|EURO )LIGA(?: \d+)?'),
-    (6, r'LA [12]|CUATRO|TELECINCO|A PUNT|ANTENA 3|LA SEXTA|LASEXTA|ESPORT3|TELEDEPORTE|REAL MADRID TV|NEOX|NOVA|MEGA|ENERGY|FDF|DIVINITY|BE MAD|CLAN|TV3|33|24H|CANAL SUR(?: ANDALUCIA| 2 ACCESIBLE| MAS NOTICIAS)?|TVG(?: 2)?|ETB [12]|CANAL EXTREMADURA|7TV ANDALUCIA|TV CANARIA(?: \(RTVC\))?'),
+    (6, r'LA [12]|TVE 1|RTVE 1|CUATRO|TELECINCO|A PUNT|ANTENA 3|LA SEXTA|LASEXTA|ESPORT3|TELEDEPORTE|REAL MADRID TV|NEOX|NOVA|MEGA|ENERGY|FDF|DIVINITY|BE MAD|CLAN|TV3|33|24H|CANAL SUR(?: ANDALUCIA| 2 ACCESIBLE| MAS NOTICIAS)?|TVG(?: 2)?|ETB [12]|CANAL EXTREMADURA|7TV ANDALUCIA|TV CANARIA(?: \(RTVC\))?'),
     (4, r'DAZN \d+|M\+ (?:DEPORTES|VAMOS|GOLF)(?: \d+)?|EUROSPORT \d+(?: \(SPORT TV\))?|SKY SPORTS? (?:GOLF|TENNIS)(?: \d+)?|TENNIS CHANNEL(?: \d+)?|UFC(?: \d+)?|SPORT TV\s*\+|SPORT TV\s*\d+|BEIN SPORTS(?: \d+)? TR'),
 )
 ORIGEN_CARPETA_V1 = {
@@ -243,9 +243,33 @@ def ordenar_vista_elcano(automatico, personal, grupos_origen, salto='\n'):
     """Prioridad Elcano por identidad; conserva las fichas personales completas."""
     lineas, propias = entradas_formato_elcano(personal)
     _, fuente = entradas_formato_elcano(automatico)
+    orden_carpetas = {g: i for i, g in enumerate(CARPETAS_ELCANO_V1)}
     grupos = list(dict.fromkeys(f[5] for f in propias))
-    if grupos != list(CARPETAS_ELCANO_V1):
-        raise ValueError('Las siete carpetas personales o su orden han cambiado. Se conserva la lista anterior.')
+    if grupos != [g for g in CARPETAS_ELCANO_V1 if g in grupos]:
+        raise ValueError('Hay carpetas personales desconocidas o fuera del orden autorizado.')
+    por_carpeta = {g: [] for g in CARPETAS_ELCANO_V1}
+    for ficha in propias:
+        por_carpeta[ficha[5]].append(ficha)
+    prefijo = '# CARPETA: '
+    marcas = {l[len(prefijo):].rstrip('\r\n'): i for i, l in enumerate(lineas) if l.startswith(prefijo)}
+    # Una carpeta vacia usa su comentario si esta bien situado, o el inicio de
+    # la siguiente. Esto tambien funciona si se eliminaron todos los comentarios.
+    limite = len(lineas)
+    if lineas and lineas[-1].startswith('# Ultima sincronizacion:'):
+        limite -= 1
+    anclas_vacias = {}
+    for grupo in reversed(CARPETAS_ELCANO_V1):
+        fichas = por_carpeta[grupo]
+        if fichas:
+            limite = fichas[0][0]
+        marca = marcas.get(grupo, -1)
+        fin_anterior = max((f[1] for f in propias if orden_carpetas[f[5]] < orden_carpetas[grupo]), default=0)
+        if fin_anterior <= marca < limite:
+            if not fichas:
+                anclas_vacias[grupo] = marca + 1
+            limite = marca
+        elif not fichas:
+            anclas_vacias[grupo] = limite
     vistos = {}
     for f in propias:
         k = clave_enlace_elcano(f[3])
@@ -267,7 +291,7 @@ def ordenar_vista_elcano(automatico, personal, grupos_origen, salto='\n'):
             deduplicados.append(nombre)
             continue
         procesados.add(k)
-        vistas = [x for x in propias if x[5] == grupo]
+        vistas = por_carpeta[grupo]
         identidad = identidad_orden_elcano(nombre)
         exactas = [x for x in vistas if identidad_orden_elcano(x[4]) == identidad]
         familia, numero = familia_orden_elcano(nombre)
@@ -278,11 +302,11 @@ def ordenar_vista_elcano(automatico, personal, grupos_origen, salto='\n'):
             anteriores = [x for x in misma_familia if familia_orden_elcano(x[4])[1] <= numero]
             ancla = anteriores[-1][1] if anteriores else misma_familia[0][0]
         else:
-            ancla = vistas[-1][1]
+            ancla = vistas[-1][1] if vistas else anclas_vacias[grupo]
         # 1080P/FHD primero; otras calidades y variantes en orden estable.
         calidad = calidad_canal(nombre.upper())
         prioridad = {1: 0, 0: 1, 2: 2, 3: 3}[calidad]
-        orden = (1 if exactas else 0, familia, numero, identidad, prioridad, indice)
+        orden = (orden_carpetas[grupo], 1 if exactas else 0, familia, numero, identidad, prioridad, indice)
         if k in propias_por_id:
             anterior = propias_por_id[k]
             deduplicados.append(nombre)
@@ -327,8 +351,9 @@ def ordenar_vista_elcano(automatico, personal, grupos_origen, salto='\n'):
     claves = [clave_enlace_elcano(f[3]) for f in visibles]
     if len(claves) != len(set(claves)) or set(claves) != set(vistos):
         raise ValueError('La vista contiene duplicados o ha perdido enlaces.')
-    if list(dict.fromkeys(f[5] for f in visibles)) != grupos:
-        raise ValueError('La vista no conserva las siete carpetas en orden.')
+    grupos_visibles = list(dict.fromkeys(f[5] for f in visibles))
+    if grupos_visibles != [g for g in CARPETAS_ELCANO_V1 if g in grupos_visibles]:
+        raise ValueError('La vista no conserva el orden autorizado de las carpetas presentes.')
     return vista, nuevos, deduplicados, avisos
 
 
@@ -2420,7 +2445,12 @@ if personal_tailscale_validado not in (expandir_origen_elcano(texto_tailscale) i
         "No se guardan los archivos."
     )
 
-if f'tvg-id="{TGV_ID_MOVISTAR_UNIFICADO}"' not in texto_final:
+if f'tvg-id="{TGV_ID_MOVISTAR_UNIFICADO}"' not in texto_final and (
+    not REORGANIZACION_V1 or any(
+        identidad_orden_elcano(f[4]) == "MOVISTAR PLUS"
+        for f in entradas_formato_elcano(vista_personal)[1]
+    )
+):
     sys.exit(
         "ERROR: No se ha aplicado el tvg-id unificado a Movistar. "
         "No se guardan los archivos."
