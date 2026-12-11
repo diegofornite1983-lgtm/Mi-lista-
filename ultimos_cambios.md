@@ -1,7 +1,9 @@
-# Resumen de cambios ELCANO - 2026-12-11 22:45:29
+# Resumen de cambios ELCANO - 2026-12-11 23:07:56
 
-## Canales nuevos (1)
-- TYSON FURY VS ANTHONY JOSHUA NETFLIX **
+## Canales nuevos (3)
+- NBA LEAGUE PASS **
+- NBA LEAGUE PASS 1080P **
+- TYSON FURY VS ANTHONY JOSHUA - 5:00 PM - NETFLIX ESPAÑOL **
 
 ## Canales eliminados (0)
 - Ninguno.
@@ -9,8 +11,10 @@
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - TYSON FURY VS ANTHONY JOSHUA **: sin identificador
+- TYSON FURY VS ANTHONY JOSHUA **: sin identificador
+- TYSON FURY VS ANTHONY JOSHUA - 5:00 PM - NETFLIX ESPAÑOL **: sin identificador
 - TYSON FURY VS ANTHONY JOSHUA NETFLIX **: sin identificador
-- IDs EPG con programas vigentes: 2996
+- IDs EPG con programas vigentes: 2993
 
 ## Mantenimiento diario
 - Canales revisados: 227
@@ -22,6 +26,7 @@
 ### Incidencias
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 7 1080P *: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / TYSON FURY VS ANTHONY JOSHUA **: identificador EPG sin confirmar (vacio)
+- ⭐ ELCANO [MÁXIMA CALIDAD] / TYSON FURY VS ANTHONY JOSHUA - 5:00 PM - NETFLIX ESPAÑOL **: identificador EPG sin confirmar (vacio)
 - ⭐ ELCANO [MÁXIMA CALIDAD] / TYSON FURY VS ANTHONY JOSHUA NETFLIX **: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / +24: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: identificador EPG sin confirmar (vacio)
@@ -41,7 +46,9 @@
 - Logos preferentes aplicados: 4 nombres de canal.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 76
+- Enlaces de Elcano incorporados a la vista: 80
 - Repeticiones exactas omitidas en la vista: 3
 - TYSON FURY VS ANTHONY JOSHUA ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
+- TYSON FURY VS ANTHONY JOSHUA ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
+- TYSON FURY VS ANTHONY JOSHUA - 5:00 PM - NETFLIX ESPAÑOL ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
 - TYSON FURY VS ANTHONY JOSHUA NETFLIX ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
