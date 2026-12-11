@@ -1,29 +1,9 @@
-# Resumen de cambios ELCANO - 2026-12-11 10:25:05
+# Resumen de cambios ELCANO - 2026-12-11 11:25:26
 
-## Canales nuevos (23)
-- DAZN 1 *
-- DAZN 1 1080P *
-- DAZN 2 1080P *
-- DAZN 3 1080P *
-- DAZN 4 1080P *
-- EUROSPORT 1 1080P *
-- EUROSPORT 2 1080P *
-- LALIGA TV HYPERMOTION *
-- LALIGA TV HYPERMOTION 1080P *
-- LALIGA TV HYPERMOTION 2 1080P *
-- LALIGA TV HYPERMOTION 3 *
-- M+ DEPORTES 4 *
-- M+ DEPORTES 4 1080P *
-- M+ DEPORTES 5 1080P *
-- M+ DEPORTES 7 1080P *
-- M+ LALIGA 4 1080P *
-- M+ VAMOS *
-- M+ VAMOS 2 1080P *
-- M+ VAMOS 3 1080P *
-- MOVISTAR PLUS *
-- MOVISTAR PLUS 1080P *
-- RFEF TV 1080P *
-- TELEDEPORTE 1080P *
+## Canales nuevos (3)
+- EUROSPORT 1 **
+- EUROSPORT 2 1080P **
+- M+ DEPORTES **
 
 ## Canales eliminados (0)
 - Ninguno.
@@ -34,7 +14,7 @@
 - M+ DEPORTES 8 1080P **: sin programas vigentes confirmados (M+ Deportes 8)
 - DAZN 1 1080P *: sin programas vigentes confirmados (DAZN 1 HD)
 - DAZN 1 *: sin programas vigentes confirmados (DAZN 1 HD)
-- IDs EPG con programas vigentes: 2972
+- IDs EPG con programas vigentes: 2969
 
 ## Mantenimiento diario
 - Canales revisados: 227
@@ -65,8 +45,8 @@
 - 📺 TDT ESPAÑA / TV Hellín: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Toros (Canal Extremadura): identificador EPG sin confirmar (vacio)
 - Logo preferente no validado (desconocido): https://autodromotermas.com/wp-content/uploads/2024/11/gp.jpeg; se conserva el logo anterior o respaldo.
-- Logos preferentes aplicados: 4 nombres de canal.
+- Logos preferentes aplicados: 6 nombres de canal.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 84
+- Enlaces de Elcano incorporados a la vista: 87
 - Repeticiones exactas omitidas en la vista: 3
