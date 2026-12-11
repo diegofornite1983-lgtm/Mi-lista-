@@ -1,15 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-12 00:46:19
+# Resumen de cambios ELCANO - 2026-12-12 00:58:51
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (6)
-- M+ BALONCESTO 2 1080P **
-- M+ DEPORTES **
-- M+ LALIGA *
-- M+ LALIGA 2 **
-- NBA LEAGUE PASS **
-- NBA LEAGUE PASS 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
