@@ -505,6 +505,40 @@ def revisar(
     informe += ["", "### Incidencias"] + ["- " + x for x in estado.get("incidencias", [])] if estado.get("incidencias") else ["", "### Incidencias", "- Ninguna."]
     return auto_revisado, personal_revisado, estado, informe
 
+
+def categorias_informe(origen, vista, clave_enlace, anteriores=None):
+    """Relaciona las etiquetas de origen con el grupo de la ficha publicada."""
+    visibles = {}
+    for _, _, _, enlace, _, grupo in vista:
+        visibles.setdefault(clave_enlace(enlace), set()).add(grupo)
+
+    candidatas = {}
+    for _, _, _, enlace, nombre, grupo in origen:
+        etiqueta = f"{grupo} / {nombre}"
+        candidatas.setdefault(etiqueta, set()).update(visibles.get(clave_enlace(enlace), ()))
+
+    resultado = dict(anteriores or {})
+    for etiqueta, grupos in candidatas.items():
+        if len(grupos) == 1:
+            resultado[etiqueta] = next(iter(grupos))
+        elif grupos:
+            resultado.pop(etiqueta, None)
+    return resultado
+
+
+def categoria_en_detalle(detalle, categorias):
+    """Cambia solo el grupo del texto, sin tocar la identidad usada en el estado."""
+    prefijo = "- " if detalle.startswith("- ") else ""
+    texto = detalle[len(prefijo):]
+    _, separador, resto = texto.partition(" / ")
+    if separador:
+        for fin in reversed([*(m.start() for m in re.finditer(r": ", texto)), len(texto)]):
+            categoria = categorias.get(texto[:fin])
+            if categoria:
+                return prefijo + categoria + separador + resto
+    return detalle
+
+
 def finalizar(carpeta, estado):
     # La publicación verificada entrega los avisos mediante la cola de Elcano.
     if os.environ.get("ELCANO_AREA_VERIFICADA"):
@@ -525,7 +559,11 @@ def finalizar(carpeta, estado):
     resueltas = sorted(anteriores - actuales)
     cambios = [d for d in estado.get("cambios", []) if incidencia_logo(d)] if estado.get("fecha") != estado.get("fecha_avisada") else []
     if token and chat and (novedades or resueltas or cambios):
-        mensaje = "\n".join(["Mantenimiento IPTV", *["Reparado: " + x for x in cambios], *["Aviso: " + x for x in novedades], *["Resuelto: " + x for x in resueltas]])
+        categorias = estado.get("categorias_informe", {})
+        mensaje = "\n".join(["Mantenimiento IPTV",
+                             *["Reparado: " + categoria_en_detalle(x, categorias) for x in cambios],
+                             *["Aviso: " + categoria_en_detalle(x, categorias) for x in novedades],
+                             *["Resuelto: " + categoria_en_detalle(x, categorias) for x in resueltas]])
         try:
             # Dividir mensajes sin exceder el limite de Telegram.
             for i in range(0, len(mensaje), 3500):

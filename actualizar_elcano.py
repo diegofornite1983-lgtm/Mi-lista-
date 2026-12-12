@@ -2370,10 +2370,6 @@ if REORGANIZACION_V1:
     if renovaciones_personales_v1:
         reporte.extend(["", "## Renovaciones personales inequivocas"] + ["- " + n for n in renovaciones_personales_v1])
 
-(CARPETA_LISTAS / "ultimos_cambios.md").write_text(
-    "\n".join(reporte), encoding="utf-8"
-)
-
 # ==========================================================
 # CABECERA M3U
 # ==========================================================
@@ -2449,7 +2445,6 @@ if REORGANIZACION_V1:
     reporte.extend(["", "## Organizacion por carpetas", f"- Enlaces de Elcano incorporados a la vista: {len(incorporados_v1)}",
                     f"- Repeticiones exactas omitidas en la vista: {len(duplicados_v1)}"])
     reporte.extend("- " + a for a in avisos_v1)
-    (CARPETA_LISTAS / "ultimos_cambios.md").write_text("\n".join(reporte), encoding="utf-8")
 texto_amigos = texto_final
 
 def construir_wiseplay(texto):
@@ -2532,6 +2527,17 @@ if PRESENTACION_V1:
 # ==========================================================
 # GUARDAR ARCHIVOS
 # ==========================================================
+
+if REORGANIZACION_V1 and estado_mantenimiento is not None:
+    _, fichas_origen = entradas_formato_elcano(texto_nuevo_elcano + separador + cuerpo_personal_con_fecha)
+    _, fichas_visibles = entradas_formato_elcano(texto_final)
+    categorias = mantenimiento_iptv.categorias_informe(
+        fichas_origen, fichas_visibles, clave_enlace_elcano,
+        estado_mantenimiento.get("categorias_informe"),
+    )
+    estado_mantenimiento["categorias_informe"] = categorias
+    reporte = [mantenimiento_iptv.categoria_en_detalle(linea, categorias) for linea in reporte]
+(CARPETA_LISTAS / "ultimos_cambios.md").write_text("\n".join(reporte), encoding="utf-8")
 
 # Copias locales fuera de GitHub, sin recuperar ni conservar canales retirados.
 carpeta_copia = CARPETA_LOCAL / "copias" / datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f")

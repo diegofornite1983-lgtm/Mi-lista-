@@ -25,77 +25,77 @@
 - ⚽ LIGA, SEGUNDA Y RFEF / LALIGA TV HYPERMOTION: logo reparado
 - ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA HDR: logo reparado
 - ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA OP. 3: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN 3 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN 4 1080P *: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN BALONCESTO *: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN BALONCESTO 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN BALONCESTO 1080P *: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN BALONCESTO 2 *: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN BALONCESTO 2 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN BALONCESTO 3 *: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN BALONCESTO 3 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN F1 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / DAZN LALIGA 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / ESPORT3 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / LALIGA TV HYPERMOTION 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / LALIGA TV HYPERMOTION 1080P *: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / LALIGA TV HYPERMOTION 2 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / LALIGA TV HYPERMOTION 3 *: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / LALIGA TV HYPERMOTION 3 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ BALONCESTO 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ BALONCESTO 2 1080P *: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ BALONCESTO 3 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ BALONCESTO 3 1080P *: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 2 **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 2 *: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 4 *: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 5 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 5 1080P *: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LALIGA 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LALIGA 2 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LALIGA 4 **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LIGA DE CAMPEONES 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LIGA DE CAMPEONES 2 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LIGA DE CAMPEONES 3 **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LIGA DE CAMPEONES 3 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LIGA DE CAMPEONES 4 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LIGA DE CAMPEONES 5 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LIGA DE CAMPEONES 6 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LIGA DE CAMPEONES 7 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ LIGA DE CAMPEONES 8 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ VAMOS **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ VAMOS *: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ VAMOS 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ VAMOS 2 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ VAMOS 2 1080P *: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ VAMOS 3 *: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / MOVISTAR PLUS *: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / MOVISTAR PLUS 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / MOVISTAR PLUS 1080P *: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / REAL MADRID TV 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / TELEDEPORTE **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / TELEDEPORTE 1080P **: logo reparado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / TELEDEPORTE 1080P *: logo reparado
-- 🎬 CINE Y SERIES / AXN MOVIES: logo reparado
-- 🎬 CINE Y SERIES / HBO MAX AVANCES: logo reparado
-- 🎬 CINE Y SERIES / M+ ACCIÓN: logo reparado
-- 🎬 CINE Y SERIES / M+ CINE ESPAÑOL OP. 2: logo reparado
-- 🎬 CINE Y SERIES / M+ CINE ESPAÑOL: logo reparado
-- 🎬 CINE Y SERIES / M+ COMEDIA: logo reparado
-- 🎬 CINE Y SERIES / M+ DOCUMENTALES OP. 2: logo reparado
-- 🎬 CINE Y SERIES / M+ DOCUMENTALES: logo reparado
-- 🎬 CINE Y SERIES / M+ DRAMA: logo reparado
-- 🎬 CINE Y SERIES / M+ ESTRENOS OP. 2: logo reparado
-- 🎬 CINE Y SERIES / M+ ESTRENOS: logo reparado
-- 🎬 CINE Y SERIES / M+ HITS OP. 2: logo reparado
-- 🎬 CINE Y SERIES / M+ HITS: logo reparado
-- 🎬 CINE Y SERIES / M+ INDIE: logo reparado
-- 🎬 CINE Y SERIES / M+ ORIGINALES OP. 2: logo reparado
-- 🎬 CINE Y SERIES / M+ ORIGINALES: logo reparado
-- 🎬 CINE Y SERIES / M+ THRILLER: logo reparado
-- 🎬 CINE Y SERIES / MOVISTAR PLUS OP. 2: logo reparado
-- 🎬 CINE Y SERIES / MOVISTAR PLUS: logo reparado
-- 🎬 CINE Y SERIES / SKYSHOWTIME 1: logo reparado
+- 🎾 DEPORTES Y DAZN / DAZN 3 1080P **: logo reparado
+- 🎾 DEPORTES Y DAZN / DAZN 4 1080P *: logo reparado
+- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO *: logo reparado
+- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 1080P **: logo reparado
+- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 1080P *: logo reparado
+- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 2 *: logo reparado
+- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 2 1080P **: logo reparado
+- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 3 *: logo reparado
+- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 3 1080P **: logo reparado
+- 🏎️ FÓRMULA 1 Y MOTOGP / DAZN F1 1080P **: logo reparado
+- ⚽ LIGA, SEGUNDA Y RFEF / DAZN LALIGA 1080P **: logo reparado
+- 📺 TDT ESPAÑA / ESPORT3 1080P **: logo reparado
+- ⚽ LIGA, SEGUNDA Y RFEF / LALIGA TV HYPERMOTION 1080P **: logo reparado
+- ⚽ LIGA, SEGUNDA Y RFEF / LALIGA TV HYPERMOTION 1080P *: logo reparado
+- ⚽ LIGA, SEGUNDA Y RFEF / LALIGA TV HYPERMOTION 2 1080P **: logo reparado
+- ⚽ LIGA, SEGUNDA Y RFEF / LALIGA TV HYPERMOTION 3 *: logo reparado
+- ⚽ LIGA, SEGUNDA Y RFEF / LALIGA TV HYPERMOTION 3 1080P **: logo reparado
+- 🏀 BALONCESTO Y NBA / M+ BALONCESTO 1080P **: logo reparado
+- 🏀 BALONCESTO Y NBA / M+ BALONCESTO 2 1080P *: logo reparado
+- 🏀 BALONCESTO Y NBA / M+ BALONCESTO 3 1080P **: logo reparado
+- 🏀 BALONCESTO Y NBA / M+ BALONCESTO 3 1080P *: logo reparado
+- 🎾 DEPORTES Y DAZN / M+ DEPORTES 2 **: logo reparado
+- 🎾 DEPORTES Y DAZN / M+ DEPORTES 2 *: logo reparado
+- 🎾 DEPORTES Y DAZN / M+ DEPORTES 4 *: logo reparado
+- 🎾 DEPORTES Y DAZN / M+ DEPORTES 5 1080P **: logo reparado
+- 🎾 DEPORTES Y DAZN / M+ DEPORTES 5 1080P *: logo reparado
+- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA 1080P **: logo reparado
+- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA 2 1080P **: logo reparado
+- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA 4 **: logo reparado
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 1080P **: logo reparado
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 2 1080P **: logo reparado
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 3 **: logo reparado
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 3 1080P **: logo reparado
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 4 1080P **: logo reparado
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 5 1080P **: logo reparado
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 6 1080P **: logo reparado
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 7 1080P **: logo reparado
+- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 8 1080P **: logo reparado
+- 🎾 DEPORTES Y DAZN / M+ VAMOS **: logo reparado
+- 🎾 DEPORTES Y DAZN / M+ VAMOS *: logo reparado
+- 🎾 DEPORTES Y DAZN / M+ VAMOS 1080P **: logo reparado
+- 🎾 DEPORTES Y DAZN / M+ VAMOS 2 1080P **: logo reparado
+- 🎾 DEPORTES Y DAZN / M+ VAMOS 2 1080P *: logo reparado
+- 🎾 DEPORTES Y DAZN / M+ VAMOS 3 *: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / MOVISTAR PLUS *: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / MOVISTAR PLUS 1080P **: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / MOVISTAR PLUS 1080P *: logo reparado
+- 📺 TDT ESPAÑA / REAL MADRID TV 1080P **: logo reparado
+- 📺 TDT ESPAÑA / TELEDEPORTE **: logo reparado
+- 📺 TDT ESPAÑA / TELEDEPORTE 1080P **: logo reparado
+- 📺 TDT ESPAÑA / TELEDEPORTE 1080P *: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / AXN MOVIES: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / HBO MAX AVANCES: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ ACCIÓN: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ CINE ESPAÑOL OP. 2: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ CINE ESPAÑOL: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ COMEDIA: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ DOCUMENTALES OP. 2: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ DOCUMENTALES: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ DRAMA: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ ESTRENOS OP. 2: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ ESTRENOS: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ HITS OP. 2: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ HITS: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ INDIE: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ ORIGINALES OP. 2: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ ORIGINALES: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ THRILLER: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / MOVISTAR PLUS OP. 2: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / MOVISTAR PLUS: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / SKYSHOWTIME 1: logo reparado
 - 🎾 DEPORTES Y DAZN / M+ DEPORTES: logo reparado
 - 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 1080P OP. 2: logo reparado
 - 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 1080P: logo reparado
@@ -112,7 +112,7 @@
 - 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 7 1080P: logo reparado
 - 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES OP. 4: logo reparado
 - 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES: logo reparado
-- 🏎️ F1 Y MOTOGP / DAZN F1: logo reparado
+- 🏎️ FÓRMULA 1 Y MOTOGP / DAZN F1: logo reparado
 - 📺 TDT ESPAÑA / BABY TV: logo reparado
 - 📺 TDT ESPAÑA / CUATRO 1080P: logo reparado
 - 📺 TDT ESPAÑA / Canal Extremadura: logo reparado
