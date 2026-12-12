@@ -2307,11 +2307,15 @@ def aplicar_logos_preferentes(automatico, personal):
             if linea.startswith("#EXTINF:") and "," in linea:
                 original = linea.rstrip("\r\n")
                 nombre = original.rsplit(",", 1)[-1].strip()
+                k = mantenimiento_iptv.identidad_logo(nombre, clave_epg_segura) if estado_mantenimiento is not None else ""
+                imagen = (estado_mantenimiento or {}).get("logos_vigentes", {}).get("imagenes", {}).get(k, {})
                 for base, url, respaldo in LOGOS_PREFERENTES:
                     # No confundir canales numerados ni senales extranjeras.
                     sufijos = r"(?:\s+(?:1080P|720P|2160P|4K|FHD|HD|SD|OP\.\s*\d+|\*{1,2}|\(SPORT TV\)))*"
                     if not re.fullmatch(base + sufijos, nombre, re.IGNORECASE):
                         continue
+                    if imagen.get("url") and imagen.get("cambio"):
+                        break  # La marca oficial cambió después de la preferencia conocida.
                     resultado = estado(url)
                     actual = re.search(r'\btvg-logo="([^"]*)"', original, re.I)
                     actual = actual.group(1) if actual else ""
@@ -2334,6 +2338,20 @@ def aplicar_logos_preferentes(automatico, personal):
 
 
 texto_nuevo_elcano, cuerpo_personal = aplicar_logos_preferentes(texto_nuevo_elcano, cuerpo_personal)
+logos_vigentes_aplicados = set()
+if estado_mantenimiento is not None:
+    try:
+        def es_preferente_logo(k):
+            return any(re.fullmatch(base + r"(?: \(SPORT TV\))?", k, re.IGNORECASE)
+                       for base, _, _ in LOGOS_PREFERENTES)
+
+        (texto_nuevo_elcano, cuerpo_personal), logos_vigentes_aplicados = mantenimiento_iptv.renovar_logos_vigentes(
+            (texto_nuevo_elcano, cuerpo_personal), estado_mantenimiento, clave_epg_segura,
+            catalogos_para_logos(), es_preferente_logo, forzar=FORZAR_METADATOS,
+        )
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        print(f"AVISO logos vigentes: {type(error).__name__}. Se conservan las imágenes anteriores.")
+
 
 
 def asegurar_epg_sky_final(texto):
@@ -2518,6 +2536,15 @@ if PRESENTACION_V1:
     texto_wiseplay = construir_wiseplay(texto_final)
     if personal_validado not in expandir_origen_elcano(texto_final):
         sys.exit("ERROR: La presentacion no conserva la zona personal. No se guardan las listas.")
+
+if logos_vigentes_aplicados and estado_mantenimiento is not None:
+    renovados = mantenimiento_iptv.anotar_logos_vigentes(
+        expandir_origen_elcano(contenido_casa), expandir_origen_elcano(texto_final),
+        estado_mantenimiento, clave_epg_segura, logos_vigentes_aplicados,
+    )
+    if renovados:
+        reporte.extend(["", "## Logotipos vigentes", *("- " + n for n in renovados)])
+        (CARPETA_LISTAS / "ultimos_cambios.md").write_text("\n".join(reporte), encoding="utf-8")
 
 # ==========================================================
 # GUARDAR ARCHIVOS
