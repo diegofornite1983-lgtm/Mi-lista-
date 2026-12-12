@@ -1,10 +1,11 @@
-# Resumen de cambios ELCANO - 2026-12-12 01:46:37
+# Resumen de cambios ELCANO - 2026-12-12 02:46:57
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (2)
+- ESPORT3 *
+- ESPORT3 1080P *
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
@@ -12,7 +13,7 @@
 - TYSON FURY VS ANTHONY JOSHUA **: sin identificador
 - TYSON FURY VS ANTHONY JOSHUA - 5:00 PM - NETFLIX ESPAÑOL **: sin identificador
 - TYSON FURY VS ANTHONY JOSHUA NETFLIX **: sin identificador
-- IDs EPG con programas vigentes: 2998
+- IDs EPG con programas vigentes: 2992
 
 ## Mantenimiento diario
 - Canales revisados: 227
@@ -43,7 +44,7 @@
 - Logos preferentes aplicados: 4 nombres de canal.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 74
+- Enlaces de Elcano incorporados a la vista: 72
 - Repeticiones exactas omitidas en la vista: 3
 - TYSON FURY VS ANTHONY JOSHUA ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
 - TYSON FURY VS ANTHONY JOSHUA ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
