@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-12 14:17:03
+# Resumen de cambios ELCANO - 2026-12-12 13:27:49
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -7,11 +7,11 @@
 - Ninguno.
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 2995
+- IDs EPG con programas vigentes: 2993
 
 ## Mantenimiento diario
 - Canales revisados: 202
-- Ultima revision: 2026-12-12 03:47:19
+- Ultima revision: 2026-12-12 02:47:19
 
 ### Reparaciones
 - ⚽ LIGA, SEGUNDA Y RFEF / DAZN LALIGA: logo reparado
