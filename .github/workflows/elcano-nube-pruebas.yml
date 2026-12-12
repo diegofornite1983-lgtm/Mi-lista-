@@ -1,0 +1,94 @@
+name: Elcano nube - laboratorio sin publicar
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: elcano-nube-laboratorio
+  cancel-in-progress: false
+jobs:
+  prueba:
+    if: github.ref == 'refs/heads/elcano-nube-pruebas'
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - name: Leer listas y scripts actuales sin permiso de escritura
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Probar ejecutor original en carpeta aislada
+        shell: pwsh
+        env:
+          ELCANO_PAQUETE_PRUEBA: ${{ secrets.ELCANO_PAQUETE_PRUEBA }}
+          ELCANO_TAILSCALE_HOST: ${{ secrets.ELCANO_TAILSCALE_HOST }}
+          PYTHONUTF8: '1'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @'
+          import base64, hashlib, io, ipaddress, json, os, pathlib, subprocess, sys, tempfile, zipfile
+          from pathlib import Path
+          def require(condition, message):
+              if not condition:
+                  raise SystemExit(message)
+          package = os.environ.pop("ELCANO_PAQUETE_PRUEBA", "")
+          host = os.environ.pop("ELCANO_TAILSCALE_HOST", "")
+          require(package and host, "Faltan los secretos del laboratorio. No se modifico nada.")
+          try:
+              address = ipaddress.IPv4Address(host)
+              require(address in ipaddress.IPv4Network("100.64.0.0/10"), "Configuracion de Tailscale no valida.")
+              archive = zipfile.ZipFile(io.BytesIO(base64.b64decode(package, validate=True)))
+          except (ValueError, zipfile.BadZipFile):
+              raise SystemExit("Paquete o configuracion no validos.") from None
+          expected = {
+              "elcano_seguro.py": "40addbe7d9a61aa5fb4a788803faa01d4cc6311eb3e4eb33bb5637cd74f5186c",
+              "cola_telegram_elcano.py": "ec33f35e7dcd53870e826fa32095e264db2a7fb5aa47f501cdaadf5a75fd764c",
+              "actualizador.ps1": "ae746962f253332510402c2e04ab70cf8b400126ef60ef67015e379b9b32b7e7",
+          }
+          require(sorted(archive.namelist()) == sorted(expected), "Paquete inesperado.")
+          data = {n: archive.read(n) for n in expected}
+          require(all(hashlib.sha256(data[n]).hexdigest() == h for n,h in expected.items()), "El paquete no coincide con los archivos revisados.")
+          scripts = {
+              "actualizar_elcano.py": "4e62fcf5e40873aee505bf7625313edf4a4bcbe7",
+              "mantenimiento_iptv.py": "394bf0b9de11c027e451cdbc3ca514b440ce26c1",
+              "quitar_lineas_vacias.py": "7415d4ee1d5d7a40f24e510da4115b2959a4170d",
+          }
+          published = ("Mi lista acestream", "Canales m3u", "lista-amigos", "lista-wiseplay.m3u", "cache_ids_epg.json", "ultimos_cambios.md")
+          source = Path.cwd()
+          with tempfile.TemporaryDirectory(prefix="elcano-lab-", dir=os.environ["RUNNER_TEMP"]) as folder:
+              root = Path(folder)
+              repo = root / "listas"
+              profile = root / "perfil"
+              local = root / "local"
+              operation = local / "Mi-lista-IPTV" / "operacion"
+              operation.mkdir(parents=True)
+              (profile / "Desktop").mkdir(parents=True)
+              repo.mkdir()
+              for n in (*published, *scripts):
+                  raw = subprocess.check_output(["git", "show", "HEAD:" + n], cwd=source)
+                  if n in scripts:
+                      blob = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\x00" + raw).hexdigest()
+                      require(blob == scripts[n], "Un script publicado ha cambiado; revisar antes de probar.")
+                  (repo / n).write_bytes(raw)
+              for n in ("elcano_seguro.py", "cola_telegram_elcano.py"):
+                  (operation / n).write_bytes(data[n])
+              (profile / "Desktop" / "actualizador.ps1").write_bytes(data["actualizador.ps1"])
+              (operation / "elcano-red.json").write_text(json.dumps({"tailscale_host": str(address)}), encoding="utf-8")
+              env = os.environ.copy()
+              for key in list(env):
+                  if key.startswith(("ELCANO_", "IPTV_TELEGRAM_")) or key in ("GITHUB_TOKEN", "GH_TOKEN"):
+                      env.pop(key, None)
+              env.update(LOCALAPPDATA=str(local), USERPROFILE=str(profile), PYTHONDONTWRITEBYTECODE="1")
+              result = subprocess.run([sys.executable, "-B", str(operation / "elcano_seguro.py"), str(repo), "--solo-listas"], cwd=repo, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=1200)
+              require(result.returncode == 0, "La prueba de generacion fallo (codigo %s). No se publicaron listas ni se envio Telegram." % result.returncode)
+              for n in published:
+                  require((repo / n).is_file() and (repo / n).stat().st_size > 0, "Falta una salida esperada.")
+              require((operation / "avisos-elcano.sqlite3").is_file(), "No se genero la cola de laboratorio.")
+              print("Generacion y validaciones del ejecutor original: correctas en el laboratorio.")
+              print("Cuatro listas, cache EPG e informe presentes. Sin push, sin Telegram, sin estado del PC.")
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
