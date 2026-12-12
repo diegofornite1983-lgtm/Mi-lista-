@@ -1,13 +1,19 @@
-# Resumen de cambios ELCANO - 2026-12-12 05:59:42
+# Resumen de cambios ELCANO - 2026-12-12 06:18:48
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (8)
+- LALIGA TV HYPERMOTION 3 1080P **
+- M+ BALONCESTO 3 1080P *
+- M+ DEPORTES 7 1080P *
+- M+ VAMOS *
+- M+ VAMOS 2 1080P *
+- M+ VAMOS 2 1080P **
+- NBA ESPN *
+- NBA LEAGUE PASS *
 
 ## Revision de EPG
-- M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - IDs EPG con programas vigentes: 2976
 
 ## Mantenimiento diario
@@ -125,7 +131,6 @@
 - 📺 TDT ESPAÑA / À Punt: logo reparado
 
 ### Incidencias
-- ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 7 1080P *: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - 📺 TDT ESPAÑA / +24: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: logo no verificable (se conserva)
@@ -148,9 +153,5 @@
 - Logos preferentes aplicados: 4 nombres de canal.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 67
+- Enlaces de Elcano incorporados a la vista: 59
 - Repeticiones exactas omitidas en la vista: 3
-
-## Logotipos originales
-- Restaurados 194 enlaces directos por lista sin tratamiento de imagen.
-- Revisión histórica: 97192245a5fd32ba194be1712ef5a88cd8f83781.
