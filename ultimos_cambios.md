@@ -1,15 +1,13 @@
-# Resumen de cambios ELCANO - 2026-12-12 20:00:05
+# Resumen de cambios ELCANO - 2026-12-12 21:00:50
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (3)
-- DAZN BALONCESTO 2 *
-- LALIGA TV HYPERMOTION 1080P *
-- M+ DEPORTES 4 *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 3002
+- IDs EPG con programas vigentes: 3001
 
 ## Mantenimiento diario
 - Canales revisados: 202
