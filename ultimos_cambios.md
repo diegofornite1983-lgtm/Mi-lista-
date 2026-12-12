@@ -1,18 +1,17 @@
-# Resumen de cambios ELCANO - 2026-12-12 03:47:19
+# Resumen de cambios ELCANO - 2026-12-12 04:47:38
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (4)
+- M+ VAMOS 3 1080P *
+- TYSON FURY VS ANTHONY JOSHUA **
+- TYSON FURY VS ANTHONY JOSHUA - 5:00 PM - NETFLIX ESPAÑOL **
+- TYSON FURY VS ANTHONY JOSHUA NETFLIX **
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
-- TYSON FURY VS ANTHONY JOSHUA **: sin identificador
-- TYSON FURY VS ANTHONY JOSHUA **: sin identificador
-- TYSON FURY VS ANTHONY JOSHUA - 5:00 PM - NETFLIX ESPAÑOL **: sin identificador
-- TYSON FURY VS ANTHONY JOSHUA NETFLIX **: sin identificador
-- IDs EPG con programas vigentes: 2990
+- IDs EPG con programas vigentes: 2989
 
 ## Mantenimiento diario
 - Canales revisados: 202
@@ -23,12 +22,6 @@
 
 ### Incidencias
 - ⭐ ELCANO [MÁXIMA CALIDAD] / M+ DEPORTES 7 1080P *: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / TYSON FURY VS ANTHONY JOSHUA **: identificador EPG sin confirmar (vacio)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / TYSON FURY VS ANTHONY JOSHUA **: logo ausente o no encontrado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / TYSON FURY VS ANTHONY JOSHUA - 5:00 PM - NETFLIX ESPAÑOL **: identificador EPG sin confirmar (vacio)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / TYSON FURY VS ANTHONY JOSHUA - 5:00 PM - NETFLIX ESPAÑOL **: logo ausente o no encontrado
-- ⭐ ELCANO [MÁXIMA CALIDAD] / TYSON FURY VS ANTHONY JOSHUA NETFLIX **: identificador EPG sin confirmar (vacio)
-- ⭐ ELCANO [MÁXIMA CALIDAD] / TYSON FURY VS ANTHONY JOSHUA NETFLIX **: logo ausente o no encontrado
 - 📺 TDT ESPAÑA / +24: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: logo no verificable (se conserva)
@@ -51,9 +44,5 @@
 - Logos preferentes aplicados: 4 nombres de canal.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 72
+- Enlaces de Elcano incorporados a la vista: 67
 - Repeticiones exactas omitidas en la vista: 3
-- TYSON FURY VS ANTHONY JOSHUA ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
-- TYSON FURY VS ANTHONY JOSHUA ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
-- TYSON FURY VS ANTHONY JOSHUA - 5:00 PM - NETFLIX ESPAÑOL ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
-- TYSON FURY VS ANTHONY JOSHUA NETFLIX ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
