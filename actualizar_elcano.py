@@ -2217,10 +2217,19 @@ reporte.append(f"- IDs EPG con programas vigentes: {len(epg_programada)}")
 
 # Mantenimiento diario independiente: si falla, la actualizacion normal continua.
 estado_mantenimiento = None
+identidad_miniatura = lambda nombre: mantenimiento_iptv.identidad_logo(nombre, clave_epg_segura)
+repo_miniaturas = os.environ.get("ELCANO_REPO_LOGOS")
 try:
     import mantenimiento_iptv
+    bloques_mantenimiento = (texto_nuevo_elcano, cuerpo_personal)
+    if repo_miniaturas:
+        import logos_miniatura
+        bloques_mantenimiento = logos_miniatura.deshacer(
+            bloques_mantenimiento, mantenimiento_iptv.leer_json(CARPETA_LOCAL / "mantenimiento.json"),
+            identidad_miniatura,
+        )
     auto_revisado, personal_revisado, estado_mantenimiento, informe_mantenimiento = mantenimiento_iptv.revisar(
-        texto_nuevo_elcano, cuerpo_personal, REGISTROS_EPG_AUTO, URLS_EPG,
+        *bloques_mantenimiento, REGISTROS_EPG_AUTO, URLS_EPG,
         EPG_VIGENTES, CARPETA_LOCAL, logo_automatico, forzar=FORZAR_METADATOS,
         catalogos_buscar=catalogos_para_logos,
     )
@@ -2352,6 +2361,17 @@ if estado_mantenimiento is not None:
     except (OSError, ValueError, TypeError, KeyError) as error:
         print(f"AVISO logos vigentes: {type(error).__name__}. Se conservan las imágenes anteriores.")
 
+
+
+if repo_miniaturas and estado_mantenimiento is not None:
+    try:
+        texto_nuevo_elcano, cuerpo_personal = logos_miniatura.generar(
+            (texto_nuevo_elcano, cuerpo_personal), estado_mantenimiento, identidad_miniatura,
+            CARPETA_LISTAS, Path(repo_miniaturas), forzar=FORZAR_METADATOS,
+            solo_existentes=os.environ.get("ELCANO_LOGOS_SIN_ACTIVOS") == "1",
+        )
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
+        print(f"AVISO miniaturas: {type(error).__name__}; se conservan las imágenes disponibles.")
 
 
 def asegurar_epg_sky_final(texto):
