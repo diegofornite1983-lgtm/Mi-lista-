@@ -1,17 +1,17 @@
-# Resumen de cambios ELCANO - 2026-12-12 15:51:40
+# Resumen de cambios ELCANO - 2026-12-12 14:55:28
 
-## Canales nuevos (1)
-- DAZN LALIGA 1080P *
-
-## Canales eliminados (0)
+## Canales nuevos (0)
 - Ninguno.
+
+## Canales eliminados (1)
+- M+ DEPORTES 2 1080P **
 
 ## Revision de EPG
 - IDs EPG con programas vigentes: 2992
 
 ## Mantenimiento diario
 - Canales revisados: 202
-- Ultima revision: 2026-12-12 03:47:19
+- Ultima revision: 2026-12-12 02:47:19
 
 ### Reparaciones
 - ⚽ LIGA, SEGUNDA Y RFEF / DAZN LALIGA: logo reparado
@@ -148,5 +148,5 @@
 - Logos preferentes aplicados: 4 nombres de canal.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 81
+- Enlaces de Elcano incorporados a la vista: 80
 - Repeticiones exactas omitidas en la vista: 3
