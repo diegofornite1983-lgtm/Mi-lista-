@@ -1,10 +1,27 @@
-# Resumen de cambios ELCANO - 2026-12-12 07:48:26
+# Resumen de cambios ELCANO - 2026-12-12 08:48:42
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (18)
+- DAZN 1 **
+- DAZN 1 1080P **
+- DAZN 2 1080P **
+- DAZN F1 **
+- DAZN LALIGA **
+- DAZN LALIGA 2 **
+- DAZN LALIGA 2 1080P **
+- LALIGA TV HYPERMOTION 3 1080P **
+- M+ DEPORTES **
+- M+ DEPORTES 2 1080P **
+- M+ DEPORTES 3 **
+- M+ DEPORTES 3 1080P **
+- M+ LALIGA 2 **
+- M+ LALIGA 3 **
+- M+ LALIGA 3 1080P **
+- M+ LIGA DE CAMPEONES **
+- M+ VAMOS 3 1080P **
+- SPORT TV3 1080P **
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- M+ DEPORTES 2 **
 
 ## Revision de EPG
 - IDs EPG con programas vigentes: 2976
@@ -146,6 +163,9 @@
 - 📺 TDT ESPAÑA / Toros (Canal Extremadura): identificador EPG sin confirmar (vacio)
 - Logos preferentes aplicados: 4 nombres de canal.
 
+## Renovaciones personales inequivocas
+- M+ LIGA DE CAMPEONES 2 1080P OP. 2
+
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 59
+- Enlaces de Elcano incorporados a la vista: 79
 - Repeticiones exactas omitidas en la vista: 3
