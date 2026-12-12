@@ -1343,11 +1343,16 @@ def logo_automatico(nombre, *, descartar=""):
     clave = clave_epg_segura(nombre)
     if not clave or re.fullmatch(r"OFF(?:\s*\*{1,2})?", nombre.strip(), re.IGNORECASE):
         return None
-    equivalentes = LOGOS_VARIANTES.get(clave, set()) - {descartar}
+    from mantenimiento_iptv import comprobar_logo, logo_directo
+    equivalentes = {u for u in LOGOS_VARIANTES.get(clave, set()) if logo_directo(u)} - {descartar}
     if len(equivalentes) == 1:
-        return next(iter(equivalentes))
-    if not equivalentes and clave in LOGOS_MEMORIA and LOGOS_MEMORIA[clave] != descartar:
-        return LOGOS_MEMORIA[clave]
+        enlace = next(iter(equivalentes))
+        if comprobar_logo(enlace, calidad=True) == "ok":
+            return enlace
+    previo = LOGOS_MEMORIA.get(clave, "")
+    if not equivalentes and previo != descartar and logo_directo(previo):
+        if comprobar_logo(previo, calidad=True) == "ok":
+            return previo
     if CATALOGO_LOGOS is None:
         CATALOGO_LOGOS = {}
         try:
@@ -1389,15 +1394,10 @@ def logo_automatico(nombre, *, descartar=""):
     if fallos and 0 <= ahora - anterior["intento"] < espera_metadatos(86400, fallos):
         return None
     LOGOS_INTENTADOS.add(enlace)
-    try:
-        req = urllib.request.Request(enlace, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=10) as f:
-            if f.read(8) == b"\x89PNG\r\n\x1a\n":
-                LOGOS_MEMORIA[clave] = enlace
-                LOGOS_FALLIDOS.pop(enlace, None)
-                return enlace
-    except Exception:
-        pass
+    if comprobar_logo(enlace, calidad=True) == "ok":
+        LOGOS_MEMORIA[clave] = enlace
+        LOGOS_FALLIDOS.pop(enlace, None)
+        return enlace
     LOGOS_FALLIDOS[enlace] = {"revision": revision, "intento": ahora, "fallos": min(fallos + 1, 6)}
     return None
 
@@ -2217,19 +2217,10 @@ reporte.append(f"- IDs EPG con programas vigentes: {len(epg_programada)}")
 
 # Mantenimiento diario independiente: si falla, la actualizacion normal continua.
 estado_mantenimiento = None
-identidad_miniatura = lambda nombre: mantenimiento_iptv.identidad_logo(nombre, clave_epg_segura)
-repo_miniaturas = os.environ.get("ELCANO_REPO_LOGOS")
 try:
     import mantenimiento_iptv
-    bloques_mantenimiento = (texto_nuevo_elcano, cuerpo_personal)
-    if repo_miniaturas:
-        import logos_miniatura
-        bloques_mantenimiento = logos_miniatura.deshacer(
-            bloques_mantenimiento, mantenimiento_iptv.leer_json(CARPETA_LOCAL / "mantenimiento.json"),
-            identidad_miniatura,
-        )
     auto_revisado, personal_revisado, estado_mantenimiento, informe_mantenimiento = mantenimiento_iptv.revisar(
-        *bloques_mantenimiento, REGISTROS_EPG_AUTO, URLS_EPG,
+        texto_nuevo_elcano, cuerpo_personal, REGISTROS_EPG_AUTO, URLS_EPG,
         EPG_VIGENTES, CARPETA_LOCAL, logo_automatico, forzar=FORZAR_METADATOS,
         catalogos_buscar=catalogos_para_logos,
     )
@@ -2303,7 +2294,7 @@ def aplicar_logos_preferentes(automatico, personal):
             else:
                 try:
                     from mantenimiento_iptv import comprobar_logo
-                    resultado = comprobar_logo(url)
+                    resultado = comprobar_logo(url, calidad=True)
                 except Exception:
                     resultado = "desconocido"
                 cache[url] = {"fecha": ahora, "estado": resultado}
@@ -2316,19 +2307,17 @@ def aplicar_logos_preferentes(automatico, personal):
             if linea.startswith("#EXTINF:") and "," in linea:
                 original = linea.rstrip("\r\n")
                 nombre = original.rsplit(",", 1)[-1].strip()
-                k = mantenimiento_iptv.identidad_logo(nombre, clave_epg_segura) if estado_mantenimiento is not None else ""
-                imagen = (estado_mantenimiento or {}).get("logos_vigentes", {}).get("imagenes", {}).get(k, {})
                 for base, url, respaldo in LOGOS_PREFERENTES:
                     # No confundir canales numerados ni senales extranjeras.
                     sufijos = r"(?:\s+(?:1080P|720P|2160P|4K|FHD|HD|SD|OP\.\s*\d+|\*{1,2}|\(SPORT TV\)))*"
                     if not re.fullmatch(base + sufijos, nombre, re.IGNORECASE):
                         continue
-                    if imagen.get("url") and imagen.get("cambio"):
-                        break  # La marca oficial cambió después de la preferencia conocida.
                     resultado = estado(url)
                     actual = re.search(r'\btvg-logo="([^"]*)"', original, re.I)
                     actual = actual.group(1) if actual else ""
-                    elegido = url if resultado == "ok" else (respaldo if resultado == "roto" and actual == url else actual)
+                    elegido = url if resultado == "ok" else actual
+                    if resultado == "roto" and (not actual or actual == url) and estado(respaldo) == "ok":
+                        elegido = respaldo
                     if elegido and elegido != actual:
                         linea = poner_atributo(original, "tvg-logo", elegido) + linea[len(original):]
                         cambios.add(nombre)
@@ -2347,31 +2336,14 @@ def aplicar_logos_preferentes(automatico, personal):
 
 
 texto_nuevo_elcano, cuerpo_personal = aplicar_logos_preferentes(texto_nuevo_elcano, cuerpo_personal)
-logos_vigentes_aplicados = set()
 if estado_mantenimiento is not None:
     try:
-        def es_preferente_logo(k):
-            return any(re.fullmatch(base + r"(?: \(SPORT TV\))?", k, re.IGNORECASE)
-                       for base, _, _ in LOGOS_PREFERENTES)
-
-        (texto_nuevo_elcano, cuerpo_personal), logos_vigentes_aplicados = mantenimiento_iptv.renovar_logos_vigentes(
+        texto_nuevo_elcano, cuerpo_personal = mantenimiento_iptv.unificar_logos_directos(
             (texto_nuevo_elcano, cuerpo_personal), estado_mantenimiento, clave_epg_segura,
-            catalogos_para_logos(), es_preferente_logo, forzar=FORZAR_METADATOS,
+            forzar=FORZAR_METADATOS,
         )
-    except (OSError, ValueError, TypeError, KeyError) as error:
-        print(f"AVISO logos vigentes: {type(error).__name__}. Se conservan las imágenes anteriores.")
-
-
-
-if repo_miniaturas and estado_mantenimiento is not None:
-    try:
-        texto_nuevo_elcano, cuerpo_personal = logos_miniatura.generar(
-            (texto_nuevo_elcano, cuerpo_personal), estado_mantenimiento, identidad_miniatura,
-            CARPETA_LISTAS, Path(repo_miniaturas), forzar=FORZAR_METADATOS,
-            solo_existentes=os.environ.get("ELCANO_LOGOS_SIN_ACTIVOS") == "1",
-        )
-    except (OSError, ValueError, subprocess.SubprocessError) as error:
-        print(f"AVISO miniaturas: {type(error).__name__}; se conservan las imágenes disponibles.")
+    except (OSError, ValueError, TypeError) as error:
+        print(f"AVISO logos directos: {type(error).__name__}; se conservan las imágenes anteriores.")
 
 
 def asegurar_epg_sky_final(texto):
@@ -2556,15 +2528,6 @@ if PRESENTACION_V1:
     texto_wiseplay = construir_wiseplay(texto_final)
     if personal_validado not in expandir_origen_elcano(texto_final):
         sys.exit("ERROR: La presentacion no conserva la zona personal. No se guardan las listas.")
-
-if logos_vigentes_aplicados and estado_mantenimiento is not None:
-    renovados = mantenimiento_iptv.anotar_logos_vigentes(
-        expandir_origen_elcano(contenido_casa), expandir_origen_elcano(texto_final),
-        estado_mantenimiento, clave_epg_segura, logos_vigentes_aplicados,
-    )
-    if renovados:
-        reporte.extend(["", "## Logotipos vigentes", *("- " + n for n in renovados)])
-        (CARPETA_LISTAS / "ultimos_cambios.md").write_text("\n".join(reporte), encoding="utf-8")
 
 # ==========================================================
 # GUARDAR ARCHIVOS

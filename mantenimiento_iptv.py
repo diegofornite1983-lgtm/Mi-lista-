@@ -1,9 +1,5 @@
 """Mantenimiento conservador de metadatos M3U. No modifica enlaces ni grupos."""
 import concurrent.futures
-import hashlib
-from html.parser import HTMLParser
-import struct
-import zlib
 import json
 import os
 import re
@@ -11,6 +7,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from functools import lru_cache
 from pathlib import Path
 
 def leer_json(path):
@@ -45,20 +42,158 @@ def epg_sin_identidad(nombre):
     return re.fullmatch(r"OFF(?:\s*\*{1,2})?", nombre.strip(), re.IGNORECASE) is not None
 
 
-def comprobar_logo(url):
+def dimensiones_logo(datos):
+    if datos.startswith(b"\x89PNG\r\n\x1a\n") and len(datos) >= 24 and datos[12:16] == b"IHDR":
+        return int.from_bytes(datos[16:20], "big"), int.from_bytes(datos[20:24], "big")
+    if datos.startswith((b"GIF87a", b"GIF89a")) and len(datos) >= 10:
+        return int.from_bytes(datos[6:8], "little"), int.from_bytes(datos[8:10], "little")
+    if datos[:4] == b"RIFF" and datos[8:12] == b"WEBP":
+        if datos[12:16] == b"VP8X" and len(datos) >= 30:
+            return 1 + int.from_bytes(datos[24:27], "little"), 1 + int.from_bytes(datos[27:30], "little")
+        if datos[12:16] == b"VP8 " and len(datos) >= 30 and datos[23:26] == b"\x9d\x01\x2a":
+            return int.from_bytes(datos[26:28], "little") & 0x3fff, int.from_bytes(datos[28:30], "little") & 0x3fff
+        if datos[12:16] == b"VP8L" and len(datos) >= 25 and datos[20] == 47:
+            medidas = int.from_bytes(datos[21:25], "little")
+            return 1 + (medidas & 0x3fff), 1 + ((medidas >> 14) & 0x3fff)
+    if datos.startswith(b"\xff\xd8"):
+        i = 2
+        while i + 4 < len(datos) and datos[i] == 255:
+            i += 1
+            if datos[i] == 255:
+                continue
+            marca = datos[i]
+            i += 1
+            largo = int.from_bytes(datos[i:i + 2], "big")
+            if marca in {192, 193, 194, 195, 197, 198, 199, 201, 202, 203, 205, 206, 207}:
+                if largo >= 8 and i + 7 <= len(datos):
+                    return int.from_bytes(datos[i+5:i+7], "big"), int.from_bytes(datos[i+3:i+5], "big")
+                break
+            if largo < 2 or marca in (217, 218):
+                break
+            i += largo
+
+
+@lru_cache(maxsize=256)
+def medir_logo(url, limite=65536):
     if not url.startswith(("https://", "http://")):
-        return "desconocido"
+        return "desconocido", None
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Range": "bytes=0-63"})
-        with urllib.request.urlopen(req, timeout=8) as f:
-            datos = f.read(64)
-            if datos.startswith((b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff", b"GIF87a", b"GIF89a")) or (datos[:4] == b"RIFF" and datos[8:12] == b"WEBP"):
-                return "ok"
-            return "desconocido"
-    except urllib.error.HTTPError as e:
-        return "roto" if e.code in (404, 410) else "desconocido"
-    except Exception:
-        return "desconocido"
+        peticion = urllib.request.Request(url, headers={
+            "User-Agent": "Mozilla/5.0", "Range": f"bytes=0-{limite-1}"
+        })
+        with urllib.request.urlopen(peticion, timeout=7) as f:
+            datos = f.read(limite)
+            dimensiones = dimensiones_logo(datos)
+        if limite == 64 and (datos.startswith((b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff", b"GIF87a", b"GIF89a"))
+                or (datos[:4] == b"RIFF" and datos[8:12] == b"WEBP")):
+            return "ok", dimensiones
+        if dimensiones and 0 < min(dimensiones) <= max(dimensiones) <= 12000:
+            return "ok", dimensiones
+        return "desconocido", None
+    except urllib.error.HTTPError as error:
+        return ("roto" if error.code in (404, 410) else "desconocido"), None
+    except (OSError, ValueError):
+        return "desconocido", None
+
+
+def suficiente(medidas):
+    # Resolución de origen. La imagen se entrega sin ampliarla ni reprocesarla.
+    return bool(medidas and max(medidas) >= 180 and min(medidas) >= 42)
+
+
+def comprobar_logo(url, *, calidad=False):
+    estado, medidas = medir_logo(url, 65536 if calidad else 64)
+    return "insuficiente" if calidad and estado == "ok" and not suficiente(medidas) else estado
+
+
+LOGO_ARTIFICIAL = "https://raw.githubusercontent.com/diegofornite1983-lgtm/Mi-lista-/main/logos/elcano/"
+FICHA_LOGO = re.compile(r',(?=(?:[^"]*"[^"]*")*[^"]*$)')
+
+
+def identidad_logo(nombre, clave_canal):
+    # Solo se fusionan variantes de reproducción. El país y la señal permanecen.
+    nombre = re.sub(r"[\u2b50\u2605\u2606\ufe0f]", "", nombre)
+    return re.sub(r" OP \d+$", "", clave_canal(nombre))
+
+
+def ficha_logo(linea):
+    if not linea.startswith("#EXTINF:"):
+        return ""
+    campos = FICHA_LOGO.split(linea, maxsplit=1)
+    return campos[1].strip() if len(campos) == 2 else ""
+
+
+def logo_directo(url):
+    return url.startswith(("https://", "http://")) and not url.startswith(LOGO_ARTIFICIAL)
+
+
+def rango_catalogo(url):
+    return int(any(url.startswith(f"https://raw.githubusercontent.com/{repo}/")
+                   for repo in CATALOGOS_LOGOS))
+
+
+def valorar_logos(urls, cache, *, forzar=False):
+    ahora = time.time()
+    urls = {u for u in urls if logo_directo(u)}
+    vencidas = [u for u in urls if forzar or not 0 <= ahora - cache.get(u, {}).get("fecha", 0) < 86400]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        for u, (estado, medidas) in zip(vencidas, pool.map(medir_logo, vencidas)):
+            cache[u] = {"estado": estado, "medida": medidas, "fecha": ahora}
+
+
+def escoger_logo(urls, cache, preferido=""):
+    def valor(url):
+        ancho, alto = cache[url]["medida"]
+        return (url == preferido, rango_catalogo(url), min(ancho, alto), max(ancho, alto), url)
+    aptos = {u for u in urls if logo_directo(u) and cache.get(u, {}).get("estado") == "ok"
+             and suficiente(cache[u].get("medida"))}
+    return max(aptos, key=valor) if aptos else ""
+
+
+def unificar_logos_directos(textos, estado, clave_canal, *, forzar=False):
+    grupos = {}
+    ahora = time.time()
+    datos = estado.get("logos_directos", {})
+    cache = {u:v for u,v in datos.get("cache", {}).items() if 0 <= ahora - v.get("fecha", 0) < 2 * 86400}
+    previos = datos.get("elegidos", {})
+    for texto in textos:
+        for linea in texto.splitlines():
+            if (n := ficha_logo(linea)) and not epg_sin_identidad(n):
+                grupos.setdefault(identidad_logo(n, clave_canal), set()).add(atributo(linea, "tvg-logo"))
+    por_verificar = {}
+    for k, actuales in grupos.items():
+        validos = {u for u in actuales if logo_directo(u)}
+        # Una elección antigua no puede reintroducir una imagen que el canal ya renovó.
+        if len(actuales) > 1 and validos:
+            por_verificar[k] = validos
+    valorar_logos({u for urls in por_verificar.values() for u in urls}, cache, forzar=forzar)
+    elegidos = {}
+    for k, urls in por_verificar.items():
+        previo = previos.get(k, "")
+        u = escoger_logo(urls, cache, previo)
+        if not u and previo in urls:
+            # Una elección antigua sana, aunque modesta, no es una imagen nueva.
+            if cache.get(previo, {}).get("estado") == "ok":
+                u = previo
+        if u:
+            elegidos[k] = u
+    cambio = set()
+    def aplicar(texto):
+        salida=[]
+        for linea in texto.splitlines(keepends=True):
+            if (nombre := ficha_logo(linea)) and (u := elegidos.get(identidad_logo(nombre, clave_canal))):
+                if u != atributo(linea,"tvg-logo"):
+                    cambio.add(f'{atributo(linea, "group-title")} / {nombre}: logo reparado')
+                    linea=poner(linea,"tvg-logo",u)
+            salida.append(linea)
+        return "".join(salida)
+    nuevos=tuple(map(aplicar,textos))
+    estado["logos_directos"]={"cache":cache,"elegidos":{**{k:u for k,u in previos.items() if u in grupos.get(k, ())}, **elegidos}}
+    if cambio:
+        estado["cambios"]=sorted(set(estado.get("cambios",()))|cambio)
+        estado.update(fecha=ahora,version=2)
+    return nuevos
+
 
 CATALOGOS_LOGOS = {
     "davidmuma/picons_dobleM": ("master", "icon/"),
@@ -178,7 +313,7 @@ def revisar_logo_publico(url, catalogos, verificados):
         return url, "ok", clave, previo
     if sha:
         candidata = url_logo_catalogado(repo, catalogo["commit"], ruta)
-        if comprobar_logo(candidata) == "ok":
+        if comprobar_logo(candidata, calidad=True) == "ok":
             fijado = previo is not None
             return candidata if fijado else url, "ok", clave, {
                 "sha": sha, "commit": catalogo["commit"], "fijado": fijado
@@ -187,234 +322,6 @@ def revisar_logo_publico(url, catalogos, verificados):
         conservada = url_logo_catalogado(repo, previo["commit"], ruta)
         return conservada, "ok", clave, {**previo, "fijado": True}
     return url, comprobar_logo(url), clave, None
-
-
-# La guía oficial asocia cada PNG a su señal por el título exacto.
-GUIA_LOGOS = "https://www.movistarplus.es/programacion-tv"
-MARCA_HYPERMOTION = "https://www.movistarplus.es/recorte/m-DP/canal/MLIGS.png"
-RUTA_LOGO_GUIA = re.compile(r"https://www\.movistarplus\.es/recorte/m-DPBLAN/guiamovil/[A-Z0-9]+\.png")
-ALIAS_LOGO = {
-    "HYPERMOTION": "LALIGA TV HYPERMOTION",
-    "TVE 1": "LA 1", "RTVE 1": "LA 1",
-    "TVG TV GALICIA": "TVG",
-}
-
-
-def nombre_ficha_logo(linea):
-    if not linea.startswith("#EXTINF:"):
-        return ""
-    partes = re.split(r',(?=(?:[^"]*"[^"]*")*[^"]*$)', linea, maxsplit=1)
-    return partes[1].strip() if len(partes) == 2 else ""
-
-
-def identidad_logo(nombre, clave_canal):
-    # OP. n es una opción de reproducción. El país y el número de señal se conservan.
-    k = re.sub(r" OP \d+$", "", clave_canal(nombre))
-    return ALIAS_LOGO.get(k, k)
-
-
-def leer_publico(url, anterior, limite):
-    cabeceras = {"User-Agent": "Mozilla/5.0"}
-    for campo, header in (("etag", "If-None-Match"), ("modificado", "If-Modified-Since")):
-        if anterior.get(campo):
-            cabeceras[header] = anterior[campo]
-    try:
-        req = urllib.request.Request(url, headers=cabeceras)
-        with urllib.request.urlopen(req, timeout=7) as respuesta:
-            if urllib.parse.urlsplit(respuesta.url).netloc != urllib.parse.urlsplit(url).netloc:
-                raise ValueError("origen de logo inesperado")
-            datos = respuesta.read(limite + 1)
-            if len(datos) > limite:
-                raise ValueError("respuesta de logos demasiado grande")
-            return datos, {"etag": respuesta.headers.get("ETag", ""),
-                           "modificado": respuesta.headers.get("Last-Modified", "")}
-    except urllib.error.HTTPError as error:
-        if error.code == 304 and (anterior.get("etag") or anterior.get("modificado")):
-            return None, {}
-        raise
-
-
-def directorio_oficial(anterior, clave_canal, ahora, forzar):
-    fallos = anterior.get("fallos", 0)
-    if (fallos or not forzar) and 0 <= ahora - anterior.get("intento", 0) < espera_metadatos(86400, fallos):
-        return anterior
-    try:
-        bruto, cabeceras = leer_publico(GUIA_LOGOS, anterior, 1_000_000)
-        if bruto is None:
-            if not anterior.get("canales"):
-                raise ValueError("guía condicionada sin caché")
-            return {**anterior, "intento": ahora, "fallos": 0}
-        class Guia(HTMLParser):
-            def __init__(self):
-                super().__init__()
-                self.urls = {}
-
-            def handle_starttag(self, tag, atributos):
-                if tag == "img":
-                    attr = dict(atributos)
-                    nombre, url = attr.get("title"), attr.get("src")
-                    if nombre and url and RUTA_LOGO_GUIA.fullmatch(url):
-                        k = identidad_logo(nombre, clave_canal)
-                        if k and "|" not in k:
-                            self.urls.setdefault(k, set()).add(url)
-
-        guia = Guia()
-        guia.feed(bruto.decode("utf-8"))
-        canales = {k: next(iter(urls)) for k, urls in guia.urls.items() if len(urls) == 1}
-        if len(canales) < 25 or not {"LA 1", "LALIGA TV HYPERMOTION"} <= canales.keys():
-            raise ValueError("guía de canales incompleta")
-        return {"canales": canales, "intento": ahora, "fallos": 0, **cabeceras}
-    except (OSError, ValueError):
-        return {**anterior, "intento": ahora, "fallos": min(fallos + 1, 6)}
-
-
-def png_verificado(datos):
-    if not datos.startswith(b"\x89PNG\r\n\x1a\n"):
-        return False
-    pos = 8
-    contenido = False
-    while pos + 12 <= len(datos):
-        largo = int.from_bytes(datos[pos:pos + 4], "big")
-        fin = pos + 8 + largo
-        if fin + 4 > len(datos):
-            return False
-        tipo = datos[pos + 4:pos + 8]
-        if pos == 8:
-            if tipo != b"IHDR" or largo != 13:
-                return False
-            ancho, alto = struct.unpack_from(">II", datos, pos + 8)
-            if not 16 <= ancho <= 4096 or not 16 <= alto <= 4096:
-                return False
-        if zlib.crc32(datos[pos + 4:fin]) != int.from_bytes(datos[fin:fin + 4], "big"):
-            return False
-        contenido |= tipo == b"IDAT" and largo > 0
-        pos = fin + 4
-        if tipo == b"IEND":
-            return contenido and largo == 0 and pos == len(datos)
-    return False
-
-
-def comprobar_oficial(url, anterior, ahora, forzar):
-    igual = anterior.get("fuente") == url
-    fallos = anterior.get("fallos", 0) if anterior.get("probada") == url else 0
-    if (fallos or not forzar) and anterior.get("probada") == url:
-        if 0 <= ahora - anterior.get("intento", 0) < espera_metadatos(86400, fallos):
-            return anterior
-    try:
-        datos, cabeceras = leer_publico(url, anterior if igual else {}, 600_000)
-        if datos is None:
-            if not anterior.get("sha256"):
-                raise ValueError("imagen condicionada sin caché")
-            return {**anterior, "probada": url, "intento": ahora, "fallos": 0}
-        if not png_verificado(datos):
-            raise ValueError("PNG no verificable")
-        huella = hashlib.sha256(datos).hexdigest()
-        cambio = bool(anterior.get("sha256") and anterior["sha256"] != huella)
-        if igual and not cambio:
-            publicada = anterior["url"]
-        else:
-            publicada = url
-            if cambio and igual:
-                # Si el distribuidor sobrescribe el mismo recurso, la URL cambia para el cliente.
-                candidata = url + "?v=" + huella[:16]
-                version, _ = leer_publico(candidata, {}, 600_000)
-                if version is None or hashlib.sha256(version).hexdigest() != huella:
-                    raise ValueError("versión pública no coincide")
-                publicada = candidata
-        return {"fuente": url, "url": publicada, "sha256": huella, "probada": url,
-                "intento": ahora, "fallos": 0, "cambio": cambio or anterior.get("cambio", False),
-                **cabeceras}
-    except (OSError, ValueError):
-        return {**anterior, "probada": url, "intento": ahora, "fallos": min(6, fallos + 1)}
-
-
-def renovar_logos_vigentes(textos, estado, clave_canal, catalogos, preferentes, *, forzar=False):
-    """Resuelve primero la identidad y después la imagen publicada, en ambos bloques."""
-    ahora = time.time()
-    memoria = estado.get("logos_vigentes", {})
-    guia = directorio_oficial(memoria.get("guia", {}), clave_canal, ahora, forzar)
-    grupos = {}
-    for texto in textos:
-        for linea in texto.splitlines():
-            if nombre := nombre_ficha_logo(linea):
-                if not epg_sin_identidad(nombre):
-                    k = identidad_logo(nombre, clave_canal)
-                    if k:
-                        grupos.setdefault(k, set()).add(atributo(linea, "tvg-logo"))
-    candidatos = {k: url for k, url in guia.get("canales", {}).items() if k in grupos}
-    if "LALIGA TV HYPERMOTION" in grupos:
-        candidatos["LALIGA TV HYPERMOTION"] = MARCA_HYPERMOTION
-    previas = memoria.get("imagenes", {})
-    # Todas las variantes y cuatro listas comparten una comprobación por recurso.
-    grupos_url = {}
-    for k, url in candidatos.items():
-        grupos_url.setdefault(url, []).append(k)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-        verificadas = dict(zip(grupos_url, pool.map(
-            lambda url: comprobar_oficial(url, previas.get(grupos_url[url][0], {}), ahora, forzar),
-            grupos_url,
-        )))
-    imagenes = {k: verificadas[url] for k, url in candidatos.items()}
-    imagenes.update({k: v for k, v in previas.items() if k in grupos and k not in candidatos})
-    oficiales_previos = estado.get("logos_publicos", {})
-    elegidos = {}
-    for k, originales in grupos.items():
-        verificada = imagenes.get(k, {})
-        if verificada.get("url"):
-            previo = previas.get(k, {})
-            cambio = bool(previo.get("sha256") and previo["sha256"] != verificada.get("sha256"))
-            elegidos[k] = (verificada["url"], cambio or k == "LALIGA TV HYPERMOTION")
-            continue
-        # Entre variantes de identidad exacta, un único recurso del catálogo
-        # ya comprobado puede completar o unificar sin mover un logo personal elegido.
-        referencias = {r for url in originales if (r := referencia_logo(url, oficiales_previos))}
-        if len(referencias) == 1:
-            repo, ruta = next(iter(referencias))
-            probado = oficiales_previos.get(f"{repo}/{ruta}", {})
-            vigente = catalogos.get(repo, {})
-            if vigente.get("vigente") and probado.get("sha") == vigente.get("archivos", {}).get(ruta) and probado.get("commit"):
-                elegidos[k] = (url_logo_catalogado(repo, probado["commit"], ruta)
-                               if probado.get("fijado") else url_logo_catalogado(repo, CATALOGOS_LOGOS[repo][0], ruta),
-                               False)
-    anteriores = {v.get("url") for k, v in previas.items() if k in grupos}
-    seleccion = set()
-
-    def aplicar(texto):
-        salida = []
-        for l in texto.splitlines(keepends=True):
-            if nombre := nombre_ficha_logo(l):
-                original = l.rstrip("\r\n")
-                k = identidad_logo(nombre, clave_canal)
-                if k in elegidos:
-                    url, cambio = elegidos[k]
-                    actual = atributo(original, "tvg-logo")
-                    manejado = not actual or bool(referencia_logo(actual, oficiales_previos)) or actual in anteriores
-                    if url != actual and (cambio or (manejado and not preferentes(k))):
-                        l = poner(original, "tvg-logo", url) + l[len(original):]
-                        seleccion.add(k)
-            salida.append(l)
-        return "".join(salida)
-
-    estado["logos_vigentes"] = {"guia": guia, "imagenes": imagenes}
-    return tuple(map(aplicar, textos)), seleccion
-
-
-def anotar_logos_vigentes(anterior, nuevo, estado, clave_canal, elegidos):
-    def mapa(texto):
-        filas = {}
-        for l in texto.splitlines():
-            if nombre := nombre_ficha_logo(l):
-                if identidad_logo(nombre, clave_canal) in elegidos:
-                    etiqueta = f"{atributo(l, 'group-title')} / {nombre}"
-                    filas.setdefault(etiqueta, set()).add(atributo(l, "tvg-logo"))
-        return filas
-    antes, despues = mapa(anterior), mapa(nuevo)
-    renovados = sorted(k for k in antes.keys() & despues.keys() if antes[k] != despues[k])
-    if renovados:
-        estado["cambios"] = sorted(set(estado.get("cambios", ())) |
-                                  {k + ": logo reparado" for k in renovados})
-        estado.update(fecha=time.time(), version=2)
-    return renovados
 
 
 def revisar(
@@ -513,7 +420,7 @@ def revisar(
                 except Exception:
                     candidato = None
                 if candidato and candidato != logo and candidato not in comprobaciones_extra:
-                    comprobaciones_extra[candidato] = comprobar_logo(candidato)
+                    comprobaciones_extra[candidato] = comprobar_logo(candidato, calidad=True)
                 if candidato and candidato != logo and comprobaciones_extra.get(candidato) == "ok":
                     nuevo = poner(nuevo, "tvg-logo", candidato)
                     cambios.add(f"{etiqueta}: logo reparado")
