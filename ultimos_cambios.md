@@ -1,7 +1,7 @@
-# Resumen de cambios ELCANO - 2026-12-12 15:38:45
+# Resumen de cambios ELCANO - 2026-12-12 15:51:40
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (1)
+- DAZN LALIGA 1080P *
 
 ## Canales eliminados (0)
 - Ninguno.
@@ -148,5 +148,5 @@
 - Logos preferentes aplicados: 4 nombres de canal.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 80
+- Enlaces de Elcano incorporados a la vista: 81
 - Repeticiones exactas omitidas en la vista: 3
