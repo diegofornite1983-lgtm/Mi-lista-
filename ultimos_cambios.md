@@ -150,3 +150,7 @@
 ## Organizacion por carpetas
 - Enlaces de Elcano incorporados a la vista: 67
 - Repeticiones exactas omitidas en la vista: 3
+
+## Logotipos originales
+- Restaurados 194 enlaces directos por lista sin tratamiento de imagen.
+- Revisión histórica: 97192245a5fd32ba194be1712ef5a88cd8f83781.
