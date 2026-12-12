@@ -23,6 +23,10 @@ import base64
 import binascii
 import hashlib
 
+# En el PC, el BAT obtiene el turno antes de escribir las listas activas.
+if (__import__('pathlib').Path(os.environ.get('LOCALAPPDATA', '')) / 'Mi-lista-IPTV' / 'operacion' / 'coordinacion-activa.json').is_file():
+    sys.exit("Elcano: ejecuta ejecutar_y_subir.bat para obtener el turno coordinado.")
+
 FORMATO_ELCANO_V1 = 1
 ELCANO_MARCA = '# ELCANO-ORIGEN-V1-SHA256: '
 ELCANO_PREFIJO = '# ELCANO-ORIGEN-V1: '
