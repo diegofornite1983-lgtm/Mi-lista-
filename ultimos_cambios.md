@@ -1,7 +1,7 @@
-# Resumen de cambios ELCANO - 2026-12-12 15:28:45
+# Resumen de cambios ELCANO - 2026-12-12 14:35:58
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (1)
+- DAZN LALIGA *
 
 ## Canales eliminados (0)
 - Ninguno.
@@ -11,7 +11,7 @@
 
 ## Mantenimiento diario
 - Canales revisados: 202
-- Ultima revision: 2026-12-12 03:47:19
+- Ultima revision: 2026-12-12 02:47:19
 
 ### Reparaciones
 - ⚽ LIGA, SEGUNDA Y RFEF / DAZN LALIGA: logo reparado
@@ -148,5 +148,5 @@
 - Logos preferentes aplicados: 4 nombres de canal.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 79
+- Enlaces de Elcano incorporados a la vista: 80
 - Repeticiones exactas omitidas en la vista: 3
