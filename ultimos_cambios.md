@@ -1,22 +1,16 @@
-# Resumen de cambios ELCANO - 2026-12-13 19:01:53
+# Resumen de cambios ELCANO - 2026-12-13 20:01:37
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (7)
-- DAZN 4 1080P *
-- DAZN BALONCESTO **
-- DAZN BALONCESTO 2 *
-- DAZN F1 1080P *
-- EUROSPORT 1 1080P **
-- M+ LIGA DE CAMPEONES 9 1080P **
-- M+ VAMOS 3 **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - M+ DEPORTES 7 1080P **: sin programas vigentes confirmados (M+ Deportes 7)
 - M+ DEPORTES 8 1080P **: sin programas vigentes confirmados (M+ Deportes 8)
-- IDs EPG con programas vigentes: 2999
+- IDs EPG con programas vigentes: 2996
 
 ## Mantenimiento diario
 - Canales revisados: 241
@@ -47,5 +41,5 @@
 - Logos preferentes aplicados: 8 nombres de canal.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 125
+- Enlaces de Elcano incorporados a la vista: 124
 - Repeticiones exactas omitidas en la vista: 3
