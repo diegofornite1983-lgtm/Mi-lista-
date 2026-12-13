@@ -1,199 +1,41 @@
-# Resumen de cambios ELCANO - 2026-12-13 03:06:40
+# Resumen de cambios ELCANO - 2026-12-13 04:07:30
 
-## Canales nuevos (45)
-- DAZN 1 *
-- DAZN 1 1080P *
-- DAZN 2 1080P *
-- DAZN 3 1080P *
-- DAZN F1 *
-- DAZN F1 1080P *
-- DAZN LALIGA 2 *
-- DAZN LALIGA 2 1080P *
-- DAZN MOTOGP 1080P *
-- ESPORT3 *
-- ESPORT3 1080P *
-- EUROSPORT 1 1080P *
-- EUROSPORT 2 1080P *
-- LALIGA TV HYPERMOTION *
-- LALIGA TV HYPERMOTION 2 *
-- LALIGA TV HYPERMOTION 2 1080P *
-- M+ BALONCESTO 3 1080P *
-- M+ BALONCESTO 4 1080P *
-- M+ BALONCESTO 5 1080P *
-- M+ DEPORTES 3 *
-- M+ DEPORTES 3 1080P *
-- M+ DEPORTES 4 1080P *
-- M+ DEPORTES 6 1080P *
-- M+ DEPORTES 7 1080P *
-- M+ GOLF *
-- M+ GOLF 1080P *
-- M+ GOLF 2 1080P *
-- M+ LALIGA *
-- M+ LIGA DE CAMPEONES 1080P *
-- M+ LIGA DE CAMPEONES 2 *
-- M+ LIGA DE CAMPEONES 4 1080P *
-- M+ LIGA DE CAMPEONES 5 1080P *
-- M+ LIGA DE CAMPEONES 6 1080P *
-- M+ LIGA DE CAMPEONES 7 1080P *
-- M+ LIGA DE CAMPEONES 8 1080P *
-- M+ VAMOS *
-- M+ VAMOS 1080P *
-- M+ VAMOS 3 1080P *
-- NBA LEAGUE PASS *
-- NBA LEAGUE PASS 1080P *
-- REAL MADRID TV 1080P *
-- SKY SPORTS LALIGA *
-- SKY SPORTS LALIGA 1080P *
-- SPORT TV3 1080P *
-- SPORT TV4 1080P *
-
-## Canales eliminados (0)
+## Canales nuevos (0)
 - Ninguno.
+
+## Canales eliminados (2)
+- DAZN 4 1080P *
+- DAZN F1 1080P *
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
-- IDs EPG con programas vigentes: 2995
+- IDs EPG con programas vigentes: 3002
 
 ## Mantenimiento diario
-- Canales revisados: 202
-- Ultima revision: 2026-12-12 03:47:19
+- Canales revisados: 241
+- Ultima revision: 2026-12-13 04:07:30
 
 ### Reparaciones
-- ⚽ LIGA, SEGUNDA Y RFEF / DAZN LALIGA: logo reparado
-- ⚽ LIGA, SEGUNDA Y RFEF / LALIGA TV HYPERMOTION: logo reparado
-- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA HDR: logo reparado
-- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA OP. 3: logo reparado
-- 🎾 DEPORTES Y DAZN / DAZN 3 1080P **: logo reparado
-- 🎾 DEPORTES Y DAZN / DAZN 4 1080P *: logo reparado
-- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO *: logo reparado
-- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 1080P **: logo reparado
-- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 1080P *: logo reparado
-- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 2 *: logo reparado
-- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 2 1080P **: logo reparado
-- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 3 *: logo reparado
-- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 3 1080P **: logo reparado
-- 🏎️ FÓRMULA 1 Y MOTOGP / DAZN F1 1080P **: logo reparado
-- ⚽ LIGA, SEGUNDA Y RFEF / DAZN LALIGA 1080P **: logo reparado
-- 📺 TDT ESPAÑA / ESPORT3 1080P **: logo reparado
-- ⚽ LIGA, SEGUNDA Y RFEF / LALIGA TV HYPERMOTION 1080P **: logo reparado
-- ⚽ LIGA, SEGUNDA Y RFEF / LALIGA TV HYPERMOTION 1080P *: logo reparado
-- ⚽ LIGA, SEGUNDA Y RFEF / LALIGA TV HYPERMOTION 2 1080P **: logo reparado
-- ⚽ LIGA, SEGUNDA Y RFEF / LALIGA TV HYPERMOTION 3 *: logo reparado
-- ⚽ LIGA, SEGUNDA Y RFEF / LALIGA TV HYPERMOTION 3 1080P **: logo reparado
-- 🏀 BALONCESTO Y NBA / M+ BALONCESTO 1080P **: logo reparado
-- 🏀 BALONCESTO Y NBA / M+ BALONCESTO 2 1080P *: logo reparado
-- 🏀 BALONCESTO Y NBA / M+ BALONCESTO 3 1080P **: logo reparado
-- 🏀 BALONCESTO Y NBA / M+ BALONCESTO 3 1080P *: logo reparado
-- 🎾 DEPORTES Y DAZN / M+ DEPORTES **: logo reparado
-- 🎾 DEPORTES Y DAZN / M+ DEPORTES 1080P **: logo reparado
-- 🎾 DEPORTES Y DAZN / M+ DEPORTES 2 **: logo reparado
-- 🎾 DEPORTES Y DAZN / M+ DEPORTES 2 *: logo reparado
-- 🎾 DEPORTES Y DAZN / M+ DEPORTES 4 *: logo reparado
-- 🎾 DEPORTES Y DAZN / M+ DEPORTES 5 1080P **: logo reparado
-- 🎾 DEPORTES Y DAZN / M+ DEPORTES 5 1080P *: logo reparado
-- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA 1080P **: logo reparado
-- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA 2 1080P **: logo reparado
-- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA 4 **: logo reparado
-- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 1080P **: logo reparado
-- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 2 1080P **: logo reparado
-- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 3 **: logo reparado
-- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 3 1080P **: logo reparado
-- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 4 1080P **: logo reparado
-- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 5 1080P **: logo reparado
-- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 6 1080P **: logo reparado
-- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 7 1080P **: logo reparado
-- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 8 1080P **: logo reparado
-- 🎾 DEPORTES Y DAZN / M+ VAMOS **: logo reparado
-- 🎾 DEPORTES Y DAZN / M+ VAMOS *: logo reparado
-- 🎾 DEPORTES Y DAZN / M+ VAMOS 1080P **: logo reparado
-- 🎾 DEPORTES Y DAZN / M+ VAMOS 2 1080P **: logo reparado
-- 🎾 DEPORTES Y DAZN / M+ VAMOS 2 1080P *: logo reparado
-- 🎾 DEPORTES Y DAZN / M+ VAMOS 3 *: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / MOVISTAR PLUS *: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / MOVISTAR PLUS 1080P **: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / MOVISTAR PLUS 1080P *: logo reparado
-- 📺 TDT ESPAÑA / REAL MADRID TV 1080P **: logo reparado
-- 📺 TDT ESPAÑA / TELEDEPORTE **: logo reparado
-- 📺 TDT ESPAÑA / TELEDEPORTE 1080P **: logo reparado
-- 📺 TDT ESPAÑA / TELEDEPORTE 1080P *: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / AXN MOVIES: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / HBO MAX AVANCES: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ ACCIÓN: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ CINE ESPAÑOL OP. 2: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ CINE ESPAÑOL: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ COMEDIA: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ DOCUMENTALES OP. 2: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ DOCUMENTALES: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ DRAMA: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ ESTRENOS OP. 2: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ ESTRENOS: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ HITS OP. 2: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ HITS: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ INDIE: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ ORIGINALES OP. 2: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ ORIGINALES: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ THRILLER: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / MOVISTAR PLUS OP. 2: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / MOVISTAR PLUS: logo reparado
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / SKYSHOWTIME 1: logo reparado
-- 🎾 DEPORTES Y DAZN / M+ DEPORTES: logo reparado
-- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 1080P OP. 2: logo reparado
-- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 1080P: logo reparado
-- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 2: logo reparado
-- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 3: logo reparado
-- 🏀 BALONCESTO Y NBA / M+ BALONCESTO 1080P: logo reparado
-- 🏀 BALONCESTO Y NBA / M+ BALONCESTO 2 1080P: logo reparado
-- 🏀 BALONCESTO Y NBA / M+ BALONCESTO 5 1080P: logo reparado
-- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 1080P OP. 2: logo reparado
-- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 2 1080P OP. 2: logo reparado
-- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 2 1080P: logo reparado
-- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 5 1080P: logo reparado
-- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 6 1080P: logo reparado
-- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES 7 1080P: logo reparado
-- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES OP. 4: logo reparado
-- 🏆 CHAMPIONS / M+ LIGA DE CAMPEONES: logo reparado
-- 🏎️ FÓRMULA 1 Y MOTOGP / DAZN F1: logo reparado
-- 📺 TDT ESPAÑA / BABY TV: logo reparado
-- 📺 TDT ESPAÑA / CUATRO 1080P: logo reparado
-- 📺 TDT ESPAÑA / Canal Extremadura: logo reparado
-- 📺 TDT ESPAÑA / Canal Sur Andalucía: logo reparado
-- 📺 TDT ESPAÑA / ETB 1: logo reparado
-- 📺 TDT ESPAÑA / ETB 2: logo reparado
-- 📺 TDT ESPAÑA / El Toro TV: logo reparado
-- 📺 TDT ESPAÑA / Esport3: logo reparado
-- 📺 TDT ESPAÑA / LA 1: logo reparado
-- 📺 TDT ESPAÑA / LA SEXTA: logo reparado
-- 📺 TDT ESPAÑA / La 1: logo reparado
-- 📺 TDT ESPAÑA / Real Madrid TV: logo reparado
-- 📺 TDT ESPAÑA / TELECINCO 1080P: logo reparado
-- 📺 TDT ESPAÑA / TRECE: logo reparado
-- 📺 TDT ESPAÑA / Teledeporte: logo reparado
-- 📺 TDT ESPAÑA / À Punt: logo reparado
+- Ninguna.
 
 ### Incidencias
 - 🎾 DEPORTES Y DAZN / M+ DEPORTES 7 1080P *: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - 📺 TDT ESPAÑA / +24: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: identificador EPG sin confirmar (vacio)
-- 📺 TDT ESPAÑA / 3Cat Doraemon: logo no verificable (se conserva)
 - 📺 TDT ESPAÑA / Activa TV España: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Arabí TV: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Canal 1 Mar Menor Torre Pacheco: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Canal Sur Más Noticias: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / EXN24 (Extremadura Noticias): identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Futsalmafer.tv: identificador EPG sin confirmar (vacio)
-- 📺 TDT ESPAÑA / Horse TV: logo no verificable (se conserva)
 - 📺 TDT ESPAÑA / Infantil (Canal Extremadura): identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Molahits TV España: identificador EPG sin confirmar (vacio)
-- 📺 TDT ESPAÑA / Negocios TV: logo no verificable (se conserva)
 - 📺 TDT ESPAÑA / Pequeradio TV: identificador EPG sin confirmar (vacio)
-- 📺 TDT ESPAÑA / Sol Música España: logo no verificable (se conserva)
 - 📺 TDT ESPAÑA / TV Hellín: identificador EPG sin confirmar (vacio)
-- 📺 TDT ESPAÑA / TVG 2: logo no verificable (se conserva)
-- 📺 TDT ESPAÑA / TVG: logo no verificable (se conserva)
 - 📺 TDT ESPAÑA / Toros (Canal Extremadura): identificador EPG sin confirmar (vacio)
 - Logo preferente no validado (desconocido): https://autodromotermas.com/wp-content/uploads/2024/11/gp.jpeg; se conserva el logo anterior o respaldo.
 - Logos preferentes aplicados: 6 nombres de canal.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 113
+- Enlaces de Elcano incorporados a la vista: 111
 - Repeticiones exactas omitidas en la vista: 3
