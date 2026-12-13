@@ -1,44 +1,12 @@
-# Resumen de cambios ELCANO - 2026-12-13 09:12:16
+# Resumen de cambios ELCANO - 2026-12-13 10:13:02
 
-## Canales nuevos (32)
-- DAZN 1 *
+## Canales nuevos (0)
+- Ninguno.
+
+## Canales eliminados (3)
 - DAZN 1 **
-- DAZN 1 1080P *
-- DAZN 2 **
-- DAZN 2 1080P **
-- DAZN 3 1080P *
-- DAZN 3 1080P **
-- DAZN 4 **
-- DAZN 4 1080P *
-- DAZN LALIGA **
-- DAZN LALIGA 1080P *
-- DAZN LALIGA 1080P **
 - DAZN LALIGA 2 **
-- DAZN LALIGA 2 1080P *
 - DAZN LALIGA 2 1080P **
-- ESPORT3 *
-- ESPORT3 1080P *
-- ESPORT3 1080P **
-- EUROSPORT 1 1080P *
-- EUROSPORT 2 **
-- EUROSPORT 2 1080P *
-- EUROSPORT 2 1080P **
-- LALIGA TV HYPERMOTION *
-- LALIGA TV HYPERMOTION 2 *
-- M+ DEPORTES 4 1080P **
-- M+ LALIGA 1080P **
-- M+ LALIGA 2 **
-- M+ LALIGA 2 1080P **
-- M+ VAMOS 3 **
-- MOVISTAR PLUS *
-- MOVISTAR PLUS 1080P *
-- MOVISTAR PLUS 1080P **
-
-## Canales eliminados (4)
-- DAZN BALONCESTO 2 *
-- M+ BALONCESTO 1080P *
-- M+ DEPORTES 3 **
-- M+ DEPORTES 3 1080P **
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
@@ -74,5 +42,5 @@
 - Logos preferentes aplicados: 4 nombres de canal.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 82
+- Enlaces de Elcano incorporados a la vista: 79
 - Repeticiones exactas omitidas en la vista: 2
