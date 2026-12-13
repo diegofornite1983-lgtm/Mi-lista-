@@ -1,18 +1,17 @@
-# Resumen de cambios ELCANO - 2026-12-13 21:01:26
+# Resumen de cambios ELCANO - 2026-12-13 22:01:31
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (3)
-- M+ BALONCESTO 2 1080P **
-- M+ DEPORTES **
-- SPORT TV3 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - M+ DEPORTES 7 1080P **: sin programas vigentes confirmados (M+ Deportes 7)
 - M+ DEPORTES 8 1080P **: sin programas vigentes confirmados (M+ Deportes 8)
-- IDs EPG con programas vigentes: 2987
+- DAZN 3 1080P **: sin programas vigentes confirmados (DAZN 3 HD)
+- IDs EPG con programas vigentes: 2975
 
 ## Mantenimiento diario
 - Canales revisados: 241
@@ -23,9 +22,12 @@
 - 🎾 DEPORTES Y DAZN / M+ DEPORTES 1080P **: logo reparado
 
 ### Incidencias
+- 🎾 DEPORTES Y DAZN / DAZN 3 1080P **: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
 - 🎾 DEPORTES Y DAZN / M+ DEPORTES 7 1080P **: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - 🎾 DEPORTES Y DAZN / M+ DEPORTES 7 1080P *: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - 🎾 DEPORTES Y DAZN / M+ DEPORTES 8 1080P **: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 8)
+- 🎾 DEPORTES Y DAZN / ⭐️ DAZN 3: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
+- 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
 - 📺 TDT ESPAÑA / +24: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Activa TV España: identificador EPG sin confirmar (vacio)
