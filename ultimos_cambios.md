@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-13 23:01:49
+# Resumen de cambios ELCANO - 2026-12-14 00:08:06
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -15,7 +15,7 @@
 
 ## Mantenimiento diario
 - Canales revisados: 241
-- Ultima revision: 2026-12-13 03:07:30
+- Ultima revision: 2026-12-13 04:07:30
 
 ### Reparaciones
 - 🎾 DEPORTES Y DAZN / M+ DEPORTES **: logo reparado
@@ -41,7 +41,6 @@
 - 📺 TDT ESPAÑA / Pequeradio TV: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / TV Hellín: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Toros (Canal Extremadura): identificador EPG sin confirmar (vacio)
-- Logo preferente no validado (desconocido): https://www.mundoplus.tv/wp-content/uploads/2023/07/onetoro.jpg; se conserva el logo anterior o respaldo.
 - Logos preferentes aplicados: 8 nombres de canal.
 
 ## Organizacion por carpetas
