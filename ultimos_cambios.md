@@ -1,25 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-13 15:32:18
+# Resumen de cambios ELCANO - 2026-12-13 16:01:34
 
-## Canales nuevos (12)
-- EUROSPORT 1 **
-- EUROSPORT 1 1080P **
-- EUROSPORT 2 1080P **
-- LALIGA TV HYPERMOTION **
-- LALIGA TV HYPERMOTION 1080P **
-- LALIGA TV HYPERMOTION 2 1080P **
-- M+ DEPORTES 2 **
-- M+ DEPORTES 3 **
-- M+ DEPORTES 3 1080P **
-- M+ LALIGA **
-- M+ VAMOS **
-- M+ VAMOS 1080P **
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (5)
-- DAZN BALONCESTO 3 *
-- M+ DEPORTES 4 1080P *
-- M+ GOLF 2 1080P **
-- M+ VAMOS 2 *
-- NBA LEAGUE PASS 1080P **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
