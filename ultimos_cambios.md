@@ -1,13 +1,58 @@
-# Resumen de cambios ELCANO - 2026-12-13 02:05:55
+# Resumen de cambios ELCANO - 2026-12-13 03:06:40
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (45)
+- DAZN 1 *
+- DAZN 1 1080P *
+- DAZN 2 1080P *
+- DAZN 3 1080P *
+- DAZN F1 *
+- DAZN F1 1080P *
+- DAZN LALIGA 2 *
+- DAZN LALIGA 2 1080P *
+- DAZN MOTOGP 1080P *
+- ESPORT3 *
+- ESPORT3 1080P *
+- EUROSPORT 1 1080P *
+- EUROSPORT 2 1080P *
+- LALIGA TV HYPERMOTION *
+- LALIGA TV HYPERMOTION 2 *
+- LALIGA TV HYPERMOTION 2 1080P *
+- M+ BALONCESTO 3 1080P *
+- M+ BALONCESTO 4 1080P *
+- M+ BALONCESTO 5 1080P *
+- M+ DEPORTES 3 *
+- M+ DEPORTES 3 1080P *
+- M+ DEPORTES 4 1080P *
+- M+ DEPORTES 6 1080P *
+- M+ DEPORTES 7 1080P *
+- M+ GOLF *
+- M+ GOLF 1080P *
+- M+ GOLF 2 1080P *
+- M+ LALIGA *
+- M+ LIGA DE CAMPEONES 1080P *
+- M+ LIGA DE CAMPEONES 2 *
+- M+ LIGA DE CAMPEONES 4 1080P *
+- M+ LIGA DE CAMPEONES 5 1080P *
+- M+ LIGA DE CAMPEONES 6 1080P *
+- M+ LIGA DE CAMPEONES 7 1080P *
+- M+ LIGA DE CAMPEONES 8 1080P *
+- M+ VAMOS *
+- M+ VAMOS 1080P *
+- M+ VAMOS 3 1080P *
+- NBA LEAGUE PASS *
+- NBA LEAGUE PASS 1080P *
+- REAL MADRID TV 1080P *
+- SKY SPORTS LALIGA *
+- SKY SPORTS LALIGA 1080P *
+- SPORT TV3 1080P *
+- SPORT TV4 1080P *
 
 ## Canales eliminados (0)
 - Ninguno.
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 3002
+- M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
+- IDs EPG con programas vigentes: 2995
 
 ## Mantenimiento diario
 - Canales revisados: 202
@@ -126,6 +171,7 @@
 - 📺 TDT ESPAÑA / À Punt: logo reparado
 
 ### Incidencias
+- 🎾 DEPORTES Y DAZN / M+ DEPORTES 7 1080P *: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - 📺 TDT ESPAÑA / +24: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / 3Cat Doraemon: logo no verificable (se conserva)
@@ -145,8 +191,9 @@
 - 📺 TDT ESPAÑA / TVG 2: logo no verificable (se conserva)
 - 📺 TDT ESPAÑA / TVG: logo no verificable (se conserva)
 - 📺 TDT ESPAÑA / Toros (Canal Extremadura): identificador EPG sin confirmar (vacio)
-- Logos preferentes aplicados: 4 nombres de canal.
+- Logo preferente no validado (desconocido): https://autodromotermas.com/wp-content/uploads/2024/11/gp.jpeg; se conserva el logo anterior o respaldo.
+- Logos preferentes aplicados: 6 nombres de canal.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 68
+- Enlaces de Elcano incorporados a la vista: 113
 - Repeticiones exactas omitidas en la vista: 3
