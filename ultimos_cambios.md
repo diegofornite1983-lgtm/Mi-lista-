@@ -1,14 +1,13 @@
-# Resumen de cambios ELCANO - 2026-12-14 23:48:55
+# Resumen de cambios ELCANO - 2026-12-15 00:49:50
 
-## Canales nuevos (2)
-- NBA ESPN *
-- NBA LEAGUE PASS *
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (1)
-- NBA LEAGUE PASS 1080P **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 2959
+- IDs EPG con programas vigentes: 2952
 
 ## Mantenimiento diario
 - Canales revisados: 145
