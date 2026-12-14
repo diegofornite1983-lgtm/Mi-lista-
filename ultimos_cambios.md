@@ -1,17 +1,20 @@
-# Resumen de cambios ELCANO - 2026-12-14 01:08:55
+# Resumen de cambios ELCANO - 2026-12-14 02:10:44
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (4)
+- M+ LALIGA 4 1080P *
+- MOVISTAR PLUS *
+- MOVISTAR PLUS 1080P *
+- MOVISTAR PLUS 1080P **
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - M+ DEPORTES 7 1080P **: sin programas vigentes confirmados (M+ Deportes 7)
 - M+ DEPORTES 8 1080P **: sin programas vigentes confirmados (M+ Deportes 8)
 - DAZN 3 1080P **: sin programas vigentes confirmados (DAZN 3 HD)
-- IDs EPG con programas vigentes: 2966
+- IDs EPG con programas vigentes: 2980
 
 ## Mantenimiento diario
 - Canales revisados: 241
@@ -44,5 +47,5 @@
 - Logos preferentes aplicados: 8 nombres de canal.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 121
+- Enlaces de Elcano incorporados a la vista: 117
 - Repeticiones exactas omitidas en la vista: 3
