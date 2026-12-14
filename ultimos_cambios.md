@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-14 07:26:13
+# Resumen de cambios ELCANO - 2026-12-14 08:27:48
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -7,7 +7,7 @@
 - Ninguno.
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 2957
+- IDs EPG con programas vigentes: 2959
 
 ## Mantenimiento diario
 - Canales revisados: 145
