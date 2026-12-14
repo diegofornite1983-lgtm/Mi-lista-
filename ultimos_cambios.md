@@ -1,30 +1,24 @@
-# Resumen de cambios ELCANO - 2026-12-14 21:47:19
+# Resumen de cambios ELCANO - 2026-12-14 22:48:00
 
-## Canales nuevos (15)
+## Canales nuevos (0)
+- Ninguno.
+
+## Canales eliminados (12)
+- DAZN BALONCESTO 3 *
 - DAZN LALIGA *
-- DAZN LALIGA 1080P *
 - DAZN LALIGA 2 *
-- DAZN LALIGA 2 1080P *
-- LA 1 TVE 1080P **
-- LA 1 TVE 4K **
-- M+ LALIGA *
-- M+ LALIGA **
-- M+ LALIGA 1080P *
-- M+ LALIGA 1080P **
-- M+ LALIGA 2 1080P **
-- M+ LALIGA 3 **
-- M+ LALIGA 3 1080P **
-- M+ LALIGA 4 **
-- M+ LALIGA BAR 1080P **
-
-## Canales eliminados (4)
-- M+ BALONCESTO 4 1080P *
-- M+ BALONCESTO 4 1080P **
-- M+ BALONCESTO 5 1080P *
-- M+ LIGA DE CAMPEONES 8 1080P *
+- M+ BALONCESTO 1080P *
+- M+ BALONCESTO 2 1080P **
+- M+ LIGA DE CAMPEONES **
+- M+ LIGA DE CAMPEONES 4 **
+- M+ LIGA DE CAMPEONES 9 1080P **
+- M+ VAMOS **
+- M+ VAMOS 2 *
+- M+ VAMOS 3 *
+- M+ VAMOS 3 1080P **
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 2972
+- IDs EPG con programas vigentes: 2964
 
 ## Mantenimiento diario
 - Canales revisados: 145
@@ -42,6 +36,7 @@
 - 📺 TDT ESPAÑA / Arabí TV: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Canal 1 Mar Menor Torre Pacheco: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Canal Sur Más Noticias: identificador EPG sin confirmar (vacio)
+- 📺 TDT ESPAÑA / Cocina (RTVE): sin programas vigentes confirmados en las guías consultadas (RTVE_Cocina.TV)
 - 📺 TDT ESPAÑA / EXN24 (Extremadura Noticias): identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Futsalmafer.tv: identificador EPG sin confirmar (vacio)
 - 📺 TDT ESPAÑA / Infantil (Canal Extremadura): identificador EPG sin confirmar (vacio)
@@ -52,5 +47,5 @@
 - 📺 TDT ESPAÑA / Toros (Canal Extremadura): identificador EPG sin confirmar (vacio)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 74
+- Enlaces de Elcano incorporados a la vista: 60
 - Repeticiones exactas omitidas en la vista: 3
