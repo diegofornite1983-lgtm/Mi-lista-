@@ -1,13 +1,14 @@
-# Resumen de cambios ELCANO - 2026-12-14 08:27:48
+# Resumen de cambios ELCANO - 2026-12-14 09:28:39
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (2)
+- NBA ESPN *
+- NBA LEAGUE PASS *
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 2959
+- IDs EPG con programas vigentes: 2958
 
 ## Mantenimiento diario
 - Canales revisados: 145
@@ -35,5 +36,5 @@
 - 📺 TDT ESPAÑA / Toros (Canal Extremadura): identificador EPG sin confirmar (vacio)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 18
+- Enlaces de Elcano incorporados a la vista: 16
 - Repeticiones exactas omitidas en la vista: 0
