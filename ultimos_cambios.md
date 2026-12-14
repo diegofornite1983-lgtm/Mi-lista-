@@ -1,14 +1,14 @@
-# Resumen de cambios ELCANO - 2026-12-14 09:28:39
+# Resumen de cambios ELCANO - 2026-12-14 10:29:20
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (2)
+- DAZN 1 *
+- DAZN 1 1080P *
 
-## Canales eliminados (2)
-- NBA ESPN *
-- NBA LEAGUE PASS *
+## Canales eliminados (1)
+- DAZN 2 **
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 2958
+- IDs EPG con programas vigentes: 2956
 
 ## Mantenimiento diario
 - Canales revisados: 145
@@ -36,5 +36,5 @@
 - 📺 TDT ESPAÑA / Toros (Canal Extremadura): identificador EPG sin confirmar (vacio)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 16
+- Enlaces de Elcano incorporados a la vista: 17
 - Repeticiones exactas omitidas en la vista: 0
