@@ -706,7 +706,7 @@ for url_intento in URLS_ELCANO:
             cantidad = contar_entradas_fuente(texto_leido)
             if not cantidad:
                 motivo = "Respuesta sin entradas M3U validas."
-            elif entradas_auto_anteriores >= 10 and 5 * cantidad <= entradas_auto_anteriores:
+            elif entradas_auto_anteriores >= 10 and 20 * cantidad <= entradas_auto_anteriores:
                 motivo = (f"Fuente incompleta: {cantidad} entradas frente a "
                           f"{entradas_auto_anteriores} anteriores.")
             else:
@@ -2095,12 +2095,12 @@ if not canales:
     )
 
 # Una respuesta IPFS incompleta no debe sustituir masivamente la lista valida.
-# Con 10 o mas entradas anteriores, una caida del 80% o mas requiere otro ciclo.
+# Con 10 o mas entradas anteriores, una caida del 95% o mas requiere otro ciclo.
 entradas_auto_anteriores = sum(
     1 for linea in lineas_casa[:inicio_personal]
     if linea.startswith("#EXTINF:") and f'group-title="{GROUP_TITLE}"' in linea
 )
-if entradas_auto_anteriores >= 10 and 5 * len(canales) <= entradas_auto_anteriores:
+if entradas_auto_anteriores >= 10 and 20 * len(canales) <= entradas_auto_anteriores:
     sys.exit(f"ERROR DE SEGURIDAD: Elcano devolvio {len(canales)} entradas frente a "
              f"{entradas_auto_anteriores} anteriores. Posible fuente incompleta. "
              "Se conservan las cuatro listas; el siguiente ciclo volvera a intentarlo.")
