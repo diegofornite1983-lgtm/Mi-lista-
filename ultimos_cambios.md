@@ -1,14 +1,13 @@
-# Resumen de cambios ELCANO - 2026-12-14 10:29:20
+# Resumen de cambios ELCANO - 2026-12-14 11:30:00
 
-## Canales nuevos (2)
-- DAZN 1 *
-- DAZN 1 1080P *
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (1)
-- DAZN 2 **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 2956
+- IDs EPG con programas vigentes: 2953
 
 ## Mantenimiento diario
 - Canales revisados: 145
