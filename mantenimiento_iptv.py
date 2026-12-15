@@ -118,12 +118,6 @@ def identidad_logo(nombre, clave_canal):
     return {"LA 1 TVE": "LA 1", "ES|LA 1 TVE": "ES|LA 1"}.get(k, k)
 
 
-def logo_manual_protegido(k):
-    # Sin bloqueos permanentes: una imagen elegida previamente se conserva
-    # mientras no se detecte una renovación válida de su catálogo.
-    return False
-
-
 def ficha_logo(linea):
     if not linea.startswith("#EXTINF:"):
         return ""
@@ -202,9 +196,6 @@ def candidatos_catalogo_logos(grupos, clave_canal):
             atributo(l, "epg-senal-sin-verificar") == "1" or atributo(l, "epg-provisional") == "1" for l in fichas
         ):
             continue
-        # Excepciones manuales expresamente solicitadas por el usuario.
-        if logo_manual_protegido(k):
-            continue
         claves = [k]
         # Alias de marca confirmados, solo a efectos de imagen.
         alias = {"NAVIDAD POR M+": "M+ NAVIDAD", "ONETORO TV": "ONETORO"}
@@ -277,7 +268,7 @@ def renovar_logos_catalogo(grupos, estado, clave_canal, cache, *, forzar=False):
     # Máximo 12 imágenes nuevas por ciclo; los fallos se reintentan con la caché existente.
     a_validar = []
     for k, v in list(pendientes.items()):
-        if k not in grupos or logo_manual_protegido(k):
+        if k not in grupos:
             pendientes.pop(k, None)
             continue
         if k not in vistos:
@@ -302,7 +293,7 @@ def renovar_logos_catalogo(grupos, estado, clave_canal, cache, *, forzar=False):
             aplicados[k] = {"fuente": v, "url": u, "anteriores": sorted(anteriores_validos)}
             pendientes.pop(k, None)
     for k, item in list(aplicados.items()):
-        if k not in grupos or logo_manual_protegido(k):
+        if k not in grupos:
             aplicados.pop(k, None)
             continue
         u = item["url"]
@@ -349,7 +340,7 @@ def unificar_logos_directos(textos, estado, clave_canal, *, forzar=False):
     for k, actuales in grupos.items():
         validos = {u for u in actuales if logo_directo(u)}
         # Una elección antigua no puede reintroducir una imagen que el canal ya renovó.
-        if not logo_manual_protegido(k) and len(actuales) > 1 and validos:
+        if len(actuales) > 1 and validos:
             por_verificar[k] = validos
     valorar_logos({u for urls in por_verificar.values() for u in urls}, cache, forzar=forzar)
     elegidos = {}
@@ -545,11 +536,51 @@ def revisar_logo_publico(url, catalogos, verificados):
     return url, comprobar_logo(url), clave, None
 
 
+def conservar_logos_publicados(automatico, publicado, clave_canal, estado, *, forzar=False):
+    anteriores = {}
+    def identidad(linea):
+        n = ficha_logo(linea)
+        cid = atributo(linea, "tvg-id")
+        if not n or not cid or epg_sin_identidad(n):
+            return None
+        k = identidad_logo(n, clave_canal)
+        return (k, cid) if k else None
+    for linea in publicado.splitlines():
+        k = identidad(linea)
+        u = atributo(linea, "tvg-logo") if k else ""
+        if k and logo_directo(u):
+            anteriores.setdefault(k, set()).add(u)
+    candidatos = {}
+    for linea in automatico.splitlines():
+        k = identidad(linea)
+        opciones = anteriores.get(k, set())
+        if len(opciones) == 1:
+            u = next(iter(opciones))
+            if u != atributo(linea, "tvg-logo"):
+                candidatos[k] = u
+    if not candidatos:
+        return automatico
+    datos = estado.setdefault("logos_directos", {})
+    cache = datos.setdefault("cache", {})
+    valorar_logos(set(candidatos.values()), cache, forzar=forzar)
+    salida = []
+    for linea in automatico.splitlines(keepends=True):
+        original = linea.rstrip("\r\n")
+        u = candidatos.get(identidad(original), "")
+        if u and cache.get(u, {}).get("estado") != "roto":
+            # Un fallo temporal de red no debe revertir un logo publicado.
+            linea = poner(original, "tvg-logo", u) + linea[len(original):]
+        salida.append(linea)
+    return "".join(salida)
+
+
 def revisar(
     automatico, personal, registros, fuentes, vigentes, carpeta, logo_buscar, *,
-    forzar=False, catalogos_buscar=None,
+    forzar=False, catalogos_buscar=None, publicado="", clave_canal=None,
 ):
     estado = leer_json(carpeta / "mantenimiento.json")
+    if publicado and clave_canal is not None:
+        automatico = conservar_logos_publicados(automatico, publicado, clave_canal, estado, forzar=forzar)
     ahora = time.time()
     fecha_diaria = float(estado.get("fecha_diaria", estado.get("fecha", 0)))
     diario = (
@@ -624,34 +655,33 @@ def revisar(
                     cid = destino
 
             logo = atributo(l, "tvg-logo")
-            if not logo_manual_protegido(nombre):
-                logo_revisado, estado_logo, referencia, _ = resultado.get(logo, ("", "", None, None))
-                if logo_revisado != logo:
-                    nuevo = poner(nuevo, "tvg-logo", logo_revisado)
-                    previo = logos_previos.get(referencia, {})
-                    anterior_fijado = ""
-                    if previo.get("fijado"):
-                        repo, ruta = referencia_logo(logo, logos_previos)
-                        anterior_fijado = url_logo_catalogado(repo, previo["commit"], ruta)
-                    if logo_revisado != anterior_fijado:
-                        cambios.add(f"{etiqueta}: logo reparado")
-                elif es_personal and logo and not referencia:
-                    if estado_logo != "ok":
-                        incidencias.add(f"{etiqueta}: logo no verificable (se conserva)")
-                elif not logo or estado_logo == "roto":
-                    try:
-                        candidato = logo_buscar(nombre, descartar=logo)
-                    except Exception:
-                        candidato = None
-                    if candidato and candidato != logo and candidato not in comprobaciones_extra:
-                        comprobaciones_extra[candidato] = comprobar_logo(candidato, calidad=True)
-                    if candidato and candidato != logo and comprobaciones_extra.get(candidato) == "ok":
-                        nuevo = poner(nuevo, "tvg-logo", candidato)
-                        cambios.add(f"{etiqueta}: logo reparado")
-                    else:
-                        incidencias.add(f"{etiqueta}: logo ausente o no encontrado")
-                elif estado_logo != "ok":
+            logo_revisado, estado_logo, referencia, _ = resultado.get(logo, ("", "", None, None))
+            if logo_revisado != logo:
+                nuevo = poner(nuevo, "tvg-logo", logo_revisado)
+                previo = logos_previos.get(referencia, {})
+                anterior_fijado = ""
+                if previo.get("fijado"):
+                    repo, ruta = referencia_logo(logo, logos_previos)
+                    anterior_fijado = url_logo_catalogado(repo, previo["commit"], ruta)
+                if logo_revisado != anterior_fijado:
+                    cambios.add(f"{etiqueta}: logo reparado")
+            elif es_personal and logo and not referencia:
+                if estado_logo != "ok":
                     incidencias.add(f"{etiqueta}: logo no verificable (se conserva)")
+            elif not logo or estado_logo == "roto":
+                try:
+                    candidato = logo_buscar(nombre, descartar=logo)
+                except Exception:
+                    candidato = None
+                if candidato and candidato != logo and candidato not in comprobaciones_extra:
+                    comprobaciones_extra[candidato] = comprobar_logo(candidato, calidad=True)
+                if candidato and candidato != logo and comprobaciones_extra.get(candidato) == "ok":
+                    nuevo = poner(nuevo, "tvg-logo", candidato)
+                    cambios.add(f"{etiqueta}: logo reparado")
+                else:
+                    incidencias.add(f"{etiqueta}: logo ausente o no encontrado")
+            elif estado_logo != "ok":
+                incidencias.add(f"{etiqueta}: logo no verificable (se conserva)")
             if nuevo != l:
                 reparaciones[l] = nuevo
         if not diario:
@@ -672,15 +702,7 @@ def revisar(
                 continue
             original = linea.rstrip("\r\n")
             nueva = reparaciones.get(original, original)
-            protegido = logo_manual_protegido(ficha_logo(original))
-            if protegido and atributo(nueva, "tvg-logo") != atributo(original, "tvg-logo"):
-                # No recuperar una reparación de imagen antigua de la caché.
-                anterior = atributo(original, "tvg-logo")
-                if anterior:
-                    nueva = poner(nueva, "tvg-logo", anterior)
-                else:
-                    nueva = re.sub(r'\s+tvg-logo="[^"]*"', "", nueva, count=1)
-            ref = None if protegido else referencia_logo(atributo(nueva, "tvg-logo"), logos_publicos)
+            ref = referencia_logo(atributo(nueva, "tvg-logo"), logos_publicos)
             if ref:
                 repo, ruta = ref
                 datos = logos_publicos.get(f"{repo}/{ruta}", {})
