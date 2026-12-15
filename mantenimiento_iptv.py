@@ -150,6 +150,39 @@ def escoger_logo(urls, cache, preferido=""):
     return max(aptos, key=valor) if aptos else ""
 
 
+def unificar_la1(textos, cambio):
+    """La variante LA 1 reutiliza el logo unico y valido de LA 1 TVE."""
+    def es_tve(linea):
+        return (atributo(linea, 'tvg-id') == 'La 1 HD' and
+                bool(re.fullmatch(r'LA 1 TVE(?:\s+(?:1080P|720P|2160P|4K|FHD|HD|SD|UHD|\*{1,2}))*',
+                                  ficha_logo(linea), re.I)))
+
+    def es_destino(linea):
+        return (ficha_logo(linea).upper() == 'LA 1' and
+                atributo(linea, 'tvg-id') == 'La 1 HD')
+
+    candidatos = {atributo(l, 'tvg-logo') for t in textos for l in t.splitlines()
+                  if es_tve(l)}
+    if len(candidatos) != 1:
+        return textos
+    logo = next(iter(candidatos))
+    if not logo_directo(logo) or not any(es_destino(l) and atributo(l, 'tvg-logo') != logo
+                                      for t in textos for l in t.splitlines()):
+        return textos
+    if comprobar_logo(logo) != 'ok':
+        return textos
+    salida = []
+    for t in textos:
+        lineas = []
+        for l in t.splitlines(keepends=True):
+            if es_destino(l) and atributo(l, 'tvg-logo') != logo:
+                cambio.add(f'{atributo(l, "group-title")} / LA 1: logo reparado')
+                l = poner(l, 'tvg-logo', logo)
+            lineas.append(l)
+        salida.append(''.join(lineas))
+    return tuple(salida)
+
+
 def unificar_logos_directos(textos, estado, clave_canal, *, forzar=False):
     grupos = {}
     ahora = time.time()
@@ -187,7 +220,7 @@ def unificar_logos_directos(textos, estado, clave_canal, *, forzar=False):
                     linea=poner(linea,"tvg-logo",u)
             salida.append(linea)
         return "".join(salida)
-    nuevos=tuple(map(aplicar,textos))
+    nuevos=unificar_la1(tuple(map(aplicar,textos)), cambio)
     estado["logos_directos"]={"cache":cache,"elegidos":{**{k:u for k,u in previos.items() if u in grupos.get(k, ())}, **elegidos}}
     if cambio:
         estado["cambios"]=sorted(set(estado.get("cambios",()))|cambio)
