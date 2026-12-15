@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-15 11:42:40
+# Resumen de cambios ELCANO - 2026-12-15 12:43:24
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -13,7 +13,7 @@
 - DAZN MOTOGP 1080P **: sin programas vigentes confirmados (DAZN MotoGP)
 - DAZN MOTOGP 1080P **: sin programas vigentes confirmados (DAZN MotoGP)
 - DAZN 3 1080P **: sin programas vigentes confirmados (DAZN 3 HD)
-- IDs EPG con programas vigentes: 2935
+- IDs EPG con programas vigentes: 2933
 
 ## Mantenimiento diario
 - Canales revisados: 169
