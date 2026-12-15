@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-15 23:47:47
+# Resumen de cambios ELCANO - 2026-12-15 23:53:21
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -20,8 +20,13 @@
 - Ultima revision: 2026-12-15 05:08:56
 
 ### Reparaciones
+- 🎾 DEPORTES Y DAZN / EUROSPORT 1 **: logo reparado
+- 🎾 DEPORTES Y DAZN / EUROSPORT 1 1080P **: logo reparado
+- 🎾 DEPORTES Y DAZN / EUROSPORT 2 **: logo reparado
+- 🎾 DEPORTES Y DAZN / EUROSPORT 2 1080P **: logo reparado
 - 🎾 DEPORTES Y DAZN / M+ DEPORTES **: logo reparado
 - 🎾 DEPORTES Y DAZN / M+ DEPORTES 1080P **: logo reparado
+- 🎾 DEPORTES Y DAZN / EUROSPORT 2 HD (SPORT TV): logo reparado
 - 📺 TDT ESPAÑA / LA 1: logo reparado
 
 ### Incidencias
