@@ -1,14 +1,13 @@
-# Resumen de cambios ELCANO - 2026-12-15 02:52:16
+# Resumen de cambios ELCANO - 2026-12-15 03:52:58
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (2)
-- LA 1 TVE 4K *
-- M+ LALIGA *
+## Canales eliminados (1)
+- DAZN BALONCESTO **
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 2967
+- IDs EPG con programas vigentes: 2965
 
 ## Mantenimiento diario
 - Canales revisados: 145
@@ -37,5 +36,5 @@
 - 📺 TDT ESPAÑA / Toros (Canal Extremadura): identificador EPG sin confirmar (vacio)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 59
+- Enlaces de Elcano incorporados a la vista: 58
 - Repeticiones exactas omitidas en la vista: 3
