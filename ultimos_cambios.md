@@ -1,10 +1,11 @@
-# Resumen de cambios ELCANO - 2026-12-15 20:05:45
+# Resumen de cambios ELCANO - 2026-12-15 20:50:33
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- M+ BALONCESTO 5 1080P *
+## Canales eliminados (2)
+- DAZN 1 1080P *
+- M+ GOLF 1080P **
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P **: sin programas vigentes confirmados (M+ Deportes 7)
@@ -33,5 +34,5 @@
 - Logos preferentes aplicados: 5 nombres de canal.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 83
+- Enlaces de Elcano incorporados a la vista: 81
 - Repeticiones exactas omitidas en la vista: 0
