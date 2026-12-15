@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-15 00:49:50
+# Resumen de cambios ELCANO - 2026-12-15 01:50:43
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -7,7 +7,8 @@
 - Ninguno.
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 2952
+- NBA ESPN *: sin programas vigentes confirmados (ESPN)
+- IDs EPG con programas vigentes: 2946
 
 ## Mantenimiento diario
 - Canales revisados: 145
@@ -17,6 +18,7 @@
 - Ninguna.
 
 ### Incidencias
+- 🏀 BALONCESTO Y NBA / NBA ESPN *: sin programas vigentes confirmados en las guías consultadas (ESPN)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 3: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
 - 📺 TDT ESPAÑA / +24: identificador EPG sin confirmar (vacio)
