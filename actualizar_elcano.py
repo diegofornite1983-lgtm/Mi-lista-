@@ -2316,11 +2316,15 @@ def aplicar_logos_preferentes(automatico, personal):
                     sufijos = r"(?:\s+(?:1080P|720P|2160P|4K|FHD|HD|SD|OP\.\s*\d+|\*{1,2}|\(SPORT TV\)))*"
                     if not re.fullmatch(base + sufijos, nombre, re.IGNORECASE):
                         continue
-                    resultado = estado(url)
                     actual = re.search(r'\btvg-logo="([^"]*)"', original, re.I)
                     actual = actual.group(1) if actual else ""
+                    # Las preferencias históricas son respaldo, no una orden de
+                    # restaurar un diseño anterior sobre otro logo válido.
+                    if actual and actual != url and estado(actual) != "roto":
+                        break
+                    resultado = estado(url)
                     elegido = url if resultado == "ok" else actual
-                    if resultado == "roto" and (not actual or actual == url) and estado(respaldo) == "ok":
+                    if resultado == "roto" and (not actual or actual == url or estado(actual) == "roto") and estado(respaldo) == "ok":
                         elegido = respaldo
                     if elegido and elegido != actual:
                         linea = poner_atributo(original, "tvg-logo", elegido) + linea[len(original):]
@@ -2330,7 +2334,7 @@ def aplicar_logos_preferentes(automatico, personal):
         return "".join(lineas)
 
     auto, pers = aplicar(automatico), aplicar(personal)
-    META_AUTO["logos_preferentes"] = {url: cache[url] for _, url, _ in LOGOS_PREFERENTES if url in cache}
+    META_AUTO["logos_preferentes"] = {url: cache[url] for url in set(estados) | {u for _, u, _ in LOGOS_PREFERENTES} if url in cache}
     for _, url, _ in LOGOS_PREFERENTES:
         if url in estados and estados[url] != "ok":
             reporte.append(f"- Logo preferente no validado ({estados[url]}): {url}; se conserva el logo anterior o respaldo.")
