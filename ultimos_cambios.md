@@ -1,14 +1,14 @@
-# Resumen de cambios ELCANO - 2026-12-15 01:50:43
+# Resumen de cambios ELCANO - 2026-12-15 02:52:16
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (2)
+- LA 1 TVE 4K *
+- M+ LALIGA *
 
 ## Revision de EPG
-- NBA ESPN *: sin programas vigentes confirmados (ESPN)
-- IDs EPG con programas vigentes: 2946
+- IDs EPG con programas vigentes: 2967
 
 ## Mantenimiento diario
 - Canales revisados: 145
@@ -18,7 +18,6 @@
 - Ninguna.
 
 ### Incidencias
-- 🏀 BALONCESTO Y NBA / NBA ESPN *: sin programas vigentes confirmados en las guías consultadas (ESPN)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 3: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
 - 📺 TDT ESPAÑA / +24: identificador EPG sin confirmar (vacio)
@@ -38,5 +37,5 @@
 - 📺 TDT ESPAÑA / Toros (Canal Extremadura): identificador EPG sin confirmar (vacio)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 61
+- Enlaces de Elcano incorporados a la vista: 59
 - Repeticiones exactas omitidas en la vista: 3
