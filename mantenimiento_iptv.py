@@ -113,9 +113,7 @@ FICHA_LOGO = re.compile(r',(?=(?:[^"]*"[^"]*")*[^"]*$)')
 def identidad_logo(nombre, clave_canal):
     # Solo se fusionan variantes de reproducción. El país y la señal permanecen.
     nombre = re.sub(r"[\u2b50\u2605\u2606\ufe0f]", "", nombre)
-    k = re.sub(r" OP \d+$", "", clave_canal(nombre))
-    # Equivalencia confirmada de La 1, solo para logos. No cambia nombres ni EPG.
-    return {"LA 1 TVE": "LA 1", "ES|LA 1 TVE": "ES|LA 1"}.get(k, k)
+    return re.sub(r" OP \d+$", "", clave_canal(nombre))
 
 
 def ficha_logo(linea):
@@ -152,180 +150,8 @@ def escoger_logo(urls, cache, preferido=""):
     return max(aptos, key=valor) if aptos else ""
 
 
-# Catálogos ya descargados por el mantenimiento normal: no se añade otra tarea.
-_CATALOGOS_LOGOS_CICLO = {}
-# Imagen de la marca renovada en 2026, publicada en Wikimedia Commons.
-# https://commons.wikimedia.org/wiki/File:La_1_2026.svg (CC BY-SA 2.5).
-# No usar la miniatura de descarga de RTVE: contiene un icono de descarga.
-LOGO_LA1_2026 = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/La_1_2026.svg/500px-La_1_2026.svg.png"
-
-
-def candidatos_catalogo_logos(grupos, clave_canal):
-    """Coincidencias exactas, sin mezclar países, numeraciones o señales."""
-    indice = {}
-    for repo, cat in _CATALOGOS_LOGOS_CICLO.items():
-        if repo not in CATALOGOS_LOGOS or not cat.get("vigente"):
-            continue
-        rev = cat.get("commit", "")
-        if not re.fullmatch(r"[a-f0-9]{40}", rev):
-            continue
-        for ruta, sha in cat.get("archivos", {}).items():
-            if not re.fullmatch(r"[a-f0-9]{40}", sha):
-                continue
-            base = Path(ruta).stem
-            pais = ""
-            if repo == "tv-logo/tv-logos":
-                m = re.search(r"-([a-z]{2})$", base, re.I)
-                if not m:
-                    continue
-                pais = m[1].upper()
-                if pais == "GB":
-                    pais = "UK"
-                base = base[:m.start()].replace("-", " ")
-            k = identidad_logo(base, clave_canal)
-            if pais:
-                if "|" in k and k.split("|", 1)[0] != pais:
-                    continue
-                k = pais + "|" + k.split("|", 1)[-1]
-            indice.setdefault(k, {}).setdefault(repo, []).append((ruta, sha, rev))
-    salida = {}
-    for k, fichas in grupos.items():
-        ids = {atributo(l, "tvg-id") for l in fichas}
-        # Un identificador compartido por sí solo no prueba identidad de marca.
-        if len(ids) != 1 or not next(iter(ids), "") or any(
-            atributo(l, "epg-senal-sin-verificar") == "1" or atributo(l, "epg-provisional") == "1" for l in fichas
-        ):
-            continue
-        claves = [k]
-        # Alias de marca confirmados, solo a efectos de imagen.
-        alias = {"NAVIDAD POR M+": "M+ NAVIDAD", "ONETORO TV": "ONETORO"}
-        pais, sep, base = k.rpartition("|")
-        if base in alias:
-            claves.append((pais + sep) + alias[base])
-        if "|" not in k:
-            cid = next(iter(ids))
-            m = re.search(r"[.]([a-z]{2})$", cid, re.I)
-            if m:
-                pais = m[1].upper()
-                if pais == "GB":
-                    pais = "UK"
-                claves.extend(pais + "|" + c for c in list(claves))
-            elif all("TDT ESPAÑA" in atributo(l, "group-title").upper() for l in fichas):
-                claves.extend("ES|" + c for c in list(claves))
-        # El catálogo dobleM no declara el país en todos sus archivos: no
-        # eliminar un país explícito del nombre para forzar una coincidencia.
-        por_repo = {}
-        for clave in claves:
-            for repo, opciones in indice.get(clave, {}).items():
-                por_repo.setdefault(repo, set()).update(opciones)
-        # Una ruta ya asignada a este canal es una referencia mas precisa que
-        # deducir el nombre de un archivo. Aceptar solo rutas del catalogo actual.
-        for l in fichas:
-            u = atributo(l, "tvg-logo")
-            partes = urllib.parse.urlsplit(u)
-            if partes.scheme != "https" or partes.netloc != "raw.githubusercontent.com" or partes.query or partes.fragment:
-                continue
-            piezas = urllib.parse.unquote(partes.path).lstrip("/").split("/", 3)
-            if len(piezas) != 4:
-                continue
-            repo, rev, ruta = "/".join(piezas[:2]), piezas[2], piezas[3]
-            cat = _CATALOGOS_LOGOS_CICLO.get(repo, {})
-            rama, prefijo = CATALOGOS_LOGOS.get(repo, ("", ""))
-            sha = cat.get("archivos", {}).get(ruta, "")
-            commit = cat.get("commit", "")
-            if (cat.get("vigente") and prefijo and ruta.startswith(prefijo)
-                    and (rev == rama or re.fullmatch(r"[a-f0-9]{40}", rev))
-                    and re.fullmatch(r"[a-f0-9]{40}", sha) and re.fullmatch(r"[a-f0-9]{40}", commit)):
-                por_repo.setdefault(repo, set()).add((ruta, sha, commit))
-        salida[k] = {repo: list(next(iter(opciones))) for repo, opciones in por_repo.items() if len(opciones) == 1}
-    return salida
-
-
-def renovar_logos_catalogo(grupos, estado, clave_canal, cache, *, forzar=False):
-    """Detecta cambios de contenido por SHA; una fecha o resolución no basta.
-    Primer ciclo registra una referencia; las novedades posteriores se validan.
-    Si el catálogo es ambiguo o falla, no se sustituye una imagen sana.
-    """
-    datos = estado.get("renovacion_logos_v1", {})
-    anteriores = datos.get("observados", {})
-    pendientes = dict(datos.get("pendientes", {}))
-    aplicados = dict(datos.get("aplicados", {}))
-    vistos = candidatos_catalogo_logos(grupos, clave_canal)
-    observados = {k: dict(v) for k, v in anteriores.items() if k in grupos}
-    for k, repos in vistos.items():
-        previo = anteriores.get(k, {})
-        novedades = [(repo, v) for repo, v in repos.items()
-                     if (repo in previo and v[1] != previo[repo][1])
-                     or (k in anteriores and repo not in previo and repo in datos.get("catalogos_vistos", ())) ]
-        # No seleccionar arbitrariamente entre dos catálogos que cambiaron.
-        if len(novedades) == 1:
-            repo, v = novedades[0]
-            pendientes[k] = [repo, *v]
-        elif len(novedades) > 1:
-            pendientes.pop(k, None)
-        observados.setdefault(k, {}).update(repos)
-    elegidos = {}
-    # Máximo 12 imágenes nuevas por ciclo; los fallos se reintentan con la caché existente.
-    a_validar = []
-    for k, v in list(pendientes.items()):
-        if k not in grupos:
-            pendientes.pop(k, None)
-            continue
-        if k not in vistos:
-            continue
-        repo, ruta, sha, rev = v
-        actual = vistos.get(k, {}).get(repo)
-        if actual is None:
-            continue
-        if actual[:2] != [ruta, sha]:
-            pendientes.pop(k, None)
-            continue
-        u = url_logo_catalogado(repo, rev, ruta)
-        if len(a_validar) < 12 and (forzar or time.time() - cache.get(u, {}).get("fecha", 0) >= 86400 or cache.get(u, {}).get("estado") == "ok"):
-            a_validar.append((k, u, v))
-    valorar_logos({u for _, u, _ in a_validar}, cache, forzar=forzar)
-    for k, u, v in a_validar:
-        if cache.get(u, {}).get("estado") == "ok" and suficiente(cache[u].get("medida")):
-            previo = aplicados.get(k, {})
-            anteriores_validos = set(previo.get("anteriores", ())) | {atributo(l, "tvg-logo") for l in grupos[k]}
-            if previo.get("url"):
-                anteriores_validos.add(previo["url"])
-            aplicados[k] = {"fuente": v, "url": u, "anteriores": sorted(anteriores_validos)}
-            pendientes.pop(k, None)
-    for k, item in list(aplicados.items()):
-        if k not in grupos:
-            aplicados.pop(k, None)
-            continue
-        u = item["url"]
-        presentes = {atributo(l, "tvg-logo") for l in grupos[k]}
-        # No deshacer una selección manual posterior ni una actualización existente.
-        if not presentes.issubset(set(item.get("anteriores", ())) | {u}):
-            repo, ruta, _, _ = item["fuente"]
-            def misma_ruta(url):
-                partes = urllib.parse.urlsplit(url)
-                piezas = urllib.parse.unquote(partes.path).lstrip("/").split("/", 3)
-                return (partes.scheme == "https" and partes.netloc == "raw.githubusercontent.com"
-                        and len(piezas) == 4 and "/".join(piezas[:2]) == repo and piezas[3] == ruta)
-            if not all(x in set(item.get("anteriores", ())) | {u} or misma_ruta(x) for x in presentes):
-                aplicados.pop(k, None)
-                continue
-        repo, ruta, sha, rev = item["fuente"]
-        actual = vistos.get(k, {}).get(repo)
-        # Si una fuente no responde, conservar la última imagen validada.
-        # Mantener la ultima imagen validada incluso si hay otra pendiente,
-        # una descarga falla o el catalogo retira la ruta.
-        elegidos[k] = u
-        estado.setdefault("logos_publicos", {})[f"{repo}/{ruta}"] = {
-            "sha": sha, "commit": rev, "fijado": True
-        }
-    catalogos_vistos = set(datos.get("catalogos_vistos", ())) | {repo for repo, cat in _CATALOGOS_LOGOS_CICLO.items() if cat.get("vigente")}
-    estado["renovacion_logos_v1"] = {"observados": observados, "pendientes": pendientes, "aplicados": aplicados, "catalogos_vistos": sorted(catalogos_vistos)}
-    return elegidos
-
-
 def unificar_logos_directos(textos, estado, clave_canal, *, forzar=False):
     grupos = {}
-    fichas = {}
     ahora = time.time()
     datos = estado.get("logos_directos", {})
     cache = {u:v for u,v in datos.get("cache", {}).items() if 0 <= ahora - v.get("fecha", 0) < 2 * 86400}
@@ -333,9 +159,7 @@ def unificar_logos_directos(textos, estado, clave_canal, *, forzar=False):
     for texto in textos:
         for linea in texto.splitlines():
             if (n := ficha_logo(linea)) and not epg_sin_identidad(n):
-                k = identidad_logo(n, clave_canal)
-                grupos.setdefault(k, set()).add(atributo(linea, "tvg-logo"))
-                fichas.setdefault(k, []).append(linea)
+                grupos.setdefault(identidad_logo(n, clave_canal), set()).add(atributo(linea, "tvg-logo"))
     por_verificar = {}
     for k, actuales in grupos.items():
         validos = {u for u in actuales if logo_directo(u)}
@@ -353,42 +177,6 @@ def unificar_logos_directos(textos, estado, clave_canal, *, forzar=False):
                 u = previo
         if u:
             elegidos[k] = u
-    renovados = renovar_logos_catalogo(fichas, estado, clave_canal, cache, forzar=forzar)
-    elegidos.update(renovados)
-    # Migraciones documentadas de diseños antiguos. No fijar una preferencia
-    # permanente: las renovaciones posteriores del catálogo tienen prioridad.
-    # La 1: https://commons.wikimedia.org/wiki/File:La_1_2026.svg
-    # Eurosport: imágenes de las fichas oficiales de Movistar Plus (ESP/ESP2).
-    migraciones = {
-        "LA 1": ("La 1 HD", LOGO_LA1_2026, {
-            "https://i.ibb.co/Vf2GT70/la1.png",
-            "https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/La%201.png",
-        }),
-        "EUROSPORT 1": ("Eurosport 1 HD", "https://www.movistarplus.es/recorte/m-DP/canal/ESP.png", {
-            "https://lo1.in/sp/EUROSPORT%201.png",
-        }),
-        "EUROSPORT 2": ("Eurosport 2", "https://www.movistarplus.es/recorte/m-DP/canal/ESP2.png", {
-            "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Eurosport_2_Logo_%282011-2015%29.svg/330px-Eurosport_2_Logo_%282011-2015%29.svg.png",
-        }),
-    }
-    migraciones["ES|LA 1"] = migraciones["LA 1"]
-    migraciones["EUROSPORT 2 (SPORT TV)"] = migraciones["EUROSPORT 2"]
-    for k, (cid, url, antiguos) in migraciones.items():
-        if k not in fichas or k in renovados:
-            continue
-        if not all(atributo(l, "tvg-id") == cid for l in fichas[k]):
-            continue
-        presentes = grupos[k]
-        if not presentes.issubset(antiguos | {url}):
-            continue  # una selección nueva o manual no se pisa
-        if not presentes.intersection(antiguos):
-            continue
-        valorar_logos({url}, cache, forzar=forzar)
-        if cache.get(url, {}).get("estado") == "ok" and suficiente(cache[url].get("medida")):
-            elegidos[k] = url
-        else:
-            # Si no se puede validar, conservar exactamente las imágenes presentes.
-            elegidos.pop(k, None)
     cambio = set()
     def aplicar(texto):
         salida=[]
@@ -536,51 +324,11 @@ def revisar_logo_publico(url, catalogos, verificados):
     return url, comprobar_logo(url), clave, None
 
 
-def conservar_logos_publicados(automatico, publicado, clave_canal, estado, *, forzar=False):
-    anteriores = {}
-    def identidad(linea):
-        n = ficha_logo(linea)
-        cid = atributo(linea, "tvg-id")
-        if not n or not cid or epg_sin_identidad(n):
-            return None
-        k = identidad_logo(n, clave_canal)
-        return (k, cid) if k else None
-    for linea in publicado.splitlines():
-        k = identidad(linea)
-        u = atributo(linea, "tvg-logo") if k else ""
-        if k and logo_directo(u):
-            anteriores.setdefault(k, set()).add(u)
-    candidatos = {}
-    for linea in automatico.splitlines():
-        k = identidad(linea)
-        opciones = anteriores.get(k, set())
-        if len(opciones) == 1:
-            u = next(iter(opciones))
-            if u != atributo(linea, "tvg-logo"):
-                candidatos[k] = u
-    if not candidatos:
-        return automatico
-    datos = estado.setdefault("logos_directos", {})
-    cache = datos.setdefault("cache", {})
-    valorar_logos(set(candidatos.values()), cache, forzar=forzar)
-    salida = []
-    for linea in automatico.splitlines(keepends=True):
-        original = linea.rstrip("\r\n")
-        u = candidatos.get(identidad(original), "")
-        if u and cache.get(u, {}).get("estado") != "roto":
-            # Un fallo temporal de red no debe revertir un logo publicado.
-            linea = poner(original, "tvg-logo", u) + linea[len(original):]
-        salida.append(linea)
-    return "".join(salida)
-
-
 def revisar(
     automatico, personal, registros, fuentes, vigentes, carpeta, logo_buscar, *,
-    forzar=False, catalogos_buscar=None, publicado="", clave_canal=None,
+    forzar=False, catalogos_buscar=None,
 ):
     estado = leer_json(carpeta / "mantenimiento.json")
-    if publicado and clave_canal is not None:
-        automatico = conservar_logos_publicados(automatico, publicado, clave_canal, estado, forzar=forzar)
     ahora = time.time()
     fecha_diaria = float(estado.get("fecha_diaria", estado.get("fecha", 0)))
     diario = (
@@ -590,8 +338,6 @@ def revisar(
     logos_previos = estado.get("logos_publicos", {})
     logos_publicos = logos_previos
     catalogos = catalogos_buscar() if catalogos_buscar is not None else {}
-    global _CATALOGOS_LOGOS_CICLO
-    _CATALOGOS_LOGOS_CICLO = catalogos
     aplicados = estado.get("catalogos_aplicados", {})
     pendientes = set(estado.get("catalogos_pendientes", ()))
     revisiones = {repo: cat["commit"] for repo, cat in catalogos.items() if cat.get("vigente") and cat.get("commit")}
