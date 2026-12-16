@@ -1,10 +1,11 @@
-# Resumen de cambios ELCANO - 2026-12-16 06:02:37
+# Resumen de cambios ELCANO - 2026-12-16 06:22:18
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (2)
+- DAZN BALONCESTO 3 *
+- M+ BALONCESTO 4 1080P *
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
@@ -34,5 +35,5 @@
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 99
+- Enlaces de Elcano incorporados a la vista: 97
 - Repeticiones exactas omitidas en la vista: 0
