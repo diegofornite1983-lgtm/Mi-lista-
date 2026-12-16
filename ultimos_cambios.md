@@ -1,10 +1,11 @@
-# Resumen de cambios ELCANO - 2026-12-16 19:53:04
+# Resumen de cambios ELCANO - 2026-12-16 20:54:18
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (2)
+- M+ LIGA DE CAMPEONES 3 **
+- M+ LIGA DE CAMPEONES 5 1080P *
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
@@ -25,5 +26,5 @@
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 78
+- Enlaces de Elcano incorporados a la vista: 75
 - Repeticiones exactas omitidas en la vista: 1
