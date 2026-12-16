@@ -1,23 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-16 03:02:16
+# Resumen de cambios ELCANO - 2026-12-16 04:21:04
 
-## Canales nuevos (9)
-- DAZN BALONCESTO *
-- DAZN BALONCESTO **
-- DAZN BALONCESTO 1080P *
-- DAZN BALONCESTO 3 *
-- M+ BALONCESTO 1080P *
-- M+ LALIGA *
-- M+ LALIGA 3 **
-- M+ LALIGA 4 **
-- M+ LALIGA BAR 1080P **
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (6)
-- DAZN F1 **
-- LA 1 TVE *
-- LA 1 TVE 1080P **
-- LA 1 TVE 4K **
-- M+ BALONCESTO 1080P **
-- NBA LEAGUE PASS *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
@@ -31,7 +18,7 @@
 
 ## Mantenimiento diario
 - Canales revisados: 169
-- Ultima revision: 2026-12-15 04:08:56
+- Ultima revision: 2026-12-15 05:08:56
 
 ### Reparaciones
 - 🎾 DEPORTES Y DAZN / EUROSPORT 1 **: logo reparado
