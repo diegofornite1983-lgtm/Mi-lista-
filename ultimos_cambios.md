@@ -1,7 +1,7 @@
-# Resumen de cambios ELCANO - 2026-12-16 05:51:45
+# Resumen de cambios ELCANO - 2026-12-16 06:02:37
 
-## Canales nuevos (1)
-- M+ GOLF 1080P *
+## Canales nuevos (0)
+- Ninguno.
 
 ## Canales eliminados (0)
 - Ninguno.
@@ -12,7 +12,7 @@
 - DAZN MOTOGP 1080P *: sin programas vigentes confirmados (DAZN MotoGP)
 - DAZN MOTOGP 1080P **: sin programas vigentes confirmados (DAZN MotoGP)
 - DAZN 3 1080P **: sin programas vigentes confirmados (DAZN 3 HD)
-- IDs EPG con programas vigentes: 2957
+- IDs EPG con programas vigentes: 2953
 
 ## Mantenimiento diario
 - Canales revisados: 171
