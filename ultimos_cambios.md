@@ -1,10 +1,13 @@
-# Resumen de cambios ELCANO - 2026-12-16 07:23:05
+# Resumen de cambios ELCANO - 2026-12-16 08:23:54
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (1)
+- M+ DEPORTES 2 1080P **
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (4)
+- LALIGA TV HYPERMOTION **
+- M+ 0 1080P **
+- M+ BALONCESTO 2 1080P **
+- TELEDEPORTE **
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
@@ -34,5 +37,5 @@
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 97
+- Enlaces de Elcano incorporados a la vista: 94
 - Repeticiones exactas omitidas en la vista: 0
