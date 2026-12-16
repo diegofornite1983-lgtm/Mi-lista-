@@ -1,16 +1,19 @@
-# Resumen de cambios ELCANO - 2026-12-16 20:54:18
+# Resumen de cambios ELCANO - 2026-12-16 21:55:27
 
-## Canales nuevos (0)
-- Ninguno.
-
-## Canales eliminados (2)
-- M+ LIGA DE CAMPEONES 3 **
+## Canales nuevos (3)
+- M+ LALIGA 2 1080P *
+- M+ LIGA DE CAMPEONES *
 - M+ LIGA DE CAMPEONES 5 1080P *
+
+## Canales eliminados (3)
+- ESPORT3 1080P **
+- M+ LIGA DE CAMPEONES **
+- M+ VAMOS *
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - DAZN 4 1080P *: sin programas vigentes confirmados (DAZN 4 HD)
-- IDs EPG con programas vigentes: 2958
+- IDs EPG con programas vigentes: 2956
 
 ## Mantenimiento diario
 - Canales revisados: 171
