@@ -1,6 +1,6 @@
 #EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/refs/heads/master/guiatv.xml,https://epgshare01.online/epgshare01/epg_ripper_US_SPORTS1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_PT1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz,https://www.tdtchannels.com/epg/TV.xml.gz,https://www.open-epg.com/files/spain.xml.gz" tvg-shift="0" refresh="3600"
 #EXTVLCOPT:network-caching=1000
-# ELCANO-ORIGEN-V1-SHA256: 8c56f779ac5a5b5115c99c3eae22472de2501db1bfcef4de3ed3d47ed0f21d8a
+# ELCANO-ORIGEN-V1-SHA256: 923b63b9b4e7242ebcf91abefca4486050715c1107fac06acfd1aeaa7e497eec
 # ELCANO-ORIGEN-V1: IyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0=
 # ELCANO-ORIGEN-V1: IyBaT05BIEFVVE9NQVRJQ0E6IOKtkCBFTENBTk8gW03DgVhJTUEgQ0FMSURBRF0=
 # ELCANO-ORIGEN-V1: IyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0=
@@ -176,8 +176,6 @@
 # ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9MTBkM2Y3ZjY4YzliOTVjMTdjZmZkOWI3NzgwYjNhOWJiMDM0NTYyZQ==
 # ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctbmFtZT0iREFaTiBCQUxPTkNFU1RPIDIgMTA4MFAgKioiIHR2Zy1sb2dvPSJodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vZGF2aWRtdW1hL3BpY29uc19kb2JsZU0vbWFzdGVyL2ljb24vREFaTiUyMEJhbG9uY2VzdG8lMjAyLnBuZyIgdHZnLWlkPSJEQVpOIEJhbG9uY2VzdG8gMiIgZ3JvdXAtdGl0bGU9IuKtkCBFTENBTk8gW03DgVhJTUEgQ0FMSURBRF0iLERBWk4gQkFMT05DRVNUTyAyIDEwODBQICoq
 # ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9NzUxOWMyNjZiZmY4OWM0YjczM2RiMzM1YTY3ODk5YmY0ZjAyNDUzZg==
-# ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctbmFtZT0iTkJBIExlYWd1ZSBQYXNzIDEiIHR2Zy1sb2dvPSJodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vdHYtbG9nby90di1sb2dvcy9tYWluL2NvdW50cmllcy91bml0ZWQtc3RhdGVzL25iYS1sZWFndWUtcGFzcy1oei11cy5wbmciIHR2Zy1pZD0iTkJBLkxlYWd1ZS5QYXNzLjEudXMyIiBncm91cC10aXRsZT0i4q2QIEVMQ0FOTyBbTcOBWElNQSBDQUxJREFEXSIsTkJBIExFQUdVRSBQQVNTIDEwODBQICoq
-# ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9N2FjNGFjNjdjNTc4ODJiMGFlZjgwYTFiOWQyN2M4YWUxY2E4Y2EwMA==
 # ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctbmFtZT0iRVNQT1JUMyAxMDgwUCAqIiB0dmctaWQ9IkVzcG9ydDMuZXMiIHR2Zy1sb2dvPSJodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vdHYtbG9nby90di1sb2dvcy9tYWluL2NvdW50cmllcy9zcGFpbi9lc3BvcnQtMy1lcy5wbmciIGdyb3VwLXRpdGxlPSLirZAgRUxDQU5PIFtNw4FYSU1BIENBTElEQURdIixFU1BPUlQzIDEwODBQICo=
 # ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9MTI2ZmMxNjIwOWU5NWIxMmFjMjIxZGQ2NzEyNzRiZjk5OTA4NjViYQ==
 # ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctbmFtZT0iRVNQT1JUMyAxMDgwUCAqKiIgdHZnLWlkPSJFc3BvcnQzLmVzIiB0dmctbG9nbz0iaHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL3R2LWxvZ28vdHYtbG9nb3MvbWFpbi9jb3VudHJpZXMvc3BhaW4vZXNwb3J0LTMtZXMucG5nIiBncm91cC10aXRsZT0i4q2QIEVMQ0FOTyBbTcOBWElNQSBDQUxJREFEXSIsRVNQT1JUMyAxMDgwUCAqKg==
@@ -515,8 +513,6 @@ acestream://7519c266bff89c4b733db335a67899bf4f02453f
 acestream://8706a7531516285f1379173ba9eb8776712d9e19
 #EXTINF:-1 tvg-id="DAZN Baloncesto 3" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20Baloncesto%203.png" group-title="🏀 BALONCESTO Y NBA",DAZN BALONCESTO 3
 acestream://fe48d555750682f9dd02430a33f8d74ec15e5ae6
-#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="NBA League Pass 1" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/nba-league-pass-hz-us.png" tvg-id="NBA.League.Pass.1.us2" group-title="🏀 BALONCESTO Y NBA",NBA LEAGUE PASS 1080P **
-acestream://7ac4ac67c57882b0aef80a1b9d27c8ae1ca8ca00
 # ==========================================
 # CARPETA: 📺 TDT ESPAÑA
 # ==========================================
@@ -544,4 +540,4 @@ acestream://6f467ca2a9d3c7947a27b1d71f175c96ad721122
 acestream://180ae76e6b3e9629fbf4e56eca50f0b905dd70d1
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="TELEDEPORTE 1080P **" tvg-id="Teledeporte" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" group-title="📺 TDT ESPAÑA",TELEDEPORTE 1080P **
 acestream://d2242470d11e5ea9b9342ac16bbff3505796eca5
-# Ultima sincronizacion: 2026-12-16 10:26:36
+# Ultima sincronizacion: 2026-12-16 11:27:22

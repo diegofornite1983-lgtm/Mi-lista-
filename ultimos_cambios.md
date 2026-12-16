@@ -1,27 +1,17 @@
-# Resumen de cambios ELCANO - 2026-12-16 10:26:36
+# Resumen de cambios ELCANO - 2026-12-16 11:27:22
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (11)
-- DAZN BALONCESTO 3 *
-- DAZN LALIGA *
-- M+ DEPORTES 7 1080P **
-- M+ GOLF 1080P *
-- M+ GOLF 2 1080P *
-- M+ LIGA DE CAMPEONES 8 1080P *
-- M+ LIGA DE CAMPEONES 9 1080P **
-- M+ VAMOS 3 1080P **
-- SKY SPORT GOLF **
-- SKY SPORTS GOLF *
-- TELEDEPORTE **
+## Canales eliminados (1)
+- NBA LEAGUE PASS 1080P **
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - M+ DEPORTES 8 1080P **: sin programas vigentes confirmados (M+ Deportes 8)
 - DAZN 3 1080P **: sin programas vigentes confirmados (DAZN 3 HD)
 - DAZN 4 1080P *: sin programas vigentes confirmados (DAZN 4 HD)
-- IDs EPG con programas vigentes: 3346
+- IDs EPG con programas vigentes: 2963
 
 ## Mantenimiento diario
 - Canales revisados: 171
@@ -39,5 +29,5 @@
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 92
+- Enlaces de Elcano incorporados a la vista: 91
 - Repeticiones exactas omitidas en la vista: 1
