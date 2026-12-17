@@ -1,11 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-17 20:04:41
+# Resumen de cambios ELCANO - 2026-12-17 20:33:08
 
-## Canales nuevos (2)
-- M+ LALIGA 4 1080P *
-- M+ LALIGA 4 1080P **
+## Canales nuevos (1)
+- M+ LALIGA 3 1080P *
 
-## Canales eliminados (1)
-- TELEDEPORTE *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - IDs EPG con programas vigentes: 2981
@@ -23,6 +22,6 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 51
+- Enlaces de Elcano incorporados a la vista: 52
 - Repeticiones exactas omitidas en la vista: 1
 - DISNEY + LALIGA 1 * -> ⚽ LIGA, SEGUNDA Y RFEF (categoria de origen)
