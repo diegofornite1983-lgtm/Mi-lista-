@@ -1,14 +1,11 @@
-# Resumen de cambios ELCANO - 2026-12-17 15:56:39
+# Resumen de cambios ELCANO - 2026-12-17 16:04:58
 
-## Canales nuevos (5)
+## Canales nuevos (0)
+- Ninguno.
+
+## Canales eliminados (2)
+- M+ VAMOS 1080P **
 - TELECINCO 1080P **
-- TELEDEPORTE *
-- TELEDEPORTE **
-- TELEDEPORTE 1080P *
-- TELEDEPORTE 1080P **
-
-## Canales eliminados (1)
-- M+ VAMOS 2 *
 
 ## Revision de EPG
 - IDs EPG con programas vigentes: 2975
@@ -27,5 +24,5 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 35
+- Enlaces de Elcano incorporados a la vista: 33
 - Repeticiones exactas omitidas en la vista: 1
