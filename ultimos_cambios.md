@@ -1,7 +1,7 @@
-# Resumen de cambios ELCANO - 2026-12-17 20:33:08
+# Resumen de cambios ELCANO - 2026-12-17 20:37:34
 
-## Canales nuevos (1)
-- M+ LALIGA 3 1080P *
+## Canales nuevos (0)
+- Ninguno.
 
 ## Canales eliminados (0)
 - Ninguno.
