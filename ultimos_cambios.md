@@ -1,13 +1,20 @@
-# Resumen de cambios ELCANO - 2026-12-17 17:14:13
+# Resumen de cambios ELCANO - 2026-12-17 18:26:01
 
 ## Canales nuevos (1)
-- M+ LIGA DE CAMPEONES *
+- M+ LALIGA 4 **
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (9)
+- M+ LALIGA 1080P *
+- M+ LALIGA 2 1080P *
+- M+ LALIGA 3 *
+- M+ LALIGA 4 1080P *
+- M+ LALIGA 4 1080P **
+- M+ LALIGA 5 1080P **
+- M+ LALIGA BAR 1080P **
+- M+ VAMOS 3 *
+- TELEDEPORTE **
 
 ## Revision de EPG
-- M+ LALIGA 5 1080P **: sin programas vigentes confirmados (M+ LaLiga 5)
 - IDs EPG con programas vigentes: 2984
 
 ## Mantenimiento diario
@@ -18,12 +25,14 @@
 - Ninguna.
 
 ### Incidencias
-- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA 5 1080P **: sin programas vigentes confirmados en las guías consultadas (M+ LaLiga 5)
 - 🎬 MOVISTAR PLUS, CINE Y SERIES / ONETORO TV 1080P: logo no verificable (se conserva)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
+## Renovaciones personales inequivocas
+- M+ LIGA DE CAMPEONES 2 1080P OP. 2
+
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 58
+- Enlaces de Elcano incorporados a la vista: 51
 - Repeticiones exactas omitidas en la vista: 1
 - DISNEY + LALIGA 1 * -> ⚽ LIGA, SEGUNDA Y RFEF (categoria de origen)
