@@ -256,11 +256,11 @@ http://127.0.0.1:6878/ace/getstream?id=f7108cd50f7b0a7e673481be096b6b5b2360c6b4
 http://127.0.0.1:6878/ace/getstream?id=8f92dfb2ad3623a1da2a15a8ce52358d60fa7a43
 #EXTINF:-1 tvg-id="M+ LaLiga HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga.png" group-title="⚽ LIGA, SEGUNDA Y RFEF",⭐️ M+ LALIGA
 http://127.0.0.1:6878/ace/getstream?id=31c19ffb3472c289c5bbbbc174449c8ed0d19e38
-#EXTINF:-1 elcano-nombre-original-v1="TSsgTEFMSUdBIE9QLiAz" tvg-id="M+ LaLiga HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga.png" group-title="⚽ LIGA, SEGUNDA Y RFEF",M+ LALIGA
+#EXTINF:-1 tvg-id="M+ LaLiga HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga.png" group-title="⚽ LIGA, SEGUNDA Y RFEF",M+ LALIGA [SHICKAT]
 http://127.0.0.1:6878/ace/getstream?id=0b5f802f2de6488b4023d0f05195486e19d81ed7
 #EXTINF:-1 tvg-id="M+ LaLiga HDR" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga%20HDR.png" group-title="⚽ LIGA, SEGUNDA Y RFEF",M+ LALIGA HDR
 http://127.0.0.1:6878/ace/getstream?id=7108ad98920a87cc7dc857748e69a5d725890b98
-#EXTINF:-1 tvg-id="M+ LaLiga HDR" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga%20HDR.png" group-title="⚽ LIGA, SEGUNDA Y RFEF",M+ LALIGA HDR (SOLO EVENTOS)
+#EXTINF:-1 tvg-id="M+ LaLiga HDR" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga%20HDR.png" group-title="⚽ LIGA, SEGUNDA Y RFEF",M+ LALIGA HDR (SOLO EVENTOS) [SHICKAT]
 http://127.0.0.1:6878/ace/getstream?id=79c9dbec46dfa7de3acea6e5e05118e17dc0f065
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="M+ LALIGA 2 1080P **" tvg-id="M+ LaLiga 2 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga%202.png" group-title="⚽ LIGA, SEGUNDA Y RFEF",M+ LALIGA 2 1080P **
 http://127.0.0.1:6878/ace/getstream?id=42c89fd560083de889fa3569f19a3cbd67abbf55
@@ -286,6 +286,8 @@ http://127.0.0.1:6878/ace/getstream?id=7caded8e339118a602730f38becd4c9ec8dc07d5
 http://127.0.0.1:6878/ace/getstream?id=171003f5dd8c0808d89b82c9a4a53cd6d0162a0b
 #EXTINF:-1 tvg-id="DAZN LaLiga HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20LaLiga.png" group-title="⚽ LIGA, SEGUNDA Y RFEF",DAZN LALIGA
 http://127.0.0.1:6878/ace/getstream?id=d9992d423e568060f88382d0f385ccce7d00bb2a
+#EXTINF:-1 tvg-id="DAZN LaLiga HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20LaLiga.png" group-title="⚽ LIGA, SEGUNDA Y RFEF",DAZN LALIGA [SHICKAT]
+http://127.0.0.1:6878/ace/getstream?id=3097d7e7ff0fe414711ee067a841168b6f5671cb
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="DAZN LALIGA 2 1080P **" tvg-id="DAZN LaLiga 2 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20LaLiga%202.png" group-title="⚽ LIGA, SEGUNDA Y RFEF",DAZN LALIGA 2 1080P **
 http://127.0.0.1:6878/ace/getstream?id=12e985b1e088c11cf9567e3fde75e89a5ba70e8b
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="DAZN LALIGA 2 **" tvg-id="DAZN LaLiga 2 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20LaLiga%202.png" group-title="⚽ LIGA, SEGUNDA Y RFEF",DAZN LALIGA 2 **
@@ -298,7 +300,7 @@ http://127.0.0.1:6878/ace/getstream?id=0758ecbaa9b444f7cc27cdd5cb8cf8c16dc77151
 http://127.0.0.1:6878/ace/getstream?id=2c047641e547886820d08db683278d2c9b863277
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="LALIGA TV HYPERMOTION **" tvg-id="LaLiga TV Hypermotion HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/LaLiga%20TV%20Hypermotion.png" group-title="⚽ LIGA, SEGUNDA Y RFEF",LALIGA TV HYPERMOTION **
 http://127.0.0.1:6878/ace/getstream?id=14f04652e6c7eb01c47ac1621b75e0fee90fe7be
-#EXTINF:-1 tvg-id="LaLiga TV Hypermotion HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/LaLiga%20TV%20Hypermotion.png" group-title="⚽ LIGA, SEGUNDA Y RFEF",LALIGA TV HYPERMOTION
+#EXTINF:-1 tvg-id="LaLiga TV Hypermotion HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/LaLiga%20TV%20Hypermotion.png" group-title="⚽ LIGA, SEGUNDA Y RFEF",LALIGA TV HYPERMOTION [SHICKAT]
 http://127.0.0.1:6878/ace/getstream?id=135c420f704d717b8913b2a66b2722fd6b2c127c
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="LALIGA TV HYPERMOTION 2 1080P **" tvg-id="LaLiga TV Hypermotion 2" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/LaLiga%20TV%20Hypermotion%202.png" group-title="⚽ LIGA, SEGUNDA Y RFEF",LALIGA TV HYPERMOTION 2 1080P **
 http://127.0.0.1:6878/ace/getstream?id=497712562a3f9458f10bd1a570435b687efc2c6a
@@ -321,7 +323,7 @@ http://127.0.0.1:6878/ace/getstream?id=c1ed5554ab4df934bd1205fe11d239465355f001
 http://127.0.0.1:6878/ace/getstream?id=5f0e9d44eb235b485255f9955e8fd660c4d1e2ca
 #EXTINF:-1 tvg-id="Movistar Plus HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Movistar%20Plus.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",MOVISTAR PLUS
 http://127.0.0.1:6878/ace/getstream?id=fa931cbc87dc9d66fdd30a9644e054b403960056
-#EXTINF:-1 elcano-nombre-original-v1="TU9WSVNUQVIgUExVUyBPUC4gMg==" tvg-id="Movistar Plus HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Movistar%20Plus.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",MOVISTAR PLUS
+#EXTINF:-1 tvg-id="Movistar Plus HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Movistar%20Plus.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",MOVISTAR PLUS [SHICKAT]
 http://127.0.0.1:6878/ace/getstream?id=67121cbb722b88ce4489717e9a87a26f60184ec9
 #EXTINF:-1 tvg-id="M+ Estrenos HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Estrenos.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ ESTRENOS
 http://127.0.0.1:6878/ace/getstream?id=fe6dead974cebbb7626458a763ff0e2150dffbe0
@@ -435,6 +437,8 @@ http://127.0.0.1:6878/ace/getstream?id=211724be0a48336daa96a337ab717bfc79bb20be
 http://127.0.0.1:6878/ace/getstream?id=a0a33baea562c181d5584ec52469da1c00182fd9
 #EXTINF:-1 tvg-id="DAZN F1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20F1.png" group-title="🏎️ FÓRMULA 1 Y MOTOGP",DAZN F1
 http://127.0.0.1:6878/ace/getstream?id=d65257bb934b73647374224fd62d836815804be2
+#EXTINF:-1 tvg-id="DAZN F1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20F1.png" group-title="🏎️ FÓRMULA 1 Y MOTOGP",DAZN F1 [SHICKAT]
+http://127.0.0.1:6878/ace/getstream?id=ee4646aae30d862e0d9d453998a344a60aaa7cde
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="DAZN MOTOGP 1080P **" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20MotoGP.png" tvg-id="DAZN MotoGP" group-title="🏎️ FÓRMULA 1 Y MOTOGP",DAZN MOTOGP 1080P **
 http://127.0.0.1:6878/ace/getstream?id=374709bd2efebf7e3b7df0dd0d1ad3b27fd33725
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="DAZN MOTOGP 1080P **" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20MotoGP.png" tvg-id="DAZN MotoGP" group-title="🏎️ FÓRMULA 1 Y MOTOGP",DAZN MOTOGP 1080P **
@@ -443,6 +447,8 @@ http://127.0.0.1:6878/ace/getstream?id=c6674ba8d376baed3cf462e0f41bfadd7b9d8a65
 http://127.0.0.1:6878/ace/getstream?id=fdacfdae67638ff641f7a798612734a9aac63bb7
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="DAZN MOTOGP **" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20MotoGP.png" tvg-id="DAZN MotoGP" group-title="🏎️ FÓRMULA 1 Y MOTOGP",DAZN MOTOGP **
 http://127.0.0.1:6878/ace/getstream?id=917217ed9dbc5c278cc6f495d857ffdbdeddc72a
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20MotoGP.png" tvg-id="DAZN MotoGP" group-title="🏎️ FÓRMULA 1 Y MOTOGP",DAZN MOTOGP [SHICKAT]
+http://127.0.0.1:6878/ace/getstream?id=2a05a020dfe97aaa0665bb7551022868b2a88b36
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="RALLY TV **" tvg-id="DE | Rally TV" tvg-logo="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTExzu7xibD1sz89l8PlnxvB8oUMOOhDLKywQ&s" group-title="🏎️ FÓRMULA 1 Y MOTOGP",RALLY TV **
 http://127.0.0.1:6878/ace/getstream?id=d51cd725a2a6fa473475408e3f816c185548ab2a
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="SKY SPORT MOTOGP 1080P **" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/hd/sky-sport-motogp-hd-it.png" tvg-id="Sky.Sport.MotoGP.it" group-title="🏎️ FÓRMULA 1 Y MOTOGP",SKY SPORT MOTOGP 1080P **
