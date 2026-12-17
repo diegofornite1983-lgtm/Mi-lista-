@@ -1,7 +1,7 @@
-# Resumen de cambios ELCANO - 2026-12-17 11:21:32
+# Resumen de cambios ELCANO - 2026-12-17 12:02:21
 
-## Canales nuevos (1)
-- NBA LEAGUE PASS 1080P **
+## Canales nuevos (0)
+- Ninguno.
 
 ## Canales eliminados (0)
 - Ninguno.
