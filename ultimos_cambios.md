@@ -1,34 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-17 17:06:47
+# Resumen de cambios ELCANO - 2026-12-17 17:14:13
 
-## Canales nuevos (25)
-- DISNEY + LALIGA 1 *
-- M+ BALONCESTO 1080P *
-- M+ BALONCESTO 1080P **
-- M+ BALONCESTO 2 1080P *
-- M+ BALONCESTO 2 1080P **
-- M+ BALONCESTO 3 1080P **
-- M+ BALONCESTO 5 1080P **
-- M+ LALIGA *
-- M+ LALIGA **
-- M+ LALIGA 1080P *
-- M+ LALIGA 1080P **
-- M+ LALIGA 2 **
-- M+ LALIGA 2 1080P *
-- M+ LALIGA 2 1080P **
-- M+ LALIGA 3 *
-- M+ LALIGA 3 **
-- M+ LALIGA 3 1080P **
-- M+ LALIGA 4 1080P *
-- M+ LALIGA 4 1080P **
-- M+ LALIGA 5 1080P **
-- M+ LALIGA BAR 1080P **
-- M+ VAMOS 1080P **
-- MOVISTAR PLUS *
-- MOVISTAR PLUS 1080P *
-- MOVISTAR PLUS 1080P **
+## Canales nuevos (1)
+- M+ LIGA DE CAMPEONES *
 
-## Canales eliminados (1)
-- M+ VAMOS 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - M+ LALIGA 5 1080P **: sin programas vigentes confirmados (M+ LaLiga 5)
@@ -48,6 +24,6 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 57
+- Enlaces de Elcano incorporados a la vista: 58
 - Repeticiones exactas omitidas en la vista: 1
 - DISNEY + LALIGA 1 * -> ⚽ LIGA, SEGUNDA Y RFEF (categoria de origen)
