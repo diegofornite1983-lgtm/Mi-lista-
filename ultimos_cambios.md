@@ -1,17 +1,14 @@
-# Resumen de cambios ELCANO - 2026-12-18 18:47:13
+# Resumen de cambios ELCANO - 2026-12-18 19:48:03
 
-## Canales nuevos (2)
-- REAL MADRID TV 1080P *
-- REAL MADRID TV 1080P **
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (3)
-- DAZN 2 **
-- M+ BALONCESTO 1080P **
-- M+ BALONCESTO 3 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - DAZN 4 **: sin programas vigentes confirmados (DAZN 4 HD)
-- IDs EPG con programas vigentes: 2986
+- IDs EPG con programas vigentes: 2985
 
 ## Mantenimiento diario
 - Canales revisados: 102
