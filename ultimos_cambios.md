@@ -1,17 +1,17 @@
-# Resumen de cambios ELCANO - 2026-12-18 02:11:04
+# Resumen de cambios ELCANO - 2026-12-18 02:53:16
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (1)
+- DAZN BALONCESTO 2 *
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- NBA LEAGUE PASS **
 
 ## Revision de EPG
 - IDs EPG con programas vigentes: 2979
 
 ## Mantenimiento diario
 - Canales revisados: 248
-- Ultima revision: 2026-12-17 11:02:12
+- Ultima revision: 2026-12-17 10:02:12
 
 ### Reparaciones
 - Ninguna.
