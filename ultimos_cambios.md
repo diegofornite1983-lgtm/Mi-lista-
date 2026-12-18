@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-18 15:12:11
+# Resumen de cambios ELCANO - 2026-12-18 14:25:39
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -8,11 +8,11 @@
 
 ## Revision de EPG
 - DAZN 4 **: sin programas vigentes confirmados (DAZN 4 HD)
-- IDs EPG con programas vigentes: 2987
+- IDs EPG con programas vigentes: 2986
 
 ## Mantenimiento diario
 - Canales revisados: 102
-- Ultima revision: 2026-12-18 07:38:54
+- Ultima revision: 2026-12-18 06:38:54
 
 ### Reparaciones
 - Ninguna.
