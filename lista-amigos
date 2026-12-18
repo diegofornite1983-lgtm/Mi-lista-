@@ -1,13 +1,13 @@
 #EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/refs/heads/master/guiatv.xml,https://epgshare01.online/epgshare01/epg_ripper_US_SPORTS1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_PT1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz,https://www.tdtchannels.com/epg/TV.xml.gz" tvg-shift="0" refresh="3600"
 #EXTVLCOPT:network-caching=1000
-# ELCANO-ORIGEN-V1-SHA256: 9c247a46c71255f44d2546719c499bc800649916ab1a9c3f86556de63ff2b3e6
+# ELCANO-ORIGEN-V1-SHA256: b5a6bd33e7d5c40c1475dc897a27dea1edc0d075aec6396d068fec139f999c83
 # ELCANO-ORIGEN-V1: IyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0=
 # ELCANO-ORIGEN-V1: IyBaT05BIEFVVE9NQVRJQ0E6IOKtkCBFTENBTk8gW03DgVhJTUEgQ0FMSURBRF0=
 # ELCANO-ORIGEN-V1: IyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0=
 # ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctbmFtZT0iTU9WSVNUQVIgUExVUyAxMDgwUCAqIiB0dmctaWQ9Ik1vdmlzdGFyIFBsdXMgSEQiIHR2Zy1sb2dvPSJodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vZGF2aWRtdW1hL3BpY29uc19kb2JsZU0vbWFzdGVyL2ljb24vTW92aXN0YXIlMjBQbHVzLnBuZyIgZ3JvdXAtdGl0bGU9IuKtkCBFTENBTk8gW03DgVhJTUEgQ0FMSURBRF0iLE1PVklTVEFSIFBMVVMgMTA4MFAgKg==
 # ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9NmRkMjc2ZGI3ZjU2ZjUyOTc0ZjI2N2Q2YzY4NDMxODNiZWRjMTQyZg==
 # ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctbmFtZT0iTU9WSVNUQVIgUExVUyAxMDgwUCAqKiIgdHZnLWlkPSJNb3Zpc3RhciBQbHVzIEhEIiB0dmctbG9nbz0iaHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2RhdmlkbXVtYS9waWNvbnNfZG9ibGVNL21hc3Rlci9pY29uL01vdmlzdGFyJTIwUGx1cy5wbmciIGdyb3VwLXRpdGxlPSLirZAgRUxDQU5PIFtNw4FYSU1BIENBTElEQURdIixNT1ZJU1RBUiBQTFVTIDEwODBQICoq
-# ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9MTBmM2Y2YWRiNWJlZDE1NGUyNTlhYjBiNzFiMjBjOTViNWU1OTllNA==
+# ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9Y2EzYzhjZTczZmRlZWQ2Mjg0MTk4MjE3MTY3NGIzNjBmMmY1MDAyOA==
 # ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctbmFtZT0iTU9WSVNUQVIgUExVUyAqIiB0dmctaWQ9Ik1vdmlzdGFyIFBsdXMgSEQiIHR2Zy1sb2dvPSJodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vZGF2aWRtdW1hL3BpY29uc19kb2JsZU0vbWFzdGVyL2ljb24vTW92aXN0YXIlMjBQbHVzLnBuZyIgZ3JvdXAtdGl0bGU9IuKtkCBFTENBTk8gW03DgVhJTUEgQ0FMSURBRF0iLE1PVklTVEFSIFBMVVMgKg==
 # ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9ZTAxNGVmOTg2MjViOGZmNjRkOGI5ZTFiNmQzMDZhMzZiOTI4MDYyNw==
 # ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctbmFtZT0iRElTTkVZICsgTEFMSUdBIDEgKiIgdHZnLWxvZ289Imh0dHBzOi8vcmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbS9kYXZpZG11bWEvcGljb25zX2RvYmxlTS9tYXN0ZXIvaWNvbi9NJTJCJTIwTGFMaWdhLnBuZyIgdHZnLWlkPSJNKyBMYUxpZ2EgSEQiIGdyb3VwLXRpdGxlPSLirZAgRUxDQU5PIFtNw4FYSU1BIENBTElEQURdIixESVNORVkgKyBMQUxJR0EgMSAq
@@ -43,9 +43,9 @@
 # ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctbmFtZT0iREFaTiBCQUxPTkNFU1RPIDEwODBQICoiIHR2Zy1sb2dvPSJodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vZGF2aWRtdW1hL3BpY29uc19kb2JsZU0vbWFzdGVyL2ljb24vREFaTiUyMEJhbG9uY2VzdG8ucG5nIiB0dmctaWQ9IkRBWk4gQmFsb25jZXN0byIgZ3JvdXAtdGl0bGU9IuKtkCBFTENBTk8gW03DgVhJTUEgQ0FMSURBRF0iLERBWk4gQkFMT05DRVNUTyAxMDgwUCAq
 # ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9NzQ0NzIwYTk1Y2JiYjRhNjYyZDU0ZjM0OTFhMmQxZmQxZWZkZDJjZA==
 # ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctbmFtZT0iREFaTiBCQUxPTkNFU1RPIDEwODBQICoqIiB0dmctbG9nbz0iaHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2RhdmlkbXVtYS9waWNvbnNfZG9ibGVNL21hc3Rlci9pY29uL0RBWk4lMjBCYWxvbmNlc3RvLnBuZyIgdHZnLWlkPSJEQVpOIEJhbG9uY2VzdG8iIGdyb3VwLXRpdGxlPSLirZAgRUxDQU5PIFtNw4FYSU1BIENBTElEQURdIixEQVpOIEJBTE9OQ0VTVE8gMTA4MFAgKio=
-# ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9OWY3Y2MzNjdjNjFkMGNiNjAxNDhmNTFlN2UyNWVmYWI1ZDU5Mzc1MA==
-# ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctbmFtZT0iREFaTiBCQUxPTkNFU1RPIDEwODBQICoqIiB0dmctbG9nbz0iaHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2RhdmlkbXVtYS9waWNvbnNfZG9ibGVNL21hc3Rlci9pY29uL0RBWk4lMjBCYWxvbmNlc3RvLnBuZyIgdHZnLWlkPSJEQVpOIEJhbG9uY2VzdG8iIGdyb3VwLXRpdGxlPSLirZAgRUxDQU5PIFtNw4FYSU1BIENBTElEQURdIixEQVpOIEJBTE9OQ0VTVE8gMTA4MFAgKio=
 # ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9Y2RlODc4ODE3ZDMzNzNjZTc3ZjNlNjg4Y2UyNTI0YmI4ZjZlNDA3MA==
+# ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctbmFtZT0iREFaTiBCQUxPTkNFU1RPIDEwODBQICoqIiB0dmctbG9nbz0iaHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2RhdmlkbXVtYS9waWNvbnNfZG9ibGVNL21hc3Rlci9pY29uL0RBWk4lMjBCYWxvbmNlc3RvLnBuZyIgdHZnLWlkPSJEQVpOIEJhbG9uY2VzdG8iIGdyb3VwLXRpdGxlPSLirZAgRUxDQU5PIFtNw4FYSU1BIENBTElEQURdIixEQVpOIEJBTE9OQ0VTVE8gMTA4MFAgKio=
+# ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9OWY3Y2MzNjdjNjFkMGNiNjAxNDhmNTFlN2UyNWVmYWI1ZDU5Mzc1MA==
 # ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctbmFtZT0iREFaTiBCQUxPTkNFU1RPICoiIHR2Zy1sb2dvPSJodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vZGF2aWRtdW1hL3BpY29uc19kb2JsZU0vbWFzdGVyL2ljb24vREFaTiUyMEJhbG9uY2VzdG8ucG5nIiB0dmctaWQ9IkRBWk4gQmFsb25jZXN0byIgZ3JvdXAtdGl0bGU9IuKtkCBFTENBTk8gW03DgVhJTUEgQ0FMSURBRF0iLERBWk4gQkFMT05DRVNUTyAq
 # ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9NWYxNjQ5ZGY5MzAwMWY1MzczZjI2Y2Q4NGVhYjg5NDdiNTZlMTMyNQ==
 # ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctbmFtZT0iREFaTiBCQUxPTkNFU1RPIDIgMTA4MFAgKioiIHR2Zy1sb2dvPSJodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vZGF2aWRtdW1hL3BpY29uc19kb2JsZU0vbWFzdGVyL2ljb24vREFaTiUyMEJhbG9uY2VzdG8lMjAyLnBuZyIgdHZnLWlkPSJEQVpOIEJhbG9uY2VzdG8gMiIgZ3JvdXAtdGl0bGU9IuKtkCBFTENBTk8gW03DgVhJTUEgQ0FMSURBRF0iLERBWk4gQkFMT05DRVNUTyAyIDEwODBQICoq
@@ -98,7 +98,7 @@ http://127.0.0.1:6878/ace/getstream?id=5ab8387dc1bf3038748cf2344a96ee2c8ee2ecfb
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="MOVISTAR PLUS 1080P *" tvg-id="Movistar Plus HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Movistar%20Plus.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",MOVISTAR PLUS 1080P *
 http://127.0.0.1:6878/ace/getstream?id=6dd276db7f56f52974f267d6c6843183bedc142f
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="MOVISTAR PLUS 1080P **" tvg-id="Movistar Plus HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Movistar%20Plus.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",MOVISTAR PLUS 1080P **
-http://127.0.0.1:6878/ace/getstream?id=10f3f6adb5bed154e259ab0b71b20c95b5e599e4
+http://127.0.0.1:6878/ace/getstream?id=ca3c8ce73fdeed62841982171674b360f2f50028
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="MOVISTAR PLUS *" tvg-id="Movistar Plus HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Movistar%20Plus.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",MOVISTAR PLUS *
 http://127.0.0.1:6878/ace/getstream?id=e014ef98625b8ff64d8b9e1b6d306a36b9280627
 #EXTINF:-1 tvg-id="Movistar Plus HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Movistar%20Plus.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",MOVISTAR PLUS
@@ -260,9 +260,9 @@ http://127.0.0.1:6878/ace/getstream?id=2035b897d5f6b7d9a1ba87f307f1d0cd8673f16b
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="DAZN BALONCESTO 1080P *" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20Baloncesto.png" tvg-id="DAZN Baloncesto" group-title="🏀 BALONCESTO Y NBA",DAZN BALONCESTO 1080P *
 http://127.0.0.1:6878/ace/getstream?id=744720a95cbbb4a662d54f3491a2d1fd1efdd2cd
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="DAZN BALONCESTO 1080P **" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20Baloncesto.png" tvg-id="DAZN Baloncesto" group-title="🏀 BALONCESTO Y NBA",DAZN BALONCESTO 1080P **
-http://127.0.0.1:6878/ace/getstream?id=9f7cc367c61d0cb60148f51e7e25efab5d593750
-#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="DAZN BALONCESTO 1080P **" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20Baloncesto.png" tvg-id="DAZN Baloncesto" group-title="🏀 BALONCESTO Y NBA",DAZN BALONCESTO 1080P **
 http://127.0.0.1:6878/ace/getstream?id=cde878817d3373ce77f3e688ce2524bb8f6e4070
+#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="DAZN BALONCESTO 1080P **" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20Baloncesto.png" tvg-id="DAZN Baloncesto" group-title="🏀 BALONCESTO Y NBA",DAZN BALONCESTO 1080P **
+http://127.0.0.1:6878/ace/getstream?id=9f7cc367c61d0cb60148f51e7e25efab5d593750
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="DAZN BALONCESTO *" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20Baloncesto.png" tvg-id="DAZN Baloncesto" group-title="🏀 BALONCESTO Y NBA",DAZN BALONCESTO *
 http://127.0.0.1:6878/ace/getstream?id=5f1649df93001f5373f26cd84eab8947b56e1325
 #EXTINF:-1 tvg-id="DAZN Baloncesto" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20Baloncesto.png" group-title="🏀 BALONCESTO Y NBA",DAZN BALONCESTO 1080P
@@ -306,4 +306,4 @@ http://127.0.0.1:6878/ace/getstream?id=951cc94b0b1607b3c090b936927adfa1f559d4c7
 http://127.0.0.1:6878/ace/getstream?id=b9d34d8912fcd31135ea413ab94ba15ed1a459bb
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="TELEDEPORTE 1080P **" tvg-id="Teledeporte" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" group-title="📺 TDT ESPAÑA",TELEDEPORTE 1080P **
 http://127.0.0.1:6878/ace/getstream?id=45a5fb1310909d807f964b9b6cad11d181e63710
-# Ultima sincronizacion: 2026-12-18 02:53:16
+# Ultima sincronizacion: 2026-12-18 03:01:52
