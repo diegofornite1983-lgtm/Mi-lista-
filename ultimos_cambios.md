@@ -1,11 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-18 11:24:55
+# Resumen de cambios ELCANO - 2026-12-18 12:25:47
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (2)
-- DAZN BALONCESTO 2 *
-- M+ GOLF 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - DAZN 4 **: sin programas vigentes confirmados (DAZN 4 HD)
