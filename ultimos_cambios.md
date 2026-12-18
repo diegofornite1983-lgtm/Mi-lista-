@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-18 06:01:33
+# Resumen de cambios ELCANO - 2026-12-18 07:21:22
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- M+ BALONCESTO 4 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - DISNEY JR *: sin identificador
@@ -12,7 +12,7 @@
 
 ## Mantenimiento diario
 - Canales revisados: 248
-- Ultima revision: 2026-12-17 10:02:12
+- Ultima revision: 2026-12-17 11:02:12
 
 ### Reparaciones
 - Ninguna.
