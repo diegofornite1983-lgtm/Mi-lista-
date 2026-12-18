@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-18 19:48:03
+# Resumen de cambios ELCANO - 2026-12-18 20:49:54
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -7,8 +7,7 @@
 - Ninguno.
 
 ## Revision de EPG
-- DAZN 4 **: sin programas vigentes confirmados (DAZN 4 HD)
-- IDs EPG con programas vigentes: 2985
+- IDs EPG con programas vigentes: 2988
 
 ## Mantenimiento diario
 - Canales revisados: 102
@@ -18,8 +17,6 @@
 - Ninguna.
 
 ### Incidencias
-- 🎾 DEPORTES Y DAZN / DAZN 4 **: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
-- 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
