@@ -1435,24 +1435,40 @@ def logo_automatico(nombre, *, descartar=""):
             and "/tv-logo/tv-logos/" in u and m[1].lower() in codigos
         ))
     opciones = [url for url in opciones if url != descartar]
-    if len(opciones) != 1:
-        return None
-    enlace = opciones[0]
-    if enlace in LOGOS_INTENTADOS:
-        return None
     from mantenimiento_iptv import referencia_logo
-    ref = referencia_logo(enlace, {})
-    revision = (CATALOGOS_LOGOS_ACTUALES or {}).get(ref[0], {}).get("commit") if ref else None
-    anterior = LOGOS_FALLIDOS.get(enlace, {})
-    fallos = anterior.get("fallos", 0) if anterior.get("revision") == revision else 0
-    ahora = time.time()
-    if fallos and 0 <= ahora - anterior["intento"] < espera_metadatos(86400, fallos):
-        return None
-    LOGOS_INTENTADOS.add(enlace)
-    if verificar(enlace):
-        LOGOS_FALLIDOS.pop(enlace, None)
-        return enlace
-    LOGOS_FALLIDOS[enlace] = {"revision": revision, "intento": ahora, "fallos": min(fallos + 1, 6)}
+    catalogos = CATALOGOS_LOGOS_ACTUALES or {}
+    if len(opciones) > 1:
+        # Los catálogos repiten imágenes idénticas en países distintos.
+        # Resolver solo si todas las URL apuntan al mismo objeto verificado.
+        huellas = set()
+        for enlace in opciones:
+            ref = referencia_logo(enlace, {})
+            huella = catalogos.get(ref[0], {}).get("archivos", {}).get(ref[1], "") if ref else ""
+            if not isinstance(huella, str) or not re.fullmatch(r"[a-f0-9]{40}", huella):
+                return None
+            huellas.add(huella)
+        if len(huellas) != 1:
+            return None
+        opciones = sorted(opciones)
+    consultas = 0
+    for enlace in opciones:
+        if enlace in LOGOS_INTENTADOS:
+            continue
+        ref = referencia_logo(enlace, {})
+        revision = catalogos.get(ref[0], {}).get("commit") if ref else None
+        anterior = LOGOS_FALLIDOS.get(enlace, {})
+        fallos = anterior.get("fallos", 0) if anterior.get("revision") == revision else 0
+        ahora = time.time()
+        if fallos and 0 <= ahora - anterior["intento"] < espera_metadatos(86400, fallos):
+            continue
+        if consultas >= 2:
+            break
+        consultas += 1
+        LOGOS_INTENTADOS.add(enlace)
+        if verificar(enlace):
+            LOGOS_FALLIDOS.pop(enlace, None)
+            return enlace
+        LOGOS_FALLIDOS[enlace] = {"revision": revision, "intento": ahora, "fallos": min(fallos + 1, 6)}
     return None
 
 
