@@ -113,7 +113,7 @@ FICHA_LOGO = re.compile(r',(?=(?:[^"]*"[^"]*")*[^"]*$)')
 def identidad_logo(nombre, clave_canal):
     # Solo se fusionan variantes de reproducción. El país y la señal permanecen.
     nombre = re.sub(r"[\u2b50\u2605\u2606\ufe0f]", "", nombre)
-    return re.sub(r" OP \d+$", "", clave_canal(nombre))
+    return clave_canal(nombre)
 
 
 def ficha_logo(linea):

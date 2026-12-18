@@ -759,7 +759,7 @@ def clave_canal(texto):
 def clave_epg_segura(nombre):
     """Normaliza variantes de calidad y conserva pais, numeros y senal."""
     calidad = r"(?:2160P|1080P|720P|4K|FHD|UHD|HD|SD)"
-    nombre = normalizar(nombre).replace("*", "")
+    nombre = re.sub(r"[*⭐★\ufe0f]", "", normalizar(nombre))
     nombre = re.sub(r"\[\s*" + calidad + r"\s*\]|\(\s*" + calidad + r"\s*\)", " ", nombre)
     nombre = re.sub(r"\b" + calidad + r"\b", " ", nombre)
     nombre = " ".join(nombre.split())
@@ -1088,6 +1088,12 @@ def buscar_id_epg(nombre):
     """Busca el ID XMLTV por nombre exacto y después por alias controlados."""
     clave = clave_canal(nombre)
 
+    nba = re.fullmatch(r"NBA LEAGUE PASS(?: (\d+))?", clave_epg_segura(nombre))
+    if nba:
+        # Una señal sin número no identifica ninguno de los feeds numerados.
+        cid = f"NBA.League.Pass.{nba[1]}.us2" if nba[1] else None
+        return cid if cid in IDS_EPG_DISPONIBLES else None
+
     if es_golf_uk(nombre):
         # Identidad UK ya comprobada en el reproductor. Una guia temporalmente
         # inaccesible no invalida el ID del canal ni autoriza mezclar Italia.
@@ -1098,19 +1104,20 @@ def buscar_id_epg(nombre):
         "BEIN SPORTS 2 TR": ("Beinsports.2.tr", "beIN.SPORTS.2.tr"),
         "BEIN SPORTS 3 TR": ("Beinsports.3.tr", "beIN.SPORTS.3.tr"),
         "SPORT TV+": ("SPORT.TV+.HD.pt", "PT | Sport TV +"),
-        "NBA LEAGUE PASS": ("NBA.League.Pass.1.us2", "NBA.League.Pass.2.us2", "NBA.League.Pass.3.us2", "NBA.League.Pass.4.us2"),
     }
     for id_candidato in preferidos.get(clave, ()):
         if id_candidato in IDS_EPG_DISPONIBLES:
             return id_candidato
 
-    exactos = set(CANDIDATOS_EPG.get(clave_epg_segura(nombre), ()))
+    exactos = epg_exactas_vigentes(nombre)
     regional = epg_internacional(nombre)
     if regional:
         return regional
+    if pais_y_nombre(nombre)[0]:
+        return None
     if len(exactos) == 1:
         return next(iter(exactos))
-    if exactos or pais_y_nombre(nombre)[0]:
+    if exactos:
         return None
 
     alias = {
@@ -1118,14 +1125,6 @@ def buscar_id_epg(nombre):
             "ESPORT 3",
             "TV3 ESPORTS",
             "ESPORT3 HD",
-        ),
-        "NBA LEAGUE PASS": (
-            "NBA LEAGUE PASS",
-            "NBA LEAGUE PASS 1",
-            "NBA LEAGUE PASS 2",
-            "NBA LEAGUE PASS 3",
-            "NBA LEAGUE PASS HD",
-            "NBA LEAGUE PASS 1080P",
         ),
         "NBA ESPN": (
             "ESPN NBA",
@@ -1184,20 +1183,7 @@ def buscar_id_epg(nombre):
             if id_candidato in IDS_EPG_DISPONIBLES:
                 return id_candidato
 
-    if clave == "NBA LEAGUE PASS":
-        candidatos_nba = sorted(
-            (
-                (nombre_epg, id_epg)
-                for nombre_epg, id_epg in MAPA_EPG_NOMBRE.items()
-                if nombre_epg.startswith("NBA LEAGUE PASS ")
-                and id_epg in IDS_EPG_DISPONIBLES
-            ),
-            key=lambda item: item[0],
-        )
-        if candidatos_nba:
-            return candidatos_nba[0][1]
-
-    if clave in ("NBA LEAGUE PASS", "UFC"):
+    if clave == "UFC":
         tokens = clave.split()
         candidatos = []
         for k, v in MAPA_EPG_NOMBRE.items():
@@ -1236,13 +1222,15 @@ def ajustar_id_con_epg(linea, nombre):
 
     clave = clave_canal(nombre)
     if pais_sin_regla_fija(nombre):
-        if not actual or actual.group(1) not in IDS_EPG_DISPONIBLES:
-            id_regional = epg_internacional(nombre)
-            if id_regional:
-                linea = poner_atributo(linea, "tvg-id", id_regional)
+        vigente = actual.group(1) if actual else ""
+        incompatible = pais_epg_incompatible(nombre, vigente)
+        if not vigente or vigente not in IDS_EPG_DISPONIBLES or incompatible:
+            id_regional = epg_internacional(nombre) or guia_en_memoria(nombre)
+            if id_regional or incompatible:
+                linea = poner_atributo(linea, "tvg-id", id_regional or "")
         return poner_atributo(linea, "tvg-name", nombre)
 
-    if clave in ("NBA LEAGUE PASS", "UFC", "BEIN SPORTS TR", "BEIN SPORTS 3 TR", "BEIN SPORTS 2 TR", "SPORT TV+"):
+    if clave in ("UFC", "BEIN SPORTS TR", "BEIN SPORTS 3 TR", "BEIN SPORTS 2 TR", "SPORT TV+"):
         id_real = buscar_id_epg(nombre)
         if id_real:
             linea = poner_atributo(linea, "tvg-id", id_real)
@@ -1298,6 +1286,56 @@ def epg_internacional(nombre):
                 encontrados.add(cid)
     return next(iter(encontrados)) if len(encontrados) == 1 else None
 
+def pais_epg_incompatible(nombre, cid):
+    pais, _ = pais_y_nombre(nombre)
+    sufijo = re.search(r"\.([a-z]{2})\d*$", cid, re.IGNORECASE)
+    if not pais or not sufijo:
+        return False
+    declarado = sufijo[1].upper()
+    if declarado == "GB":
+        declarado = "UK"
+    return declarado in PAISES_EPG and declarado != pais
+
+
+@lru_cache(maxsize=16384)
+def epg_exactas_vigentes(nombre):
+    clave = clave_epg_segura(nombre)
+    if pais_y_nombre(nombre)[0]:
+        regional = epg_internacional(nombre)
+        return frozenset((regional,)) if regional else frozenset()
+    candidatos = set(CANDIDATOS_EPG.get(clave, ()))
+    ahora = time.time()
+    return frozenset(
+        cid for registro in REGISTROS_EPG_AUTO.values()
+        if not registro.get("fallo")
+        and registro.get("intento", registro.get("fecha", 0)) <= registro.get("fecha", 0)
+        and 0 <= ahora - registro.get("fecha", 0) < registro.get("frescura_maxima", 8 * 3600)
+        for cid in candidatos
+        if registro.get("vigencia", {}).get(cid, 0) > ahora
+        and not pais_epg_incompatible(nombre, cid)
+        and any(clave_epg_segura(alias) == clave for alias in registro.get("canales", {}).get(cid, ()))
+    )
+
+
+EPG_MEMORIA = META_AUTO.get("epg_por_identidad", {})
+if not isinstance(EPG_MEMORIA, dict):
+    EPG_MEMORIA = {}
+
+
+def guia_en_memoria(nombre):
+    cid = EPG_MEMORIA.get(clave_epg_segura(nombre))
+    return cid if isinstance(cid, str) and not pais_epg_incompatible(nombre, cid) else None
+
+
+def identidad_disney_laliga(nombre):
+    return bool(re.fullmatch(r"DISNEY\s*\+\s*LALIGA \d+(?: OP \d+)?", clave_epg_segura(nombre)))
+
+
+def logo_mplus_ajeno(nombre, logo):
+    recurso = urllib.parse.unquote(urllib.parse.urlsplit(logo or "").path).rsplit("/", 1)[-1]
+    return identidad_disney_laliga(nombre) and recurso.casefold().startswith(("m+ laliga", "movistar laliga"))
+
+
 EPG_VARIANTES, LOGOS_VARIANTES, EPG_PERSONALES = {}, {}, {}
 
 
@@ -1313,10 +1351,13 @@ def registrar_metadatos_variantes(texto, *, logos=True, guias=None):
         clave = clave_epg_segura(nombre)
         atributos = dict(re.findall(r'([\w-]+)="([^"]*)"', cabecera))
         guia, logo = atributos.get("tvg-id"), atributos.get("tvg-logo")
-        if (guia in IDS_EPG_DISPONIBLES and atributos.get("epg-provisional") != "1"
+        if (guia in IDS_EPG_DISPONIBLES and not pais_epg_incompatible(nombre, guia)
+                and (guias is EPG_PERSONALES or guia in epg_exactas_vigentes(nombre)
+                     or guia == guia_en_memoria(nombre))
+                and atributos.get("epg-provisional") != "1"
                 and atributos.get("epg-senal-sin-verificar") != "1"):
             guias.setdefault(clave, set()).add(guia)
-        if logos and logo and logo.startswith(("https://", "http://")):
+        if logos and logo and logo.startswith(("https://", "http://")) and not logo_mplus_ajeno(nombre, logo):
             LOGOS_VARIANTES.setdefault(clave, set()).add(logo)
 
 
@@ -1327,6 +1368,7 @@ CATALOGO_LOGOS = None
 CATALOGOS_LOGOS_ACTUALES = None
 LOGOS_MEMORIA = META_AUTO.get("logos_exactos", {})
 LOGOS_INTENTADOS = set()
+LOGOS_COMPROBADOS = {}
 LOGOS_FALLIDOS = {url: datos for url, datos in META_AUTO.get("logos_fallidos", {}).items()
                  if 0 <= time.time() - datos["intento"] < 2 * 86400}
 
@@ -1348,14 +1390,23 @@ def logo_automatico(nombre, *, descartar=""):
     if not clave or re.fullmatch(r"OFF(?:\s*\*{1,2})?", nombre.strip(), re.IGNORECASE):
         return None
     from mantenimiento_iptv import comprobar_logo, logo_directo
+    def verificar(enlace, conservar_verificado=False):
+        if enlace not in LOGOS_COMPROBADOS:
+            LOGOS_COMPROBADOS[enlace] = comprobar_logo(enlace, calidad=True)
+        estado = LOGOS_COMPROBADOS[enlace]
+        if estado == "ok":
+            LOGOS_MEMORIA[clave] = enlace
+            return True
+        return conservar_verificado and estado == "desconocido"
+
     equivalentes = {u for u in LOGOS_VARIANTES.get(clave, set()) if logo_directo(u)} - {descartar}
     if len(equivalentes) == 1:
         enlace = next(iter(equivalentes))
-        if comprobar_logo(enlace, calidad=True) == "ok":
+        if verificar(enlace, LOGOS_MEMORIA.get(clave) == enlace):
             return enlace
     previo = LOGOS_MEMORIA.get(clave, "")
-    if not equivalentes and previo != descartar and logo_directo(previo):
-        if comprobar_logo(previo, calidad=True) == "ok":
+    if not equivalentes and previo != descartar and logo_directo(previo) and not logo_mplus_ajeno(nombre, previo):
+        if verificar(previo, conservar_verificado=True):
             return previo
     if CATALOGO_LOGOS is None:
         CATALOGO_LOGOS = {}
@@ -1398,8 +1449,7 @@ def logo_automatico(nombre, *, descartar=""):
     if fallos and 0 <= ahora - anterior["intento"] < espera_metadatos(86400, fallos):
         return None
     LOGOS_INTENTADOS.add(enlace)
-    if comprobar_logo(enlace, calidad=True) == "ok":
-        LOGOS_MEMORIA[clave] = enlace
+    if verificar(enlace):
         LOGOS_FALLIDOS.pop(enlace, None)
         return enlace
     LOGOS_FALLIDOS[enlace] = {"revision": revision, "intento": ahora, "fallos": min(fallos + 1, 6)}
@@ -1944,21 +1994,60 @@ def reutilizar_epg_confirmada(linea, nombre, vigentes_confirmados):
     if actual and actual.group(1) in IDS_EPG_DISPONIBLES:
         return linea
     # La clave conserva pais, numeros y OP. No resolver conflictos por orden.
-    candidatos = set(CANDIDATOS_EPG.get(clave, ())) | set(EPG_VARIANTES.get(clave, ()))
+    candidatos = set(epg_exactas_vigentes(nombre)) | set(EPG_VARIANTES.get(clave, ()))
     if len(candidatos) == 1:
         destino = next(iter(candidatos))
         if destino in vigentes_confirmados:
             return poner_atributo(linea, "tvg-id", destino)
+    if not candidatos and (recordado := guia_en_memoria(nombre)):
+        return poner_atributo(linea, "tvg-id", recordado)
     return linea
+
+
+def ajustar_disney_laliga(linea, nombre):
+    if not identidad_disney_laliga(nombre):
+        return linea
+    logos = re.search(r'\btvg-logo="([^"]*)"', linea, re.I)
+    if logos and logo_mplus_ajeno(nombre, logos[1]):
+        linea = poner_atributo(linea, "tvg-logo", "")
+    exactos = epg_exactas_vigentes(nombre)
+    destino = next(iter(exactos)) if len(exactos) == 1 else guia_en_memoria(nombre)
+    linea = poner_atributo(linea, "tvg-id", destino or "")
+    if destino:
+        return re.sub(r'\s+epg-senal-sin-verificar="1"', "", linea, flags=re.I)
+    return poner_atributo(linea, "epg-senal-sin-verificar", "1")
+
+
+def asignar_epg_nba(linea, nombre, hash_enlace=None):
+    clave = clave_epg_segura(nombre)
+    if not re.fullmatch(r"NBA LEAGUE PASS(?: OP \d+)?", clave):
+        return linea
+    cid = MAPA_NBA_PERSONAL_HASH.get(hash_enlace.lower()) if hash_enlace else None
+    linea = poner_atributo(linea, "tvg-id", cid or "")
+    if not cid:
+        return poner_atributo(linea, "epg-senal-sin-verificar", "1")
+    numero = re.fullmatch(r"NBA\.League\.Pass\.(\d+)\.us2", cid, re.I)
+    if numero:
+        linea = poner_atributo(linea, "tvg-name", f"NBA League Pass {numero[1]}")
+    return linea
+
+
+def recordar_epg_verificada(linea, nombre):
+    cid = re.search(r'\btvg-id="([^"]+)"', linea, re.I)
+    if not cid or re.search(r'\b(?:epg-provisional|epg-senal-sin-verificar)="1"', linea, re.I):
+        return
+    exactas = epg_exactas_vigentes(nombre)
+    if exactas == {cid[1]} or epg_internacional(nombre) == cid[1]:
+        EPG_MEMORIA[clave_epg_segura(nombre)] = cid[1]
 
 
 def completar_metadatos(linea, nombre):
     if re.fullmatch(r"OFF(?:\s*\*{1,2})?", nombre.strip(), re.IGNORECASE):
         return linea
-    if not re.search(r'\btvg-id="[^"]+"', linea, re.I):
+    if not re.search(r'\b(?:epg-senal-sin-verificar="1"|tvg-id="[^"]+")', linea, re.I):
         clave = clave_epg_segura(nombre)
         candidatos = EPG_VARIANTES.get(clave, set())
-        guia = buscar_id_epg(nombre)
+        guia = buscar_id_epg(nombre) or guia_en_memoria(nombre)
         if not guia and len(candidatos) == 1:
             guia = next(iter(candidatos))
         if guia:
@@ -2061,17 +2150,8 @@ while indice < len(lineas_elcano):
 
     extinf_mod = asignar_epg_sky_laliga(extinf_mod, nombre)
 
-    if clave_canal(nombre) == "NBA LEAGUE PASS" and coincidencia_hash:
-        epg_personal = MAPA_NBA_PERSONAL_HASH.get(coincidencia_hash.group(1).lower())
-        if epg_personal:
-            extinf_mod = poner_atributo(extinf_mod, "tvg-id", epg_personal)
-
-    # Alinear el nombre XMLTV con el identificador NBA realmente asignado.
-    # No repartir numeros por orden: no demuestra que sean emisiones distintas.
-    if clave_canal(nombre) == "NBA LEAGUE PASS":
-        id_nba_final = re.search(r'tvg-id="NBA\.League\.Pass\.(\d+)(?:\.HD)?\.us2"', extinf_mod)
-        if id_nba_final:
-            extinf_mod = poner_atributo(extinf_mod, "tvg-name", f"NBA League Pass {id_nba_final.group(1)}")
+    extinf_mod = asignar_epg_nba(extinf_mod, nombre, coincidencia_hash.group(1) if coincidencia_hash else None)
+    extinf_mod = ajustar_disney_laliga(extinf_mod, nombre)
 
     if REORGANIZACION_V1:
         grupo_fuente = re.search(r'\bgroup-title="([^"]*)"', linea)
@@ -2124,6 +2204,7 @@ ids_reutilizables = {
 for canal in canales:
     canal["extinf"] = reutilizar_epg_confirmada(canal["extinf"], canal["nombre"], ids_reutilizables)
     canal["extinf"] = completar_metadatos(canal["extinf"], canal["nombre"])
+    recordar_epg_verificada(canal["extinf"], canal["nombre"])
 canales_ordenados = sorted(canales, key=prioridad_canal)
 
 # ==========================================================
@@ -2203,8 +2284,11 @@ for canal in canales_ordenados:
     if re.fullmatch(r"OFF(?:\s*\*{1,2})?", canal["nombre"], re.IGNORECASE):
         continue
     m = re.search(r'tvg-id="([^"]+)"', canal["extinf"])
-    if m and 'epg-senal-sin-verificar="1"' in canal["extinf"]:
-        reporte.append(f"- {canal['nombre']}: EPG fijo ({m.group(1)}) por nombre; se\u00f1al pendiente de verificar")
+    if 'epg-senal-sin-verificar="1"' in canal["extinf"]:
+        if m:
+            reporte.append(f"- {canal['nombre']}: EPG fijo ({m.group(1)}) por nombre; se\u00f1al pendiente de verificar")
+        else:
+            reporte.append(f"- {canal['nombre']}: sin EPG asignada; se\u00f1al pendiente de verificar")
         continue
     if not m:
         reporte.append(f"- {canal['nombre']}: sin identificador")
@@ -2311,6 +2395,7 @@ URLS_EPG[:] = [u for u in URLS_EPG if u in URLS_EPG_BASE
     or ids_usados.intersection(REGISTROS_EPG_AUTO.get(u, {}).get("canales", {}))]
 META_AUTO["fuentes"] = list(URLS_EPG)
 META_AUTO["logos_exactos"] = LOGOS_MEMORIA
+META_AUTO["epg_por_identidad"] = EPG_MEMORIA
 META_AUTO["logos_fallidos"] = LOGOS_FALLIDOS
 try:
     CARPETA_LOCAL.mkdir(parents=True, exist_ok=True)
