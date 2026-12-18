@@ -16,7 +16,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from functools import lru_cache
 
-from mantenimiento_iptv import espera_metadatos
+from mantenimiento_iptv import (FAMILIAS_NUMERADAS_V1, agrupar_vista, espera_metadatos,
+                                identidad_orden_elcano)
 
 # FORMATO DE ORGANIZACION ELCANO V1. Los comentarios no son canales reproducibles.
 import base64
@@ -167,26 +168,6 @@ CARPETAS_ELCANO_V1 = (
     '🏎️ F1 Y MOTOGP', '🎾 DEPORTES Y DAZN', '🏀 BALONCESTO Y NBA', '📺 TDT ESPAÑA',
 )
 
-
-def identidad_orden_elcano(nombre):
-    nombre = unicodedata.normalize('NFKD', nombre.upper())
-    nombre = ''.join(c for c in nombre if not unicodedata.combining(c))
-    nombre = nombre.replace('⭐', '').replace('\ufe0f','').strip()
-    while True:
-        nuevo = re.sub(r'(?:\s*\*+|\s+(?:2160P|1080P|720P|4K|UHD|FHD|HD|SD)|\s+OP\.\s*\d+)\s*$', '', nombre).strip()
-        if nuevo == nombre:
-            break
-        nombre = nuevo
-    nombre = re.sub(r'\s+', ' ', nombre)
-    if nombre == 'M+ 0':
-        return 'MOVISTAR PLUS'
-    if nombre in ('LA 1 TVE', 'LA 1'):
-        return 'LA 1'
-    if nombre in ('LA 2 TVE', 'LA 2'):
-        return 'LA 2'
-    if nombre in ('ONE TORO', 'ONE TORO TV', 'ONETORO', 'ONETORO TV'):
-        return 'ONETORO TV'
-    return nombre
 
 
 def excluido_elcano_v1(nombre):
@@ -2552,6 +2533,25 @@ if PRESENTACION_V1:
     texto_wiseplay = construir_wiseplay(texto_final)
     if personal_validado not in expandir_origen_elcano(texto_final):
         sys.exit("ERROR: La presentacion no conserva la zona personal. No se guardan las listas.")
+
+# El orden visible cambia despu?s de validar la presentaci?n y la zona personal.
+if REORGANIZACION_V1:
+    try:
+        _, fichas_fuente_orden = entradas_formato_elcano(texto_nuevo_elcano)
+        ordenado = agrupar_vista(
+            texto_final, entradas=entradas_formato_elcano,
+            identidad_original=identidad_orden_elcano, familias=FAMILIAS_NUMERADAS_V1,
+            clave_enlace=clave_enlace_elcano,
+            origen_elcano={clave_enlace_elcano(ficha[3]) for ficha in fichas_fuente_orden},
+        )
+        ordenado_tailscale = ordenado.replace("127.0.0.1:6878", f"{HOST_TAILSCALE}:6878")
+        ordenado_wiseplay = construir_wiseplay(ordenado)
+    except (ValueError, TypeError, KeyError):
+        print("Elcano: orden adicional aplazado. Se conserva la vista habitual validada.")
+    else:
+        texto_final = texto_amigos = ordenado
+        texto_tailscale = ordenado_tailscale
+        texto_wiseplay = ordenado_wiseplay
 
 # ==========================================================
 # GUARDAR ARCHIVOS

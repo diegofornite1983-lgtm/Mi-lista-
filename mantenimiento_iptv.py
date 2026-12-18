@@ -1,5 +1,6 @@
 """Mantenimiento conservador de metadatos M3U. No modifica enlaces ni grupos."""
 import concurrent.futures
+import unicodedata
 import json
 import os
 import re
@@ -7,7 +8,9 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from functools import lru_cache
+from itertools import groupby
 from pathlib import Path
 
 def leer_json(path):
@@ -864,3 +867,106 @@ def finalizar(carpeta, estado):
     elif not token or not chat:
         print("Mantenimiento: Telegram sin configurar; informe disponible en ultimos_cambios.md.")
     guardar_json(carpeta / "mantenimiento.json", estado)
+
+
+FAMILIAS_NUMERADAS_V1 = (
+    'M+ LALIGA', 'DAZN LALIGA', 'LALIGA TV HYPERMOTION', 'M+ LIGA DE CAMPEONES',
+    'M+ BALONCESTO', 'DAZN BALONCESTO', 'M+ DEPORTES', 'M+ VAMOS', 'M+ GOLF',
+    'DAZN F1', 'DAZN MOTOGP', 'EUROSPORT', 'DAZN', 'NBA LEAGUE PASS',
+)
+
+
+def identidad_orden_elcano(nombre):
+    nombre = unicodedata.normalize('NFKD', nombre.upper())
+    nombre = ''.join(c for c in nombre if not unicodedata.combining(c))
+    nombre = nombre.replace('⭐', '').replace('\ufe0f','').strip()
+    while True:
+        nuevo = re.sub(r'(?:\s*\*+|\s+(?:2160P|1080P|720P|4K|UHD|FHD|HD|SD)|\s+OP\.\s*\d+)\s*$', '', nombre).strip()
+        if nuevo == nombre:
+            break
+        nombre = nuevo
+    nombre = re.sub(r'\s+', ' ', nombre)
+    if nombre == 'M+ 0':
+        return 'MOVISTAR PLUS'
+    if nombre in ('LA 1 TVE', 'LA 1'):
+        return 'LA 1'
+    if nombre in ('LA 2 TVE', 'LA 2'):
+        return 'LA 2'
+    if nombre in ('ONE TORO', 'ONE TORO TV', 'ONETORO', 'ONETORO TV'):
+        return 'ONETORO TV'
+    return nombre
+
+
+def identidad_agrupacion(nombre, identidad_original):
+    nombre = re.sub(r"\s*\[SHICKAT\]\s*$", "", nombre, flags=re.IGNORECASE)
+    identidad = identidad_original(nombre)
+    variante = re.fullmatch(r"((?:M\+|DAZN) LALIGA(?: \d+)?) HDR(?: \(SOLO EVENTOS\))?", identidad)
+    return variante[1] if variante else identidad
+
+
+def agrupar_vista(texto, *, entradas, identidad_original, familias, clave_enlace,
+                 origen_elcano, resultados=None):
+    """Conserva las posiciones de los comentarios que separan las fichas."""
+    lineas, fichas = entradas(texto)
+    resultados = resultados or {}
+    origen_elcano = set(origen_elcano)
+    posiciones = {}
+
+    def orden_fuente(ficha):
+        id_enlace = clave_enlace(ficha[3])
+        estado = resultados.get(id_enlace)
+        if estado == "reproduce":
+            return (0 if id_enlace in origen_elcano else 1)
+        return 3 if estado == "no_reproduce" else 2
+
+    for _, seccion in groupby(fichas, key=lambda ficha: ficha[5]):
+        seccion = list(seccion)
+        grupos = {}
+        familias_presentes = {}
+        for ficha in seccion:
+            identidad = identidad_agrupacion(ficha[4], identidad_original)
+            grupos.setdefault(identidad, []).append(ficha)
+            familia = identidad
+            numero = -1
+            for base in familias:
+                coincidencia = re.fullmatch(re.escape(base) + r"(?: (\d+))?", identidad)
+                if coincidencia:
+                    familia = base
+                    if coincidencia[1]:
+                        numero = int(coincidencia[1])
+                    break
+            familias_presentes.setdefault(familia, {})[identidad] = numero
+
+        ordenadas = []
+        for grupo in familias_presentes.values():
+            for identidad in sorted(grupo, key=grupo.get):
+                ordenadas.extend(sorted(grupos[identidad], key=orden_fuente))
+        for hueco, ficha in zip(seccion, ordenadas, strict=True):
+            posiciones[hueco[0]] = (hueco[1], lineas[ficha[0]:ficha[1]])
+
+    salida = []
+    indice = 0
+    while indice < len(lineas):
+        if indice in posiciones:
+            indice, bloque = posiciones[indice]
+            salida.extend(bloque)
+        else:
+            salida.append(lineas[indice])
+            indice += 1
+    nuevo = "".join(salida)
+    otras_lineas, otras = entradas(nuevo)
+
+    def componentes(lineas_m3u, entradas_m3u):
+        bloques, fuera = [], []
+        anterior = 0
+        for inicio, fin, *_ in entradas_m3u:
+            fuera.extend(lineas_m3u[anterior:inicio])
+            bloques.append(tuple(lineas_m3u[inicio:fin]))
+            anterior = fin
+        fuera.extend(lineas_m3u[anterior:])
+        return Counter(bloques), fuera
+
+    if ([f[5] for f in fichas] != [f[5] for f in otras]
+            or componentes(lineas, fichas) != componentes(otras_lineas, otras)):
+        raise ValueError("El orden alteró una ficha, una categoría o un comentario.")
+    return nuevo
