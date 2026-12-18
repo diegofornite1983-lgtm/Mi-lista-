@@ -1,10 +1,13 @@
-# Resumen de cambios ELCANO - 2026-12-18 17:46:20
+# Resumen de cambios ELCANO - 2026-12-18 18:47:13
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (2)
+- REAL MADRID TV 1080P *
+- REAL MADRID TV 1080P **
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (3)
+- DAZN 2 **
+- M+ BALONCESTO 1080P **
+- M+ BALONCESTO 3 1080P *
 
 ## Revision de EPG
 - DAZN 4 **: sin programas vigentes confirmados (DAZN 4 HD)
@@ -23,5 +26,5 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 37
+- Enlaces de Elcano incorporados a la vista: 36
 - Repeticiones exactas omitidas en la vista: 0
