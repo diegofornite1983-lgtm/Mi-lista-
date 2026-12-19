@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-19 23:33:38
+# Resumen de cambios ELCANO - 2026-12-19 23:35:02
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -29,8 +29,6 @@
 - 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ PLUS 1080P **: identificador EPG sin confirmar (Movistar Plus+ HD)
 - 🎾 DEPORTES Y DAZN / SKY SPORTS GOLF *: logo ausente o no encontrado
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
-- 📺 TDT ESPAÑA / Prueba temporal Elcano A editada: identificador EPG sin confirmar (vacio)
-- 📺 TDT ESPAÑA / Prueba temporal Elcano B: identificador EPG sin confirmar (vacio)
 
 ## Organizacion por carpetas
 - Enlaces de Elcano incorporados a la vista: 83
