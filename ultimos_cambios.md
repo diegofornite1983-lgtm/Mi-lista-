@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-19 23:35:02
+# Resumen de cambios ELCANO - 2026-12-19 23:43:14
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -12,7 +12,7 @@
 - DAZN LALIGA 5 1080P **: sin programas vigentes confirmados (DAZN LaLiga 5)
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - M+ PLUS 1080P **: identificador EPG sin confirmar (Movistar Plus+ HD)
-- IDs EPG con programas vigentes: 2986
+- IDs EPG con programas vigentes: 2985
 
 ## Mantenimiento diario
 - Canales revisados: 159
