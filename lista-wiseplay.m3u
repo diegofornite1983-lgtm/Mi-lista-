@@ -498,6 +498,10 @@ acestream://6fa8e5288e9b91c926134362f7c01320f3eb7ecf
 acestream://9a84a44833e4b8dc39a296584d4f587b7ae3163c
 #EXTINF:-1 tvg-id="Baby TV" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Baby%20TV.png" group-title="📺 TDT ESPAÑA",BABY TV
 acestream://d865b49d6ec5844e0bcf8e596ab90a7be8bb28fb
+#EXTINF:-1 group-title="📺 TDT ESPAÑA",Prueba temporal Elcano A
+https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8
+#EXTINF:-1 group-title="📺 TDT ESPAÑA",Prueba temporal Elcano B
+https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="ESPORT3 1080P *" tvg-id="Esport3.es" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/esport-3-es.png" group-title="📺 TDT ESPAÑA",ESPORT3 1080P *
 acestream://86d5dd535f3bceb1ee1417d53f677e301321a275
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="ESPORT3 *" tvg-id="Esport3.es" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/esport-3-es.png" group-title="📺 TDT ESPAÑA",ESPORT3 *
@@ -512,4 +516,4 @@ acestream://3b8364bd98b5479b6583a5d7cec4723d2d3c33c8
 acestream://7707d15c118931476263fe5e0c2431afa27afe6f
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="TELEDEPORTE 1080P **" tvg-id="Teledeporte" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" group-title="📺 TDT ESPAÑA",TELEDEPORTE 1080P **
 acestream://4915307f3573752faf2a7390cee9dda8a48be080
-# Ultima sincronizacion: 2026-12-19 23:18:20
+# Ultima sincronizacion: 2026-12-19 23:28:21
