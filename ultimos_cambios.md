@@ -1,12 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-19 13:57:53
+# Resumen de cambios ELCANO - 2026-12-19 14:58:48
 
-## Canales nuevos (3)
-- M+ GOLF 1080P *
-- M+ GOLF 2 1080P **
-- SKY SPORT GOLF **
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (1)
-- M+ LALIGA 4 1080P **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - M+ LALIGA 5 1080P **: sin programas vigentes confirmados (M+ LaLiga 5)
