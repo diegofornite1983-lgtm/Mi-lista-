@@ -1,10 +1,12 @@
-# Resumen de cambios ELCANO - 2026-12-19 10:57:49
+# Resumen de cambios ELCANO - 2026-12-19 11:57:51
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (3)
+- REAL MADRID TV 1080P **
+- SKY SPORT TENNIS 1080P **
+- TENNIS CHANNEL 1080P **
 
 ## Canales eliminados (1)
-- M+ BALONCESTO 1080P **
+- M+ LIGA DE CAMPEONES 3 *
 
 ## Revision de EPG
 - M+ LALIGA 5 1080P **: sin programas vigentes confirmados (M+ LaLiga 5)
@@ -33,6 +35,6 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 83
+- Enlaces de Elcano incorporados a la vista: 85
 - Repeticiones exactas omitidas en la vista: 0
 - M+ PLUS 1080P ** -> 🎬 CINE Y SERIES (categoria de origen)
