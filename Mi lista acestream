@@ -487,7 +487,7 @@ http://127.0.0.1:6878/ace/getstream?id=fe48d555750682f9dd02430a33f8d74ec15e5ae6
 # CARPETA: 📺 TDT ESPAÑA
 # ==========================================
 
-#EXTINF:-1 group-title=“📺 TDT ESPAÑA”,A PUNT 1080P **
+#EXTINF:-1 tvg-id="À Punt HD" tvg-logo="" group-title="📺 TDT ESPAÑA",A PUNT 1080P **
 http://127.0.0.1:6878/ace/getstream?id=738b54451214853b90daacd8b18d0edf2d4487e8
 #EXTINF:-1 tvg-id="La 1 HD" tvg-logo="https://i.ibb.co/Vf2GT70/la1.png" group-title="📺 TDT ESPAÑA",LA 1
 http://127.0.0.1:6878/ace/getstream?id=9c079e1bbd01814c107e89187b8c24ba0ac306dd
