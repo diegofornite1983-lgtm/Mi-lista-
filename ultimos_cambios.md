@@ -1,11 +1,13 @@
-# Resumen de cambios ELCANO - 2026-12-19 21:57:55
+# Resumen de cambios ELCANO - 2026-12-19 23:18:20
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (2)
-- DAZN 1 1080P **
-- M+ VAMOS 3 **
+## Canales eliminados (4)
+- DAZN 1 1080P *
+- DAZN 2 1080P *
+- M+ DEPORTES 2 *
+- M+ LALIGA **
 
 ## Revision de EPG
 - M+ LALIGA 5 1080P **: sin programas vigentes confirmados (M+ LaLiga 5)
@@ -13,7 +15,7 @@
 - DAZN LALIGA 5 1080P **: sin programas vigentes confirmados (DAZN LaLiga 5)
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - M+ PLUS 1080P **: identificador EPG sin confirmar (Movistar Plus+ HD)
-- IDs EPG con programas vigentes: 2987
+- IDs EPG con programas vigentes: 2986
 
 ## Mantenimiento diario
 - Canales revisados: 159
@@ -32,6 +34,6 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 87
+- Enlaces de Elcano incorporados a la vista: 83
 - Repeticiones exactas omitidas en la vista: 0
 - M+ PLUS 1080P ** -> 🎬 CINE Y SERIES (categoria de origen)
