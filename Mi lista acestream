@@ -504,12 +504,24 @@ http://127.0.0.1:6878/ace/getstream?id=fe48d555750682f9dd02430a33f8d74ec15e5ae6
 # ==========================================
 #EXTINF:-1 tvg-id="La 1 HD" tvg-logo="https://i.ibb.co/Vf2GT70/la1.png" group-title="📺 TDT ESPAÑA",LA 1
 http://127.0.0.1:6878/ace/getstream?id=9c079e1bbd01814c107e89187b8c24ba0ac306dd
+#EXTINF:-1 tvg-id="ANTENA 3 HD" tvg-name="ES: ANTENA 3 FHD" tvg-logo="https://docdog.top/logo/countries/spain/movistar/Antena_3.png" group-title="📺 TDT ESPAÑA",ES: ANTENA 3 FHD
+https://saludos-xv7v.onrender.com/play/video.ts?token=BT-PzSVRbGNIgn3vKmvRH0XsfL3AVEl-9zD0BhZxom9hOeMfBVTsG4O2VDEWZh76VIg4OnZ4wjJ1adhgBaLdaO6MlsKF9KpCo4FcyGLfjKuC0eYjKU40vKXSKOSiBAf8Kr3hfrdsqy-qhKz00QSvBA==&n=ES%3A_ANTENA_3_FHD
+#EXTINF:-1 tvg-id="La 2 HD" tvg-name="ES: LA 2 FHD" tvg-logo="https://docdog.top/logo/countries/spain/movistar/LA_2.png" group-title="📺 TDT ESPAÑA",ES: LA 2 FHD
+https://saludos-xv7v.onrender.com/play/video.ts?token=jNSDa9MvH0IS2R_OGP3LldvmapDkBTsWneQUK2eKW6QW2_gUpwkqha6R-b2-u0i15TiAlM7sskYC9IwHr4EgcA5SS1_DaI6EfdcnBUPCvRjfyEyowKxlZ_MSle8ATorrSn8SW3-wz3X8j0FC-vAVuw==&n=ES%3A_LA_2_FHD
+#EXTINF:-1 tvg-id="tve.movistarplus.es" tvg-name="ES: LA 1 FHD" tvg-logo="https://docdog.top/logo/countries/spain/movistar/LA_1.png" group-title="📺 TDT ESPAÑA",ES: LA 1 FHD
+https://saludos-xv7v.onrender.com/play/video.ts?token=1kJT01d65lDkD5QiM4WL6ZjTe653CO1GiK9OBO4YNM2GpuwBMPLY7EUsUB7G2f8Vzu9aYBe2eFG3oWaaMAnAVQmrXIAwxMdT2iUTobf9HVQmb78zB5b0QguD9c8Xr48Jfu0cG8hVvx-JC0fNyaIEGw==&n=ES%3A_LA_1_FHD
 #EXTINF:-1 tvg-id="Cuatro HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Cuatro.png" group-title="📺 TDT ESPAÑA",CUATRO 1080P
 http://127.0.0.1:6878/ace/getstream?id=9083f6411d8c6f41546d01f8fbeefb812e8ae1a9
+#EXTINF:-1 tvg-id="CUATRO HD" tvg-name="ES: CUATRO FHD" tvg-logo="https://docdog.top/logo/countries/spain/movistar/Cuatro.png" group-title="📺 TDT ESPAÑA",ES: CUATRO FHD
+https://saludos-xv7v.onrender.com/play/video.ts?token=qvKOaeniC-HaAmuwfRvCQAmVd6VPJqo4Rng6iJ-UDxVqGpF-pKgCQ3KiuZnZA8UnAumdmRPq3EBKuXDo2hWPZVAynQPBwSMzLQTLyy2xSyS3P6LFB8G2_HPcechQ2esj9GDGSPAV1GfW4O-auST6Ow==&n=ES%3A_CUATRO_FHD
 #EXTINF:-1 tvg-id="Telecinco HD" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/telecinco-es.png" group-title="📺 TDT ESPAÑA",TELECINCO 1080P
 http://127.0.0.1:6878/ace/getstream?id=89d11458b0c935e8d017a2bef7d08db1c24b26ec
+#EXTINF:-1 tvg-id="TELECINCO HD" tvg-name="ES: TELECINCO FHD" tvg-logo="https://docdog.top/logo/countries/spain/movistar/Telecinco.png" group-title="📺 TDT ESPAÑA",ES: TELECINCO FHD
+https://saludos-xv7v.onrender.com/play/video.ts?token=pDkv2I3APd22hUr0Rrlf91lpyV04p9y6vJ7ke0ulYr_A5d138w_V4_d6TNIz9Zoa7mZKLxEjumtL4Z8Bs9FCtj8tVrpjJMRcXwKUWgrnyaent8PNBwZH0wcosgccAyYaXp0vuURfCX7oYgMJdAK8_g==&n=ES%3A_TELECINCO_FHD
 #EXTINF:-1 tvg-id="La Sexta HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/La%20Sexta.png" group-title="📺 TDT ESPAÑA",LA SEXTA
 http://127.0.0.1:6878/ace/getstream?id=6fa8e5288e9b91c926134362f7c01320f3eb7ecf
+#EXTINF:-1 tvg-id="sexta.movistarplus.es" tvg-name="ES: LA SEXTA FHD" tvg-logo="https://docdog.top/logo/countries/spain/movistar/La_Sexta.png" group-title="📺 TDT ESPAÑA",ES: LA SEXTA FHD
+https://saludos-xv7v.onrender.com/play/video.ts?token=pGLMvde0Lv5gxAJxvTVgv9ujtX0RF4NZJlyTXci4RX_XjIXBR7W4NTGStoY7DyEbct7HWizLTCYYdvjWuPChCh7M1LUr6d6ye8rfql7pgIn-iendGrTgpwG-qSfpZVVXm-3uRq0jbFQzi-8cNoXsww==&n=ES%3A_LA_SEXTA_FHD
 #EXTINF:-1 tvg-id="MTV España" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/MTV%20Espa%C3%B1a.png" group-title="📺 TDT ESPAÑA",MTV ESPAÑA
 http://127.0.0.1:6878/ace/getstream?id=9a84a44833e4b8dc39a296584d4f587b7ae3163c
 #EXTINF:-1 tvg-id="Baby TV" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Baby%20TV.png" group-title="📺 TDT ESPAÑA",BABY TV
