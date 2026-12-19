@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-19 02:55:57
+# Resumen de cambios ELCANO - 2026-12-19 03:56:49
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -10,7 +10,7 @@
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
 - DAZN MOTOGP 1080P *: sin programas vigentes confirmados (DAZN MotoGP)
 - DAZN MOTOGP 1080P *: sin programas vigentes confirmados (DAZN MotoGP)
-- IDs EPG con programas vigentes: 2988
+- IDs EPG con programas vigentes: 2986
 
 ## Mantenimiento diario
 - Canales revisados: 102
