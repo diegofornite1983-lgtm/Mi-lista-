@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-20 06:07:20
+# Resumen de cambios ELCANO - 2026-12-20 06:57:58
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- M+ BALONCESTO 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - NBA LEAGUE PASS *: sin EPG asignada; señal pendiente de verificar
