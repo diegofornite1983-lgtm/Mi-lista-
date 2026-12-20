@@ -562,4 +562,4 @@ http://127.0.0.1:6878/ace/getstream?id=7707d15c118931476263fe5e0c2431afa27afe6f
 http://127.0.0.1:6878/ace/getstream?id=5a21fcaf3f02d1f5d65e2968d9e8ea02bd533578
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="TELEDEPORTE **" tvg-id="Teledeporte" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" group-title="📺 TDT ESPAÑA",TELEDEPORTE **
 http://127.0.0.1:6878/ace/getstream?id=45ec70cf3e95c4e9128254510b4da2bc7681a5ef
-# Ultima sincronizacion: 2026-12-20 18:18:51
+# Ultima sincronizacion: 2026-12-20 18:26:53

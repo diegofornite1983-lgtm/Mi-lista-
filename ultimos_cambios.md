@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-20 18:18:51
+# Resumen de cambios ELCANO - 2026-12-20 18:26:53
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -24,6 +24,7 @@
 ### Incidencias
 - 🎾 DEPORTES Y DAZN / M+ DEPORTES 7 1080P *: sin programas vigentes confirmados en las guías consultadas (M+ Deportes 7)
 - 🎬 MOVISTAR PLUS, CINE Y SERIES / M+ PLUS 1080P **: identificador EPG sin confirmar (Movistar Plus+ HD)
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / LOS OTROS EVENTOS: identificador EPG sin confirmar (vacio)
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
