@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-20 06:01:54
+# Resumen de cambios ELCANO - 2026-12-20 06:07:20
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- M+ BALONCESTO 1080P *
 
 ## Revision de EPG
 - NBA LEAGUE PASS *: sin EPG asignada; señal pendiente de verificar
@@ -22,5 +22,5 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 25
+- Enlaces de Elcano incorporados a la vista: 24
 - Repeticiones exactas omitidas en la vista: 0
