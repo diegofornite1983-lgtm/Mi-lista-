@@ -915,9 +915,17 @@ def agrupar_vista(texto, *, entradas, identidad_original, familias, clave_enlace
     def orden_fuente(ficha):
         id_enlace = clave_enlace(ficha[3])
         estado = resultados.get(id_enlace)
+        roberto = " roberto-id=" in ficha[2] and re.search(
+            r'\broberto-id="[a-z0-9][a-z0-9-]{0,63}"(?=\s|,)', ficha[2],
+        )
+        if roberto and id_enlace[0] == "url":
+            estado_directo = atributo(ficha[2], "roberto-estado")
+            estado = {"ok": "reproduce", "ko": "no_reproduce"}.get(estado_directo, estado)
         if estado == "reproduce":
-            return (0 if id_enlace in origen_elcano else 1)
-        return 3 if estado == "no_reproduce" else 2
+            if id_enlace in origen_elcano:
+                return 0
+            return 2 if roberto else 1
+        return 4 if estado == "no_reproduce" else 3
 
     for _, seccion in groupby(fichas, key=lambda ficha: ficha[5]):
         seccion = list(seccion)
