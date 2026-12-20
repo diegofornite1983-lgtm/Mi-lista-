@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-20 05:51:00
+# Resumen de cambios ELCANO - 2026-12-20 06:01:54
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -9,7 +9,7 @@
 ## Revision de EPG
 - NBA LEAGUE PASS *: sin EPG asignada; señal pendiente de verificar
 - NBA LEAGUE PASS **: sin EPG asignada; señal pendiente de verificar
-- IDs EPG con programas vigentes: 2971
+- IDs EPG con programas vigentes: 2968
 
 ## Mantenimiento diario
 - Canales revisados: 159
