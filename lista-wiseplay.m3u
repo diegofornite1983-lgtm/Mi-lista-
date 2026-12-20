@@ -456,13 +456,13 @@ acestream://55e81477e401dd4deb716a7260ac929d326ab50b
 acestream://c22bf52b7f9bd552e3b8b440ca0856080687fd90
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="M+ GOLF 2 1080P *" tvg-id="M+ Golf 2 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Golf%202.png" group-title="🎾 DEPORTES Y DAZN",M+ GOLF 2 1080P *
 acestream://a79daea45bdd414c5519469067a271a64b6c9ec1
-#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="SKY SPORT GOLF **" tvg-id="Sky.Sport.Golf.it" group-title="🎾 DEPORTES Y DAZN",SKY SPORT GOLF **
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-golf-it.png" elcano-gestion="auto-v1" tvg-name="SKY SPORT GOLF **" tvg-id="Sky.Sport.Golf.it" group-title="🎾 DEPORTES Y DAZN",SKY SPORT GOLF **
 acestream://954b8606e6ad31a6db7a978a852ee6d48d51c37d
-#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="SKY SPORT GOLF **" tvg-id="Sky.Sport.Golf.it" group-title="🎾 DEPORTES Y DAZN",SKY SPORT GOLF **
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/sky-sport-golf-it.png" elcano-gestion="auto-v1" tvg-name="SKY SPORT GOLF **" tvg-id="Sky.Sport.Golf.it" group-title="🎾 DEPORTES Y DAZN",SKY SPORT GOLF **
 acestream://2fcbea1900c4a677381943169a28006823ce907a
-#EXTINF:-1 elcano-gestion="auto-v1" tvg-id="SkySp.Golf.HD.uk" group-title="🎾 DEPORTES Y DAZN",SKY SPORTS GOLF 1080P *
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-golf-uk.png" elcano-gestion="auto-v1" tvg-id="SkySp.Golf.HD.uk" group-title="🎾 DEPORTES Y DAZN",SKY SPORTS GOLF 1080P *
 acestream://5a5ab4b83c31af20f5fc2a0db73912e1e56eadf6
-#EXTINF:-1 elcano-gestion="auto-v1" tvg-id="SkySp.Golf.HD.uk" group-title="🎾 DEPORTES Y DAZN",SKY SPORTS GOLF *
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/sky-sports-golf-uk.png" elcano-gestion="auto-v1" tvg-id="SkySp.Golf.HD.uk" group-title="🎾 DEPORTES Y DAZN",SKY SPORTS GOLF *
 acestream://448d8fe214dbde2cc0bec9ea9b1ecebd95198613
 # ==========================================
 # CARPETA: 🏀 BALONCESTO Y NBA
