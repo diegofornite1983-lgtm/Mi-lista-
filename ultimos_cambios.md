@@ -1,18 +1,24 @@
-# Resumen de cambios ELCANO - 2026-12-20 19:53:23
+# Resumen de cambios ELCANO - 2026-12-20 20:09:55
 
-## Canales nuevos (0)
-- Ninguno.
-
-## Canales eliminados (9)
-- DAZN 3 1080P *
+## Canales nuevos (5)
+- DAZN BALONCESTO 1080P **
 - DAZN LALIGA 1080P *
+- DAZN LALIGA 1080P **
 - DAZN LALIGA 2 *
-- LALIGA TV HYPERMOTION 3 1080P **
-- M+ GOLF 2 1080P *
-- M+ LALIGA 2 1080P *
-- M+ LALIGA 2 1080P **
-- M+ LIGA DE CAMPEONES 1080P **
-- M+ VAMOS 3 *
+- DAZN LALIGA 2 1080P **
+
+## Canales eliminados (11)
+- DAZN 1 1080P **
+- DAZN 2 **
+- DAZN BALONCESTO 1080P *
+- LALIGA TV HYPERMOTION 3 *
+- M+ BALONCESTO **
+- M+ BALONCESTO 1080P **
+- M+ BALONCESTO 3 1080P **
+- M+ DEPORTES 5 1080P *
+- M+ GOLF *
+- M+ LALIGA 1080P *
+- M+ LIGA DE CAMPEONES 2 1080P *
 
 ## Revision de EPG
 - M+ PLUS 1080P **: identificador EPG sin confirmar (Movistar Plus+ HD)
@@ -32,6 +38,6 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 79
+- Enlaces de Elcano incorporados a la vista: 71
 - Repeticiones exactas omitidas en la vista: 0
 - M+ PLUS 1080P ** -> 🎬 CINE Y SERIES (categoria de origen)
