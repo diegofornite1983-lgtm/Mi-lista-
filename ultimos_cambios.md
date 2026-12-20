@@ -1,28 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-20 14:59:11
+# Resumen de cambios ELCANO - 2026-12-20 15:58:09
 
-## Canales nuevos (17)
-- LALIGA TV HYPERMOTION *
-- LALIGA TV HYPERMOTION 1080P *
-- LALIGA TV HYPERMOTION 1080P **
-- LALIGA TV HYPERMOTION 2 *
-- LALIGA TV HYPERMOTION 2 1080P *
-- LALIGA TV HYPERMOTION 2 1080P **
-- LALIGA TV HYPERMOTION 3 *
-- LALIGA TV HYPERMOTION 3 1080P **
-- M+ BALONCESTO 3 1080P *
-- M+ DEPORTES 2 *
-- M+ DEPORTES 4 *
-- M+ DEPORTES 5 1080P *
-- M+ DEPORTES 7 1080P *
-- M+ LIGA DE CAMPEONES 1080P *
-- M+ LIGA DE CAMPEONES 2 1080P *
-- SKY SPORTS LALIGA *
-- SKY SPORTS LALIGA 1080P *
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (3)
-- DAZN LALIGA 2 1080P **
-- M+ VAMOS 2 *
-- TELEDEPORTE *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
