@@ -330,7 +330,49 @@ def renovar_logos_catalogo(grupos, estado, clave_canal, cache, *, forzar=False):
     return elegidos
 
 
-def unificar_la1(textos, cambio):
+
+LOGOS_SENALES_VERIFICADAS = {
+    "SKY SPORT GOLF IT": ("Sky.Sport.Golf.it", "italy/sky-sport-golf-it.png"),
+    "SKY SPORTS GOLF": ("SkySp.Golf.HD.uk", "united-kingdom/sky-sports-golf-uk.png"),
+    "SPORT TV4": ("SPORT.TV4.HD.pt", "portugal/sport-tv-4-pt.png"),
+}
+
+
+def completar_senales_verificadas(texto, vigentes, *, personal=False):
+    """Completa señales verificadas respetando las imágenes elegidas por el usuario."""
+    catalogo = "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/"
+    lineas = []
+    for linea in texto.splitlines(keepends=True):
+        nombre = ficha_logo(linea)
+        cid = atributo(linea, "tvg-id")
+        if nombre:
+            nombre = re.sub(r"\b(?:2160P|1080P|720P|4K|FHD|UHD|HD|SD)\b|[*⭐️]",
+                            " ", nombre.upper())
+            nombre = " ".join(nombre.split())
+            nombre = re.sub(r"^PT\s*\|\s*|\s*[([]PT[)\]]$", "", nombre)
+            nombre = re.sub(r"^SPORT\.?(?:\s*)TV\s*4$", "SPORT TV4", nombre)
+            if nombre in {"SKY SPORTS GOLF UK", "SKY SPORTS GOLF GB"}:
+                nombre = "SKY SPORTS GOLF"
+            if nombre == "SKY SPORT GOLF" and cid == "Sky.Sport.Golf.it":
+                nombre = "SKY SPORT GOLF IT"
+            if nombre in {"IT | SKY SPORT GOLF", "SKY SPORT GOLF (IT)", "SKY SPORT GOLF ITALIA"}:
+                nombre = "SKY SPORT GOLF IT"
+        if nombre in LOGOS_SENALES_VERIFICADAS:
+            esperado, ruta = LOGOS_SENALES_VERIFICADAS[nombre]
+            if esperado in vigentes and (not cid or not personal):
+                linea = poner(linea, "tvg-id", esperado)
+            logo = atributo(linea, "tvg-logo")
+            recurso = urllib.parse.unquote(urllib.parse.urlsplit(logo).path).rsplit("/", 1)[-1]
+            equivocado = nombre == "SPORT TV4" and bool(re.fullmatch(
+                r"sport[ ._-]*tv[ ._-]*3(?:[ ._-]*(?:hz|hd|pt))*\.(?:png|jpe?g)", recurso, re.I
+            ))
+            if (not logo or equivocado and not personal) and comprobar_logo(catalogo + ruta, calidad=True) == "ok":
+                linea = poner(linea, "tvg-logo", catalogo + ruta)
+        lineas.append(linea)
+    return "".join(lineas)
+
+
+def unificar_la1(textos, cambio, *, proteger_personal=False):
     """La variante LA 1 reutiliza el logo unico y valido de LA 1 TVE."""
     def es_tve(linea):
         return (atributo(linea, 'tvg-id') == 'La 1 HD' and
@@ -352,10 +394,11 @@ def unificar_la1(textos, cambio):
     if comprobar_logo(logo) != 'ok':
         return textos
     salida = []
-    for t in textos:
+    for i, t in enumerate(textos):
         lineas = []
         for l in t.splitlines(keepends=True):
-            if es_destino(l) and atributo(l, 'tvg-logo') != logo:
+            personal = proteger_personal and i == 1 and atributo(l, 'tvg-logo')
+            if not personal and es_destino(l) and atributo(l, 'tvg-logo') != logo:
                 cambio.add(f'{atributo(l, "group-title")} / LA 1: logo reparado')
                 l = poner(l, 'tvg-logo', logo)
             lineas.append(l)
@@ -424,16 +467,20 @@ def unificar_logos_directos(textos, estado, clave_canal, *, forzar=False):
             # Si no se puede validar, conservar exactamente las imágenes presentes.
             elegidos.pop(k, None)
     cambio = set()
-    def aplicar(texto):
+    def aplicar(texto, *, personal=False):
         salida=[]
         for linea in texto.splitlines(keepends=True):
-            if (nombre := ficha_logo(linea)) and (u := elegidos.get(identidad_logo(nombre, clave_canal))):
+            if (not (personal and atributo(linea, "tvg-logo")) and
+                    (nombre := ficha_logo(linea)) and (u := elegidos.get(identidad_logo(nombre, clave_canal)))):
                 if u != atributo(linea,"tvg-logo"):
                     cambio.add(f'{atributo(linea, "group-title")} / {nombre}: logo reparado')
                     linea=poner(linea,"tvg-logo",u)
             salida.append(linea)
         return "".join(salida)
-    nuevos=unificar_la1(tuple(map(aplicar,textos)), cambio)
+    nuevos=unificar_la1(
+        tuple(aplicar(t, personal=i == 1) for i, t in enumerate(textos)), cambio,
+        proteger_personal=True,
+    )
     estado["logos_directos"]={"cache":cache,"elegidos":{**{k:u for k,u in previos.items() if u in grupos.get(k, ())}, **elegidos}}
     if cambio:
         estado["cambios"]=sorted(set(estado.get("cambios",()))|cambio)
@@ -690,7 +737,10 @@ def revisar(
 
             logo = atributo(l, "tvg-logo")
             logo_revisado, estado_logo, referencia, _ = resultado.get(logo, ("", "", None, None))
-            if logo_revisado != logo:
+            if es_personal and logo:
+                if estado_logo != "ok":
+                    incidencias.add(f"{etiqueta}: logo no verificable (se conserva)")
+            elif logo_revisado != logo:
                 nuevo = poner(nuevo, "tvg-logo", logo_revisado)
                 previo = logos_previos.get(referencia, {})
                 anterior_fijado = ""
@@ -699,9 +749,6 @@ def revisar(
                     anterior_fijado = url_logo_catalogado(repo, previo["commit"], ruta)
                 if logo_revisado != anterior_fijado:
                     cambios.add(f"{etiqueta}: logo reparado")
-            elif es_personal and logo and not referencia:
-                if estado_logo != "ok":
-                    incidencias.add(f"{etiqueta}: logo no verificable (se conserva)")
             elif not logo or estado_logo == "roto":
                 try:
                     candidato = logo_buscar(nombre, descartar=logo)
@@ -728,7 +775,7 @@ def revisar(
                       incidencias_logos=sorted(incidencias), canales=len(entradas))
     estado["catalogos_aplicados"] = {**aplicados, **revisiones}
     estado["catalogos_pendientes"] = sorted(repo for repo, cat in catalogos.items() if not cat.get("vigente"))
-    def aplicar(t):
+    def aplicar(t, *, personal=False):
         lineas = []
         for linea in t.splitlines(keepends=True):
             if not linea.startswith("#EXTINF:"):
@@ -736,15 +783,18 @@ def revisar(
                 continue
             original = linea.rstrip("\r\n")
             nueva = reparaciones.get(original, original)
+            logo_personal = atributo(original, "tvg-logo") if personal else ""
+            if logo_personal:
+                nueva = poner(nueva, "tvg-logo", logo_personal)
             ref = referencia_logo(atributo(nueva, "tvg-logo"), logos_publicos)
-            if ref:
+            if ref and not logo_personal:
                 repo, ruta = ref
                 datos = logos_publicos.get(f"{repo}/{ruta}", {})
                 if datos.get("fijado"):
                     nueva = poner(nueva, "tvg-logo", url_logo_catalogado(repo, datos["commit"], ruta))
             lineas.append(nueva + linea[len(original):])
         return "".join(lineas)
-    auto_revisado, personal_revisado = aplicar(automatico), aplicar(personal)
+    auto_revisado, personal_revisado = aplicar(automatico), aplicar(personal, personal=True)
     # La programación se comprueba por ciclo usando la caché ya cargada.
     # La revisión de logos y las reparaciones mantienen el calendario diario.
     if "incidencias_logos" not in estado:

@@ -1374,7 +1374,7 @@ def catalogos_para_logos():
     return CATALOGOS_LOGOS_ACTUALES
 
 
-def logo_automatico(nombre, *, descartar=""):
+def logo_automatico(nombre, *, descartar="", tvg_id=""):
     global CATALOGO_LOGOS
     clave = clave_epg_segura(nombre)
     if not clave or re.fullmatch(r"OFF(?:\s*\*{1,2})?", nombre.strip(), re.IGNORECASE):
@@ -1425,6 +1425,19 @@ def logo_automatico(nombre, *, descartar=""):
             and "/tv-logo/tv-logos/" in u and m[1].lower() in codigos
         ))
     opciones = [url for url in opciones if url != descartar]
+    if not pais and len(opciones) > 1 and epg_exactas_vigentes(nombre) == {tvg_id}:
+        sufijo = re.search(r"\.([a-z]{2})$", tvg_id, re.I)
+        if sufijo:
+            codigo = sufijo[1].lower()
+            codigos = {"uk", "gb"} if codigo in ("uk", "gb") else {codigo}
+            nacionales = [
+                url for url in opciones
+                if "/tv-logo/tv-logos/" in url
+                and (m := re.search(r"-([a-z]{2})\.png$", urllib.parse.unquote(url), re.I))
+                and m[1].lower() in codigos
+            ]
+            if nacionales:
+                opciones = nacionales
     from mantenimiento_iptv import referencia_logo
     catalogos = CATALOGOS_LOGOS_ACTUALES or {}
     if len(opciones) > 1:
@@ -1945,7 +1958,9 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
         tvg_id = resolver_tvg_id(nombre_norm, nombre_original, "SKY Sports LaLiga")
         return poner_atributo(linea, "tvg-id", tvg_id)
     if "SPORT TV" in nombre_norm:
-        if "3" in nombre_norm:
+        if re.fullmatch(r"SPORT TV\s*4", base_canal):
+            return linea
+        if re.fullmatch(r"SPORT TV\s*3", base_canal):
             tvg_id = resolver_tvg_id(nombre_norm, nombre_original, "Sport TV 3")
             return poner_atributo(linea, "tvg-id", tvg_id)
         if "+" in nombre_norm or "PLUS" in nombre_norm:
@@ -2059,7 +2074,12 @@ def completar_metadatos(linea, nombre):
         if guia:
             linea = poner_atributo(linea, "tvg-id", guia)
     if not re.search(r'\btvg-logo="[^"]+"', linea, re.I):
-        logo = logo_automatico(nombre)
+        guia_logo = ""
+        if not re.search(r'\b(?:epg-provisional|epg-senal-sin-verificar)="1"', linea, re.I):
+            cid = re.search(r'\btvg-id="([^"]+)"', linea, re.I)
+            if cid:
+                guia_logo = cid[1]
+        logo = logo_automatico(nombre, tvg_id=guia_logo)
         if logo:
             linea = poner_atributo(linea, "tvg-logo", logo)
     return linea
@@ -2080,6 +2100,8 @@ def normalizar_linea_personal(linea):
     linea = linea.rstrip("\r\n")
     nombre = linea.rsplit(",", 1)[-1].strip()
     nombre_norm = normalizar(nombre)
+    if nombre_norm == "LOS OTROS EVENTOS":
+        return linea + fin_linea
     sin_sucio = limpiar_logo_si_es_sucio(linea)
     aplicada = aplicar_logo_y_epg(sin_sucio, nombre_norm, nombre)
 
@@ -2381,6 +2403,9 @@ def asegurar_epg_sky_final(texto):
 
 texto_nuevo_elcano = asegurar_epg_sky_final(texto_nuevo_elcano)
 cuerpo_personal = asegurar_epg_sky_final(cuerpo_personal)
+from mantenimiento_iptv import completar_senales_verificadas
+texto_nuevo_elcano = completar_senales_verificadas(texto_nuevo_elcano, EPG_VIGENTES)
+cuerpo_personal = completar_senales_verificadas(cuerpo_personal, EPG_VIGENTES, personal=True)
 if REORGANIZACION_V1:
     cuerpo_personal, renovaciones_personales_v1 = renovar_personales_elcano(
         zona_anterior, texto_nuevo_elcano, cuerpo_personal
