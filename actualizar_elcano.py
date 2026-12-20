@@ -501,6 +501,7 @@ except ipaddress.AddressValueError:
 FORZAR_METADATOS = os.environ.get("ELCANO_FORZAR_METADATOS") == "1"
 
 IPNS_HASH = "k51qzi5uqu5dh5qej4b9wlcr5i6vhc7rcfkekhrxqek5c9lk6gdaiik820fecs"
+IPNS_HASH_RESPALDO = "k51qzi5uqu5di462t7j4vu4akwfhvtjhy88qbupktvoacqfqe9uforjvhyi4wr"
 
 URLS_ELCANO = [
     f"http://127.0.0.1:8080/ipns/{IPNS_HASH}/hashes_acestream.m3u",
@@ -513,6 +514,14 @@ URLS_ELCANO = [
     f"https://cloudflare-ipfs.com/ipns/{IPNS_HASH}/hashes_acestream.m3u",
     f"https://dweb.link/ipns/{IPNS_HASH}/hashes_acestream.m3u",
     f"https://w3s.link/ipns/{IPNS_HASH}/hashes_acestream.m3u",
+    # Respaldo: conserva la prioridad de las fuentes anteriores.
+    f"http://127.0.0.1:8080/ipns/{IPNS_HASH_RESPALDO}/hashes_acestream.m3u",
+    f"http://127.0.0.1:8080/ipns/{IPNS_HASH_RESPALDO}/hashes.json",
+    f"https://ipfs.io/ipns/{IPNS_HASH_RESPALDO}/hashes_acestream.m3u",
+    f"https://gateway.pinata.cloud/ipns/{IPNS_HASH_RESPALDO}/hashes_acestream.m3u",
+    f"https://cloudflare-ipfs.com/ipns/{IPNS_HASH_RESPALDO}/hashes_acestream.m3u",
+    f"https://dweb.link/ipns/{IPNS_HASH_RESPALDO}/hashes_acestream.m3u",
+    f"https://w3s.link/ipns/{IPNS_HASH_RESPALDO}/hashes_acestream.m3u",
 ]
 
 archivo_casa = CARPETA_LISTAS / "Mi lista acestream"
