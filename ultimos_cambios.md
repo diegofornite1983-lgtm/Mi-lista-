@@ -1,15 +1,15 @@
-# Resumen de cambios ELCANO - 2026-12-20 20:58:10
+# Resumen de cambios ELCANO - 2026-12-20 21:59:05
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- M+ LALIGA 3 1080P **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - M+ PLUS 1080P **: identificador EPG sin confirmar (Movistar Plus+ HD)
 - NBA LEAGUE PASS *: sin EPG asignada; señal pendiente de verificar
-- IDs EPG con programas vigentes: 2951
+- IDs EPG con programas vigentes: 2949
 
 ## Mantenimiento diario
 - Canales revisados: 100
