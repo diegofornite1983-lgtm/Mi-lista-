@@ -1,11 +1,13 @@
-# Resumen de cambios ELCANO - 2026-12-21 03:59:28
+# Resumen de cambios ELCANO - 2026-12-21 04:58:18
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (2)
-- M+ LIGA DE CAMPEONES 6 1080P *
-- M+ LIGA DE CAMPEONES 6 1080P **
+## Canales eliminados (4)
+- DAZN LALIGA 2 **
+- M+ LALIGA 2 1080P **
+- M+ LALIGA 3 **
+- NBA LEAGUE PASS *
 
 ## Revision de EPG
 - M+ LALIGA 5 1080P **: sin programas vigentes confirmados (M+ LaLiga 5)
@@ -29,8 +31,7 @@
 - TYSON FURY VS ANTHONY JOSHUA **: sin identificador
 - TYSON FURY VS ANTHONY JOSHUA - 5:00 PM - NETFLIX ESPAÑOL **: sin identificador
 - TYSON FURY VS ANTHONY JOSHUA NETFLIX **: sin identificador
-- NBA LEAGUE PASS *: sin EPG asignada; señal pendiente de verificar
-- IDs EPG con programas vigentes: 2926
+- IDs EPG con programas vigentes: 2922
 
 ## Mantenimiento diario
 - Canales revisados: 100
@@ -63,7 +64,7 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 133
+- Enlaces de Elcano incorporados a la vista: 129
 - Repeticiones exactas omitidas en la vista: 0
 - TYSON FURY VS ANTHONY JOSHUA ** -> 🎾 DEPORTES Y DAZN (evento temporal)
 - TYSON FURY VS ANTHONY JOSHUA ** -> 🎾 DEPORTES Y DAZN (evento temporal)
