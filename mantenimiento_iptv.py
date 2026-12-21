@@ -926,7 +926,7 @@ FAMILIAS_NUMERADAS_V1 = (
 )
 
 
-def identidad_orden_elcano(nombre):
+def nombre_orden_elcano(nombre):
     nombre = unicodedata.normalize('NFKD', nombre.upper())
     nombre = ''.join(c for c in nombre if not unicodedata.combining(c))
     nombre = nombre.replace('⭐', '').replace('\ufe0f','').strip()
@@ -935,12 +935,16 @@ def identidad_orden_elcano(nombre):
         if nuevo == nombre:
             break
         nombre = nuevo
-    nombre = re.sub(r'\s+', ' ', nombre)
-    if nombre == 'M+ 0':
+    return re.sub(r'\s+', ' ', nombre)
+
+
+def identidad_orden_elcano(nombre):
+    nombre = nombre_orden_elcano(nombre)
+    if nombre in ('M+ 0', 'M+ PLUS', 'MOVISTAR PLUS'):
         return 'MOVISTAR PLUS'
     if nombre in ('LA 1 TVE', 'LA 1'):
         return 'LA 1'
-    if nombre in ('LA 2 TVE', 'LA 2'):
+    if re.fullmatch(r'LA 2(?: (?:HD|FHD|UHD|4K|2160P|1080P|720P|SD))?(?: (?:TVE|RTVE))?|(?:TVE|RTVE) 2', nombre):
         return 'LA 2'
     if nombre in ('ONE TORO', 'ONE TORO TV', 'ONETORO', 'ONETORO TV'):
         return 'ONETORO TV'
@@ -971,7 +975,7 @@ def agrupar_vista(texto, *, entradas, identidad_original, familias, clave_enlace
             return 1
         return 4 if estado == "no_reproduce" else 3
 
-    for _, seccion in groupby(fichas, key=lambda ficha: ficha[5]):
+    for carpeta, seccion in groupby(fichas, key=lambda ficha: ficha[5]):
         seccion = list(seccion)
         grupos = {}
         familias_presentes = {}
@@ -990,9 +994,17 @@ def agrupar_vista(texto, *, entradas, identidad_original, familias, clave_enlace
             familias_presentes.setdefault(familia, {})[identidad] = numero
 
         ordenadas = []
-        for grupo in familias_presentes.values():
+        familias_ordenadas = list(familias_presentes)
+        if carpeta == "📺 TDT ESPAÑA" and {"LA 1", "LA 2"} <= familias_presentes.keys():
+            familias_ordenadas.remove("LA 2")
+            familias_ordenadas.insert(familias_ordenadas.index("LA 1") + 1, "LA 2")
+        for familia in familias_ordenadas:
+            grupo = familias_presentes[familia]
             for identidad in sorted(grupo, key=grupo.get):
-                ordenadas.extend(sorted(grupos[identidad], key=orden_fuente))
+                ordenadas.extend(sorted(grupos[identidad], key=lambda ficha: (
+                    identidad == "MOVISTAR PLUS" and nombre_orden_elcano(ficha[4]) == "M+ PLUS",
+                    orden_fuente(ficha),
+                )))
         for hueco, ficha in zip(seccion, ordenadas, strict=True):
             posiciones[hueco[0]] = (hueco[1], lineas[ficha[0]:ficha[1]])
 

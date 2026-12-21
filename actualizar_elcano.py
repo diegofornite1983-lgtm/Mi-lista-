@@ -17,7 +17,7 @@ from pathlib import Path
 from functools import lru_cache
 
 from mantenimiento_iptv import (FAMILIAS_NUMERADAS_V1, agrupar_vista, espera_metadatos,
-                                identidad_orden_elcano)
+                                identidad_orden_elcano, nombre_orden_elcano)
 
 # FORMATO DE ORGANIZACION ELCANO V1. Los comentarios no son canales reproducibles.
 import base64
@@ -1677,6 +1677,9 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
         numerado = re.fullmatch(familia + r' (\d+)', base_canal)
         if numerado and int(numerado[1]) > limite:
             return linea
+
+    if nombre_orden_elcano(nombre) == "M+ PLUS":
+        return poner_atributo(linea, "tvg-logo", URL_LOGO_PERSONAL)
 
     if re.search(r"\bM\+\s*0\b", nombre_norm) or (
         nombre_norm.startswith("MOVISTAR PLUS") or nombre_norm.startswith("MOVISTAR+")
