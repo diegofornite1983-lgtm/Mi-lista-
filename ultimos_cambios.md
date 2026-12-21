@@ -1,16 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-21 23:23:51
+# Resumen de cambios ELCANO - 2026-12-21 23:37:31
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (7)
-- DAZN 2 1080P *
-- DAZN BALONCESTO 1080P **
-- M+ BALONCESTO **
-- M+ BALONCESTO 1080P **
-- M+ LIGA DE CAMPEONES 1080P **
-- NBA LEAGUE PASS *
-- NBA LEAGUE PASS **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - IDs EPG con programas vigentes: 2908
