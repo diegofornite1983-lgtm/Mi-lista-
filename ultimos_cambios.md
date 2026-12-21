@@ -1,13 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-21 04:58:18
+# Resumen de cambios ELCANO - 2026-12-21 05:40:28
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (4)
-- DAZN LALIGA 2 **
-- M+ LALIGA 2 1080P **
-- M+ LALIGA 3 **
-- NBA LEAGUE PASS *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - M+ LALIGA 5 1080P **: sin programas vigentes confirmados (M+ LaLiga 5)
@@ -25,20 +22,20 @@
 - DIRECT SPORT 1 1080P **: sin identificador
 - DIRECT SPORT 2 1080P **: sin identificador
 - DISNEY JR *: sin identificador
-- GOL TV 1080P **: identificador EPG sin confirmar (Gol)
+- GOL TV 1080P **: sin identificador
 - TNT SPORT 1 **: sin identificador
 - TYSON FURY VS ANTHONY JOSHUA **: sin identificador
 - TYSON FURY VS ANTHONY JOSHUA **: sin identificador
 - TYSON FURY VS ANTHONY JOSHUA - 5:00 PM - NETFLIX ESPAÑOL **: sin identificador
 - TYSON FURY VS ANTHONY JOSHUA NETFLIX **: sin identificador
-- IDs EPG con programas vigentes: 2922
+- IDs EPG con programas vigentes: 2916
 
 ## Mantenimiento diario
-- Canales revisados: 100
+- Canales revisados: 207
 - Ultima revision: 2026-12-20 07:57:59
 
 ### Reparaciones
-- 🎾 DEPORTES Y DAZN / TYC SPORTS 1080P **: logo reparado
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / DISNEY JR *: logo reparado
 
 ### Incidencias
 - 🎾 DEPORTES Y DAZN / DAZN 3 1080P **: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
@@ -52,7 +49,7 @@
 - 🎾 DEPORTES Y DAZN / DIRECT SPORT 1080P **: identificador EPG sin confirmar (vacio)
 - 🎾 DEPORTES Y DAZN / DIRECT SPORT 2 1080P **: identificador EPG sin confirmar (vacio)
 - 🎬 MOVISTAR PLUS, CINE Y SERIES / DISNEY JR *: identificador EPG sin confirmar (vacio)
-- 🎾 DEPORTES Y DAZN / GOL TV 1080P **: identificador EPG sin confirmar (Gol)
+- 🎾 DEPORTES Y DAZN / GOL TV 1080P **: identificador EPG sin confirmar (vacio)
 - ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA 5 1080P **: sin programas vigentes confirmados en las guías consultadas (M+ LaLiga 5)
 - 🎾 DEPORTES Y DAZN / TNT SPORT 1 **: identificador EPG sin confirmar (vacio)
 - 🎾 DEPORTES Y DAZN / TYSON FURY VS ANTHONY JOSHUA **: identificador EPG sin confirmar (vacio)
