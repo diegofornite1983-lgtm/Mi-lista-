@@ -1,11 +1,7 @@
-# Resumen de cambios ELCANO - 2026-12-21 15:41:37
+# Resumen de cambios ELCANO - 2026-12-21 16:02:17
 
-## Canales nuevos (5)
-- DAZN 3 1080P **
-- DAZN LALIGA 1080P *
-- M+ LIGA DE CAMPEONES 1080P *
-- M+ VAMOS 2 *
-- M+ VAMOS 3 *
+## Canales nuevos (0)
+- Ninguno.
 
 ## Canales eliminados (0)
 - Ninguno.
