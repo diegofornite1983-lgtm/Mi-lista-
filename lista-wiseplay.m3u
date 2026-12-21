@@ -578,7 +578,7 @@ acestream://15449b2419928ec35e7c5f2aeef1c0311a6f56d0
 acestream://666ef3449578113cf8b74276484c6f7cc427b651
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="DIRECT SPORT 1 1080P **" tvg-logo="https://dsports-widgets.tbxnet.com/assets/images/channels/1610.png" group-title="🎾 DEPORTES Y DAZN",DIRECT SPORT 1 1080P **
 acestream://693ff9fbea09e636890a911f25fdf17f8fda5516
-#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="DIRECT SPORT 2 1080P **" tvg-logo="https://dsports-widgets.tbxnet.com/assets/images/channels/1610.png" group-title="🎾 DEPORTES Y DAZN",DIRECT SPORT 2 1080P **
+#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="DIRECT SPORT 2 1080P **" tvg-logo="https://dsports-widgets.tbxnet.com/assets/images/channels/1612.png" group-title="🎾 DEPORTES Y DAZN",DIRECT SPORT 2 1080P **
 acestream://8b344902015dcf83c14dc8d4a9d33520cfaffec6
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="EUROSPORT 1 1080P *" tvg-id="Eurosport 1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Eurosport%201.png" group-title="🎾 DEPORTES Y DAZN",EUROSPORT 1 1080P *
 acestream://8d1dc57716dc46438dd8d682238082634278bcbf
@@ -592,7 +592,7 @@ acestream://5d6ec861f0d762ea0bdc1a76a392c240f2c41a16
 acestream://ad754cc609ee0efc371ef2f129d57b53ffb76ebe
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="EUROSPORT 2 **" tvg-id="Eurosport 2" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Eurosport%202.png" group-title="🎾 DEPORTES Y DAZN",EUROSPORT 2 **
 acestream://620c5a7c832d7e23f772b2c586317bbb1b31d93f
-#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="GOL TV 1080P **" tvg-id="Gol" tvg-logo="https://statics.goltelevision.com/shared/assets/logos/og-image2.jpg" group-title="🎾 DEPORTES Y DAZN",GOL TV 1080P **
+#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="GOL TV 1080P **" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/gol-tv-us.png" group-title="🎾 DEPORTES Y DAZN",GOL TV 1080P **
 acestream://eeb099ebf48f8af24c3fd5ade4cd40aca0d16bcb
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="M+ GOLF 1080P *" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Golf.png" tvg-id="M+ Golf HD" group-title="🎾 DEPORTES Y DAZN",M+ GOLF 1080P *
 acestream://9b47aa6d30cb6665a37a80ad390b33cac0bea6cb
