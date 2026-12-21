@@ -1,18 +1,14 @@
-# Resumen de cambios ELCANO - 2026-12-21 11:58:22
+# Resumen de cambios ELCANO - 2026-12-21 12:58:22
 
-## Canales nuevos (3)
-- DAZN 2 **
-- DAZN BALONCESTO 1080P *
-- DAZN BALONCESTO 1080P **
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (3)
-- M+ VAMOS 2 *
-- M+ VAMOS 2 1080P *
-- M+ VAMOS 3 *
+## Canales eliminados (1)
+- DAZN LALIGA **
 
 ## Revision de EPG
 - DAZN 3 1080P *: sin programas vigentes confirmados (DAZN 3 HD)
-- IDs EPG con programas vigentes: 2922
+- IDs EPG con programas vigentes: 2918
 
 ## Mantenimiento diario
 - Canales revisados: 99
@@ -29,5 +25,5 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 27
+- Enlaces de Elcano incorporados a la vista: 26
 - Repeticiones exactas omitidas en la vista: 0
