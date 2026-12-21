@@ -1,10 +1,11 @@
-# Resumen de cambios ELCANO - 2026-12-21 02:58:18
+# Resumen de cambios ELCANO - 2026-12-21 03:59:28
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (2)
+- M+ LIGA DE CAMPEONES 6 1080P *
+- M+ LIGA DE CAMPEONES 6 1080P **
 
 ## Revision de EPG
 - M+ LALIGA 5 1080P **: sin programas vigentes confirmados (M+ LaLiga 5)
@@ -62,7 +63,7 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 136
+- Enlaces de Elcano incorporados a la vista: 133
 - Repeticiones exactas omitidas en la vista: 0
 - TYSON FURY VS ANTHONY JOSHUA ** -> 🎾 DEPORTES Y DAZN (evento temporal)
 - TYSON FURY VS ANTHONY JOSHUA ** -> 🎾 DEPORTES Y DAZN (evento temporal)
