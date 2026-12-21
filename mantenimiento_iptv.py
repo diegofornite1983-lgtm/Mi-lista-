@@ -338,6 +338,37 @@ LOGOS_SENALES_VERIFICADAS = {
 }
 
 
+EPG_SIN_FEED_CONFIRMADO = {
+    "GOL TV", "TNT SPORTS 1", "DISNEY JR", "DIRECT SPORT", "DIRECT SPORT 1", "DIRECT SPORT 2",
+}
+
+LOGOS_OPERADOR = {
+    "DIRECT SPORT": "https://dsports-widgets.tbxnet.com/assets/images/channels/1610.png",
+    "DIRECT SPORT 1": "https://dsports-widgets.tbxnet.com/assets/images/channels/1610.png",
+    "DIRECT SPORT 2": "https://dsports-widgets.tbxnet.com/assets/images/channels/1612.png",
+    # Imagen corporativa sin país ni variante; la guía regional se resuelve aparte.
+    "GOL TV": "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-states/gol-tv-us.png",
+}
+
+def logo_de_otra_variante(nombre, url, clave_canal):
+    """Solo compara numeraciones del mismo nombre en el catálogo conocido."""
+    ref = referencia_logo(url, {})
+    if not ref or ref[0] != "tv-logo/tv-logos":
+        return False
+    archivo = Path(ref[1]).stem
+    marca = re.fullmatch(r"(.+)-([a-z]{2})", archivo, re.I)
+    if not marca:
+        return False
+    clave_nombre = clave_canal(nombre)
+    pais, _, nombre_base = clave_nombre.rpartition("|")
+    clave_logo = clave_canal(marca[1].replace("-", " "))
+    numero_nombre = re.fullmatch(r"(.+) (\d+)", nombre_base)
+    numero_logo = re.fullmatch(r"(.+) (\d+)", clave_logo)
+    return bool(numero_nombre and numero_logo and numero_nombre[1] == numero_logo[1]
+                and (numero_nombre[2] != numero_logo[2]
+                     or pais and pais != marca[2].upper() and {pais, marca[2].upper()} != {"GB", "UK"}))
+
+
 LOGOS_PERMANENTES_VERIFICADOS = {
     "TNT SPORTS 1": "argentina/tnt-sports-ar.png",
     "TYC SPORTS": "argentina/tyc-sports-ar.png",
@@ -354,6 +385,19 @@ def completar_permanente(linea, nombre, vigentes, *, personal=False):
     identidad = identidad_orden_elcano(nombre)
     guias = EPG_PERMANENTES_VERIFICADAS.get(identidad, ())
     actual = atributo(linea, "tvg-id")
+    if (identidad == "GOL TV" and actual.upper() in {"GOL", "GOL.TV.US2", "GOL.PLAY.ES", "GOL.TV"}
+            or identidad == "DISNEY JR" and (re.search(r"\.(?:US\d*|PT|NL|ES)$", actual, re.I)
+                                            or "DISNEY CHANNEL" in actual.upper())):
+        linea = re.sub(r'\s+tvg-id="[^"]*"', "", linea, count=1, flags=re.I)
+        actual = ""
+    logo_actual = atributo(linea, "tvg-logo")
+    operador = LOGOS_OPERADOR.get(identidad)
+    incompatible = (
+        identidad == "GOL TV" and urllib.parse.urlsplit(logo_actual).hostname == "statics.goltelevision.com"
+        or identidad == "DIRECT SPORT 2" and logo_actual == LOGOS_OPERADOR["DIRECT SPORT 1"]
+    )
+    if operador and (not logo_actual or incompatible) and comprobar_logo(operador, calidad=True) == "ok":
+        linea = poner(linea, "tvg-logo", operador)
     if not actual:
         confirmado = next((cid for cid in guias if cid in vigentes), "")
         linea = poner(linea, "tvg-id", confirmado)
@@ -676,6 +720,9 @@ def conservar_logos_publicados(automatico, publicado, clave_canal, estado, *, fo
     for linea in automatico.splitlines(keepends=True):
         original = linea.rstrip("\r\n")
         u = candidatos.get(identidad(original), "")
+        destino = LOGOS_OPERADOR.get(identidad_orden_elcano(ficha_logo(original)))
+        if destino and atributo(original, "tvg-logo") == destino:
+            u = ""
         if u and cache.get(u, {}).get("estado") != "roto":
             # Un fallo temporal de red no debe revertir un logo publicado.
             linea = poner(original, "tvg-logo", u) + linea[len(original):]
@@ -726,10 +773,18 @@ def revisar(
     vigentes_comprobados = {cid for url in fuentes if url not in sin_comprobar
                            for cid, fin in registros.get(url, {}).get("vigencia", {}).items() if fin > ahora}
     completas = all(registros.get(url, {}).get("complementaria") for url in sin_comprobar)
-    if diario or revisar_catalogos:
+    incidencias_previas = {d.rsplit(": logo ", 1)[0] for d in estado.get("incidencias_logos", [])
+                           if d.endswith(": logo ausente o no encontrado")}
+    pendientes_auto = {
+        l for l, es_personal in entradas if not es_personal
+        and not re.search(r"\b(?:VS|EVENTOS?)\b|\d{1,2}:\d{2}", ficha_logo(l), re.I) and (
+            not atributo(l, "tvg-logo") or f'{atributo(l, "group-title")} / {ficha_logo(l)}' in incidencias_previas)
+    }
+    if diario or revisar_catalogos or pendientes_auto:
         urls = {atributo(l, "tvg-logo") for l, _ in entradas} - {""}
         if not diario:
-            urls = {url for url in urls if (ref := referencia_logo(url, logos_previos)) and ref[0] in revisar_catalogos}
+            urls = ({url for url in urls if (ref := referencia_logo(url, logos_previos))
+                     and ref[0] in revisar_catalogos} | {atributo(l, "tvg-logo") for l in pendientes_auto}) - {""}
         urls = sorted(urls)
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
             resultado = dict(zip(urls, pool.map(
@@ -742,7 +797,7 @@ def revisar(
         comprobaciones_extra = {logo: estado for logo, estado, _, _ in resultado.values()}
         incidencias, cambios, revisadas = set(), set(), set()
         for l, es_personal in entradas:
-            if not diario and atributo(l, "tvg-logo") not in resultado:
+            if not diario and l not in pendientes_auto and atributo(l, "tvg-logo") not in resultado:
                 continue
             nombre = l.rsplit(",", 1)[-1].strip()
             zona = atributo(l, "group-title")
@@ -753,6 +808,7 @@ def revisar(
             # Un ID existente nunca se sustituye por falta temporal de programas.
             # Un ID inexistente solo se corrige si el nombre XMLTV es inequivoco.
             if (diario and cid not in por_id and (not es_personal or not cid) and not epg_sin_identidad(nombre)
+                    and identidad_orden_elcano(nombre) not in EPG_SIN_FEED_CONFIRMADO
                     and atributo(l, "epg-provisional") != "1"
                     and atributo(l, "epg-senal-sin-verificar") != "1"):
                 candidatos = alias.get(clave(tvg), set()) if tvg else set()
@@ -768,7 +824,7 @@ def revisar(
             if es_personal and logo:
                 if estado_logo != "ok":
                     incidencias.add(f"{etiqueta}: logo no verificable (se conserva)")
-            elif logo_revisado != logo:
+            elif logo_revisado and logo_revisado != logo and estado_logo != "roto":
                 nuevo = poner(nuevo, "tvg-logo", logo_revisado)
                 previo = logos_previos.get(referencia, {})
                 anterior_fijado = ""

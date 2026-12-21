@@ -17,7 +17,7 @@ from pathlib import Path
 from functools import lru_cache
 
 from mantenimiento_iptv import (FAMILIAS_NUMERADAS_V1, agrupar_vista, espera_metadatos,
-                                identidad_orden_elcano, nombre_orden_elcano)
+                                identidad_orden_elcano, nombre_orden_elcano, EPG_SIN_FEED_CONFIRMADO)
 
 # FORMATO DE ORGANIZACION ELCANO V1. Los comentarios no son canales reproducibles.
 import base64
@@ -1103,7 +1103,7 @@ def cargar_ids_epg():
 def buscar_id_epg(nombre):
     """Busca el ID XMLTV por nombre exacto y después por alias controlados."""
     clave = clave_canal(nombre)
-    if identidad_orden_elcano(nombre) in {"GOL TV", "TNT SPORTS 1"}:
+    if identidad_orden_elcano(nombre) in EPG_SIN_FEED_CONFIRMADO:
         return None
 
     nba = re.fullmatch(r"NBA LEAGUE PASS(?: (\d+))?", clave_epg_segura(nombre))
@@ -2035,7 +2035,7 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
 
 def reutilizar_epg_confirmada(linea, nombre, vigentes_confirmados):
     """Repara IDs ausentes o inexistentes, sin sustituir IDs validos por cortes de EPG."""
-    if identidad_orden_elcano(nombre) in {"GOL TV", "TNT SPORTS 1"}:
+    if identidad_orden_elcano(nombre) in EPG_SIN_FEED_CONFIRMADO:
         return linea
     if re.fullmatch(r"OFF(?:\s*\*{1,2})?", nombre.strip(), re.IGNORECASE):
         return linea
@@ -2047,7 +2047,20 @@ def reutilizar_epg_confirmada(linea, nombre, vigentes_confirmados):
     if not clave or re.search(r"\b(?:NBA LEAGUE PASS|UFC)\b", clave):
         return linea
     actual = re.search(r'\btvg-id="([^"\r\n]*)"', linea, re.I)
-    if actual and actual.group(1) in IDS_EPG_DISPONIBLES:
+    if actual and actual[1] in IDS_EPG_DISPONIBLES:
+        cid = actual[1]
+        exactos = epg_exactas_vigentes(nombre) & vigentes_confirmados
+        if cid not in exactos and len(exactos) == 1:
+            ahora = time.time()
+            muestras = {
+                alias for registro in REGISTROS_EPG_AUTO.values()
+                if not registro.get("fallo")
+                and registro.get("intento", registro.get("fecha", 0)) <= registro.get("fecha", 0)
+                and 0 <= ahora - registro.get("fecha", 0) < registro.get("frescura_maxima", 28800)
+                for alias in registro.get("canales", {}).get(cid, ())
+            }
+            if muestras and all(clave_epg_segura(alias) != clave for alias in muestras):
+                return poner_atributo(linea, "tvg-id", next(iter(exactos)))
         return linea
     # La clave conserva pais, numeros y OP. No resolver conflictos por orden.
     candidatos = set(epg_exactas_vigentes(nombre)) | set(EPG_VARIANTES.get(clave, ()))
@@ -2097,12 +2110,12 @@ def recordar_epg_verificada(linea, nombre):
         EPG_MEMORIA[clave_epg_segura(nombre)] = cid[1]
 
 
-def completar_metadatos(linea, nombre):
+def completar_metadatos(linea, nombre, *, personal=False):
     if re.fullmatch(r"OFF(?:\s*\*{1,2})?", nombre.strip(), re.IGNORECASE):
         return linea
-    from mantenimiento_iptv import completar_permanente
-    linea = completar_permanente(linea, nombre, EPG_VIGENTES)
-    if identidad_orden_elcano(nombre) in {"GOL TV", "TNT SPORTS 1"}:
+    from mantenimiento_iptv import completar_permanente, logo_de_otra_variante
+    linea = completar_permanente(linea, nombre, EPG_VIGENTES, personal=personal)
+    if identidad_orden_elcano(nombre) in EPG_SIN_FEED_CONFIRMADO:
         return linea
     if not re.search(r'\b(?:epg-senal-sin-verificar="1"|tvg-id="[^"]+")', linea, re.I):
         clave = clave_epg_segura(nombre)
@@ -2112,13 +2125,16 @@ def completar_metadatos(linea, nombre):
             guia = next(iter(candidatos))
         if guia:
             linea = poner_atributo(linea, "tvg-id", guia)
-    if not re.search(r'\btvg-logo="[^"]+"', linea, re.I):
+    logo_actual = re.search(r'\btvg-logo="([^"]+)"', linea, re.I)
+    incompatible = not personal and logo_actual and logo_de_otra_variante(
+        nombre, logo_actual[1], clave_epg_segura)
+    if not logo_actual or incompatible:
         guia_logo = ""
         if not re.search(r'\b(?:epg-provisional|epg-senal-sin-verificar)="1"', linea, re.I):
             cid = re.search(r'\btvg-id="([^"]+)"', linea, re.I)
             if cid:
                 guia_logo = cid[1]
-        logo = logo_automatico(nombre, tvg_id=guia_logo)
+        logo = logo_automatico(nombre, descartar=logo_actual[1] if incompatible else "", tvg_id=guia_logo)
         if logo:
             linea = poner_atributo(linea, "tvg-logo", logo)
     return linea
@@ -2148,7 +2164,7 @@ def normalizar_linea_personal(linea):
         aplicada = poner_atributo(aplicada, "tvg-logo", logo_puesto.group(1))
     if id_puesto:
         aplicada = poner_atributo(aplicada, "tvg-id", id_puesto.group(1))
-    return completar_metadatos(aplicada, nombre).rstrip("\r\n") + fin_linea
+    return completar_metadatos(aplicada, nombre, personal=True).rstrip("\r\n") + fin_linea
 
 
 # ==========================================================
