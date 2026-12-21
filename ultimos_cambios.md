@@ -1,16 +1,22 @@
-# Resumen de cambios ELCANO - 2026-12-21 01:20:49
+# Resumen de cambios ELCANO - 2026-12-21 02:35:11
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- M+ DEPORTES 8 1080P **
+## Canales eliminados (8)
+- DAZN 1 *
+- DAZN BALONCESTO 3 *
+- ESPORT3 *
+- ESPORT3 1080P *
+- M+ BALONCESTO 1080P *
+- M+ BALONCESTO 3 1080P *
+- M+ DEPORTES 3 *
+- M+ DEPORTES 4 *
 
 ## Revision de EPG
 - M+ LALIGA 5 1080P **: sin programas vigentes confirmados (M+ LaLiga 5)
 - DAZN LALIGA 5 1080P **: sin programas vigentes confirmados (DAZN LaLiga 5)
 - SKY SPORTS LALIGA 1080P **: EPG fijo (SkySports16.mx) por nombre; señal pendiente de verificar
-- DAZN MOTOGP 1080P *: sin programas vigentes confirmados (DAZN MotoGP)
 - DAZN MOTOGP 1080P *: sin programas vigentes confirmados (DAZN MotoGP)
 - DAZN MOTOGP 1080P **: sin programas vigentes confirmados (DAZN MotoGP)
 - DAZN MOTOGP 1080P **: sin programas vigentes confirmados (DAZN MotoGP)
@@ -24,14 +30,13 @@
 - DIRECT SPORT 2 1080P **: sin identificador
 - DISNEY JR *: sin identificador
 - GOL TV 1080P **: identificador EPG sin confirmar (Gol)
-- LA OTRA 1080P **: sin identificador
 - TNT SPORT 1 **: sin identificador
 - TYSON FURY VS ANTHONY JOSHUA **: sin identificador
 - TYSON FURY VS ANTHONY JOSHUA **: sin identificador
 - TYSON FURY VS ANTHONY JOSHUA - 5:00 PM - NETFLIX ESPAÑOL **: sin identificador
 - TYSON FURY VS ANTHONY JOSHUA NETFLIX **: sin identificador
 - NBA LEAGUE PASS *: sin EPG asignada; señal pendiente de verificar
-- IDs EPG con programas vigentes: 2928
+- IDs EPG con programas vigentes: 2926
 
 ## Mantenimiento diario
 - Canales revisados: 100
@@ -51,9 +56,8 @@
 - 🎾 DEPORTES Y DAZN / DIRECT SPORT 1 1080P **: identificador EPG sin confirmar (vacio)
 - 🎾 DEPORTES Y DAZN / DIRECT SPORT 1080P **: identificador EPG sin confirmar (vacio)
 - 🎾 DEPORTES Y DAZN / DIRECT SPORT 2 1080P **: identificador EPG sin confirmar (vacio)
-- 🎾 DEPORTES Y DAZN / DISNEY JR *: identificador EPG sin confirmar (vacio)
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / DISNEY JR *: identificador EPG sin confirmar (vacio)
 - 🎾 DEPORTES Y DAZN / GOL TV 1080P **: identificador EPG sin confirmar (Gol)
-- 🎾 DEPORTES Y DAZN / LA OTRA 1080P **: identificador EPG sin confirmar (vacio)
 - ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA 5 1080P **: sin programas vigentes confirmados en las guías consultadas (M+ LaLiga 5)
 - 🎾 DEPORTES Y DAZN / TNT SPORT 1 **: identificador EPG sin confirmar (vacio)
 - 🎾 DEPORTES Y DAZN / TYSON FURY VS ANTHONY JOSHUA **: identificador EPG sin confirmar (vacio)
@@ -65,17 +69,9 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 145
+- Enlaces de Elcano incorporados a la vista: 136
 - Repeticiones exactas omitidas en la vista: 0
-- DIRECT SPORT 1080P ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
-- DIRECT SPORT 1 1080P ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
-- DIRECT SPORT 2 1080P ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
-- DISNEY JR * -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
-- GOL TV 1080P ** -> 🎾 DEPORTES Y DAZN (categoria de origen)
-- LA OTRA 1080P ** -> 🎾 DEPORTES Y DAZN (categoria de origen)
-- TNT SPORT 1 ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
-- TYC SPORTS 1080P ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
-- TYSON FURY VS ANTHONY JOSHUA ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
-- TYSON FURY VS ANTHONY JOSHUA ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
-- TYSON FURY VS ANTHONY JOSHUA - 5:00 PM - NETFLIX ESPAÑOL ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
-- TYSON FURY VS ANTHONY JOSHUA NETFLIX ** -> 🎾 DEPORTES Y DAZN (provisional sin categoria conocida)
+- TYSON FURY VS ANTHONY JOSHUA ** -> 🎾 DEPORTES Y DAZN (evento temporal)
+- TYSON FURY VS ANTHONY JOSHUA ** -> 🎾 DEPORTES Y DAZN (evento temporal)
+- TYSON FURY VS ANTHONY JOSHUA - 5:00 PM - NETFLIX ESPAÑOL ** -> 🎾 DEPORTES Y DAZN (evento temporal)
+- TYSON FURY VS ANTHONY JOSHUA NETFLIX ** -> 🎾 DEPORTES Y DAZN (evento temporal)
