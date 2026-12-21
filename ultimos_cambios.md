@@ -1,16 +1,16 @@
-# Resumen de cambios ELCANO - 2026-12-21 19:26:58
+# Resumen de cambios ELCANO - 2026-12-21 20:10:28
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- M+ VAMOS 2 *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - DAZN 3 1080P *: sin programas vigentes confirmados (DAZN 3 HD)
 - DAZN 3 1080P **: sin programas vigentes confirmados (DAZN 3 HD)
 - DAZN 4 1080P *: sin programas vigentes confirmados (DAZN 4 HD)
-- IDs EPG con programas vigentes: 2914
+- IDs EPG con programas vigentes: 2911
 
 ## Mantenimiento diario
 - Canales revisados: 99
