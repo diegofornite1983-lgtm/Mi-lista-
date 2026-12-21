@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-21 05:40:28
+# Resumen de cambios ELCANO - 2026-12-21 06:06:40
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -28,7 +28,7 @@
 - TYSON FURY VS ANTHONY JOSHUA **: sin identificador
 - TYSON FURY VS ANTHONY JOSHUA - 5:00 PM - NETFLIX ESPAÑOL **: sin identificador
 - TYSON FURY VS ANTHONY JOSHUA NETFLIX **: sin identificador
-- IDs EPG con programas vigentes: 2916
+- IDs EPG con programas vigentes: 2906
 
 ## Mantenimiento diario
 - Canales revisados: 207
