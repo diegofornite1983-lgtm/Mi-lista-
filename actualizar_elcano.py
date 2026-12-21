@@ -181,8 +181,8 @@ REGLAS_CARPETA_V1 = (
     (2, r'M\+ LIGA DE CAMPEONES(?: \d+)?|(?:UEFA )?CHAMPIONS LEAGUE(?: \d+)?'),
     (3, r'DAZN (?:F1|FORMULA 1|MOTOGP)(?: \d+)?|SKY (?:SPORTS? )?(?:MOTOGP|F1)(?: \d+)?|RALLY TV(?: \d+)?|F1 TV(?: PRO)?'),
     (5, r'(?:M\+|DAZN) BALONCESTO(?: \d+)?|NBA(?: LEAGUE PASS(?: \d+)?| ESPN)?|(?:EURO|EURO )LIGA(?: \d+)?'),
-    (6, r'LA [12]|LA OTRA|TVE 1|RTVE 1|CUATRO|TELECINCO|A PUNT|ANTENA 3|LA SEXTA|LASEXTA|ESPORT3|TELEDEPORTE|REAL MADRID TV|NEOX|NOVA|MEGA|ENERGY|FDF|DIVINITY|BE MAD|CLAN|TV3|33|24H|CANAL SUR(?: ANDALUCIA| 2 ACCESIBLE| MAS NOTICIAS)?|TVG(?: 2)?|ETB [12]|CANAL EXTREMADURA|7TV ANDALUCIA|TV CANARIA(?: \(RTVC\))?'),
-    (4, r'TNT SPORTS?(?: \d+)?|TYC SPORTS(?: INTERNACIONAL| PLAY)?|DIRECT SPORT(?: \d+)?|GOL (?:TV|PLAY)|DAZN \d+|M\+ (?:DEPORTES|VAMOS|GOLF)(?: \d+)?|EUROSPORT \d+(?: \(SPORT TV\))?|SKY SPORTS? (?:GOLF|TENNIS)(?: \d+)?|TENNIS CHANNEL(?: \d+)?|UFC(?: \d+)?|SPORT TV\s*\+|SPORT TV\s*\d+|BEIN SPORTS(?: \d+)? TR'),
+    (6, r'LA [12]|LA OTRA|(?:ES \| )?GOL PLAY(?: ESPANA)?|TVE 1|RTVE 1|CUATRO|TELECINCO|A PUNT|ANTENA 3|LA SEXTA|LASEXTA|ESPORT3|TELEDEPORTE|REAL MADRID TV|NEOX|NOVA|MEGA|ENERGY|FDF|DIVINITY|BE MAD|CLAN|TV3|33|24H|CANAL SUR(?: ANDALUCIA| 2 ACCESIBLE| MAS NOTICIAS)?|TVG(?: 2)?|ETB [12]|CANAL EXTREMADURA|7TV ANDALUCIA|TV CANARIA(?: \(RTVC\))?'),
+    (4, r'TNT SPORTS?(?: \d+)?|TYC SPORTS(?: INTERNACIONAL| PLAY)?|DIRECT SPORT(?: \d+)?|GOL TV|DAZN \d+|M\+ (?:DEPORTES|VAMOS|GOLF)(?: \d+)?|EUROSPORT \d+(?: \(SPORT TV\))?|SKY SPORTS? (?:GOLF|TENNIS)(?: \d+)?|TENNIS CHANNEL(?: \d+)?|UFC(?: \d+)?|SPORT TV\s*\+|SPORT TV\s*\d+|BEIN SPORTS(?: \d+)? TR'),
 )
 ORIGEN_CARPETA_V1 = {
     'LA LIGA': 0, 'LALIGA': 0, 'RFEF': 0, 'HYPERMOTION': 0,
@@ -280,12 +280,14 @@ def ordenar_vista_elcano(automatico, personal, grupos_origen, salto='\n', *, ant
         identidad = identidad_orden_elcano(nombre)
         if motivo == 'excluido':
             raise ValueError('El origen contiene un canal que debia estar excluido.')
+        provisional = False
         if grupo is None:
             grupo = ubicaciones.get((k, identidad))
             if grupo not in por_carpeta:
-                avisos.append(nombre + ': identidad sin categoria confirmada; pendiente en la fuente de Elcano.')
-                continue
-            motivo = 'identidad sin confirmar; se conserva su carpeta publicada'
+                grupo = CARPETAS_ELCANO_V1[4]
+            provisional = grupo == CARPETAS_ELCANO_V1[4]
+            motivo = ('identidad sin confirmar; carpeta provisional' if provisional
+                      else 'identidad sin confirmar; se conserva su carpeta publicada')
         if k in procesados:
             deduplicados.append(nombre)
             continue
@@ -294,7 +296,9 @@ def ordenar_vista_elcano(automatico, personal, grupos_origen, salto='\n', *, ant
         exactas = [x for x in vistas if identidad_orden_elcano(x[4]) == identidad]
         familia, numero = familia_orden_elcano(nombre)
         misma_familia = [x for x in vistas if familia_orden_elcano(x[4])[0] == familia]
-        if exactas:
+        if provisional:
+            ancla = vistas[-1][1] if vistas else anclas_vacias[grupo]
+        elif exactas:
             ancla = exactas[0][0]
         elif misma_familia:
             anteriores = [x for x in misma_familia if familia_orden_elcano(x[4])[1] <= numero]
@@ -304,7 +308,7 @@ def ordenar_vista_elcano(automatico, personal, grupos_origen, salto='\n', *, ant
         # 1080P/FHD primero; otras calidades y variantes en orden estable.
         calidad = calidad_canal(nombre.upper())
         prioridad = {1: 0, 0: 1, 2: 2, 3: 3}[calidad]
-        orden = (orden_carpetas[grupo], 1 if exactas else 0, familia, numero, identidad, prioridad, indice)
+        orden = (orden_carpetas[grupo], 2 if provisional else int(bool(exactas)), familia, numero, identidad, prioridad, indice)
         if k in propias_por_id:
             anterior = propias_por_id[k]
             deduplicados.append(nombre)
