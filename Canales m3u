@@ -196,8 +196,6 @@ http://100.90.204.66:6878/ace/getstream?id=2a05a020dfe97aaa0665bb7551022868b2a88
 # ==========================================
 # CARPETA: 🎾 DEPORTES Y DAZN
 # ==========================================
-#EXTINF:-1 tvg-name="RTP Internacional" tvg-id="RTP.Internacional.pt" tvg-logo="https://raw.githubusercontent.com/LITUATUI/M3UPT/main/logos/RTP-Internacional.png" group-title="🎾 DEPORTES Y DAZN",RTP INTERNACIONAL - PRUEBA EPG
-https://streaming-live.rtp.pt/liverepeater/smil:rtpi.smil/playlist.m3u8
 #EXTINF:-1 tvg-name="LOS OTROS EVENTOS" tvg-logo="https://i.ibb.co/p67t65fQ/IMG-0429.png" group-title="🎾 DEPORTES Y DAZN",LOS OTROS EVENTOS
 http://100.90.204.66:6878/ace/getstream?id=af98c733ac41e4bbc7f0be03cfe372e540bdc641
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="DAZN 1 1080P **" tvg-id="DAZN 1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%201.png" group-title="🎾 DEPORTES Y DAZN",DAZN 1 1080P **
