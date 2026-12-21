@@ -1,32 +1,23 @@
-# Resumen de cambios ELCANO - 2026-12-22 00:05:30
+# Resumen de cambios ELCANO - 2026-12-21 23:23:51
 
-## Canales nuevos (6)
-- DAZN 2 **
+## Canales nuevos (0)
+- Ninguno.
+
+## Canales eliminados (7)
+- DAZN 2 1080P *
+- DAZN BALONCESTO 1080P **
 - M+ BALONCESTO **
-- M+ BALONCESTO 1080P *
 - M+ BALONCESTO 1080P **
+- M+ LIGA DE CAMPEONES 1080P **
 - NBA LEAGUE PASS *
 - NBA LEAGUE PASS **
 
-## Canales eliminados (8)
-- DAZN 1 *
-- DAZN LALIGA *
-- DAZN LALIGA **
-- DAZN LALIGA 1080P *
-- DAZN LALIGA 1080P **
-- M+ LIGA DE CAMPEONES *
-- M+ VAMOS *
-- M+ VAMOS 1080P *
-
 ## Revision de EPG
-- NBA LEAGUE PASS *: sin EPG asignada; señal pendiente de verificar
-- NBA LEAGUE PASS *: sin EPG asignada; señal pendiente de verificar
-- NBA LEAGUE PASS **: sin EPG asignada; señal pendiente de verificar
 - IDs EPG con programas vigentes: 2908
 
 ## Mantenimiento diario
 - Canales revisados: 99
-- Ultima revision: 2026-12-21 07:58:20
+- Ultima revision: 2026-12-21 06:58:20
 
 ### Reparaciones
 - Ninguna.
@@ -38,5 +29,5 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 16
+- Enlaces de Elcano incorporados a la vista: 8
 - Repeticiones exactas omitidas en la vista: 0
