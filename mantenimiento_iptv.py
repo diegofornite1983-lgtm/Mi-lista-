@@ -338,6 +338,33 @@ LOGOS_SENALES_VERIFICADAS = {
 }
 
 
+LOGOS_PERMANENTES_VERIFICADOS = {
+    "TNT SPORTS 1": "argentina/tnt-sports-ar.png",
+    "TYC SPORTS": "argentina/tyc-sports-ar.png",
+}
+EPG_PERMANENTES_VERIFICADAS = {
+    "LA OTRA": ("La Otra", "La.Otra.es"),
+    "TYC SPORTS": ("TyC Sports",),
+}
+
+
+def completar_permanente(linea, nombre, vigentes, *, personal=False):
+    if personal:
+        return linea
+    identidad = identidad_orden_elcano(nombre)
+    guias = EPG_PERMANENTES_VERIFICADAS.get(identidad, ())
+    actual = atributo(linea, "tvg-id")
+    if not actual:
+        confirmado = next((cid for cid in guias if cid in vigentes), "")
+        linea = poner(linea, "tvg-id", confirmado)
+    ruta = LOGOS_PERMANENTES_VERIFICADOS.get(identidad)
+    if ruta and not atributo(linea, "tvg-logo"):
+        logo = "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/" + ruta
+        if comprobar_logo(logo, calidad=True) == "ok":
+            linea = poner(linea, "tvg-logo", logo)
+    return linea
+
+
 def completar_senales_verificadas(texto, vigentes, *, personal=False):
     """Completa señales verificadas respetando las imágenes elegidas por el usuario."""
     catalogo = "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/"
@@ -346,6 +373,7 @@ def completar_senales_verificadas(texto, vigentes, *, personal=False):
         nombre = ficha_logo(linea)
         cid = atributo(linea, "tvg-id")
         if nombre:
+            linea = completar_permanente(linea, nombre, vigentes, personal=personal)
             nombre = re.sub(r"\b(?:2160P|1080P|720P|4K|FHD|UHD|HD|SD)\b|[*⭐️]",
                             " ", nombre.upper())
             nombre = " ".join(nombre.split())
@@ -930,10 +958,10 @@ def nombre_orden_elcano(nombre):
     nombre = unicodedata.normalize('NFKD', nombre.upper())
     nombre = ''.join(c for c in nombre if not unicodedata.combining(c))
     nombre = nombre.replace('⭐', '').replace('\ufe0f','').strip()
-    while True:
-        nuevo = re.sub(r'(?:\s*\*+|\s+(?:2160P|1080P|720P|4K|UHD|FHD|HD|SD)|\s+OP\.\s*\d+)\s*$', '', nombre).strip()
-        if nuevo == nombre:
-            break
+    calidad = r"(?:2160[PI]|1080[PI]|720[PI]|4K|FHD|UHD|HD|SD)(?: ?(?:25|30|50|60)(?:HZ|FPS)?)?"
+    variante = re.compile(r"(?:\s*\*+|\s*\[SHICKAT\]|\s+(?:" + calidad
+                          + r"|\(" + calidad + r"\)|\[" + calidad + r"\])|\s+OP\.\s*\d+)\s*$")
+    while (nuevo := variante.sub("", nombre).strip()) != nombre:
         nombre = nuevo
     return re.sub(r'\s+', ' ', nombre)
 
@@ -946,6 +974,12 @@ def identidad_orden_elcano(nombre):
         return 'LA 1'
     if re.fullmatch(r'LA 2(?: (?:HD|FHD|UHD|4K|2160P|1080P|720P|SD))?(?: (?:TVE|RTVE))?|(?:TVE|RTVE) 2', nombre):
         return 'LA 2'
+    if nombre in ('LA OTRA', 'LAOTRA'):
+        return 'LA OTRA'
+    if re.fullmatch(r'TNT SPORT(?: \d+)?', nombre):
+        return nombre.replace('TNT SPORT', 'TNT SPORTS', 1)
+    if nombre == 'DISNEY JUNIOR':
+        return 'DISNEY JR'
     if nombre in ('ONE TORO', 'ONE TORO TV', 'ONETORO', 'ONETORO TV'):
         return 'ONETORO TV'
     return nombre

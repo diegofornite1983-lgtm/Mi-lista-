@@ -177,12 +177,12 @@ def excluido_elcano_v1(nombre):
 # Los numeros de canal son identidad, no opciones. No se suprimen paises ni HDR.
 REGLAS_CARPETA_V1 = (
     (0, r'(?:M\+ LALIGA|DAZN LALIGA|LALIGA TV HYPERMOTION|HYPERMOTION)(?: \d+)?(?: HDR(?: \(SOLO EVENTOS\))?| BAR)?|RFEF(?: TV)?(?: \d+)?|PRIMERA FEDERACION(?: \d+)?|SKY SPORTS LALIGA(?: \d+)?'),
-    (1, r'MOVISTAR PLUS|ONETORO TV|M\+ (?:ESTRENOS|ACCION|COMEDIA|THRILLER|DRAMA|HITS|INDIE|CINE ESPANOL|DOCUMENTALES|ORIGINALES)(?: \d+)?|NAVIDAD POR M\+|ESTRENOS|ACCION|COMEDIA|AXN MOVIES|SOMOS|FLIXOLE \d+|SKYSHOWTIME(?: \d+)?|HBO MAX AVANCES|CAZA Y PESCA|HISTORIA(?: \(MULTIAUDIO\))?'),
+    (1, r'MOVISTAR PLUS|ONETORO TV|DISNEY (?:JR|JUNIOR)|M\+ (?:ESTRENOS|ACCION|COMEDIA|THRILLER|DRAMA|HITS|INDIE|CINE ESPANOL|DOCUMENTALES|ORIGINALES)(?: \d+)?|NAVIDAD POR M\+|ESTRENOS|ACCION|COMEDIA|AXN MOVIES|SOMOS|FLIXOLE \d+|SKYSHOWTIME(?: \d+)?|HBO MAX AVANCES|CAZA Y PESCA|HISTORIA(?: \(MULTIAUDIO\))?'),
     (2, r'M\+ LIGA DE CAMPEONES(?: \d+)?|(?:UEFA )?CHAMPIONS LEAGUE(?: \d+)?'),
     (3, r'DAZN (?:F1|FORMULA 1|MOTOGP)(?: \d+)?|SKY (?:SPORTS? )?(?:MOTOGP|F1)(?: \d+)?|RALLY TV(?: \d+)?|F1 TV(?: PRO)?'),
     (5, r'(?:M\+|DAZN) BALONCESTO(?: \d+)?|NBA(?: LEAGUE PASS(?: \d+)?| ESPN)?|(?:EURO|EURO )LIGA(?: \d+)?'),
-    (6, r'LA [12]|TVE 1|RTVE 1|CUATRO|TELECINCO|A PUNT|ANTENA 3|LA SEXTA|LASEXTA|ESPORT3|TELEDEPORTE|REAL MADRID TV|NEOX|NOVA|MEGA|ENERGY|FDF|DIVINITY|BE MAD|CLAN|TV3|33|24H|CANAL SUR(?: ANDALUCIA| 2 ACCESIBLE| MAS NOTICIAS)?|TVG(?: 2)?|ETB [12]|CANAL EXTREMADURA|7TV ANDALUCIA|TV CANARIA(?: \(RTVC\))?'),
-    (4, r'DAZN \d+|M\+ (?:DEPORTES|VAMOS|GOLF)(?: \d+)?|EUROSPORT \d+(?: \(SPORT TV\))?|SKY SPORTS? (?:GOLF|TENNIS)(?: \d+)?|TENNIS CHANNEL(?: \d+)?|UFC(?: \d+)?|SPORT TV\s*\+|SPORT TV\s*\d+|BEIN SPORTS(?: \d+)? TR'),
+    (6, r'LA [12]|LA OTRA|TVE 1|RTVE 1|CUATRO|TELECINCO|A PUNT|ANTENA 3|LA SEXTA|LASEXTA|ESPORT3|TELEDEPORTE|REAL MADRID TV|NEOX|NOVA|MEGA|ENERGY|FDF|DIVINITY|BE MAD|CLAN|TV3|33|24H|CANAL SUR(?: ANDALUCIA| 2 ACCESIBLE| MAS NOTICIAS)?|TVG(?: 2)?|ETB [12]|CANAL EXTREMADURA|7TV ANDALUCIA|TV CANARIA(?: \(RTVC\))?'),
+    (4, r'TNT SPORTS?(?: \d+)?|TYC SPORTS(?: INTERNACIONAL| PLAY)?|DIRECT SPORT(?: \d+)?|GOL (?:TV|PLAY)|DAZN \d+|M\+ (?:DEPORTES|VAMOS|GOLF)(?: \d+)?|EUROSPORT \d+(?: \(SPORT TV\))?|SKY SPORTS? (?:GOLF|TENNIS)(?: \d+)?|TENNIS CHANNEL(?: \d+)?|UFC(?: \d+)?|SPORT TV\s*\+|SPORT TV\s*\d+|BEIN SPORTS(?: \d+)? TR'),
 )
 ORIGEN_CARPETA_V1 = {
     'LA LIGA': 0, 'LALIGA': 0, 'RFEF': 0, 'HYPERMOTION': 0,
@@ -191,6 +191,7 @@ ORIGEN_CARPETA_V1 = {
     'BALONCESTO': 5, 'NBA': 5,
     'TDT': 6, 'TDT ESPANA': 6, 'GENERALISTAS': 6,
     'MOVISTAR': 1, 'CINE': 1, 'SERIES': 1, 'CINE Y SERIES': 1,
+    'MOVISTAR PLUS, CINE Y SERIES': 1, 'INFANTIL': 1, 'INFANTILES': 1,
     'DAZN': 4, 'DEPORTES': 4, 'EUROSPORT': 4, 'GOLF': 4, 'TENIS': 4,
 }
 
@@ -205,7 +206,9 @@ def clasificar_elcano_v1(nombre, grupo_origen=''):
     origen = identidad_orden_elcano(grupo_origen.replace('_', ' '))
     if origen in ORIGEN_CARPETA_V1:
         return CARPETAS_ELCANO_V1[ORIGEN_CARPETA_V1[origen]], 'categoria de origen'
-    return CARPETAS_ELCANO_V1[4], 'provisional sin categoria conocida'
+    if origen == "EVENTOS" or re.search(r"\bVS\b|\d{1,2}:\d{2}", identidad):
+        return CARPETAS_ELCANO_V1[4], 'evento temporal'
+    return None, 'identidad sin categoria confirmada'
 
 
 FAMILIAS_NUMERADAS_V1 = (
@@ -224,7 +227,7 @@ def familia_orden_elcano(nombre):
     return k, 1
 
 
-def ordenar_vista_elcano(automatico, personal, grupos_origen, salto='\n'):
+def ordenar_vista_elcano(automatico, personal, grupos_origen, salto='\n', *, anterior=''):
     """Prioridad Elcano por identidad; conserva las fichas personales completas."""
     lineas, propias = entradas_formato_elcano(personal)
     _, fuente = entradas_formato_elcano(automatico)
@@ -233,6 +236,10 @@ def ordenar_vista_elcano(automatico, personal, grupos_origen, salto='\n'):
     if grupos != [g for g in CARPETAS_ELCANO_V1 if g in grupos]:
         raise ValueError('Hay carpetas personales desconocidas o fuera del orden autorizado.')
     por_carpeta = {g: [] for g in CARPETAS_ELCANO_V1}
+    nombres_carpetas = {v: k for k, v in CARPETAS_PRESENTACION_V1.items()}
+    _, fichas_anteriores = entradas_formato_elcano(anterior)
+    ubicaciones = {(clave_enlace_elcano(f[3]), identidad_orden_elcano(f[4])):
+                   nombres_carpetas.get(f[5], f[5]) for f in fichas_anteriores}
     for ficha in propias:
         por_carpeta[ficha[5]].append(ficha)
     prefijo = '# CARPETA: '
@@ -270,14 +277,20 @@ def ordenar_vista_elcano(automatico, personal, grupos_origen, salto='\n'):
         _, _, h, url, nombre, _ = f
         k = clave_enlace_elcano(url)
         grupo, motivo = clasificar_elcano_v1(nombre, grupos_origen.get(k, ''))
-        if grupo is None:
+        identidad = identidad_orden_elcano(nombre)
+        if motivo == 'excluido':
             raise ValueError('El origen contiene un canal que debia estar excluido.')
+        if grupo is None:
+            grupo = ubicaciones.get((k, identidad))
+            if grupo not in por_carpeta:
+                avisos.append(nombre + ': identidad sin categoria confirmada; pendiente en la fuente de Elcano.')
+                continue
+            motivo = 'identidad sin confirmar; se conserva su carpeta publicada'
         if k in procesados:
             deduplicados.append(nombre)
             continue
         procesados.add(k)
         vistas = por_carpeta[grupo]
-        identidad = identidad_orden_elcano(nombre)
         exactas = [x for x in vistas if identidad_orden_elcano(x[4]) == identidad]
         familia, numero = familia_orden_elcano(nombre)
         misma_familia = [x for x in vistas if familia_orden_elcano(x[4])[0] == familia]
@@ -341,6 +354,15 @@ def ordenar_vista_elcano(automatico, personal, grupos_origen, salto='\n'):
         raise ValueError('La vista no conserva el orden autorizado de las carpetas presentes.')
     return regenerar_encabezados_elcano(vista, salto), nuevos, deduplicados, avisos
 
+
+
+def origen_visible_elcano(automatico, vista):
+    lineas, fichas = entradas_formato_elcano(automatico)
+    _, visibles = entradas_formato_elcano(vista)
+    publicados = {clave_enlace_elcano(f[3]) for f in visibles}
+    pendientes = {i for f in fichas if clave_enlace_elcano(f[3]) not in publicados
+                  for i in range(f[0], f[1])}
+    return ''.join(linea for i, linea in enumerate(lineas) if i not in pendientes)
 
 
 def regenerar_encabezados_elcano(vista, salto):
@@ -1077,6 +1099,8 @@ def cargar_ids_epg():
 def buscar_id_epg(nombre):
     """Busca el ID XMLTV por nombre exacto y después por alias controlados."""
     clave = clave_canal(nombre)
+    if identidad_orden_elcano(nombre) in {"GOL TV", "TNT SPORTS 1"}:
+        return None
 
     nba = re.fullmatch(r"NBA LEAGUE PASS(?: (\d+))?", clave_epg_segura(nombre))
     if nba:
@@ -1377,6 +1401,8 @@ def catalogos_para_logos():
 def logo_automatico(nombre, *, descartar="", tvg_id=""):
     global CATALOGO_LOGOS
     clave = clave_epg_segura(nombre)
+    if nombre_orden_elcano(nombre) == "GOL TV":
+        return None
     if not clave or re.fullmatch(r"OFF(?:\s*\*{1,2})?", nombre.strip(), re.IGNORECASE):
         return None
     from mantenimiento_iptv import comprobar_logo, logo_directo
@@ -2005,6 +2031,8 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
 
 def reutilizar_epg_confirmada(linea, nombre, vigentes_confirmados):
     """Repara IDs ausentes o inexistentes, sin sustituir IDs validos por cortes de EPG."""
+    if identidad_orden_elcano(nombre) in {"GOL TV", "TNT SPORTS 1"}:
+        return linea
     if re.fullmatch(r"OFF(?:\s*\*{1,2})?", nombre.strip(), re.IGNORECASE):
         return linea
     if es_sky_laliga(nombre):
@@ -2067,6 +2095,10 @@ def recordar_epg_verificada(linea, nombre):
 
 def completar_metadatos(linea, nombre):
     if re.fullmatch(r"OFF(?:\s*\*{1,2})?", nombre.strip(), re.IGNORECASE):
+        return linea
+    from mantenimiento_iptv import completar_permanente
+    linea = completar_permanente(linea, nombre, EPG_VIGENTES)
+    if identidad_orden_elcano(nombre) in {"GOL TV", "TNT SPORTS 1"}:
         return linea
     if not re.search(r'\b(?:epg-senal-sin-verificar="1"|tvg-id="[^"]+")', linea, re.I):
         clave = clave_epg_segura(nombre)
@@ -2484,8 +2516,9 @@ texto_tailscale = (
 if REORGANIZACION_V1:
     # El origen se conserva completo en comentarios autenticados; no es una segunda entrada reproducible.
     vista_personal, incorporados_v1, duplicados_v1, avisos_v1 = ordenar_vista_elcano(
-        texto_nuevo_elcano, cuerpo_personal_con_fecha, grupos_origen_v1, salto
+        texto_nuevo_elcano, cuerpo_personal_con_fecha, grupos_origen_v1, salto, anterior=contenido_casa
     )
+    texto_nuevo_elcano = origen_visible_elcano(texto_nuevo_elcano, vista_personal)
     cabecera_visible = "".join(l for l in cabecera_m3u.splitlines(keepends=True) if not l.startswith("#EXTGRP:"))
     texto_final = cabecera_visible + empaquetar_origen_elcano(texto_nuevo_elcano, salto) + separador + vista_personal
     texto_tailscale = texto_final.replace("127.0.0.1:6878", f"{HOST_TAILSCALE}:6878")
