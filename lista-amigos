@@ -1,6 +1,6 @@
 #EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/refs/heads/master/guiatv.xml,https://epgshare01.online/epgshare01/epg_ripper_US_SPORTS1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_PT1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz,https://www.tdtchannels.com/epg/TV.xml.gz" tvg-shift="0" refresh="3600"
 #EXTVLCOPT:network-caching=1000
-# ELCANO-ORIGEN-V1-SHA256: b0d48fa47fb864b483cf8359b4f63727b79605b5a9257ba4e29174fa90dbf57b
+# ELCANO-ORIGEN-V1-SHA256: 7d4e57aff0bb882f44a245f82c4ab8467c1f04bd32b79f8b12aff23fef1f91fb
 # ELCANO-ORIGEN-V1: IyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0=
 # ELCANO-ORIGEN-V1: IyBaT05BIEFVVE9NQVRJQ0E6IOKtkCBFTENBTk8gW03DgVhJTUEgQ0FMSURBRF0=
 # ELCANO-ORIGEN-V1: IyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0=
@@ -46,8 +46,6 @@
 # ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9ZTg3ODgzOTMzYjMzOThhNWIzOGRlNjlmZDJjYTg2YWIyNTIyYmI5ZQ==
 # ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctbmFtZT0iTSsgVkFNT1MgMiAxMDgwUCAqKiIgdHZnLWlkPSJNKyBWYW1vcyAyIiB0dmctbG9nbz0iaHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2RhdmlkbXVtYS9waWNvbnNfZG9ibGVNL21hc3Rlci9pY29uL00lMkIlMjBWYW1vcyUyMDIucG5nIiBncm91cC10aXRsZT0i4q2QIEVMQ0FOTyBbTcOBWElNQSBDQUxJREFEXSIsTSsgVkFNT1MgMiAxMDgwUCAqKg==
 # ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9MTJmODcyY2NmOGQ2ZDFlODI0ZmUwMTBjMzY3NzA4NGJkODEzZTUzYQ==
-# ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctbmFtZT0iTSsgVkFNT1MgMiAqIiB0dmctaWQ9Ik0rIFZhbW9zIDIiIHR2Zy1sb2dvPSJodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vZGF2aWRtdW1hL3BpY29uc19kb2JsZU0vbWFzdGVyL2ljb24vTSUyQiUyMFZhbW9zJTIwMi5wbmciIGdyb3VwLXRpdGxlPSLirZAgRUxDQU5PIFtNw4FYSU1BIENBTElEQURdIixNKyBWQU1PUyAyICo=
-# ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9ZDRmY2E1MWIzMjFlNDE1ODVhNmI4ZDA3ZTU3NzY0MTNkOThlMjgwZg==
 # ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctbmFtZT0iTSsgVkFNT1MgMyAxMDgwUCAqIiB0dmctaWQ9Ik0rIFZhbW9zIDMiIHR2Zy1sb2dvPSJodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vZGF2aWRtdW1hL3BpY29uc19kb2JsZU0vbWFzdGVyL2ljb24vTSUyQiUyMFZhbW9zJTIwMy5wbmciIGdyb3VwLXRpdGxlPSLirZAgRUxDQU5PIFtNw4FYSU1BIENBTElEQURdIixNKyBWQU1PUyAzIDEwODBQICo=
 # ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9YjQyNDRjNTllZWEyMjQxNzQ2YWU2YzViNmE5NjhkOGRjNGNlYTY2ZA==
 # ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctbmFtZT0iTSsgVkFNT1MgMyAxMDgwUCAqKiIgdHZnLWlkPSJNKyBWYW1vcyAzIiB0dmctbG9nbz0iaHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2RhdmlkbXVtYS9waWNvbnNfZG9ibGVNL21hc3Rlci9pY29uL00lMkIlMjBWYW1vcyUyMDMucG5nIiBncm91cC10aXRsZT0i4q2QIEVMQ0FOTyBbTcOBWElNQSBDQUxJREFEXSIsTSsgVkFNT1MgMyAxMDgwUCAqKg==
@@ -190,6 +188,8 @@ http://127.0.0.1:6878/ace/getstream?id=2a05a020dfe97aaa0665bb7551022868b2a88b36
 # ==========================================
 # CARPETA: 🎾 DEPORTES Y DAZN
 # ==========================================
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/italy/hd/sky-sport-tennis-hd-it.png" tvg-name="SKY SPORT TENNIS" tvg-id="Sky.Sport.Tennis.it" group-title="🎾 DEPORTES Y DAZN",SKY SPORT TENNIS
+http://127.0.0.1:6878/ace/getstream?id=83be55056a1f325ecd6a83e3e088e5872bae2fa0
 #EXTINF:-1 tvg-name="LOS OTROS EVENTOS" tvg-logo="https://i.ibb.co/p67t65fQ/IMG-0429.png" group-title="🎾 DEPORTES Y DAZN",LOS OTROS EVENTOS
 http://127.0.0.1:6878/ace/getstream?id=af98c733ac41e4bbc7f0be03cfe372e540bdc641
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="DAZN 1 1080P **" tvg-id="DAZN 1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%201.png" group-title="🎾 DEPORTES Y DAZN",DAZN 1 1080P **
@@ -246,8 +246,6 @@ http://127.0.0.1:6878/ace/getstream?id=86262568aa72b956b06ac67b1c310a32248a0e98
 http://127.0.0.1:6878/ace/getstream?id=e87883933b3398a5b38de69fd2ca86ab2522bb9e
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="M+ VAMOS 2 1080P **" tvg-id="M+ Vamos 2" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Vamos%202.png" group-title="🎾 DEPORTES Y DAZN",M+ VAMOS 2 1080P **
 http://127.0.0.1:6878/ace/getstream?id=12f872ccf8d6d1e824fe010c3677084bd813e53a
-#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="M+ VAMOS 2 *" tvg-id="M+ Vamos 2" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Vamos%202.png" group-title="🎾 DEPORTES Y DAZN",M+ VAMOS 2 *
-http://127.0.0.1:6878/ace/getstream?id=d4fca51b321e41585a6b8d07e5776413d98e280f
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="M+ VAMOS 3 1080P *" tvg-id="M+ Vamos 3" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Vamos%203.png" group-title="🎾 DEPORTES Y DAZN",M+ VAMOS 3 1080P *
 http://127.0.0.1:6878/ace/getstream?id=b4244c59eea2241746ae6c5b6a968d8dc4cea66d
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="M+ VAMOS 3 1080P **" tvg-id="M+ Vamos 3" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Vamos%203.png" group-title="🎾 DEPORTES Y DAZN",M+ VAMOS 3 1080P **
@@ -292,4 +290,4 @@ http://127.0.0.1:6878/ace/getstream?id=6fa8e5288e9b91c926134362f7c01320f3eb7ecf
 http://127.0.0.1:6878/ace/getstream?id=9a84a44833e4b8dc39a296584d4f587b7ae3163c
 #EXTINF:-1 tvg-id="Baby TV" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Baby%20TV.png" group-title="📺 TDT ESPAÑA",BABY TV
 http://127.0.0.1:6878/ace/getstream?id=d865b49d6ec5844e0bcf8e596ab90a7be8bb28fb
-# Ultima sincronizacion: 2026-12-21 19:18:49
+# Ultima sincronizacion: 2026-12-21 19:26:58
