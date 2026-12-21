@@ -1,14 +1,16 @@
-# Resumen de cambios ELCANO - 2026-12-21 14:58:22
+# Resumen de cambios ELCANO - 2026-12-21 15:59:22
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (3)
+- DAZN 1 **
+- DAZN LALIGA 1080P *
+- M+ LIGA DE CAMPEONES 1080P *
 
 ## Revision de EPG
 - DAZN 3 1080P *: sin programas vigentes confirmados (DAZN 3 HD)
-- IDs EPG con programas vigentes: 2915
+- IDs EPG con programas vigentes: 2917
 
 ## Mantenimiento diario
 - Canales revisados: 99
@@ -25,5 +27,5 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 26
+- Enlaces de Elcano incorporados a la vista: 23
 - Repeticiones exactas omitidas en la vista: 0
