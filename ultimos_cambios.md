@@ -1,13 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-21 19:09:50
+# Resumen de cambios ELCANO - 2026-12-21 19:18:49
 
-## Canales nuevos (2)
-- DAZN 1 **
-- DAZN 4 1080P *
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (3)
-- DAZN BALONCESTO 1080P **
-- DAZN LALIGA *
-- M+ LIGA DE CAMPEONES 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - DAZN 3 1080P *: sin programas vigentes confirmados (DAZN 3 HD)
