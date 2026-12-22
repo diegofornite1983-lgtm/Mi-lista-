@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-22 13:00:09
+# Resumen de cambios ELCANO - 2026-12-22 14:00:11
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- TELEDEPORTE *
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P **: sin programas vigentes confirmados (M+ Deportes 7)
@@ -19,7 +19,7 @@
 - IDs EPG con programas vigentes: 2901
 
 ## Mantenimiento diario
-- Canales revisados: 138
+- Canales revisados: 137
 - Ultima revision: 2026-12-22 08:00:05
 
 ### Reparaciones
@@ -42,7 +42,7 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 60
+- Enlaces de Elcano incorporados a la vista: 59
 - Repeticiones exactas omitidas en la vista: 0
 - POPULAR TV MURCIA ** -> 🎾 DEPORTES Y DAZN (categoria de origen)
 - UK SKY SKY DARTS * -> 🎾 DEPORTES Y DAZN (identidad sin confirmar; carpeta provisional)
