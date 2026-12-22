@@ -1,9 +1,7 @@
-# Resumen de cambios ELCANO - 2026-12-22 03:00:00
+# Resumen de cambios ELCANO - 2026-12-22 04:00:01
 
-## Canales nuevos (3)
-- DAZN BALONCESTO 3 *
-- M+ BALONCESTO 3 1080P *
-- M+ DEPORTES 3 *
+## Canales nuevos (0)
+- Ninguno.
 
 ## Canales eliminados (0)
 - Ninguno.
