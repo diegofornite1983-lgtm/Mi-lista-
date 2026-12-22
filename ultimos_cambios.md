@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-22 12:01:07
+# Resumen de cambios ELCANO - 2026-12-22 13:00:09
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -16,7 +16,7 @@
 - UK SKY SKY DARTS *: sin identificador
 - UK SKY SKY DARTS **: sin identificador
 - NBA LEAGUE PASS *: sin EPG asignada; señal pendiente de verificar
-- IDs EPG con programas vigentes: 2905
+- IDs EPG con programas vigentes: 2901
 
 ## Mantenimiento diario
 - Canales revisados: 138
