@@ -1,7 +1,9 @@
-# Resumen de cambios ELCANO - 2026-12-22 02:00:06
+# Resumen de cambios ELCANO - 2026-12-22 03:00:00
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (3)
+- DAZN BALONCESTO 3 *
+- M+ BALONCESTO 3 1080P *
+- M+ DEPORTES 3 *
 
 ## Canales eliminados (0)
 - Ninguno.
@@ -23,5 +25,5 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 10
+- Enlaces de Elcano incorporados a la vista: 13
 - Repeticiones exactas omitidas en la vista: 0
