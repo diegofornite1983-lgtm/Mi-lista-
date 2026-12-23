@@ -1,13 +1,12 @@
-# Resumen de cambios ELCANO - 2026-12-23 16:31:52
+# Resumen de cambios ELCANO - 2026-12-23 17:31:52
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- UK SKY SKY DARTS **
 
 ## Revision de EPG
-- UK SKY SKY DARTS **: sin identificador
 - IDs EPG con programas vigentes: 2921
 
 ## Mantenimiento diario
@@ -18,13 +17,11 @@
 - Ninguna.
 
 ### Incidencias
-- 🎾 DEPORTES Y DAZN / UK SKY SKY DARTS **: identificador EPG sin confirmar (vacio)
 - 🎾 DEPORTES Y DAZN / LOS OTROS EVENTOS: identificador EPG sin confirmar (vacio)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 3: sin programas vigentes confirmados en las guías consultadas (DAZN 3 HD)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 31
+- Enlaces de Elcano incorporados a la vista: 30
 - Repeticiones exactas omitidas en la vista: 0
-- UK SKY SKY DARTS ** -> 🎾 DEPORTES Y DAZN (identidad sin confirmar; carpeta provisional)
