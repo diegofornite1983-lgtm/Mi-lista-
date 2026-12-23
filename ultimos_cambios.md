@@ -1,11 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-23 15:31:50
+# Resumen de cambios ELCANO - 2026-12-23 16:31:52
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (2)
-- M+ LIGA DE CAMPEONES 1080P *
-- TELEDEPORTE *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - UK SKY SKY DARTS **: sin identificador
