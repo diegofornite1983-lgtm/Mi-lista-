@@ -1,16 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-23 00:32:36
+# Resumen de cambios ELCANO - 2026-12-23 01:31:42
 
-## Canales nuevos (3)
-- M+ LIGA DE CAMPEONES *
-- M+ LIGA DE CAMPEONES **
-- M+ LIGA DE CAMPEONES 1080P **
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (5)
-- DAZN 2 1080P *
-- DAZN BALONCESTO 1080P *
-- M+ BALONCESTO 2 1080P *
-- M+ DEPORTES 5 1080P *
-- NBA LEAGUE PASS *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
@@ -21,7 +15,7 @@
 - POPULAR TV MURCIA **: sin identificador
 - UK SKY SKY DARTS *: sin identificador
 - UK SKY SKY DARTS **: sin identificador
-- IDs EPG con programas vigentes: 2841
+- IDs EPG con programas vigentes: 2839
 
 ## Mantenimiento diario
 - Canales revisados: 139
