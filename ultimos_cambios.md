@@ -1,42 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-23 09:31:47
+# Resumen de cambios ELCANO - 2026-12-23 10:31:46
 
-## Canales nuevos (9)
-- ESPORT3 *
-- ESPORT3 1080P *
-- EUROSPORT 2 1080P **
-- M+ BALONCESTO 1080P *
-- M+ BALONCESTO 2 1080P *
-- M+ LIGA DE CAMPEONES 1080P *
-- M+ VAMOS 2 *
-- TELEDEPORTE *
-- TELEDEPORTE 1080P *
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (25)
-- DAZN 1 *
-- DAZN 2 **
-- DAZN 2 1080P **
-- DAZN BALONCESTO 1080P **
-- DAZN BALONCESTO 2 *
-- DAZN BALONCESTO 2 1080P **
-- DAZN BALONCESTO 3 *
-- DAZN BALONCESTO 3 1080P **
-- M+ DEPORTES *
-- M+ DEPORTES 1080P **
-- M+ DEPORTES 2 **
-- M+ DEPORTES 2 1080P **
-- M+ DEPORTES 3 *
-- M+ DEPORTES 3 **
-- M+ DEPORTES 3 1080P **
-- M+ DEPORTES 4 *
-- M+ DEPORTES 4 1080P **
-- M+ DEPORTES 5 1080P **
-- M+ DEPORTES 6 1080P **
-- M+ DEPORTES 7 1080P *
-- M+ DEPORTES 7 1080P **
-- M+ LALIGA 1080P *
-- M+ VAMOS 3 *
-- M+ VAMOS 3 1080P **
-- POPULAR TV MURCIA **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - UK SKY SKY DARTS **: sin identificador
