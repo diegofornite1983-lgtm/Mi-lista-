@@ -1,12 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-23 02:31:42
+# Resumen de cambios ELCANO - 2026-12-23 03:31:44
 
-## Canales nuevos (1)
-- POPULAR TV MURCIA *
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (3)
-- DAZN 1 1080P **
-- M+ LALIGA *
-- M+ PLUS 1080P **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - M+ DEPORTES 7 1080P *: sin programas vigentes confirmados (M+ Deportes 7)
