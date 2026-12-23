@@ -1,13 +1,13 @@
-# Resumen de cambios ELCANO - 2026-12-23 17:31:52
+# Resumen de cambios ELCANO - 2026-12-23 18:32:43
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- UK SKY SKY DARTS **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 2921
+- IDs EPG con programas vigentes: 2923
 
 ## Mantenimiento diario
 - Canales revisados: 128
