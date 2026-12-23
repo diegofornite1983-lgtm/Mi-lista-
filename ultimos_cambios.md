@@ -1,14 +1,15 @@
-# Resumen de cambios ELCANO - 2026-12-23 14:31:50
+# Resumen de cambios ELCANO - 2026-12-23 15:31:50
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- M+ VAMOS 2 *
+## Canales eliminados (2)
+- M+ LIGA DE CAMPEONES 1080P *
+- TELEDEPORTE *
 
 ## Revision de EPG
 - UK SKY SKY DARTS **: sin identificador
-- IDs EPG con programas vigentes: 2922
+- IDs EPG con programas vigentes: 2921
 
 ## Mantenimiento diario
 - Canales revisados: 128
@@ -25,6 +26,6 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 33
+- Enlaces de Elcano incorporados a la vista: 31
 - Repeticiones exactas omitidas en la vista: 0
 - UK SKY SKY DARTS ** -> 🎾 DEPORTES Y DAZN (identidad sin confirmar; carpeta provisional)
