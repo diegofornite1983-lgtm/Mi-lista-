@@ -135,10 +135,10 @@ http://127.0.0.1:6878/ace/getstream?id=dc044c79fcde8ed69ed4c878643b09f09e7ccb72
 http://127.0.0.1:6878/ace/getstream?id=68982ec52a32a711a44625f6e1a835acd9032a74
 #EXTINF:-1 tvg-id="Caza y Pesca HD" tvg-name="Caza y Pesca HD" tvg-logo="https://raw.githubusercontent.com/tnds82/picons/master/CAZA%20Y%20PESCA.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",CAZA Y PESCA
 http://127.0.0.1:6878/ace/getstream?id=bf81155a02b00125b1b96d026f9808cc9acee93a
-#EXTINF:-1 elcano-nombre-original-v1="TSsgRE9DVU1FTlRBTEVTIE9QLiAy" tvg-id="M+ Documentales HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Documentales.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ DOCUMENTALES
-http://127.0.0.1:6878/ace/getstream?id=6317bdcbe852dce829e5c647cce4da04a7dcb7f5
 #EXTINF:-1 tvg-id="M+ Documentales HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Documentales.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ DOCUMENTALES
 http://127.0.0.1:6878/ace/getstream?id=3c1b00267a398093848ded743cfdb547e2232216
+#EXTINF:-1 elcano-nombre-original-v1="TSsgRE9DVU1FTlRBTEVTIE9QLiAy" tvg-id="M+ Documentales HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Documentales.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ DOCUMENTALES
+http://127.0.0.1:6878/ace/getstream?id=6317bdcbe852dce829e5c647cce4da04a7dcb7f5
 #EXTINF:-1 tvg-id="M+ Originales HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Originales.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ ORIGINALES
 http://127.0.0.1:6878/ace/getstream?id=60a59a6259b6d4cb5b826e1847cd0af0a7ecc1ce
 #EXTINF:-1 elcano-nombre-original-v1="TSsgT1JJR0lOQUxFUyBPUC4gMg==" tvg-id="M+ Originales HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Originales.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ ORIGINALES
@@ -154,10 +154,10 @@ http://127.0.0.1:6878/ace/getstream?id=039719b35e6987a9b5888a8f4b903b3d31d2552d
 http://127.0.0.1:6878/ace/getstream?id=1fd4a3eb4f466ff7d75553cb717953f89a7660f4
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="M+ LIGA DE CAMPEONES 1080P **" tvg-id="M+ Liga de Campeones HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones.png" group-title="🏆 CHAMPIONS",M+ LIGA DE CAMPEONES 1080P **
 http://127.0.0.1:6878/ace/getstream?id=7f64c3b4a2ac7368f7733225f489f88541a36be1
-#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="M+ LIGA DE CAMPEONES *" tvg-id="M+ Liga de Campeones HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones.png" group-title="🏆 CHAMPIONS",M+ LIGA DE CAMPEONES *
-http://127.0.0.1:6878/ace/getstream?id=18acfc86dc9b66d3dff8062ccd42be4dd3a650ad
 #EXTINF:-1 elcano-nombre-original-v1="TSsgTElHQSBERSBDQU1QRU9ORVMgMTA4MFAgT1AuIDI=" tvg-id="M+ Liga de Campeones HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones.png" group-title="🏆 CHAMPIONS",M+ LIGA DE CAMPEONES 1080P
 http://127.0.0.1:6878/ace/getstream?id=a04015db1c03bf7b0f58702fb253da3c3f375f65
+#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="M+ LIGA DE CAMPEONES *" tvg-id="M+ Liga de Campeones HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones.png" group-title="🏆 CHAMPIONS",M+ LIGA DE CAMPEONES *
+http://127.0.0.1:6878/ace/getstream?id=18acfc86dc9b66d3dff8062ccd42be4dd3a650ad
 #EXTINF:-1 elcano-nombre-original-v1="TSsgTElHQSBERSBDQU1QRU9ORVMgT1AuIDQ=" tvg-id="M+ Liga de Campeones HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones.png" group-title="🏆 CHAMPIONS",M+ LIGA DE CAMPEONES
 http://127.0.0.1:6878/ace/getstream?id=b18fa18a41e83367fe04e1117298a565de4dc86d
 #EXTINF:-1 tvg-id="M+ Liga de Campeones HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones.png" group-title="🏆 CHAMPIONS",M+ LIGA DE CAMPEONES
@@ -181,10 +181,10 @@ http://127.0.0.1:6878/ace/getstream?id=60484aaafddbf861a37db13ea37a220e32d9dded
 # ==========================================
 # CARPETA: 🏎️ FÓRMULA 1 Y MOTOGP
 # ==========================================
-#EXTINF:-1 tvg-id="DAZN F1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20F1.png" group-title="🏎️ FÓRMULA 1 Y MOTOGP",DAZN F1
-http://127.0.0.1:6878/ace/getstream?id=d65257bb934b73647374224fd62d836815804be2
 #EXTINF:-1 tvg-id="DAZN F1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20F1.png" group-title="🏎️ FÓRMULA 1 Y MOTOGP",DAZN F1 [SHICKAT]
 http://127.0.0.1:6878/ace/getstream?id=ee4646aae30d862e0d9d453998a344a60aaa7cde
+#EXTINF:-1 tvg-id="DAZN F1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20F1.png" group-title="🏎️ FÓRMULA 1 Y MOTOGP",DAZN F1
+http://127.0.0.1:6878/ace/getstream?id=d65257bb934b73647374224fd62d836815804be2
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20MotoGP.png" tvg-id="DAZN MotoGP" group-title="🏎️ FÓRMULA 1 Y MOTOGP",DAZN MOTOGP [SHICKAT]
 http://127.0.0.1:6878/ace/getstream?id=2a05a020dfe97aaa0665bb7551022868b2a88b36
 # ==========================================
@@ -290,18 +290,18 @@ http://127.0.0.1:6878/ace/getstream?id=6fa8e5288e9b91c926134362f7c01320f3eb7ecf
 http://127.0.0.1:6878/ace/getstream?id=9a84a44833e4b8dc39a296584d4f587b7ae3163c
 #EXTINF:-1 tvg-id="Baby TV" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Baby%20TV.png" group-title="📺 TDT ESPAÑA",BABY TV
 http://127.0.0.1:6878/ace/getstream?id=d865b49d6ec5844e0bcf8e596ab90a7be8bb28fb
-#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="ESPORT3 1080P *" tvg-id="Esport3.es" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/esport-3-es.png" group-title="📺 TDT ESPAÑA",ESPORT3 1080P *
-http://127.0.0.1:6878/ace/getstream?id=86d5dd535f3bceb1ee1417d53f677e301321a275
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="ESPORT3 1080P **" tvg-id="Esport3.es" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/esport-3-es.png" group-title="📺 TDT ESPAÑA",ESPORT3 1080P **
 http://127.0.0.1:6878/ace/getstream?id=63445be23a833f339df283006e1a92ecb0c30190
-#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="ESPORT3 *" tvg-id="Esport3.es" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/esport-3-es.png" group-title="📺 TDT ESPAÑA",ESPORT3 *
-http://127.0.0.1:6878/ace/getstream?id=626112bf0100f347ce0408ccd019648c577b19f8
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="ESPORT3 **" tvg-id="Esport3.es" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/esport-3-es.png" group-title="📺 TDT ESPAÑA",ESPORT3 **
 http://127.0.0.1:6878/ace/getstream?id=fda44da819293bb89cf3a4eff14dbd025c12992a
+#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="ESPORT3 1080P *" tvg-id="Esport3.es" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/esport-3-es.png" group-title="📺 TDT ESPAÑA",ESPORT3 1080P *
+http://127.0.0.1:6878/ace/getstream?id=86d5dd535f3bceb1ee1417d53f677e301321a275
+#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="ESPORT3 *" tvg-id="Esport3.es" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/esport-3-es.png" group-title="📺 TDT ESPAÑA",ESPORT3 *
+http://127.0.0.1:6878/ace/getstream?id=626112bf0100f347ce0408ccd019648c577b19f8
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="TELEDEPORTE 1080P *" tvg-id="Teledeporte" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" group-title="📺 TDT ESPAÑA",TELEDEPORTE 1080P *
 http://127.0.0.1:6878/ace/getstream?id=7707d15c118931476263fe5e0c2431afa27afe6f
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="TELEDEPORTE 1080P **" tvg-id="Teledeporte" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" group-title="📺 TDT ESPAÑA",TELEDEPORTE 1080P **
 http://127.0.0.1:6878/ace/getstream?id=f657aa9fff2f097864256ff03c38b00620f56a6b
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="TELEDEPORTE **" tvg-id="Teledeporte" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" group-title="📺 TDT ESPAÑA",TELEDEPORTE **
 http://127.0.0.1:6878/ace/getstream?id=8fd6284178a3dd5bd21a71a9f4df35b72642b2ce
-# Ultima sincronizacion: 2026-12-23 20:31:54
+# Ultima sincronizacion: 2026-12-23 21:31:54
