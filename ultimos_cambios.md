@@ -1,13 +1,13 @@
-# Resumen de cambios ELCANO - 2026-12-23 21:31:54
+# Resumen de cambios ELCANO - 2026-12-23 22:31:56
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- M+ BALONCESTO 2 1080P *
 
 ## Revision de EPG
-- IDs EPG con programas vigentes: 2921
+- IDs EPG con programas vigentes: 2920
 
 ## Mantenimiento diario
 - Canales revisados: 128
@@ -23,5 +23,5 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 30
+- Enlaces de Elcano incorporados a la vista: 29
 - Repeticiones exactas omitidas en la vista: 0
