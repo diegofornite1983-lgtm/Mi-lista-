@@ -1,7 +1,21 @@
-# Resumen de cambios ELCANO - 2026-12-24 15:02:04
+# Resumen de cambios ELCANO - 2026-12-24 16:01:50
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (15)
+- DAZN 2 **
+- DAZN 2 1080P *
+- DAZN 2 1080P **
+- DAZN BALONCESTO 1080P *
+- DAZN BALONCESTO 1080P **
+- DAZN BALONCESTO 2 *
+- DAZN BALONCESTO 2 1080P **
+- DAZN BALONCESTO 3 *
+- DAZN BALONCESTO 3 1080P **
+- EUROSPORT 1 1080P *
+- EUROSPORT 1 1080P **
+- M+ LALIGA 1080P *
+- M+ VAMOS *
+- M+ VAMOS 1080P *
+- M+ VAMOS 1080P **
 
 ## Canales eliminados (0)
 - Ninguno.
@@ -27,7 +41,7 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 2
+- Enlaces de Elcano incorporados a la vista: 18
 - Repeticiones exactas omitidas en la vista: 0
 - SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
 - UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (identidad sin confirmar; carpeta provisional)
