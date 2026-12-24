@@ -55,10 +55,10 @@ acestream://e8cd9088fee41413df360e4539c9e7184a63ffcb
 acestream://eb375b7b181c1a64f2e5d0c43cf4ade885d62925
 #EXTINF:-1 tvg-id="M+ Drama HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Drama.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ DRAMA
 acestream://fc469b1e22f9a75bf7079995876955b9b293ef7e
-#EXTINF:-1 tvg-id="M+ Hits HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Hits.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ HITS
-acestream://bb78482832c454dfbb932912d65726619f924873
 #EXTINF:-1 elcano-nombre-original-v1="TSsgSElUUyBPUC4gMg==" tvg-id="M+ Hits HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Hits.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ HITS
 acestream://0bb012ac0e815b413831687a4a9b61777b3338f4
+#EXTINF:-1 tvg-id="M+ Hits HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Hits.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ HITS
+acestream://bb78482832c454dfbb932912d65726619f924873
 #EXTINF:-1 tvg-id="M+ Indie HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Indie.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ INDIE
 acestream://205cf36437bf4e0643398f62f212832d4b8e271f
 #EXTINF:-1 elcano-nombre-original-v1="TkFWSURBRCBQT1IgTSsgT1AuIDI=" tvg-id="M+ Navidad" tvg-name="M+ Navidad" tvg-logo="https://www.movistarplus.es/recorte/m-DP/canal/MNAVID.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",NAVIDAD POR M+
@@ -81,14 +81,14 @@ acestream://dc044c79fcde8ed69ed4c878643b09f09e7ccb72
 acestream://68982ec52a32a711a44625f6e1a835acd9032a74
 #EXTINF:-1 tvg-id="Caza y Pesca HD" tvg-name="Caza y Pesca HD" tvg-logo="https://raw.githubusercontent.com/tnds82/picons/master/CAZA%20Y%20PESCA.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",CAZA Y PESCA
 acestream://bf81155a02b00125b1b96d026f9808cc9acee93a
-#EXTINF:-1 elcano-nombre-original-v1="TSsgRE9DVU1FTlRBTEVTIE9QLiAy" tvg-id="M+ Documentales HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Documentales.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ DOCUMENTALES
-acestream://6317bdcbe852dce829e5c647cce4da04a7dcb7f5
 #EXTINF:-1 tvg-id="M+ Documentales HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Documentales.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ DOCUMENTALES
 acestream://3c1b00267a398093848ded743cfdb547e2232216
-#EXTINF:-1 elcano-nombre-original-v1="TSsgT1JJR0lOQUxFUyBPUC4gMg==" tvg-id="M+ Originales HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Originales.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ ORIGINALES
-acestream://0364449064d322a1bc0f97d568452053810ef8bc
+#EXTINF:-1 elcano-nombre-original-v1="TSsgRE9DVU1FTlRBTEVTIE9QLiAy" tvg-id="M+ Documentales HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Documentales.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ DOCUMENTALES
+acestream://6317bdcbe852dce829e5c647cce4da04a7dcb7f5
 #EXTINF:-1 tvg-id="M+ Originales HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Originales.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ ORIGINALES
 acestream://60a59a6259b6d4cb5b826e1847cd0af0a7ecc1ce
+#EXTINF:-1 elcano-nombre-original-v1="TSsgT1JJR0lOQUxFUyBPUC4gMg==" tvg-id="M+ Originales HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Originales.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ ORIGINALES
+acestream://0364449064d322a1bc0f97d568452053810ef8bc
 #EXTINF:-1 tvg-id="SkyShowtime" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/SkyShowtime.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",SKYSHOWTIME 1
 acestream://d98f8926ec3c7c403cec32530f2ab7725cf88bcf
 #EXTINF:-1 tvg-id="HBO Max Avances" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/HBO%20Max%20Avances.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",HBO MAX AVANCES
@@ -196,4 +196,4 @@ acestream://6fa8e5288e9b91c926134362f7c01320f3eb7ecf
 acestream://9a84a44833e4b8dc39a296584d4f587b7ae3163c
 #EXTINF:-1 tvg-id="Baby TV" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Baby%20TV.png" group-title="📺 TDT ESPAÑA",BABY TV
 acestream://d865b49d6ec5844e0bcf8e596ab90a7be8bb28fb
-# Ultima sincronizacion: 2026-12-24 06:32:56
+# Ultima sincronizacion: 2026-12-24 07:32:00
