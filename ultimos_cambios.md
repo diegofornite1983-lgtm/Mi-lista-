@@ -1,21 +1,7 @@
-# Resumen de cambios ELCANO - 2026-12-24 16:01:50
+# Resumen de cambios ELCANO - 2026-12-24 17:01:49
 
-## Canales nuevos (15)
-- DAZN 2 **
-- DAZN 2 1080P *
-- DAZN 2 1080P **
-- DAZN BALONCESTO 1080P *
-- DAZN BALONCESTO 1080P **
-- DAZN BALONCESTO 2 *
-- DAZN BALONCESTO 2 1080P **
-- DAZN BALONCESTO 3 *
-- DAZN BALONCESTO 3 1080P **
-- EUROSPORT 1 1080P *
-- EUROSPORT 1 1080P **
-- M+ LALIGA 1080P *
-- M+ VAMOS *
-- M+ VAMOS 1080P *
-- M+ VAMOS 1080P **
+## Canales nuevos (0)
+- Ninguno.
 
 ## Canales eliminados (0)
 - Ninguno.
