@@ -1,15 +1,15 @@
-# Resumen de cambios ELCANO - 2026-12-25 20:01:50
+# Resumen de cambios ELCANO - 2026-12-25 21:01:40
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- M+ LALIGA 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - SKY SPORTS MAIN EVENT 1080P *: sin identificador
 - UK SKY SKY DARTS 1080P *: sin identificador
-- IDs EPG con programas vigentes: 2996
+- IDs EPG con programas vigentes: 2995
 
 ## Mantenimiento diario
 - Canales revisados: 93
