@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-26 01:01:55
+# Resumen de cambios ELCANO - 2026-12-26 02:01:53
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- DAZN 2 1080P *
 
 ## Revision de EPG
 - SKY SPORTS MAIN EVENT 1080P *: sin identificador
@@ -25,7 +25,7 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 16
+- Enlaces de Elcano incorporados a la vista: 15
 - Repeticiones exactas omitidas en la vista: 0
 - SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
 - UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (identidad sin confirmar; carpeta provisional)
