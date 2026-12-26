@@ -1,19 +1,19 @@
-# Resumen de cambios ELCANO - 2026-12-26 18:01:52
+# Resumen de cambios ELCANO - 2026-12-26 19:27:00
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- DAZN 4 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - SKY SPORTS MAIN EVENT 1080P *: sin identificador
 - UK SKY SKY DARTS 1080P *: sin identificador
-- IDs EPG con programas vigentes: 2985
+- IDs EPG con programas vigentes: 2997
 
 ## Mantenimiento diario
 - Canales revisados: 91
-- Ultima revision: 2026-12-26 09:01:48
+- Ultima revision: 2026-12-26 10:01:48
 
 ### Reparaciones
 - Ninguna.
