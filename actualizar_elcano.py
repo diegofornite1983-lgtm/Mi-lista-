@@ -1227,6 +1227,9 @@ def pais_sin_regla_fija(nombre):
 
 def ajustar_id_con_epg(linea, nombre):
     """Asegura que tvg-id coincida con un channel id real de XMLTV."""
+    if nombre_orden_elcano(nombre) == "M+ PLUS":
+        linea = poner_atributo(linea, "tvg-id", TGV_ID_MOVISTAR_UNIFICADO)
+        return poner_atributo(linea, "tvg-name", nombre) if IDS_EPG_DISPONIBLES else linea
     if es_golf_uk(nombre):
         return poner_atributo(linea, "tvg-id", ID_EPG_GOLF_UK)
     if not IDS_EPG_DISPONIBLES:
