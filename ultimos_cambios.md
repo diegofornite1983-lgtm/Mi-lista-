@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-26 13:50:38
+# Resumen de cambios ELCANO - 2026-12-26 13:24:30
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -9,11 +9,11 @@
 ## Revision de EPG
 - SKY SPORTS MAIN EVENT 1080P *: sin identificador
 - UK SKY SKY DARTS 1080P *: sin identificador
-- IDs EPG con programas vigentes: 2993
+- IDs EPG con programas vigentes: 2992
 
 ## Mantenimiento diario
 - Canales revisados: 91
-- Ultima revision: 2026-12-26 10:01:48
+- Ultima revision: 2026-12-26 09:01:48
 
 ### Reparaciones
 - Ninguna.
