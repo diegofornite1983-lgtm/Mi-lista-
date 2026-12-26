@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-26 13:10:36
+# Resumen de cambios ELCANO - 2026-12-26 13:50:38
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -29,7 +29,3 @@
 - Repeticiones exactas omitidas en la vista: 0
 - SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
 - UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (identidad sin confirmar; carpeta provisional)
-
-## EPG de M+ PLUS 1080P ** · 26/12/2026
-
-- El generador asigna ahora `Movistar Plus HD`, con programación vigente comprobada en el XMLTV de dobleM. La señal exacta está ausente de las cuatro listas vigentes. La visualización en el reproductor podrá comprobarse cuando vuelva a aparecer.
