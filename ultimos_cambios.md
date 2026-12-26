@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-26 22:01:51
+# Resumen de cambios ELCANO - 2026-12-26 23:01:58
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -10,7 +10,7 @@
 - DAZN 4 1080P *: sin programas vigentes confirmados (DAZN 4 HD)
 - SKY SPORTS MAIN EVENT 1080P *: sin identificador
 - UK SKY SKY DARTS 1080P *: sin identificador
-- IDs EPG con programas vigentes: 2991
+- IDs EPG con programas vigentes: 2987
 
 ## Mantenimiento diario
 - Canales revisados: 91
