@@ -2202,9 +2202,9 @@ def normalizar_linea_personal(linea):
     logo_puesto = re.search(r'tvg-logo="([^"]+)"', linea, flags=re.IGNORECASE)
     id_puesto = re.search(r'tvg-id="([^"]+)"', linea, flags=re.IGNORECASE)
 
-    from mantenimiento_iptv import es_evento_dinamico
+    from mantenimiento_iptv import clave_evento_dinamico, retirar_epg_evento
 
-    if logo_puesto and id_puesto and not es_evento_dinamico(linea):
+    if logo_puesto and id_puesto and not clave_evento_dinamico(linea):
         return linea
 
     # Los metadatos nunca deben eliminar el separador entre canal y fuente.
@@ -2212,9 +2212,9 @@ def normalizar_linea_personal(linea):
     linea = linea.rstrip("\r\n")
     nombre = linea.rsplit(",", 1)[-1].strip()
     nombre_norm = normalizar(nombre)
-    if es_evento_dinamico(linea):
-        # Solo el sondeo del candidato del PC puede poner un ID en esta ficha.
-        return re.sub(r'\s+tvg-id="[^"]*"', "", linea, flags=re.I) + fin_linea
+    if clave_evento_dinamico(linea):
+        # El resultado del sondeo anterior no constituye una identificación actual.
+        return retirar_epg_evento(linea) + fin_linea
     sin_sucio = limpiar_logo_si_es_sucio(linea)
     aplicada = aplicar_logo_y_epg(sin_sucio, nombre_norm, nombre)
 

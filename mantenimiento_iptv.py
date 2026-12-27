@@ -342,13 +342,39 @@ EPG_SIN_FEED_CONFIRMADO = {
     "GOL TV", "TNT SPORTS 1", "DISNEY JR", "DIRECT SPORT", "DIRECT SPORT 1", "DIRECT SPORT 2",
 }
 
+EVENTOS_DINAMICOS = {"LOS OTROS EVENTOS": "otros", "PREMIER LEAGUE": "premier"}
+
+
+def clave_evento_dinamico(linea):
+    if (linea.startswith("#EXTINF:")
+            and atributo(linea, "group-title") == "🎾 DEPORTES Y DAZN"
+            and not atributo(linea, "elcano-gestion")):
+        return EVENTOS_DINAMICOS.get(linea.rsplit(",", 1)[-1].strip().upper())
+    return None
+
+
 def es_evento_dinamico(linea):
-    return (
-        linea.startswith("#EXTINF:")
-        and linea.rsplit(",", 1)[-1].strip().upper() == "LOS OTROS EVENTOS"
-        and atributo(linea, "group-title") == "🎾 DEPORTES Y DAZN"
-        and not atributo(linea, "elcano-gestion")
-    )
+    return clave_evento_dinamico(linea) is not None
+
+
+def retirar_epg_evento(linea):
+    clave = clave_evento_dinamico(linea)
+    marca = atributo(linea, "epg-evento-dinamico")
+    if clave != "otros" and not marca:
+        return linea
+    anterior = atributo(linea, "epg-evento-base") if clave == "premier" else ""
+    limpia = re.sub(r'\s+(?:tvg-id|epg-evento-dinamico|epg-evento-base)="[^"]*"', "", linea, flags=re.I)
+    return poner(limpia, "tvg-id", anterior) if anterior else limpia
+
+
+def poner_epg_evento(linea, cid):
+    actual = atributo(linea, "tvg-id")
+    if not clave_evento_dinamico(linea) or actual == cid:
+        return linea
+    if actual:
+        linea = poner(linea, "epg-evento-base", actual)
+    linea = poner(linea, "epg-evento-dinamico", "1")
+    return poner(linea, "tvg-id", cid)
 
 
 def guia_evento_dinamico(cache, servicio, ahora):
