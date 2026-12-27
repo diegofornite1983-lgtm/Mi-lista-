@@ -342,6 +342,36 @@ EPG_SIN_FEED_CONFIRMADO = {
     "GOL TV", "TNT SPORTS 1", "DISNEY JR", "DIRECT SPORT", "DIRECT SPORT 1", "DIRECT SPORT 2",
 }
 
+def es_evento_dinamico(linea):
+    return (
+        linea.startswith("#EXTINF:")
+        and linea.rsplit(",", 1)[-1].strip().upper() == "LOS OTROS EVENTOS"
+        and atributo(linea, "group-title") == "🎾 DEPORTES Y DAZN"
+        and not atributo(linea, "elcano-gestion")
+    )
+
+
+def guia_evento_dinamico(cache, servicio, ahora):
+    # La metadata debe identificar una sola señal de una guía reciente.
+    def clave(valor):
+        return re.sub(r"\s+", " ", valor.strip()).casefold()
+
+    nombre = clave(servicio)
+    if not nombre:
+        return None
+    coincidencias = {}
+    for url, registro in cache.get("por_fuente", {}).items():
+        fecha = registro.get("fecha", 0)
+        if (registro.get("fallo") or registro.get("intento", fecha) > fecha
+                or not 0 <= ahora - fecha < registro.get("frescura_maxima", 8 * 3600)):
+            continue
+        for cid, alias in registro.get("canales", {}).items():
+            if (registro.get("vigencia", {}).get(cid, 0) > ahora
+                    and nombre in {clave(valor) for valor in (cid, *alias)}):
+                coincidencias.setdefault(cid, url)
+    return next(iter(coincidencias.items())) if len(coincidencias) == 1 else None
+
+
 LOGOS_OPERADOR = {
     "DIRECT SPORT": "https://dsports-widgets.tbxnet.com/assets/images/channels/1610.png",
     "DIRECT SPORT 1": "https://dsports-widgets.tbxnet.com/assets/images/channels/1610.png",

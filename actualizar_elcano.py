@@ -584,6 +584,8 @@ BASE_EPG = "https://epgshare01.online/epgshare01/"
 URL_EPG_GOLF_UK = BASE_EPG + "epg_ripper_UK1.xml.gz"
 ID_EPG_GOLF_UK = "SkySp.Golf.HD.uk"
 IDS_GOLF_UK = (ID_EPG_GOLF_UK, "SkySp.Golf.uk")
+ID_EPG_MAIN_EVENT = "UK | Sky Sports Main Event"
+ID_EPG_DARDOS_UK = "SkySp.F1.HD.uk"
 INTERVALO_EPG_GOLF_UK = 3600
 CARPETA_LOCAL = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "Mi-lista-IPTV"
 CACHE_AUTO = CARPETA_LOCAL / "metadatos.json"
@@ -844,6 +846,11 @@ def es_golf_uk(nombre):
     return bool(re.fullmatch(r"SKY SPORTS GOLF(?: (?:UK|GB))?", " ".join(limpio.split())))
 
 
+def es_dardos_uk(nombre):
+    clave = clave_epg_segura(nombre)
+    return clave in {"UK SKY SKY DARTS", "UK|SKY SKY DARTS", "UK|SKY SPORTS DARTS", "SKY SPORTS DARTS"}
+
+
 def descubrir_fuentes():
     paises = set()
     for texto, personal in ((fuente_elcano, False), (cuerpo_personal, True)):
@@ -891,8 +898,10 @@ def descubrir_fuentes():
 nombres_para_epg = [l.rsplit(",", 1)[-1] for texto in (fuente_elcano, cuerpo_personal)
                     for l in texto.splitlines() if l.startswith("#EXTINF:") and "," in l]
 necesita_golf_uk = any(es_golf_uk(n) for n in nombres_para_epg)
-SOLO_GOLF_UK = necesita_golf_uk and not any(pais_y_nombre(n)[0] == "UK" and not es_golf_uk(n) for n in nombres_para_epg)
-if necesita_golf_uk and URL_EPG_GOLF_UK not in URLS_EPG:
+necesita_dardos_uk = any(es_dardos_uk(n) for n in nombres_para_epg)
+SOLO_GOLF_UK = necesita_golf_uk and not necesita_dardos_uk and not any(
+    pais_y_nombre(n)[0] == "UK" and not es_golf_uk(n) for n in nombres_para_epg)
+if (necesita_golf_uk or necesita_dardos_uk) and URL_EPG_GOLF_UK not in URLS_EPG:
     URLS_EPG.append(URL_EPG_GOLF_UK)
 descubrir_fuentes()
 
@@ -905,7 +914,7 @@ TITULOS_SIN_PROGRAMACION = {
 }
 
 
-def leer_guia_xmltv(archivo, ahora, ids_objetivo=None):
+def leer_guia_xmltv(archivo, ahora, ids_objetivo=None, dardos=None):
     canales, nombres, vigencia = {}, {}, {}
     raiz = None
     for evento, elemento in ET.iterparse(archivo, events=("start", "end")):
@@ -939,6 +948,10 @@ def leer_guia_xmltv(archivo, ahora, ids_objetivo=None):
                 metadatos = (campos.get("sub-title", set()) | campos.get("desc", set())) - etiquetas - titulos - {""}
                 if titulos - etiquetas or (titulos and metadatos):
                     vigencia[cid] = max(vigencia.get(cid, 0), fin)
+                    if dardos is not None and cid == ID_EPG_DARDOS_UK and any(
+                        re.search(r"\b(?:DARTS|WDC)\b", titulo) for titulo in titulos
+                    ):
+                        dardos.append((inicio, fin))
         else:
             continue
         raiz.clear()
@@ -966,11 +979,11 @@ class LecturaEPGLimitada:
         return datos
 
 
-def descargar_guia_xmltv(respuesta, ahora, *, uk=False, ids_objetivo=None):
+def descargar_guia_xmltv(respuesta, ahora, *, uk=False, ids_objetivo=None, dardos=None):
     def leer(datos):
         if uk:
             datos = LecturaEPGLimitada(datos, 80 * 1024 * 1024, 25)
-        return leer_guia_xmltv(datos, ahora, ids_objetivo)
+        return leer_guia_xmltv(datos, ahora, ids_objetivo, dardos)
     with io.BufferedReader(respuesta) as datos:
         if datos.peek(2).startswith(b"\x1f\x8b"):
             with gzip.GzipFile(fileobj=datos) as comprimido:
@@ -1014,7 +1027,7 @@ def cargar_ids_epg():
         previo = anteriores.get(url, {})
         es_guia_sky = url == URL_EPG_SKY_MX
         es_guia_uk = url == URL_EPG_GOLF_UK
-        alcance_uk = "golf" if SOLO_GOLF_UK else "completa"
+        alcance_uk = "dardos" if es_guia_uk and necesita_dardos_uk else "golf" if SOLO_GOLF_UK else "completa"
         diario = urllib.parse.urlsplit(url).hostname in {"open-epg.com", "www.open-epg.com"}
         intervalo = 86400 if diario else 6 * 3600
         fallos = previo.get("fallos", int(bool(previo.get("fallo"))))
@@ -1039,9 +1052,11 @@ def cargar_ids_epg():
                     tamano = respuesta.headers.get("Content-Length")
                     if tamano and int(tamano) > 12 * 1024 * 1024:
                         raise ValueError("Fuente EPG UK demasiado grande")
+                dardos = [] if es_guia_uk and necesita_dardos_uk else None
                 canales_epg, vigencia = descargar_guia_xmltv(
                     respuesta, ahora, uk=es_guia_uk,
-                    ids_objetivo=set(IDS_GOLF_UK) if es_guia_uk and SOLO_GOLF_UK else None)
+                    ids_objetivo=set(IDS_GOLF_UK) if es_guia_uk and SOLO_GOLF_UK else None,
+                    dardos=dardos)
             if es_guia_uk and necesita_golf_uk and not any(cid in canales_epg for cid in IDS_GOLF_UK):
                 raise ValueError("No se encontro Sky Sports Golf UK; se conserva la cache anterior")
             if es_guia_sky:
@@ -1051,6 +1066,8 @@ def cargar_ids_epg():
                 vigencia = {ID_EPG_SKY_MX: vigencia[ID_EPG_SKY_MX]} if ID_EPG_SKY_MX in vigencia else {}
             destinos_sin_red.clear()
             registros[url] = {"canales": canales_epg, "vigencia": vigencia, "fecha": ahora, "intento": ahora, "analisis": 2}
+            if dardos is not None:
+                registros[url]["dardos"] = dardos
         except Exception as error:
             print(f"AVISO EPG: {url}: {error}", flush=True)
             if red_no_accesible(error):
@@ -1286,26 +1303,42 @@ except Exception:
     REGISTROS_EPG_AUTO = {}
 
 
+def registros_epg_recientes(ahora):
+    return (
+        registro for registro in REGISTROS_EPG_AUTO.values()
+        if not registro.get("fallo")
+        and registro.get("intento", registro.get("fecha", 0)) <= registro.get("fecha", 0)
+        and 0 <= ahora - registro.get("fecha", 0) < registro.get("frescura_maxima", 8 * 3600)
+    )
+
+
 def epg_internacional(nombre):
     pais, nombre_limpio = pais_y_nombre(nombre)
     if not pais:
         return None
     codigos = ("UK", "GB") if pais == "UK" else (pais,)
     clave = clave_epg_segura(nombre).removeprefix(f"{pais}|")
-    encontrados = set()
+    encontrados, explicitos = set(), set()
     ahora = time.time()
     for url, registro in REGISTROS_EPG_AUTO.items():
-        if url not in URLS_EPG or not any(re.search(r"epg_ripper_" + c + r"\d+\.xml\.gz$", url) for c in codigos):
+        if url not in URLS_EPG:
             continue
+        regional = any(re.search(r"epg_ripper_" + c + r"\d+\.xml\.gz$", url) for c in codigos)
         fecha = float(registro.get("fecha", 0))
         if (registro.get("fallo") or registro.get("intento", fecha) > fecha
                 or not 0 <= ahora - fecha < registro.get("frescura_maxima", 8 * 3600)):
             continue
         vigencia = registro.get("vigencia", {})
         for cid, displays in registro.get("canales", {}).items():
-            if float(vigencia.get(cid, 0)) > ahora and any(clave_epg_segura(d).removeprefix(f"{pais}|") == clave for d in displays):
+            if float(vigencia.get(cid, 0)) <= ahora or pais_epg_incompatible(nombre, cid):
+                continue
+            alias = {clave_epg_segura(d) for d in displays}
+            if regional and (clave in alias or f"{pais}|{clave}" in alias):
                 encontrados.add(cid)
-    return next(iter(encontrados)) if len(encontrados) == 1 else None
+            if f"{pais}|{clave}" in alias:
+                explicitos.add(cid)
+    candidatos = encontrados or explicitos
+    return next(iter(candidatos)) if len(candidatos) == 1 else None
 
 def pais_epg_incompatible(nombre, cid):
     pais, _ = pais_y_nombre(nombre)
@@ -1327,10 +1360,7 @@ def epg_exactas_vigentes(nombre):
     candidatos = set(CANDIDATOS_EPG.get(clave, ()))
     ahora = time.time()
     return frozenset(
-        cid for registro in REGISTROS_EPG_AUTO.values()
-        if not registro.get("fallo")
-        and registro.get("intento", registro.get("fecha", 0)) <= registro.get("fecha", 0)
-        and 0 <= ahora - registro.get("fecha", 0) < registro.get("frescura_maxima", 8 * 3600)
+        cid for registro in registros_epg_recientes(ahora)
         for cid in candidatos
         if registro.get("vigencia", {}).get(cid, 0) > ahora
         and not pais_epg_incompatible(nombre, cid)
@@ -1457,6 +1487,28 @@ def logo_automatico(nombre, *, descartar="", tvg_id=""):
             if (m := re.search(r"-([a-z]{2})\.png$", urllib.parse.unquote(u), re.I))
             and "/tv-logo/tv-logos/" in u and m[1].lower() in codigos
         ))
+    if not opciones and tvg_id and epg_exactas_vigentes(nombre) == {tvg_id}:
+        # Un alias de la misma señal en una guía reciente puede coincidir con
+        # el catálogo; se mantienen los controles de país y ambigüedad.
+        ahora = time.time()
+        guias = registros_epg_recientes(ahora)
+        prefijo = f"{pais}|"
+        aliases = {
+            clave_epg_segura(alias).removeprefix(prefijo)
+            for registro in guias if registro.get("vigencia", {}).get(tvg_id, 0) > ahora
+            for alias in registro.get("canales", {}).get(tvg_id, ())
+            if pais_y_nombre(alias)[0] in (None, pais)
+        }
+        sufijo = re.search(r"\.([a-z]{2})$", tvg_id, re.I)
+        pais_logo = pais or (sufijo[1].upper() if sufijo else "")
+        if pais_logo:
+            codigos = {"uk", "gb"} if pais_logo in ("UK", "GB") else {pais_logo.lower()}
+            opciones = list(dict.fromkeys(
+                url for alias in sorted(aliases) for url in CATALOGO_LOGOS.get(alias, ())
+                if "/tv-logo/tv-logos/" in url
+                and (m := re.search(r"-([a-z]{2})\.png$", urllib.parse.unquote(url), re.I))
+                and m[1].lower() in codigos
+            ))
     opciones = [url for url in opciones if url != descartar]
     if not pais and len(opciones) > 1 and epg_exactas_vigentes(nombre) == {tvg_id}:
         sufijo = re.search(r"\.([a-z]{2})$", tvg_id, re.I)
@@ -2150,7 +2202,9 @@ def normalizar_linea_personal(linea):
     logo_puesto = re.search(r'tvg-logo="([^"]+)"', linea, flags=re.IGNORECASE)
     id_puesto = re.search(r'tvg-id="([^"]+)"', linea, flags=re.IGNORECASE)
 
-    if logo_puesto and id_puesto:
+    from mantenimiento_iptv import es_evento_dinamico
+
+    if logo_puesto and id_puesto and not es_evento_dinamico(linea):
         return linea
 
     # Los metadatos nunca deben eliminar el separador entre canal y fuente.
@@ -2158,8 +2212,9 @@ def normalizar_linea_personal(linea):
     linea = linea.rstrip("\r\n")
     nombre = linea.rsplit(",", 1)[-1].strip()
     nombre_norm = normalizar(nombre)
-    if nombre_norm == "LOS OTROS EVENTOS":
-        return linea + fin_linea
+    if es_evento_dinamico(linea):
+        # Solo el sondeo del candidato del PC puede poner un ID en esta ficha.
+        return re.sub(r'\s+tvg-id="[^"]*"', "", linea, flags=re.I) + fin_linea
     sin_sucio = limpiar_logo_si_es_sucio(linea)
     aplicada = aplicar_logo_y_epg(sin_sucio, nombre_norm, nombre)
 
@@ -2168,6 +2223,29 @@ def normalizar_linea_personal(linea):
     if id_puesto:
         aplicada = poner_atributo(aplicada, "tvg-id", id_puesto.group(1))
     return completar_metadatos(aplicada, nombre, personal=True).rstrip("\r\n") + fin_linea
+
+
+def ajustar_guias_sky_uk(texto):
+    ahora = time.time()
+    registro = REGISTROS_EPG_AUTO.get(URL_EPG_GOLF_UK, {})
+    fecha = registro.get("fecha", 0)
+    dardos_activo = (
+        not registro.get("fallo") and 0 <= ahora - fecha < registro.get("frescura_maxima", 8 * 3600)
+        and any(inicio <= ahora < fin for inicio, fin in registro.get("dardos", []))
+    )
+    salida = []
+    for linea in texto.splitlines(keepends=True):
+        if linea.startswith("#EXTINF:") and "," in linea:
+            nombre = linea.rsplit(",", 1)[-1].strip()
+            if es_dardos_uk(nombre):
+                linea = re.sub(r'\s+tvg-id="[^"]*"', "", linea, flags=re.I)
+                if dardos_activo:
+                    linea = poner_atributo(linea, "tvg-id", ID_EPG_DARDOS_UK)
+            elif (clave_epg_segura(nombre) in {"SKY SPORTS MAIN EVENT", "UK|SKY SPORTS MAIN EVENT"}
+                  and ID_EPG_MAIN_EVENT in EPG_VIGENTES):
+                linea = poner_atributo(linea, "tvg-id", ID_EPG_MAIN_EVENT)
+        salida.append(linea)
+    return "".join(salida)
 
 
 # ==========================================================
@@ -2290,7 +2368,9 @@ ids_reutilizables = {
 for canal in canales:
     canal["extinf"] = reutilizar_epg_confirmada(canal["extinf"], canal["nombre"], ids_reutilizables)
     canal["extinf"] = completar_metadatos(canal["extinf"], canal["nombre"])
-    recordar_epg_verificada(canal["extinf"], canal["nombre"])
+    canal["extinf"] = ajustar_guias_sky_uk(canal["extinf"])
+    if not es_dardos_uk(canal["nombre"]):
+        recordar_epg_verificada(canal["extinf"], canal["nombre"])
 canales_ordenados = sorted(canales, key=prioridad_canal)
 
 # ==========================================================
@@ -2474,7 +2554,9 @@ if REORGANIZACION_V1:
 # ==========================================================
 # CABECERA M3U
 # ==========================================================
-# Conservar las ocho fuentes originales y solo las adicionales utilizadas.
+texto_nuevo_elcano = ajustar_guias_sky_uk(texto_nuevo_elcano)
+
+# Conservar las fuentes originales y solo las adicionales utilizadas.
 ids_usados = set(re.findall(r'tvg-id="([^"]+)"', texto_nuevo_elcano + cuerpo_personal))
 if ID_EPG_GOLF_UK in ids_usados and URL_EPG_GOLF_UK not in URLS_EPG:
     URLS_EPG.append(URL_EPG_GOLF_UK)
