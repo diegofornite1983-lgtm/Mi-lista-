@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-27 08:01:41
+# Resumen de cambios ELCANO - 2026-12-27 09:02:00
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -12,8 +12,8 @@
 - IDs EPG con programas vigentes: 2973
 
 ## Mantenimiento diario
-- Canales revisados: 91
-- Ultima revision: 2026-12-26 09:01:48
+- Canales revisados: 96
+- Ultima revision: 2026-12-27 09:02:00
 
 ### Reparaciones
 - Ninguna.
@@ -21,6 +21,7 @@
 ### Incidencias
 - 🎾 DEPORTES Y DAZN / SKY SPORTS MAIN EVENT 1080P *: identificador EPG sin confirmar (vacio)
 - 🎾 DEPORTES Y DAZN / UK SKY SKY DARTS 1080P *: identificador EPG sin confirmar (vacio)
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / CAZA Y PESCA: logo no verificable (se conserva)
 - 🎾 DEPORTES Y DAZN / LOS OTROS EVENTOS: identificador EPG sin confirmar (vacio)
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
