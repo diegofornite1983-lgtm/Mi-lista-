@@ -192,10 +192,10 @@ acestream://d1a9a189464dcfe3db3677444e4992397d90dd91
 acestream://f35418bcdbdf47c2d88adef411e9ed15cb2ccc38
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Tennis%20Channel.png" tvg-id="Tennis Channel" group-title="🎾 DEPORTES Y DAZN",TENNIS CHANNEL 1080P
 acestream://039fae21c9e7e5214d3d898cba80863e37e623ac
-#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="EUROSPORT 1 1080P **" tvg-id="Eurosport 1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Eurosport%201.png" group-title="🎾 DEPORTES Y DAZN",EUROSPORT 1 1080P **
-acestream://ec6fde2395a9f3a20fa5a5259da880050a445f2a
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="EUROSPORT 1 1080P *" tvg-id="Eurosport 1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Eurosport%201.png" group-title="🎾 DEPORTES Y DAZN",EUROSPORT 1 1080P *
 acestream://8d1dc57716dc46438dd8d682238082634278bcbf
+#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="EUROSPORT 1 1080P **" tvg-id="Eurosport 1 HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Eurosport%201.png" group-title="🎾 DEPORTES Y DAZN",EUROSPORT 1 1080P **
+acestream://ec6fde2395a9f3a20fa5a5259da880050a445f2a
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-id="UK | Sky Sports Main Event" tvg-name="SKY SPORTS MAIN EVENT 1080P *" tvg-logo="https://spng.pngfind.com/pngs/s/104-1042921_detroit-lions-vs-new-york-jets-sky-sports.png" group-title="🎾 DEPORTES Y DAZN",SKY SPORTS MAIN EVENT 1080P *
 acestream://658fd7ddaffbcf2985cd25028c0f755e88583c21
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-id="SkySp.F1.HD.uk" tvg-name="UK SKY SKY DARTS 1080P *" tvg-logo="https://xldartscompany.co.uk/cdn/shop/files/rn-image_picker_lib_temp_111761f6-a22e-4b71-8a20-60a37a396cac.jpg" group-title="🎾 DEPORTES Y DAZN",UK SKY SKY DARTS 1080P *
@@ -248,10 +248,10 @@ acestream://9a84a44833e4b8dc39a296584d4f587b7ae3163c
 acestream://d865b49d6ec5844e0bcf8e596ab90a7be8bb28fb
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="TELEDEPORTE 1080P *" tvg-id="Teledeporte" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" group-title="📺 TDT ESPAÑA",TELEDEPORTE 1080P *
 acestream://7707d15c118931476263fe5e0c2431afa27afe6f
-#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="TELEDEPORTE **" tvg-id="Teledeporte" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" group-title="📺 TDT ESPAÑA",TELEDEPORTE **
-acestream://8fd6284178a3dd5bd21a71a9f4df35b72642b2ce
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="TELEDEPORTE 1080P **" tvg-id="Teledeporte" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" group-title="📺 TDT ESPAÑA",TELEDEPORTE 1080P **
 acestream://f657aa9fff2f097864256ff03c38b00620f56a6b
+#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="TELEDEPORTE **" tvg-id="Teledeporte" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" group-title="📺 TDT ESPAÑA",TELEDEPORTE **
+acestream://8fd6284178a3dd5bd21a71a9f4df35b72642b2ce
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="TELEDEPORTE *" tvg-id="Teledeporte" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" group-title="📺 TDT ESPAÑA",TELEDEPORTE *
 acestream://68910a2b808f9b56e61f13775eff07c4fb448aa8
-# Ultima sincronizacion: 2026-12-27 23:23:51
+# Ultima sincronizacion: 2026-12-28 00:23:53
