@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-27 06:02:48
+# Resumen de cambios ELCANO - 2026-12-27 07:02:47
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- DAZN BALONCESTO 2 *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Revision de EPG
 - SKY SPORTS MAIN EVENT 1080P *: sin identificador
