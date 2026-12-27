@@ -360,7 +360,12 @@ def es_evento_dinamico(linea):
 def retirar_epg_evento(linea):
     clave = clave_evento_dinamico(linea)
     marca = atributo(linea, "epg-evento-dinamico")
-    if clave != "otros" and not marca:
+    if clave == "otros":
+        # El ciclo conserva el último ID confirmado y lo distingue de una
+        # identificación de la emisión actual, también en el relevo a GitHub.
+        limpia = re.sub(r'\s+(?:epg-evento-dinamico|epg-evento-base)="[^"]*"', "", linea, flags=re.I)
+        return poner(limpia, "epg-evento-provisional", "1") if atributo(limpia, "tvg-id") else limpia
+    if not marca:
         return linea
     anterior = atributo(linea, "epg-evento-base") if clave == "premier" else ""
     limpia = re.sub(r'\s+(?:tvg-id|epg-evento-dinamico|epg-evento-base)="[^"]*"', "", linea, flags=re.I)
@@ -369,7 +374,13 @@ def retirar_epg_evento(linea):
 
 def poner_epg_evento(linea, cid):
     actual = atributo(linea, "tvg-id")
-    if not clave_evento_dinamico(linea) or actual == cid:
+    clave = clave_evento_dinamico(linea)
+    if clave == "otros":
+        if not cid or any(c in cid for c in '"\r\n'):
+            return linea
+        linea = re.sub(r'\s+epg-evento-provisional="[^"]*"', "", linea, flags=re.I)
+        return poner(poner(linea, "epg-evento-dinamico", "1"), "tvg-id", cid)
+    if not clave or actual == cid:
         return linea
     if actual:
         linea = poner(linea, "epg-evento-base", actual)
