@@ -196,7 +196,7 @@ http://127.0.0.1:6878/ace/getstream?id=d1a9a189464dcfe3db3677444e4992397d90dd91
 http://127.0.0.1:6878/ace/getstream?id=f35418bcdbdf47c2d88adef411e9ed15cb2ccc38
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Tennis%20Channel.png" tvg-id="Tennis Channel" group-title="🎾 DEPORTES Y DAZN",TENNIS CHANNEL 1080P
 http://127.0.0.1:6878/ace/getstream?id=039fae21c9e7e5214d3d898cba80863e37e623ac
-#EXTINF:-1 tvg-id="GOL" tvg-name="GOL TV" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/GOL.png" group-title="🎾 DEPORTES Y DAZN",GOL TV
+#EXTINF:-1 tvg-id="Replay" tvg-name="Replay" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Replay.png" group-title="🎾 DEPORTES Y DAZN",REPLAY
 http://127.0.0.1:6878/ace/getstream?id=6605130035de561a705c8e68bf3b765922f9637b
 #EXTINF:-1 epg-evento-provisional="1" tvg-id="Eurosport.1.es" tvg-name="LOS OTROS EVENTOS" tvg-logo="https://i.ibb.co/p67t65fQ/IMG-0429.png" group-title="🎾 DEPORTES Y DAZN",LOS OTROS EVENTOS
 http://127.0.0.1:6878/ace/getstream?id=af98c733ac41e4bbc7f0be03cfe372e540bdc641
@@ -258,4 +258,4 @@ http://127.0.0.1:6878/ace/getstream?id=f657aa9fff2f097864256ff03c38b00620f56a6b
 http://127.0.0.1:6878/ace/getstream?id=68910a2b808f9b56e61f13775eff07c4fb448aa8
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="TELEDEPORTE **" tvg-id="Teledeporte" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" group-title="📺 TDT ESPAÑA",TELEDEPORTE **
 http://127.0.0.1:6878/ace/getstream?id=8fd6284178a3dd5bd21a71a9f4df35b72642b2ce
-# Ultima sincronizacion: 2026-12-28 04:00:19
+# Ultima sincronizacion: 2026-12-28 04:15:33

@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-28 04:00:19
+# Resumen de cambios ELCANO - 2026-12-28 04:15:33
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -21,9 +21,6 @@
 ### Programación temporalmente sin confirmar
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programación vigente confirmada (DAZN 4 HD).
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programación vigente confirmada (DAZN MotoGP).
-
-### Comprobaciones no concluyentes
-- 🎾 DEPORTES Y DAZN / GOL TV: ID XMLTV sin confirmar (GOL).
 
 ### Protecciones aplicadas
 - 🎾 DEPORTES Y DAZN / LOS OTROS EVENTOS: asignación provisional o señal pendiente de confirmar.
