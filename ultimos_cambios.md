@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-28 03:35:15
+# Resumen de cambios ELCANO - 2026-12-28 04:00:19
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -13,7 +13,7 @@
 - UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (identidad sin confirmar; carpeta provisional)
 
 ## Vista publicada
-- Fichas actuales: 96
+- Fichas actuales: 97
 
 ## Último mantenimiento diario
 - 2026-12-27 09:02:00 UTC: 96 fichas en el contador anterior, sin distinguir revisión completa y parcial.
@@ -21,6 +21,9 @@
 ### Programación temporalmente sin confirmar
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programación vigente confirmada (DAZN 4 HD).
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programación vigente confirmada (DAZN MotoGP).
+
+### Comprobaciones no concluyentes
+- 🎾 DEPORTES Y DAZN / GOL TV: ID XMLTV sin confirmar (GOL).
 
 ### Protecciones aplicadas
 - 🎾 DEPORTES Y DAZN / LOS OTROS EVENTOS: asignación provisional o señal pendiente de confirmar.
