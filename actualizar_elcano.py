@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from functools import lru_cache
 
-from mantenimiento_iptv import (FAMILIAS_NUMERADAS_V1, agrupar_vista, espera_metadatos,
+from mantenimiento_iptv import (FAMILIAS_NUMERADAS_V1, agrupar_vista, atributo, espera_metadatos,
                                 identidad_orden_elcano, nombre_orden_elcano, EPG_SIN_FEED_CONFIRMADO)
 
 # FORMATO DE ORGANIZACION ELCANO V1. Los comentarios no son canales reproducibles.
@@ -586,6 +586,7 @@ ID_EPG_GOLF_UK = "SkySp.Golf.HD.uk"
 IDS_GOLF_UK = (ID_EPG_GOLF_UK, "SkySp.Golf.uk")
 ID_EPG_MAIN_EVENT = "UK | Sky Sports Main Event"
 ID_EPG_DARDOS_UK = "SkySp.F1.HD.uk"
+ID_EPG_LALIGA_BAR = "LaLiga TV BAR"
 INTERVALO_EPG_GOLF_UK = 3600
 CARPETA_LOCAL = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "Mi-lista-IPTV"
 CACHE_AUTO = CARPETA_LOCAL / "metadatos.json"
@@ -1448,7 +1449,7 @@ def catalogos_para_logos():
 
 
 def es_laliga_tv_bar(nombre):
-    return clave_epg_segura(nombre).removeprefix("ES|") in {"M+ LALIGA BAR", "LALIGA TV BAR"}
+    return clave_epg_segura(nombre).removeprefix("ES|") in {"M+ LALIGA BAR", "M+ LALIGA TV BAR", "LALIGA TV BAR"}
 
 
 def logo_automatico(nombre, *, descartar="", tvg_id=""):
@@ -1788,8 +1789,7 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original="", *, solo_epg=False
     # La señal de hostelería tiene su propio logo, aunque su nombre incluya M+ LaLiga.
     if es_laliga_tv_bar(nombre):
         if not re.search(r'\btvg-id="[^"]+"', linea, re.I):
-            tvg_id = resolver_tvg_id(nombre_norm, nombre_original, "M+ LaLiga HD")
-            linea = poner_atributo(linea, "tvg-id", tvg_id)
+            linea = poner_atributo(linea, "tvg-id", ID_EPG_LALIGA_BAR)
         logo = None if solo_epg else logo_automatico(nombre)
         return poner_atributo(linea, "tvg-logo", logo) if logo else linea
 
@@ -2119,13 +2119,82 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original="", *, solo_epg=False
     return linea
 
 
+ALIAS_IDENTIDAD_EPG_ELCANO = {
+    "M+ PLUS": "MOVISTAR PLUS", "M+ 0": "MOVISTAR PLUS",
+    "ESPORT 3": "ESPORT3", "ONE TORO": "ONETORO", "ONETORO TV": "ONETORO",
+    "SKY SPORTS MAIN EVENT": "UK|SKY SPORTS MAIN EVENT",
+}
+
+
+def identidad_epg_elcano(nombre):
+    # Solo se retira la etiqueta de procedencia conocida. Se mantienen los diales y el país.
+    base = re.sub(r"\s*\[SHICKAT\]\s*$", "", nombre, flags=re.I)
+    if es_laliga_tv_bar(base):
+        return "LALIGA TV BAR"
+    clave = clave_epg_segura(base)
+    return ALIAS_IDENTIDAD_EPG_ELCANO.get(clave, clave)
+
+
+@lru_cache(maxsize=16384)
+def epg_acreditada_elcano(nombre, cid):
+    """Acredita la identidad por el XMLTV o una equivalencia ya comprobada."""
+    if not cid or pais_epg_incompatible(nombre, cid):
+        return False
+    clave = identidad_epg_elcano(nombre)
+    if not clave:
+        return False
+    nombres = {
+        alias for url in URLS_EPG for alias in REGISTROS_EPG_AUTO.get(url, {}).get("canales", {}).get(cid, ())
+    }
+    if any(identidad_epg_elcano(alias) == clave for alias in nombres):
+        return True
+    if pais_y_nombre(nombre)[0] and epg_internacional(nombre) == cid:
+        return True
+    # Si falta la guía, se puede conservar la última identidad exacta acreditada.
+    return not nombres and guia_en_memoria(nombre) == cid
+
+
 def aplicar_epg_origen(linea, nombre_norm, nombre):
-    """Conserva las reglas previas de EPG sin utilizar sus logos genéricos."""
-    revisada = aplicar_logo_y_epg(linea, nombre_norm, nombre, solo_epg=True)
-    original = re.search(r'\btvg-logo="([^"]*)"', linea, re.I)
-    if original:
-        return poner_atributo(revisada, "tvg-logo", original[1])
-    return re.sub(r'\s+\btvg-logo="[^"]*"', "", revisada, count=1, flags=re.I)
+    """Usa los metadatos de origen y las reglas antiguas solo como candidatos."""
+    if es_laliga_tv_bar(nombre):
+        return poner_atributo(linea, "tvg-id", ID_EPG_LALIGA_BAR)
+    actual = atributo(linea, "tvg-id")
+    if epg_acreditada_elcano(nombre, actual):
+        return linea
+    propuesta = aplicar_logo_y_epg(linea, nombre_norm, nombre, solo_epg=True)
+    sugerida = atributo(propuesta, "tvg-id")
+    cid = sugerida if epg_acreditada_elcano(nombre, sugerida) else ""
+    return poner_atributo(linea, "tvg-id", cid) if cid or actual else linea
+
+
+def validar_epg_elcano(texto):
+    """Comprueba la EPG después de todas las asignaciones genéricas de la zona automática."""
+    lineas = texto.splitlines(keepends=True)
+    for pos, original in enumerate(lineas):
+        if not original.startswith("#EXTINF:") or "," not in original:
+            continue
+        linea = original.rstrip("\r\n")
+        nombre = linea.rsplit(",", 1)[-1].strip()
+        cid = atributo(linea, "tvg-id")
+        if es_laliga_tv_bar(nombre):
+            nueva = poner_atributo(linea, "tvg-id", ID_EPG_LALIGA_BAR)
+        elif es_sky_laliga(nombre) or es_golf_uk(nombre) or es_dardos_uk(nombre):
+            # Sus asignaciones exactas conservan los controles independientes ya instalados.
+            continue
+        elif re.fullmatch(r"NBA LEAGUE PASS(?: OP \d+)?", clave_epg_segura(nombre)):
+            enlace = lineas[pos + 1] if pos + 1 < len(lineas) else ""
+            hash_enlace = re.search(r"[0-9a-f]{40}", enlace, re.I)
+            nueva = asignar_epg_nba(linea, nombre, hash_enlace[0] if hash_enlace else None)
+        elif epg_acreditada_elcano(nombre, cid):
+            continue
+        else:
+            candidatos = epg_exactas_vigentes(nombre)
+            exacta = next(iter(candidatos)) if len(candidatos) == 1 else ""
+            if not cid and not exacta:
+                continue
+            nueva = poner_atributo(linea, "tvg-id", exacta)
+        lineas[pos] = nueva + original[len(linea):]
+    return "".join(lineas)
 
 
 def reutilizar_epg_confirmada(linea, nombre, vigentes_confirmados):
@@ -2547,6 +2616,7 @@ cuerpo_personal = asegurar_epg_sky_final(cuerpo_personal)
 from mantenimiento_iptv import completar_senales_verificadas
 texto_nuevo_elcano = completar_senales_verificadas(texto_nuevo_elcano, EPG_VIGENTES)
 cuerpo_personal = completar_senales_verificadas(cuerpo_personal, EPG_VIGENTES, personal=True)
+texto_nuevo_elcano = validar_epg_elcano(texto_nuevo_elcano)
 texto_nuevo_elcano = mantenimiento_iptv.asegurar_logos_elcano(
     texto_nuevo_elcano, contenido_casa, clave_epg_segura, catalogos_para_logos(),
     estado_mantenimiento if estado_mantenimiento is not None else {},

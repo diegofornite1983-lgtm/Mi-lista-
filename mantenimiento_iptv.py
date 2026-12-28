@@ -597,7 +597,7 @@ def asegurar_logos_elcano(texto, publicado, clave_canal, catalogos, estado, *, r
         for cid, nombres in identidad_guia.items():
             if cid in canales:
                 nombres.update(clave_logo_elcano(n, clave_canal) for n in (cid, *canales[cid]))
-    guias_compartidas = {"LALIGA TV BAR": "M+ LaLiga HD", "UK|SKY SPORTS DARTS": "SkySp.F1.HD.uk"}
+    guias_compartidas = {"UK|SKY SPORTS DARTS": "SkySp.F1.HD.uk"}
     anteriores = {}
     for linea in publicado.splitlines():
         nombre = ficha_logo(linea)
