@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-28 01:23:54
+# Resumen de cambios ELCANO - 2026-12-28 03:13:29
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -6,25 +6,24 @@
 ## Canales eliminados (0)
 - Ninguno.
 
-## Revision de EPG
-- UK SKY SKY DARTS 1080P *: sin identificador
-- IDs EPG con programas vigentes: 3313
-
-## Mantenimiento diario
-- Canales revisados: 96
-- Ultima revision: 2026-12-27 10:02:00
-
-### Reparaciones
-- Ninguna.
-
-### Incidencias
-- 🎾 DEPORTES Y DAZN / UK SKY SKY DARTS 1080P *: identificador EPG sin confirmar (vacio)
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / CAZA Y PESCA: logo no verificable (se conserva)
-- 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programas vigentes confirmados en las guías consultadas (DAZN 4 HD)
-- 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programas vigentes confirmados en las guías consultadas (DAZN MotoGP)
-
 ## Organizacion por carpetas
 - Enlaces de Elcano incorporados a la vista: 18
 - Repeticiones exactas omitidas en la vista: 0
 - SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
 - UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (identidad sin confirmar; carpeta provisional)
+
+## Vista publicada
+- Fichas actuales: 96
+
+## Último mantenimiento diario
+- 2026-12-27 09:02:00 UTC: 96 fichas en el contador anterior, sin distinguir revisión completa y parcial.
+
+### Programación temporalmente sin confirmar
+- 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programación vigente confirmada (DAZN 4 HD).
+- 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programación vigente confirmada (DAZN MotoGP).
+
+### Protecciones aplicadas
+- 🎾 DEPORTES Y DAZN / LOS OTROS EVENTOS: asignación provisional o señal pendiente de confirmar.
+
+### Avisos históricos
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / CAZA Y PESCA: aviso de logo de una revisión anterior, sin comprobación nueva.

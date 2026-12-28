@@ -1,6 +1,6 @@
 #EXTM3U url-tvg="https://raw.githubusercontent.com/davidmuma/EPG_dobleM/refs/heads/master/guiatv.xml,https://epgshare01.online/epgshare01/epg_ripper_US_SPORTS1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_US2.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_NL1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_PT1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_IT1.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_ES1.xml.gz,https://www.tdtchannels.com/epg/TV.xml.gz,https://epgshare01.online/epgshare01/epg_ripper_UK1.xml.gz" tvg-shift="0" refresh="3600"
 #EXTVLCOPT:network-caching=1000
-# ELCANO-ORIGEN-V1-SHA256: 3809016fbed413c17c384aac5ebe55ff127afcf38d8615df1db11fc9e43e610e
+# ELCANO-ORIGEN-V1-SHA256: 0842a8db8783640fdf1a3548edf0ccd5a4a80e4aebfaf789b5f754590360f306
 # ELCANO-ORIGEN-V1: IyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0=
 # ELCANO-ORIGEN-V1: IyBaT05BIEFVVE9NQVRJQ0E6IOKtkCBFTENBTk8gW03DgVhJTUEgQ0FMSURBRF0=
 # ELCANO-ORIGEN-V1: IyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0=
@@ -20,7 +20,7 @@
 # ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9ZWM2ZmRlMjM5NWE5ZjNhMjBmYTVhNTI1OWRhODgwMDUwYTQ0NWYyYQ==
 # ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctaWQ9IlVLIHwgU2t5IFNwb3J0cyBNYWluIEV2ZW50IiB0dmctbmFtZT0iU0tZIFNQT1JUUyBNQUlOIEVWRU5UIDEwODBQICoiIHR2Zy1sb2dvPSJodHRwczovL3NwbmcucG5nZmluZC5jb20vcG5ncy9zLzEwNC0xMDQyOTIxX2RldHJvaXQtbGlvbnMtdnMtbmV3LXlvcmstamV0cy1za3ktc3BvcnRzLnBuZyIgZ3JvdXAtdGl0bGU9IuKtkCBFTENBTk8gW03DgVhJTUEgQ0FMSURBRF0iLFNLWSBTUE9SVFMgTUFJTiBFVkVOVCAxMDgwUCAq
 # ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9NjU4ZmQ3ZGRhZmZiY2YyOTg1Y2QyNTAyOGMwZjc1NWU4ODU4M2MyMQ==
-# ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctbmFtZT0iVUsgU0tZIFNLWSBEQVJUUyAxMDgwUCAqIiB0dmctbG9nbz0iaHR0cHM6Ly94bGRhcnRzY29tcGFueS5jby51ay9jZG4vc2hvcC9maWxlcy9ybi1pbWFnZV9waWNrZXJfbGliX3RlbXBfMTExNzYxZjYtYTIyZS00YjcxLThhMjAtNjBhMzdhMzk2Y2FjLmpwZyIgZ3JvdXAtdGl0bGU9IuKtkCBFTENBTk8gW03DgVhJTUEgQ0FMSURBRF0iLFVLIFNLWSBTS1kgREFSVFMgMTA4MFAgKg==
+# ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctaWQ9IlNreVNwLkYxLkhELnVrIiB0dmctbmFtZT0iVUsgU0tZIFNLWSBEQVJUUyAxMDgwUCAqIiB0dmctbG9nbz0iaHR0cHM6Ly94bGRhcnRzY29tcGFueS5jby51ay9jZG4vc2hvcC9maWxlcy9ybi1pbWFnZV9waWNrZXJfbGliX3RlbXBfMTExNzYxZjYtYTIyZS00YjcxLThhMjAtNjBhMzdhMzk2Y2FjLmpwZyIgZ3JvdXAtdGl0bGU9IuKtkCBFTENBTk8gW03DgVhJTUEgQ0FMSURBRF0iLFVLIFNLWSBTS1kgREFSVFMgMTA4MFAgKg==
 # ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9ZmNmNmVlNDI3MjZiOGRhYTFkOWRlOTFhMzk5YWI4NDFiNzVlNWE3Mg==
 # ELCANO-ORIGEN-V1: I0VYVElORjotMSB0dmctbmFtZT0iREFaTiBCQUxPTkNFU1RPIDEwODBQICoiIHR2Zy1sb2dvPSJodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vZGF2aWRtdW1hL3BpY29uc19kb2JsZU0vbWFzdGVyL2ljb24vREFaTiUyMEJhbG9uY2VzdG8ucG5nIiB0dmctaWQ9IkRBWk4gQmFsb25jZXN0byIgZ3JvdXAtdGl0bGU9IuKtkCBFTENBTk8gW03DgVhJTUEgQ0FMSURBRF0iLERBWk4gQkFMT05DRVNUTyAxMDgwUCAq
 # ELCANO-ORIGEN-V1: aHR0cDovLzEyNy4wLjAuMTo2ODc4L2FjZS9nZXRzdHJlYW0/aWQ9MjI5NDNlN2EyMjQxMDNlNjUzOTJjMzY4NjZmMWE4MjM3NmM4MTM0NQ==
@@ -121,7 +121,7 @@ http://127.0.0.1:6878/ace/getstream?id=9a84a44833e4b8dc39a296584d4f587b7ae3163c
 http://127.0.0.1:6878/ace/getstream?id=d865b49d6ec5844e0bcf8e596ab90a7be8bb28fb
 #EXTINF:-1 elcano-nombre-original-v1="TkFWSURBRCBQT1IgTSsgT1AuIDI=" tvg-id="M+ Navidad" tvg-name="M+ Navidad" tvg-logo="https://www.movistarplus.es/recorte/m-DP/canal/MNAVID.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",NAVIDAD POR M+
 http://127.0.0.1:6878/ace/getstream?id=b331dcd389eaf6d4af356245cc0a02a3c478d3ed
-#EXTINF:-1 tvg-name="AQUÍ NO HAY QUIEN VIVA" tvg-logo="https://imagenes.atresplayer.com/atp/clipping/cmsimages02/2023/06/23/9F9EF36E-8B6F-4817-8E0A-94B6B8DFBE54.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",AQUÍ NO HAY QUIEN VIVA
+#EXTINF:-1 tvg-id="Aquí no hay quién viva" tvg-name="AQUÍ NO HAY QUIEN VIVA" tvg-logo="https://imagenes.atresplayer.com/atp/clipping/cmsimages02/2023/06/23/9F9EF36E-8B6F-4817-8E0A-94B6B8DFBE54.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",AQUÍ NO HAY QUIEN VIVA
 https://www.atresplayer.com/directos/aqui-no-hay-quien-viva/
 # ==========================================
 # CARPETA: 🏆 CHAMPIONS
@@ -204,7 +204,7 @@ http://127.0.0.1:6878/ace/getstream?id=8d1dc57716dc46438dd8d682238082634278bcbf
 http://127.0.0.1:6878/ace/getstream?id=ec6fde2395a9f3a20fa5a5259da880050a445f2a
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-id="UK | Sky Sports Main Event" tvg-name="SKY SPORTS MAIN EVENT 1080P *" tvg-logo="https://spng.pngfind.com/pngs/s/104-1042921_detroit-lions-vs-new-york-jets-sky-sports.png" group-title="🎾 DEPORTES Y DAZN",SKY SPORTS MAIN EVENT 1080P *
 http://127.0.0.1:6878/ace/getstream?id=658fd7ddaffbcf2985cd25028c0f755e88583c21
-#EXTINF:-1 tvg-id="SkySp.F1.HD.uk" elcano-gestion="auto-v1" tvg-name="UK SKY SKY DARTS 1080P *" tvg-logo="https://xldartscompany.co.uk/cdn/shop/files/rn-image_picker_lib_temp_111761f6-a22e-4b71-8a20-60a37a396cac.jpg" group-title="🎾 DEPORTES Y DAZN",UK SKY SKY DARTS 1080P *
+#EXTINF:-1 elcano-gestion="auto-v1" tvg-id="SkySp.F1.HD.uk" tvg-name="UK SKY SKY DARTS 1080P *" tvg-logo="https://xldartscompany.co.uk/cdn/shop/files/rn-image_picker_lib_temp_111761f6-a22e-4b71-8a20-60a37a396cac.jpg" group-title="🎾 DEPORTES Y DAZN",UK SKY SKY DARTS 1080P *
 http://127.0.0.1:6878/ace/getstream?id=fcf6ee42726b8daa1d9de91a399ab841b75e5a72
 # ==========================================
 # CARPETA: 🏀 BALONCESTO Y NBA
@@ -252,8 +252,8 @@ http://127.0.0.1:6878/ace/getstream?id=6fa8e5288e9b91c926134362f7c01320f3eb7ecf
 http://127.0.0.1:6878/ace/getstream?id=7707d15c118931476263fe5e0c2431afa27afe6f
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="TELEDEPORTE 1080P **" tvg-id="Teledeporte" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" group-title="📺 TDT ESPAÑA",TELEDEPORTE 1080P **
 http://127.0.0.1:6878/ace/getstream?id=f657aa9fff2f097864256ff03c38b00620f56a6b
-#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="TELEDEPORTE **" tvg-id="Teledeporte" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" group-title="📺 TDT ESPAÑA",TELEDEPORTE **
-http://127.0.0.1:6878/ace/getstream?id=8fd6284178a3dd5bd21a71a9f4df35b72642b2ce
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="TELEDEPORTE *" tvg-id="Teledeporte" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" group-title="📺 TDT ESPAÑA",TELEDEPORTE *
 http://127.0.0.1:6878/ace/getstream?id=68910a2b808f9b56e61f13775eff07c4fb448aa8
-# Ultima sincronizacion: 2026-12-28 01:23:54
+#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="TELEDEPORTE **" tvg-id="Teledeporte" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" group-title="📺 TDT ESPAÑA",TELEDEPORTE **
+http://127.0.0.1:6878/ace/getstream?id=8fd6284178a3dd5bd21a71a9f4df35b72642b2ce
+# Ultima sincronizacion: 2026-12-28 03:13:29
