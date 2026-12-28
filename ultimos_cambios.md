@@ -1,34 +1,22 @@
-# Resumen de cambios ELCANO - 2026-12-28 09:30:40
+# Resumen de cambios ELCANO - 2026-12-28 10:29:55
 
-## Canales nuevos (10)
-- M+ DEPORTES **
-- M+ DEPORTES 1080P **
-- M+ DEPORTES 2 **
-- M+ DEPORTES 3 *
-- M+ DEPORTES 3 **
-- M+ DEPORTES 3 1080P **
-- M+ DEPORTES 4 *
-- M+ DEPORTES 4 1080P **
-- M+ DEPORTES 6 1080P **
-- M+ DEPORTES 8 1080P **
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (4)
-- DAZN LALIGA 2 1080P *
-- EUROSPORT 1 1080P *
-- M+ BALONCESTO **
-- M+ BALONCESTO 5 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 59
+- Enlaces de Elcano incorporados a la vista: 58
 - Repeticiones exactas omitidas en la vista: 0
 - SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
 - UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (identidad sin confirmar; carpeta provisional)
 
 ## Vista publicada
-- Fichas actuales: 138
+- Fichas actuales: 137
 
 ## Último mantenimiento diario
-- 2026-12-27 09:02:00 UTC: 96 fichas en el contador anterior, sin distinguir revisión completa y parcial.
+- 2026-12-28 09:29:55 UTC: 137 fichas examinadas.
 
 ### Programación temporalmente sin confirmar
 - 🎾 DEPORTES Y DAZN / M+ DEPORTES 8 1080P **: sin programación vigente confirmada (M+ Deportes 8).
@@ -40,6 +28,3 @@
 
 ### Protecciones aplicadas
 - 🎾 DEPORTES Y DAZN / LOS OTROS EVENTOS: asignación provisional o señal pendiente de confirmar.
-
-### Avisos históricos
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / CAZA Y PESCA: aviso de logo de una revisión anterior, sin comprobación nueva.
