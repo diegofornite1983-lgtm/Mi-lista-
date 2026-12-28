@@ -10,7 +10,7 @@
 - Enlaces de Elcano incorporados a la vista: 57
 - Repeticiones exactas omitidas en la vista: 0
 - SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
-- UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (identidad sin confirmar; carpeta provisional)
+- UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (carpeta asignada por la regla provisional; EPG de dardos confirmada en UK1 en este ciclo: `SkySp.F1.HD.uk`).
 
 ## Vista publicada
 - Fichas actuales: 136
