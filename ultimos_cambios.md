@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-28 03:13:29
+# Resumen de cambios ELCANO - 2026-12-28 03:18:28
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -13,7 +13,7 @@
 - UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (identidad sin confirmar; carpeta provisional)
 
 ## Vista publicada
-- Fichas actuales: 96
+- Fichas actuales: 95
 
 ## Último mantenimiento diario
 - 2026-12-27 09:02:00 UTC: 96 fichas en el contador anterior, sin distinguir revisión completa y parcial.

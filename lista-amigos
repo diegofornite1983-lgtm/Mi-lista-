@@ -121,8 +121,6 @@ http://127.0.0.1:6878/ace/getstream?id=9a84a44833e4b8dc39a296584d4f587b7ae3163c
 http://127.0.0.1:6878/ace/getstream?id=d865b49d6ec5844e0bcf8e596ab90a7be8bb28fb
 #EXTINF:-1 elcano-nombre-original-v1="TkFWSURBRCBQT1IgTSsgT1AuIDI=" tvg-id="M+ Navidad" tvg-name="M+ Navidad" tvg-logo="https://www.movistarplus.es/recorte/m-DP/canal/MNAVID.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",NAVIDAD POR M+
 http://127.0.0.1:6878/ace/getstream?id=b331dcd389eaf6d4af356245cc0a02a3c478d3ed
-#EXTINF:-1 tvg-id="Aquí no hay quién viva" tvg-name="AQUÍ NO HAY QUIEN VIVA" tvg-logo="https://imagenes.atresplayer.com/atp/clipping/cmsimages02/2023/06/23/9F9EF36E-8B6F-4817-8E0A-94B6B8DFBE54.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",AQUÍ NO HAY QUIEN VIVA
-https://www.atresplayer.com/directos/aqui-no-hay-quien-viva/
 # ==========================================
 # CARPETA: 🏆 CHAMPIONS
 # ==========================================
@@ -256,4 +254,4 @@ http://127.0.0.1:6878/ace/getstream?id=f657aa9fff2f097864256ff03c38b00620f56a6b
 http://127.0.0.1:6878/ace/getstream?id=68910a2b808f9b56e61f13775eff07c4fb448aa8
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="TELEDEPORTE **" tvg-id="Teledeporte" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" group-title="📺 TDT ESPAÑA",TELEDEPORTE **
 http://127.0.0.1:6878/ace/getstream?id=8fd6284178a3dd5bd21a71a9f4df35b72642b2ce
-# Ultima sincronizacion: 2026-12-28 03:13:29
+# Ultima sincronizacion: 2026-12-28 03:18:28
