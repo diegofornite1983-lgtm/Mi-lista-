@@ -1,26 +1,24 @@
-# Resumen de cambios ELCANO - 2026-12-28 14:30:01
+# Resumen de cambios ELCANO - 2026-12-28 15:30:54
 
-## Canales nuevos (5)
-- EUROSPORT 1 **
-- EUROSPORT 1 1080P *
-- EUROSPORT 2 **
-- EUROSPORT 2 1080P *
-- EUROSPORT 2 1080P **
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (4)
-- DAZN BALONCESTO 1080P *
-- DAZN MOTOGP 1080P *
-- M+ BALONCESTO 1080P **
-- M+ DEPORTES 8 1080P **
+## Canales eliminados (6)
+- DAZN 1 1080P *
+- DAZN BALONCESTO 2 1080P **
+- DAZN BALONCESTO 3 1080P **
+- DAZN LALIGA 2 **
+- M+ BALONCESTO 4 1080P **
+- M+ DEPORTES *
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 56
+- Enlaces de Elcano incorporados a la vista: 49
 - Repeticiones exactas omitidas en la vista: 0
 - SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
-- UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (identidad sin confirmar; carpeta provisional)
+- UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (carpeta asignada por la regla provisional, con EPG de dardos confirmada en UK1 en este ciclo como `SkySp.F1.HD.uk`).
 
 ## Vista publicada
-- Fichas actuales: 135
+- Fichas actuales: 128
 
 ## Último mantenimiento diario
 - 2026-12-28 09:29:55 UTC: 137 fichas examinadas.
@@ -32,4 +30,4 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programación vigente confirmada (DAZN MotoGP).
 
 ### Protecciones aplicadas
-- 🎾 DEPORTES Y DAZN / LOS OTROS EVENTOS: asignación provisional o señal pendiente de confirmar.
+- 🎾 DEPORTES Y DAZN / LOS OTROS EVENTOS: se conserva la guía anterior con programación verificada (`Eurosport.1.es`). Identidad de la señal pendiente de reconfirmación.
