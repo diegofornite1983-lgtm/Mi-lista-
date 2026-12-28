@@ -941,17 +941,29 @@ def leer_guia_xmltv(archivo, ahora, ids_objetivo=None, dardos=None):
                 campos = {}
                 for hijo in elemento:
                     campo = hijo.tag.rsplit("}", 1)[-1]
-                    if campo in ("title", "sub-title", "desc"):
+                    if campo in ("title", "sub-title", "desc") or (
+                        campo == "category" and dardos is not None and cid == ID_EPG_DARDOS_UK
+                    ):
                         campos.setdefault(campo, set()).add(normalizar(" ".join("".join(hijo.itertext()).split())).strip(" ."))
                 titulos = campos.get("title", set()) - TITULOS_SIN_PROGRAMACION - {""}
                 etiquetas = nombres.get(cid, set())
                 metadatos = (campos.get("sub-title", set()) | campos.get("desc", set())) - etiquetas - titulos - {""}
                 if titulos - etiquetas or (titulos and metadatos):
                     vigencia[cid] = max(vigencia.get(cid, 0), fin)
-                    if dardos is not None and cid == ID_EPG_DARDOS_UK and any(
-                        re.search(r"\b(?:DARTS|WDC)\b", titulo) for titulo in titulos
-                    ):
-                        dardos.append((inicio, fin))
+                    if dardos is not None and cid == ID_EPG_DARDOS_UK:
+                        subtitulos = campos.get("sub-title", set())
+                        categorias = campos.get("category", set())
+                        descripciones = campos.get("desc", set())
+                        # Las reposiciones de «The Greatest Final» omiten el deporte en el título.
+                        # Solo se reconoce ese formato si la sinopsis identifica el Circus Tavern.
+                        final_clasica = (
+                            any(re.match(r"^THE GREATEST FINAL\b", t) for t in titulos)
+                            and any(re.search(r"\bCIRCUS TAVERN\b", d) for d in descripciones)
+                        )
+                        if ("DARTS" in categorias or final_clasica or any(
+                            re.search(r"\b(?:DARTS|WDC)\b", t) for t in titulos | subtitulos
+                        )):
+                            dardos.append((inicio, fin))
         else:
             continue
         raiz.clear()
