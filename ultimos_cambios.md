@@ -1,24 +1,19 @@
-# Resumen de cambios ELCANO - 2026-12-28 15:30:54
+# Resumen de cambios ELCANO - 2026-12-28 16:29:54
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (6)
-- DAZN 1 1080P *
-- DAZN BALONCESTO 2 1080P **
-- DAZN BALONCESTO 3 1080P **
-- DAZN LALIGA 2 **
-- M+ BALONCESTO 4 1080P **
-- M+ DEPORTES *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 49
+- Enlaces de Elcano incorporados a la vista: 48
 - Repeticiones exactas omitidas en la vista: 0
 - SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
 - UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (carpeta asignada por la regla provisional, con EPG de dardos confirmada en UK1 en este ciclo como `SkySp.F1.HD.uk`).
 
 ## Vista publicada
-- Fichas actuales: 128
+- Fichas actuales: 127
 
 ## Último mantenimiento diario
 - 2026-12-28 09:29:55 UTC: 137 fichas examinadas.
