@@ -2718,10 +2718,17 @@ if REORGANIZACION_V1 and estado_mantenimiento is not None:
     estado_mantenimiento["categorias_informe"] = categorias
     reporte = [mantenimiento_iptv.categoria_en_detalle(linea, categorias) for linea in reporte]
 _, vista_informe = entradas_formato_elcano(texto_final)
+ahora_informe = time.time()
+guia_dardos_informe = (REGISTROS_EPG_AUTO.get(URL_EPG_GOLF_UK, {})
+                       if URL_EPG_GOLF_UK in URLS_EPG else {})
+reporte = mantenimiento_iptv.aclarar_clasificacion_dardos(
+    reporte, vista_informe, guia_dardos_informe,
+    id_dardos=ID_EPG_DARDOS_UK, es_dardos=es_dardos_uk, ahora=ahora_informe,
+)
 if estado_mantenimiento is not None:
     reporte.extend(mantenimiento_iptv.informe_vista_publicada(
         vista_informe, estado_mantenimiento, REGISTROS_EPG_AUTO, URLS_EPG,
-        proteccion_dardos=es_dardos_uk,
+        proteccion_dardos=es_dardos_uk, ahora=ahora_informe,
     ))
     estado_mantenimiento.pop("informe_logos_ciclo", None)
 else:

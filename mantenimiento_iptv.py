@@ -999,6 +999,25 @@ def revisar(
     return auto_revisado, personal_revisado, estado, informe
 
 
+def aclarar_clasificacion_dardos(reporte, fichas, guia, *, id_dardos, es_dardos, ahora):
+    """Distingue la regla de carpeta de una asociación XMLTV corroborada."""
+    fecha = guia.get("fecha", 0)
+    if (guia.get("fallo") or guia.get("intento", fecha) > fecha
+            or id_dardos not in guia.get("canales", {})
+            or not 0 <= ahora - fecha < guia.get("frescura_maxima", 28800)
+            or not any(inicio <= ahora < fin for inicio, fin in guia.get("dardos", ()))):
+        return reporte
+    equivalencias = {
+        f"- {nombre} -> {grupo} (identidad sin confirmar; carpeta provisional)": (
+            f"- {nombre} -> {grupo} (carpeta asignada por la regla provisional, "
+            f"con EPG de dardos confirmada en UK1 en este ciclo como `{id_dardos}`)."
+        )
+        for _, _, ficha, _, nombre, grupo in fichas
+        if es_dardos(nombre) and atributo(ficha, "tvg-id") == id_dardos
+    }
+    return [equivalencias.get(linea, linea) for linea in reporte]
+
+
 def informe_vista_publicada(fichas, estado, registros, fuentes, *, proteccion_dardos, ahora=None):
     ahora = time.time() if ahora is None else ahora
     errores, temporal, comprobacion, protecciones, historico = (set() for _ in range(5))
@@ -1021,8 +1040,16 @@ def informe_vista_publicada(fichas, estado, registros, fuentes, *, proteccion_da
         cid = atributo(ficha, "tvg-id")
         if not cid and proteccion_dardos(nombre):
             protecciones.add(f"{etiqueta}: guía fuera de la franja de dardos acreditada; ID en blanco.")
-        elif any(atributo(ficha, a) == "1" for a in
-                 ("epg-provisional", "epg-evento-provisional", "epg-senal-sin-verificar")):
+        elif atributo(ficha, "epg-evento-provisional") == "1":
+            detalle = "guía anterior sin ID publicado"
+            if cid in vigentes:
+                detalle = f"se conserva la guía anterior con programación verificada (`{cid}`)"
+            elif cid in ids:
+                detalle = f"se conserva el ID anterior (`{cid}`), sin programación vigente confirmada"
+            elif cid:
+                detalle = f"se conserva el ID anterior (`{cid}`), sin comprobación reciente de su guía"
+            protecciones.add(f"{etiqueta}: {detalle}. Identidad de la señal pendiente de reconfirmación.")
+        elif any(atributo(ficha, a) == "1" for a in ("epg-provisional", "epg-senal-sin-verificar")):
             protecciones.add(f"{etiqueta}: asignación provisional o señal pendiente de confirmar.")
         elif not epg_sin_identidad(nombre) and cid not in vigentes:
             if cid in ids:
