@@ -1221,6 +1221,8 @@ def agrupar_vista(texto, *, entradas, identidad_original, familias, clave_enlace
             if id_enlace in origen_elcano:
                 return 0
             return 1
+        if nombre_orden_elcano(ficha[4]) == "M+ LALIGA BAR":
+            return 5
         return 4 if estado == "no_reproduce" else 3
 
     for carpeta, seccion in groupby(fichas, key=lambda ficha: ficha[5]):
@@ -1229,6 +1231,8 @@ def agrupar_vista(texto, *, entradas, identidad_original, familias, clave_enlace
         familias_presentes = {}
         for ficha in seccion:
             identidad = identidad_agrupacion(ficha[4], identidad_original)
+            if identidad == "M+ LALIGA BAR":
+                identidad = "M+ LALIGA"
             grupos.setdefault(identidad, []).append(ficha)
             familia = identidad
             numero = -1
