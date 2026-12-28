@@ -1,5 +1,6 @@
 """Mantenimiento conservador de metadatos M3U. No modifica enlaces ni grupos."""
 import concurrent.futures
+import hashlib
 import unicodedata
 import json
 import os
@@ -215,25 +216,6 @@ def candidatos_catalogo_logos(grupos, clave_canal):
         for clave in claves:
             for repo, opciones in indice.get(clave, {}).items():
                 por_repo.setdefault(repo, set()).update(opciones)
-        # Una ruta ya asignada a este canal es una referencia mas precisa que
-        # deducir el nombre de un archivo. Aceptar solo rutas del catalogo actual.
-        for l in fichas:
-            u = atributo(l, "tvg-logo")
-            partes = urllib.parse.urlsplit(u)
-            if partes.scheme != "https" or partes.netloc != "raw.githubusercontent.com" or partes.query or partes.fragment:
-                continue
-            piezas = urllib.parse.unquote(partes.path).lstrip("/").split("/", 3)
-            if len(piezas) != 4:
-                continue
-            repo, rev, ruta = "/".join(piezas[:2]), piezas[2], piezas[3]
-            cat = _CATALOGOS_LOGOS_CICLO.get(repo, {})
-            rama, prefijo = CATALOGOS_LOGOS.get(repo, ("", ""))
-            sha = cat.get("archivos", {}).get(ruta, "")
-            commit = cat.get("commit", "")
-            if (cat.get("vigente") and prefijo and ruta.startswith(prefijo)
-                    and (rev == rama or re.fullmatch(r"[a-f0-9]{40}", rev))
-                    and re.fullmatch(r"[a-f0-9]{40}", sha) and re.fullmatch(r"[a-f0-9]{40}", commit)):
-                por_repo.setdefault(repo, set()).add((ruta, sha, commit))
         salida[k] = {repo: list(next(iter(opciones))) for repo, opciones in por_repo.items() if len(opciones) == 1}
     return salida
 
@@ -509,6 +491,184 @@ def completar_senales_verificadas(texto, vigentes, *, personal=False):
                 linea = poner(linea, "tvg-logo", catalogo + ruta)
         lineas.append(linea)
     return "".join(lineas)
+
+
+# Equivalencias revisadas por imagen, sin alterar el nombre, la guía o la ordenación.
+ALIAS_LOGO_ELCANO = {
+    "M+ LALIGA BAR": "LALIGA TV BAR", "M+ LALIGA TV BAR": "LALIGA TV BAR",
+    "ES|M+ LALIGA BAR": "LALIGA TV BAR", "ES|LALIGA TV BAR": "LALIGA TV BAR",
+    "ES|M+ LALIGA TV BAR": "LALIGA TV BAR",
+    "M+ PLUS": "MOVISTAR PLUS", "M+ 0": "MOVISTAR PLUS",
+    "LA 1 TVE": "LA 1", "NAVIDAD POR M+": "M+ NAVIDAD",
+    "ONETORO TV": "ONETORO", "ONE TORO": "ONETORO", "ONE TORO TV": "ONETORO",
+    "DISNEY JUNIOR": "DISNEY JR",
+    "SKY SPORTS MAIN EVENT": "UK|SKY SPORTS MAIN EVENT",
+    "UK SKY SKY DARTS": "UK|SKY SPORTS DARTS", "UK|SKY SKY DARTS": "UK|SKY SPORTS DARTS",
+    "SKY SPORTS DARTS": "UK|SKY SPORTS DARTS",
+}
+LOGOS_PUBLICADOS_COTEJADOS = {
+    "UK|SKY SPORTS MAIN EVENT": (
+        "https://spng.pngfind.com/pngs/s/104-1042921_detroit-lions-vs-new-york-jets-sky-sports.png",
+        "29149d87ee81f6c2ac3c4d2046b4d2a8ef1b7bff4392c0c5597a3ab892008502",
+    ),
+}
+
+
+def clave_logo_elcano(nombre, clave_canal):
+    identidad = identidad_logo(nombre, clave_canal)
+    return ALIAS_LOGO_ELCANO.get(identidad, identidad)
+
+
+def indice_logos_exactos(catalogos, clave_canal):
+    indice = {}
+    for repo, (rama, prefijo) in CATALOGOS_LOGOS.items():
+        catalogo = catalogos.get(repo, {})
+        if not re.fullmatch(r"[a-f0-9]{40}", catalogo.get("commit", "")):
+            continue
+        # Si una consulta falla, el último árbol verificado sigue dando identidad a sus rutas.
+        for ruta, sha in catalogo.get("archivos", {}).items():
+            if not ruta.startswith(prefijo) or not re.fullmatch(r"[a-f0-9]{40}", sha):
+                continue
+            base = Path(ruta).stem
+            if repo == "tv-logo/tv-logos":
+                # Excluir moscas, iconos y estilos alternativos del índice de logos de canal.
+                if len(ruta.split("/")) != 3:
+                    continue
+                mo = re.fullmatch(r"(.+)-([a-z]{2})", base)
+                if not mo or re.search(r"-(?:hz|icon|bug|alt)$", mo[1]):
+                    continue
+                pais = "UK" if mo[2] == "gb" else mo[2].upper()
+                base = f"{pais}|{mo[1].replace('-', ' ')}"
+            nombre = identidad_logo(base, clave_canal)
+            indice.setdefault(nombre, {}).setdefault(repo, {})[(repo, ruta)] = sha
+            if repo == "tv-logo/tv-logos" and "|" in nombre:
+                # Sin país explícito solo se elige si los catálogos no discrepan.
+                base = nombre.split("|", 1)[1]
+                indice.setdefault(base, {}).setdefault(repo, {})[(repo, ruta)] = sha
+    return indice
+
+
+def conservar_logo_cotejado(nombre, anteriores, estado, ahora):
+    anterior = LOGOS_PUBLICADOS_COTEJADOS.get(nombre)
+    if not anterior or anterior[0] not in anteriores:
+        return ""
+    url, huella = anterior
+    cache = estado.setdefault("logos_cotejados", {})
+    comprobado = cache.get(url, {})
+    if comprobado.get("huella") != huella or not 0 <= ahora - comprobado.get("fecha", 0) < 86400:
+        try:
+            peticion = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(peticion, timeout=7) as respuesta:
+                bytes_ = respuesta.read(65536)
+            coincide = hashlib.sha256(bytes_).hexdigest() == huella
+        except urllib.error.HTTPError as error:
+            if error.code not in (404, 410):
+                return url if comprobado.get("huella") == huella and comprobado.get("coincide") else ""
+            coincide = False
+        except (OSError, ValueError):
+            return url if comprobado.get("huella") == huella and comprobado.get("coincide") else ""
+        comprobado = cache[url] = {"huella": huella, "fecha": ahora, "coincide": coincide}
+    return url if comprobado.get("coincide") else ""
+
+
+def asegurar_logos_elcano(texto, publicado, clave_canal, catalogos, estado, *, registros=None, forzar=False):
+    """Solo acepta marcas de canal acreditadas, con independencia del vídeo y la guía."""
+    catalogo_tv = "https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/"
+    directos = {
+        **LOGOS_OPERADOR,
+        **{n: catalogo_tv + ruta for n, ruta in LOGOS_PERMANENTES_VERIFICADOS.items()},
+        **{n: catalogo_tv + ruta for n, (_, ruta) in LOGOS_SENALES_VERIFICADAS.items()},
+        "LALIGA TV BAR": url_logo_catalogado("davidmuma/picons_dobleM", "master", "icon/LaLiga TV BAR.png"),
+        "UK|SKY SPORTS DARTS": catalogo_tv + "united-kingdom/sky-sports-darts-uk.png",
+        "UK|SKY SPORTS MAIN EVENT": catalogo_tv + "united-kingdom/sky-sports-main-event-uk.png",
+    }
+    dedicados = {clave_logo_elcano(n, clave_canal): u for n, u in directos.items()}
+    indice = indice_logos_exactos(catalogos, clave_canal)
+    ids = {atributo(linea, "tvg-id") for linea in texto.splitlines() if ficha_logo(linea)}
+    conocidos = indice.keys() | dedicados.keys()
+    identidad_guia = {cid: set() for cid in ids if cid}
+    ahora = time.time()
+    for guia in (registros or {}).values():
+        fecha = guia.get("fecha", 0)
+        if (guia.get("fallo") or guia.get("intento", fecha) > fecha
+                or not 0 <= ahora - fecha < guia.get("frescura_maxima", 28800)):
+            continue
+        canales = guia.get("canales", {})
+        for cid, nombres in identidad_guia.items():
+            if cid in canales:
+                nombres.update(clave_logo_elcano(n, clave_canal) for n in (cid, *canales[cid]))
+    guias_compartidas = {"LALIGA TV BAR": "M+ LaLiga HD", "UK|SKY SPORTS DARTS": "SkySp.F1.HD.uk"}
+    anteriores = {}
+    for linea in publicado.splitlines():
+        nombre = ficha_logo(linea)
+        if nombre and atributo(linea, "elcano-gestion") == "auto-v1":
+            llave = clave_logo_elcano(nombre, clave_canal)
+            anteriores.setdefault(llave, set()).add(atributo(linea, "tvg-logo"))
+    datos = estado.setdefault("logos_directos", {})
+    cache = datos.setdefault("cache", {})
+    verificados = estado.get("logos_publicos", {})
+    observados = estado.get("informe_logos_ciclo", {})
+    destino = {}
+    for linea in texto.splitlines():
+        nombre = ficha_logo(linea)
+        if not nombre or epg_sin_identidad(nombre):
+            continue
+        llave = clave_logo_elcano(nombre, clave_canal)
+        cid = atributo(linea, "tvg-id")
+        otras = identidad_guia.get(cid, set()) & conocidos
+        # La guía puede revelar una contradicción. Nunca concede por sí sola una identidad.
+        if otras and llave not in otras and guias_compartidas.get(llave) != cid:
+            destino[linea] = "", False
+            continue
+        previo = anteriores.get(llave, set())
+        actual = atributo(linea, "tvg-logo")
+        cotejado = conservar_logo_cotejado(llave, previo, estado, ahora)
+        if cotejado and observados.get(cotejado) != "roto":
+            destino[linea] = cotejado, True
+            continue
+        directo = dedicados.get(llave)
+        if directo:
+            referencia_directa = referencia_logo(directo, {})
+            opciones = {referencia_directa: ""} if referencia_directa else {}
+        else:
+            por_repo = indice.get(llave, {})
+            opciones = next(iter(por_repo.values()), {})
+            rotulo_calidad = r"(?:^|[ ._-])(?:4K|2160P|UHD|FHD|1080P|720P|HD|SD)(?:-[a-z]{2})?\Z"
+            canonicos = {ref: sha for ref, sha in opciones.items()
+                         if not re.search(rotulo_calidad, Path(ref[1]).stem, re.I)}
+            opciones = canonicos or opciones
+            if len(set(opciones.values())) > 1:
+                opciones = {}
+        permitidos = {
+            u for u in previo | {actual} if u and observados.get(u) != "roto"
+            and (u == directo or referencia_logo(u, verificados) in opciones)
+        }
+        renovado = actual in permitidos and observados.get(actual) == "ok"
+        elegido = actual if renovado else min(permitidos & previo, default="")
+        if not elegido and directo:
+            elegido = directo
+        elif not elegido and opciones and len(set(opciones.values())) == 1:
+            repo, ruta = min(opciones)
+            elegido = url_logo_catalogado(repo, CATALOGOS_LOGOS[repo][0], ruta)
+        destino[linea] = elegido, renovado or elegido in permitidos and elegido in previo
+    nuevos = {u for u, acreditado in destino.values() if u and not acreditado}
+    for u in nuevos:
+        dato = cache.get(u, {})
+        if dato.get("estado") != "ok" and ahora - dato.get("fecha", 0) >= 3600:
+            cache.pop(u, None)
+    valorar_logos(nuevos, cache, forzar=forzar)
+    salida = []
+    for linea in texto.splitlines(keepends=True):
+        original = linea.rstrip("\r\n")
+        if original in destino:
+            u, acreditado = destino[original]
+            valido = acreditado or cache.get(u, {}).get("estado") == "ok" and suficiente(cache[u].get("medida"))
+            if u and valido:
+                linea = poner(original, "tvg-logo", u) + linea[len(original):]
+            else:
+                linea = re.sub(r'\s+\btvg-logo="[^"]*"', "", linea, count=1)
+        salida.append(linea)
+    return "".join(salida)
 
 
 def unificar_la1(textos, cambio, *, proteger_personal=False):
@@ -903,10 +1063,12 @@ def revisar(
                 if logo_revisado != anterior_fijado:
                     cambios.add(f"{etiqueta}: logo reparado")
             elif not logo or estado_logo == "roto":
-                try:
-                    candidato = logo_buscar(nombre, descartar=logo)
-                except Exception:
-                    candidato = None
+                candidato = None
+                if es_personal:
+                    try:
+                        candidato = logo_buscar(nombre, descartar=logo)
+                    except Exception:
+                        pass
                 if candidato and candidato != logo and candidato not in comprobaciones_extra:
                     comprobaciones_extra[candidato] = comprobar_logo(candidato, calidad=True)
                 if candidato and candidato != logo and comprobaciones_extra.get(candidato) == "ok":
@@ -1062,6 +1224,8 @@ def informe_vista_publicada(fichas, estado, registros, fuentes, *, proteccion_da
             errores.add(f"{etiqueta}: la última comprobación del logo devolvió un error definitivo.")
         elif observado and observado != "ok":
             comprobacion.add(f"{etiqueta}: el logo no pudo validarse en este ciclo; se conserva.")
+        elif not logo and atributo(ficha, "elcano-gestion") == "auto-v1" and not epg_sin_identidad(nombre):
+            comprobacion.add(f"{etiqueta}: logo pendiente de acreditar por identidad.")
         elif not observado and nombre in pendientes_logo:
             historico.add(f"{etiqueta}: aviso de logo de una revisión anterior, sin comprobación nueva.")
     salida = ["", "## Vista publicada", f"- Fichas actuales: {len(fichas)}"]

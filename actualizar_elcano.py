@@ -1762,7 +1762,7 @@ def resolver_tvg_id(nombre_norm, nombre_original, id_por_defecto):
     return next(iter(candidatos)) if len(candidatos) == 1 else id_por_defecto
 
 
-def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
+def aplicar_logo_y_epg(linea, nombre_norm, nombre_original="", *, solo_epg=False):
     linea = limpiar_logo_si_es_sucio(linea)
     nombre = nombre_original or nombre_norm
     if pais_sin_regla_fija(nombre):
@@ -1790,7 +1790,7 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
         if not re.search(r'\btvg-id="[^"]+"', linea, re.I):
             tvg_id = resolver_tvg_id(nombre_norm, nombre_original, "M+ LaLiga HD")
             linea = poner_atributo(linea, "tvg-id", tvg_id)
-        logo = logo_automatico(nombre)
+        logo = None if solo_epg else logo_automatico(nombre)
         return poner_atributo(linea, "tvg-logo", logo) if logo else linea
 
     if nombre_orden_elcano(nombre) == "M+ PLUS":
@@ -2119,6 +2119,15 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
     return linea
 
 
+def aplicar_epg_origen(linea, nombre_norm, nombre):
+    """Conserva las reglas previas de EPG sin utilizar sus logos genéricos."""
+    revisada = aplicar_logo_y_epg(linea, nombre_norm, nombre, solo_epg=True)
+    original = re.search(r'\btvg-logo="([^"]*)"', linea, re.I)
+    if original:
+        return poner_atributo(revisada, "tvg-logo", original[1])
+    return re.sub(r'\s+\btvg-logo="[^"]*"', "", revisada, count=1, flags=re.I)
+
+
 def reutilizar_epg_confirmada(linea, nombre, vigentes_confirmados):
     """Repara IDs ausentes o inexistentes, sin sustituir IDs validos por cortes de EPG."""
     if identidad_orden_elcano(nombre) in EPG_SIN_FEED_CONFIRMADO:
@@ -2199,7 +2208,7 @@ def recordar_epg_verificada(linea, nombre):
 def completar_metadatos(linea, nombre, *, personal=False):
     if re.fullmatch(r"OFF(?:\s*\*{1,2})?", nombre.strip(), re.IGNORECASE):
         return linea
-    from mantenimiento_iptv import completar_permanente, logo_de_otra_variante
+    from mantenimiento_iptv import completar_permanente
     linea = completar_permanente(linea, nombre, EPG_VIGENTES, personal=personal)
     if identidad_orden_elcano(nombre) in EPG_SIN_FEED_CONFIRMADO:
         return linea
@@ -2211,16 +2220,16 @@ def completar_metadatos(linea, nombre, *, personal=False):
             guia = next(iter(candidatos))
         if guia:
             linea = poner_atributo(linea, "tvg-id", guia)
+    if not personal:
+        return linea
     logo_actual = re.search(r'\btvg-logo="([^"]+)"', linea, re.I)
-    incompatible = not personal and logo_actual and logo_de_otra_variante(
-        nombre, logo_actual[1], clave_epg_segura)
-    if not logo_actual or incompatible:
+    if not logo_actual:
         guia_logo = ""
         if not re.search(r'\b(?:epg-provisional|epg-senal-sin-verificar)="1"', linea, re.I):
             cid = re.search(r'\btvg-id="([^"]+)"', linea, re.I)
             if cid:
                 guia_logo = cid[1]
-        logo = logo_automatico(nombre, descartar=logo_actual[1] if incompatible else "", tvg_id=guia_logo)
+        logo = logo_automatico(nombre, tvg_id=guia_logo)
         if logo:
             linea = poner_atributo(linea, "tvg-logo", logo)
     return linea
@@ -2331,7 +2340,7 @@ while indice < len(lineas_elcano):
 
     nombre_normalizado = normalizar(nombre)
 
-    extinf_mod = aplicar_logo_y_epg(linea, nombre_normalizado, nombre)
+    extinf_mod = aplicar_epg_origen(linea, nombre_normalizado, nombre)
     extinf_mod = ajustar_id_con_epg(extinf_mod, nombre)
     extinf_mod = poner_atributo(extinf_mod, "group-title", GROUP_TITLE)
 
@@ -2472,8 +2481,7 @@ try:
     auto_revisado, personal_revisado, estado_mantenimiento, informe_mantenimiento = mantenimiento_iptv.revisar(
         texto_nuevo_elcano, cuerpo_personal, REGISTROS_EPG_AUTO, URLS_EPG,
         EPG_VIGENTES, CARPETA_LOCAL, logo_automatico, forzar=FORZAR_METADATOS,
-        catalogos_buscar=catalogos_para_logos,
-        publicado=contenido_casa, clave_canal=clave_epg_segura,
+        catalogos_buscar=catalogos_para_logos, clave_canal=clave_epg_segura,
     )
     texto_nuevo_elcano, cuerpo_personal = auto_revisado, personal_revisado
 except Exception as error:
@@ -2539,6 +2547,11 @@ cuerpo_personal = asegurar_epg_sky_final(cuerpo_personal)
 from mantenimiento_iptv import completar_senales_verificadas
 texto_nuevo_elcano = completar_senales_verificadas(texto_nuevo_elcano, EPG_VIGENTES)
 cuerpo_personal = completar_senales_verificadas(cuerpo_personal, EPG_VIGENTES, personal=True)
+texto_nuevo_elcano = mantenimiento_iptv.asegurar_logos_elcano(
+    texto_nuevo_elcano, contenido_casa, clave_epg_segura, catalogos_para_logos(),
+    estado_mantenimiento if estado_mantenimiento is not None else {},
+    registros=REGISTROS_EPG_AUTO, forzar=FORZAR_METADATOS,
+)
 if REORGANIZACION_V1:
     cuerpo_personal, renovaciones_personales_v1 = renovar_personales_elcano(
         zona_anterior, texto_nuevo_elcano, cuerpo_personal
