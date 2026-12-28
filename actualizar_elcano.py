@@ -1447,6 +1447,10 @@ def catalogos_para_logos():
     return CATALOGOS_LOGOS_ACTUALES
 
 
+def es_laliga_tv_bar(nombre):
+    return clave_epg_segura(nombre).removeprefix("ES|") in {"M+ LALIGA BAR", "LALIGA TV BAR"}
+
+
 def logo_automatico(nombre, *, descartar="", tvg_id=""):
     global CATALOGO_LOGOS
     clave = clave_epg_segura(nombre)
@@ -1463,6 +1467,12 @@ def logo_automatico(nombre, *, descartar="", tvg_id=""):
             LOGOS_MEMORIA[clave] = enlace
             return True
         return conservar_verificado and estado == "desconocido"
+
+    if es_laliga_tv_bar(nombre):
+        enlace = f"{PICONS_BASE}/LaLiga%20TV%20BAR.png"
+        if enlace != descartar and verificar(enlace, LOGOS_MEMORIA.get(clave) == enlace):
+            return enlace
+        return None
 
     equivalentes = {u for u in LOGOS_VARIANTES.get(clave, set()) if logo_directo(u)} - {descartar}
     if len(equivalentes) == 1:
@@ -1775,6 +1785,14 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
         if numerado and int(numerado[1]) > limite:
             return linea
 
+    # La señal de hostelería tiene su propio logo, aunque su nombre incluya M+ LaLiga.
+    if es_laliga_tv_bar(nombre):
+        if not re.search(r'\btvg-id="[^"]+"', linea, re.I):
+            tvg_id = resolver_tvg_id(nombre_norm, nombre_original, "M+ LaLiga HD")
+            linea = poner_atributo(linea, "tvg-id", tvg_id)
+        logo = logo_automatico(nombre)
+        return poner_atributo(linea, "tvg-logo", logo) if logo else linea
+
     if nombre_orden_elcano(nombre) == "M+ PLUS":
         return poner_atributo(linea, "tvg-logo", URL_LOGO_PERSONAL)
 
@@ -1851,6 +1869,7 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original=""):
         and "HYPERMOTION" not in nombre_norm
         and "DAZN" not in nombre_norm
         and "SKY" not in nombre_norm
+        and not re.search(r"\bBAR\b", nombre_norm)
     ):
         for num in range(10, 1, -1):
             if re.search(rf"\b{num}\b", nombre_norm):
