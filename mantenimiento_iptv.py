@@ -842,6 +842,7 @@ def revisar(
     completas = all(registros.get(url, {}).get("complementaria") for url in sin_comprobar)
     incidencias_previas = {d.rsplit(": logo ", 1)[0] for d in estado.get("incidencias_logos", [])
                            if d.endswith(": logo ausente o no encontrado")}
+    estado["informe_logos_ciclo"] = {}
     pendientes_auto = {
         l for l, es_personal in entradas if not es_personal
         and not re.search(r"\b(?:VS|EVENTOS?)\b|\d{1,2}:\d{2}", ficha_logo(l), re.I) and (
@@ -861,6 +862,7 @@ def revisar(
             **logos_publicos,
             **{clave_logo: datos for _, _, clave_logo, datos in resultado.values() if clave_logo and datos},
         }
+        estado["informe_logos_ciclo"] = {url: valor[1] for url, valor in resultado.items()}
         comprobaciones_extra = {logo: estado for logo, estado, _, _ in resultado.values()}
         incidencias, cambios, revisadas = set(), set(), set()
         for l, es_personal in entradas:
@@ -921,6 +923,8 @@ def revisar(
                                if d.rsplit(": logo ", 1)[0] not in revisadas)
         if diario or cambios:
             estado.update(fecha=ahora, cambios=sorted(cambios))
+        if diario:
+            estado["canales_diarios"] = len(entradas)
         estado.update(version=2, fecha_diaria=ahora if diario else fecha_diaria,
                       reparaciones=reparaciones, logos_publicos=logos_publicos,
                       incidencias_logos=sorted(incidencias), canales=len(entradas))
@@ -993,6 +997,66 @@ def revisar(
     informe += ["", "### Reparaciones"] + ["- " + x for x in estado.get("cambios", [])] if estado.get("cambios") else ["", "### Reparaciones", "- Ninguna."]
     informe += ["", "### Incidencias"] + ["- " + x for x in estado.get("incidencias", [])] if estado.get("incidencias") else ["", "### Incidencias", "- Ninguna."]
     return auto_revisado, personal_revisado, estado, informe
+
+
+def informe_vista_publicada(fichas, estado, registros, fuentes, *, proteccion_dardos, ahora=None):
+    ahora = time.time() if ahora is None else ahora
+    errores, temporal, comprobacion, protecciones, historico = (set() for _ in range(5))
+    ids, vigentes = set(), set()
+    for url in fuentes:
+        guia = registros.get(url, {})
+        fecha = guia.get("fecha", 0)
+        if guia.get("fallo") or guia.get("intento", fecha) > fecha:
+            errores.add(f"Falló la última descarga XMLTV: {url}")
+        elif not 0 <= ahora - fecha < guia.get("frescura_maxima", 28800):
+            comprobacion.add(f"XMLTV sin comprobación reciente: {url}")
+        else:
+            ids.update(guia.get("canales", {}))
+            vigentes.update(cid for cid, fin in guia.get("vigencia", {}).items() if fin > ahora)
+    anteriores = estado.get("incidencias_logos", [])
+    pendientes_logo = {x.rsplit(": logo ", 1)[0].split(" / ", 1)[-1] for x in anteriores}
+    logos = estado.get("informe_logos_ciclo", {})
+    for _, _, ficha, _, nombre, grupo in fichas:
+        etiqueta = f"{grupo} / {nombre}"
+        cid = atributo(ficha, "tvg-id")
+        if not cid and proteccion_dardos(nombre):
+            protecciones.add(f"{etiqueta}: guía fuera de la franja de dardos acreditada; ID en blanco.")
+        elif any(atributo(ficha, a) == "1" for a in
+                 ("epg-provisional", "epg-evento-provisional", "epg-senal-sin-verificar")):
+            protecciones.add(f"{etiqueta}: asignación provisional o señal pendiente de confirmar.")
+        elif not epg_sin_identidad(nombre) and cid not in vigentes:
+            if cid in ids:
+                temporal.add(f"{etiqueta}: sin programación vigente confirmada ({cid}).")
+            else:
+                comprobacion.add(f"{etiqueta}: ID XMLTV sin confirmar ({cid or 'vacío'}).")
+        logo = atributo(ficha, "tvg-logo")
+        observado = logos.get(logo)
+        if observado == "roto":
+            errores.add(f"{etiqueta}: la última comprobación del logo devolvió un error definitivo.")
+        elif observado and observado != "ok":
+            comprobacion.add(f"{etiqueta}: el logo no pudo validarse en este ciclo; se conserva.")
+        elif not observado and nombre in pendientes_logo:
+            historico.add(f"{etiqueta}: aviso de logo de una revisión anterior, sin comprobación nueva.")
+    salida = ["", "## Vista publicada", f"- Fichas actuales: {len(fichas)}"]
+    fecha = estado.get("fecha_diaria", 0)
+    if fecha:
+        marca = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(fecha))
+        total = estado.get("canales_diarios")
+        dato = (f"{total} fichas examinadas" if total is not None else
+                f'{estado.get("canales", 0)} fichas en el contador anterior, sin distinguir revisión completa y parcial')
+        salida += ["", "## Último mantenimiento diario", f"- {marca}: {dato}."]
+    if estado.get("cambios"):
+        salida += ["", "### Últimas reparaciones registradas", *("- " + x for x in estado["cambios"])]
+    for titulo, detalles in (
+        ("Errores comprobados", errores), ("Programación temporalmente sin confirmar", temporal),
+        ("Comprobaciones no concluyentes", comprobacion), ("Protecciones aplicadas", protecciones),
+        ("Avisos históricos", historico),
+    ):
+        if detalles:
+            salida += ["", f"### {titulo}", *("- " + d for d in sorted(detalles))]
+    if not any((errores, temporal, comprobacion, protecciones, historico)):
+        salida += ["- Sin incidencias detectadas en el ciclo."]
+    return salida
 
 
 def categorias_informe(origen, vista, clave_enlace, anteriores=None):

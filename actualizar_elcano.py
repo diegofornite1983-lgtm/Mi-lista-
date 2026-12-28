@@ -2434,41 +2434,6 @@ if eliminados:
 else:
     reporte.append("- Ninguno.")
 
-# Diagnostico de EPG sin alterar canales personales ni inventar programas.
-reporte.extend(["", "## Revision de EPG"])
-ahora_epg = time.time()
-ids_epg_revisados, ids_epg_no_comprobables, epg_programada = set(), set(), set()
-for fuente in REGISTROS_EPG_AUTO.values():
-    fecha = fuente.get("fecha", 0)
-    if (fuente.get("fallo") or fuente.get("intento", fecha) > fecha
-            or not 0 <= ahora_epg - fecha < fuente.get("frescura_maxima", 8 * 3600)):
-        ids_epg_no_comprobables.update(fuente.get("canales", {}))
-    else:
-        ids_epg_revisados.update(fuente.get("canales", {}))
-        epg_programada.update(cid for cid, fin in fuente.get("vigencia", {}).items() if fin > ahora_epg)
-for canal in canales_ordenados:
-    if re.fullmatch(r"OFF(?:\s*\*{1,2})?", canal["nombre"], re.IGNORECASE):
-        continue
-    m = re.search(r'tvg-id="([^"]+)"', canal["extinf"])
-    if 'epg-senal-sin-verificar="1"' in canal["extinf"]:
-        if m:
-            reporte.append(f"- {canal['nombre']}: EPG fijo ({m.group(1)}) por nombre; se\u00f1al pendiente de verificar")
-        else:
-            reporte.append(f"- {canal['nombre']}: sin EPG asignada; se\u00f1al pendiente de verificar")
-        continue
-    if not m:
-        reporte.append(f"- {canal['nombre']}: sin identificador")
-    elif m.group(1) not in epg_programada:
-        cid = m.group(1)
-        if cid in ids_epg_no_comprobables:
-            diagnostico = "programaci\u00f3n no verificable; falta una gu\u00eda reciente"
-        elif cid in ids_epg_revisados:
-            diagnostico = "sin programas vigentes confirmados"
-        else:
-            diagnostico = "identificador EPG sin confirmar"
-        reporte.append(f"- {canal['nombre']}: {diagnostico} ({cid})")
-reporte.append(f"- IDs EPG con programas vigentes: {len(epg_programada)}")
-
 # Mantenimiento diario independiente: si falla, la actualizacion normal continua.
 estado_mantenimiento = None
 try:
@@ -2480,10 +2445,9 @@ try:
         publicado=contenido_casa, clave_canal=clave_epg_segura,
     )
     texto_nuevo_elcano, cuerpo_personal = auto_revisado, personal_revisado
-    reporte.extend(informe_mantenimiento)
 except Exception as error:
     print(f"AVISO mantenimiento: {error}")
-    reporte.extend(["", "## Mantenimiento diario", "- Revision no completada; se conserva el funcionamiento normal."])
+    reporte.extend(["", "## Mantenimiento diario", "- Revisión no completada en este ciclo."])
 
 # Mantener el orden personal solicitado: DAZN, F1, MotoGP, HYPERMOTION.
 def restaurar_orden_personal(texto):
@@ -2741,6 +2705,15 @@ if REORGANIZACION_V1 and estado_mantenimiento is not None:
     )
     estado_mantenimiento["categorias_informe"] = categorias
     reporte = [mantenimiento_iptv.categoria_en_detalle(linea, categorias) for linea in reporte]
+_, vista_informe = entradas_formato_elcano(texto_final)
+if estado_mantenimiento is not None:
+    reporte.extend(mantenimiento_iptv.informe_vista_publicada(
+        vista_informe, estado_mantenimiento, REGISTROS_EPG_AUTO, URLS_EPG,
+        proteccion_dardos=es_dardos_uk,
+    ))
+    estado_mantenimiento.pop("informe_logos_ciclo", None)
+else:
+    reporte.extend(["", "## Vista publicada", f"- Fichas actuales: {len(vista_informe)}"])
 (CARPETA_LISTAS / "ultimos_cambios.md").write_text("\n".join(reporte), encoding="utf-8")
 
 # Copias locales fuera de GitHub, sin recuperar ni conservar canales retirados.
