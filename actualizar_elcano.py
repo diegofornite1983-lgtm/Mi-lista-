@@ -634,6 +634,7 @@ except UnicodeDecodeError:
         sys.exit(f"ERROR leyendo la lista principal: {error}")
 
 # Solo el ejecutor seguro compatible puede activar la nueva vista.
+vista_publicada_anterior = contenido_casa
 REORGANIZACION_V1 = os.environ.get("ELCANO_REORGANIZACION_V1") == "1"
 PRESENTACION_V1 = REORGANIZACION_V1 and os.environ.get("ELCANO_PRESENTACION_V1") == "1"
 if not PRESENTACION_V1 and (ATR_NOMBRE_PERSONAL_V1 + '="' in contenido_casa or any('group-title="' + g + '"' in contenido_casa for g in CARPETAS_PRESENTACION_V1.values())):
@@ -2618,7 +2619,7 @@ texto_nuevo_elcano = completar_senales_verificadas(texto_nuevo_elcano, EPG_VIGEN
 cuerpo_personal = completar_senales_verificadas(cuerpo_personal, EPG_VIGENTES, personal=True)
 texto_nuevo_elcano = validar_epg_elcano(texto_nuevo_elcano)
 texto_nuevo_elcano = mantenimiento_iptv.asegurar_logos_elcano(
-    texto_nuevo_elcano, contenido_casa, clave_epg_segura, catalogos_para_logos(),
+    texto_nuevo_elcano, vista_publicada_anterior, clave_epg_segura, catalogos_para_logos(),
     estado_mantenimiento if estado_mantenimiento is not None else {},
     registros=REGISTROS_EPG_AUTO, forzar=FORZAR_METADATOS,
 )
@@ -2820,6 +2821,7 @@ if REORGANIZACION_V1 and estado_mantenimiento is not None:
     estado_mantenimiento["categorias_informe"] = categorias
     reporte = [mantenimiento_iptv.categoria_en_detalle(linea, categorias) for linea in reporte]
 _, vista_informe = entradas_formato_elcano(texto_final)
+_, vista_anterior_informe = entradas_formato_elcano(vista_publicada_anterior)
 ahora_informe = time.time()
 guia_dardos_informe = (REGISTROS_EPG_AUTO.get(URL_EPG_GOLF_UK, {})
                        if URL_EPG_GOLF_UK in URLS_EPG else {})
@@ -2831,6 +2833,7 @@ if estado_mantenimiento is not None:
     reporte.extend(mantenimiento_iptv.informe_vista_publicada(
         vista_informe, estado_mantenimiento, REGISTROS_EPG_AUTO, URLS_EPG,
         proteccion_dardos=es_dardos_uk, ahora=ahora_informe,
+        fichas_anteriores=vista_anterior_informe, clave_enlace=clave_enlace_elcano,
     ))
     estado_mantenimiento.pop("informe_logos_ciclo", None)
 else:

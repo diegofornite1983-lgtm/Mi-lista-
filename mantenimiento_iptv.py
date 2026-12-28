@@ -515,7 +515,8 @@ LOGOS_PUBLICADOS_COTEJADOS = {
 
 
 def clave_logo_elcano(nombre, clave_canal):
-    identidad = identidad_logo(nombre, clave_canal)
+    base = re.sub(r"\s*\[SHICKAT\]\s*$", "", nombre, flags=re.I)
+    identidad = identidad_logo(base, clave_canal)
     return ALIAS_LOGO_ELCANO.get(identidad, identidad)
 
 
@@ -539,7 +540,7 @@ def indice_logos_exactos(catalogos, clave_canal):
                     continue
                 pais = "UK" if mo[2] == "gb" else mo[2].upper()
                 base = f"{pais}|{mo[1].replace('-', ' ')}"
-            nombre = identidad_logo(base, clave_canal)
+            nombre = clave_logo_elcano(base, clave_canal)
             indice.setdefault(nombre, {}).setdefault(repo, {})[(repo, ruta)] = sha
             if repo == "tv-logo/tv-logos" and "|" in nombre:
                 # Sin país explícito solo se elige si los catálogos no discrepan.
@@ -569,6 +570,13 @@ def conservar_logo_cotejado(nombre, anteriores, estado, ahora):
             return url if comprobado.get("huella") == huella and comprobado.get("coincide") else ""
         comprobado = cache[url] = {"huella": huella, "fecha": ahora, "coincide": coincide}
     return url if comprobado.get("coincide") else ""
+
+
+def referencias_canonicas(opciones):
+    calidad = r"(?:^|[ ._-])(?:4K|2160P|UHD|FHD|1080P|720P|HD|SD)(?:-[a-z]{2})?\Z"
+    bases = {ref: sha for ref, sha in opciones.items() if not re.search(calidad, Path(ref[1]).stem, re.I)}
+    candidatas = bases or opciones
+    return candidatas if len(set(candidatas.values())) == 1 else {}
 
 
 def asegurar_logos_elcano(texto, publicado, clave_canal, catalogos, estado, *, registros=None, forzar=False):
@@ -607,7 +615,7 @@ def asegurar_logos_elcano(texto, publicado, clave_canal, catalogos, estado, *, r
     datos = estado.setdefault("logos_directos", {})
     cache = datos.setdefault("cache", {})
     verificados = estado.get("logos_publicos", {})
-    observados = estado.get("informe_logos_ciclo", {})
+    observados = estado.setdefault("informe_logos_ciclo", {})
     destino = {}
     for linea in texto.splitlines():
         nombre = ficha_logo(linea)
@@ -618,40 +626,38 @@ def asegurar_logos_elcano(texto, publicado, clave_canal, catalogos, estado, *, r
         otras = identidad_guia.get(cid, set()) & conocidos
         # La guía puede revelar una contradicción. Nunca concede por sí sola una identidad.
         if otras and llave not in otras and guias_compartidas.get(llave) != cid:
-            destino[linea] = "", False
+            destino[linea] = "", ""
             continue
         previo = anteriores.get(llave, set())
         actual = atributo(linea, "tvg-logo")
         cotejado = conservar_logo_cotejado(llave, previo, estado, ahora)
         if cotejado and observados.get(cotejado) != "roto":
-            destino[linea] = cotejado, True
+            destino[linea] = "", cotejado
             continue
         directo = dedicados.get(llave)
-        if directo:
-            referencia_directa = referencia_logo(directo, {})
-            opciones = {referencia_directa: ""} if referencia_directa else {}
+        por_repo = [referencias_canonicas(opciones) for opciones in indice.get(llave, {}).values()]
+        canonico = next((refs for refs in por_repo if refs), {})
+        referencia = referencia_logo(directo, {}) if directo else min(canonico, default=None)
+        opciones = {k: v for refs in por_repo for k, v in refs.items()}
+        elegido = directo or (url_logo_catalogado(referencia[0], CATALOGOS_LOGOS[referencia[0]][0],
+                                                 referencia[1]) if referencia else "")
+        # Solo se conserva una alternativa anterior si la ruta sigue acreditando esta identidad.
+        previos_validos = {u for u in previo if u and observados.get(u) != "roto"
+                          and (u == directo or referencia_logo(u, verificados) in opciones)}
+        observado = observados.get(actual)
+        permite_actual = actual == directo or referencia_logo(actual, verificados) in opciones
+        acreditados = previos_validos | ({actual} if actual and permite_actual and observado == "ok" else set())
+        misma_imagen = {u for u in acreditados if u == elegido or referencia and referencia_logo(u, verificados) == referencia}
+        if misma_imagen:
+            elegido = actual if actual in misma_imagen and observado == "ok" else min(misma_imagen)
+        reserva = min(previos_validos, default="")
+        huella = opciones.get(referencia)
+        verificado = verificados.get("/".join(referencia), {}) if referencia else {}
+        if elegido and (elegido in acreditados or huella and huella == verificado.get("sha")) and observados.get(elegido) != "roto":
+            destino[linea] = "", elegido
         else:
-            por_repo = indice.get(llave, {})
-            opciones = next(iter(por_repo.values()), {})
-            rotulo_calidad = r"(?:^|[ ._-])(?:4K|2160P|UHD|FHD|1080P|720P|HD|SD)(?:-[a-z]{2})?\Z"
-            canonicos = {ref: sha for ref, sha in opciones.items()
-                         if not re.search(rotulo_calidad, Path(ref[1]).stem, re.I)}
-            opciones = canonicos or opciones
-            if len(set(opciones.values())) > 1:
-                opciones = {}
-        permitidos = {
-            u for u in previo | {actual} if u and observados.get(u) != "roto"
-            and (u == directo or referencia_logo(u, verificados) in opciones)
-        }
-        renovado = actual in permitidos and observados.get(actual) == "ok"
-        elegido = actual if renovado else min(permitidos & previo, default="")
-        if not elegido and directo:
-            elegido = directo
-        elif not elegido and opciones and len(set(opciones.values())) == 1:
-            repo, ruta = min(opciones)
-            elegido = url_logo_catalogado(repo, CATALOGOS_LOGOS[repo][0], ruta)
-        destino[linea] = elegido, renovado or elegido in permitidos and elegido in previo
-    nuevos = {u for u, acreditado in destino.values() if u and not acreditado}
+            destino[linea] = elegido if observados.get(elegido) != "roto" else "", reserva
+    nuevos = {u for u, _ in destino.values() if u}
     for u in nuevos:
         dato = cache.get(u, {})
         if dato.get("estado") != "ok" and ahora - dato.get("fecha", 0) >= 3600:
@@ -661,10 +667,18 @@ def asegurar_logos_elcano(texto, publicado, clave_canal, catalogos, estado, *, r
     for linea in texto.splitlines(keepends=True):
         original = linea.rstrip("\r\n")
         if original in destino:
-            u, acreditado = destino[original]
-            valido = acreditado or cache.get(u, {}).get("estado") == "ok" and suficiente(cache[u].get("medida"))
-            if u and valido:
-                linea = poner(original, "tvg-logo", u) + linea[len(original):]
+            u, reserva = destino[original]
+            dato = cache.get(u, {})
+            # La identidad se decidió arriba. No penalizar la anchura de un picon exacto.
+            medidas = dato.get("medida")
+            valido = dato.get("estado") == "ok" and medidas and min(medidas) >= 42
+            elegido = u if u and valido else reserva
+            if elegido:
+                # Una reserva conservada ante un fallo temporal no equivale a una descarga nueva.
+                if elegido == u or observados.get(elegido) is None and elegido not in anteriores.get(
+                        clave_logo_elcano(ficha_logo(original), clave_canal), ()):
+                    observados[elegido] = "ok"
+                linea = poner(original, "tvg-logo", elegido) + linea[len(original):]
             else:
                 linea = re.sub(r'\s+\btvg-logo="[^"]*"', "", linea, count=1)
         salida.append(linea)
@@ -1180,7 +1194,24 @@ def aclarar_clasificacion_dardos(reporte, fichas, guia, *, id_dardos, es_dardos,
     return [equivalencias.get(linea, linea) for linea in reporte]
 
 
-def informe_vista_publicada(fichas, estado, registros, fuentes, *, proteccion_dardos, ahora=None):
+def reparaciones_visibles(fichas, anteriores, clave_enlace, logos):
+    def clave(ficha, enlace):
+        return atributo(ficha, "elcano-gestion"), clave_enlace(enlace)
+
+    por_enlace = {clave(ficha, enlace): ficha for _, _, ficha, enlace, _, _ in anteriores}
+    cambios = []
+    for _, _, ficha, enlace, nombre, grupo in fichas:
+        anterior = por_enlace.get(clave(ficha, enlace))
+        if anterior is None:
+            continue
+        logo = atributo(ficha, "tvg-logo")
+        if logo and logo != atributo(anterior, "tvg-logo") and logos.get(logo) == "ok":
+            cambios.append(f"{grupo} / {nombre}: logo acreditado")
+    return sorted(cambios)
+
+
+def informe_vista_publicada(fichas, estado, registros, fuentes, *, proteccion_dardos, ahora=None,
+                           fichas_anteriores=(), clave_enlace=None):
     ahora = time.time() if ahora is None else ahora
     errores, temporal, comprobacion, protecciones, historico = (set() for _ in range(5))
     ids, vigentes = set(), set()
@@ -1225,7 +1256,7 @@ def informe_vista_publicada(fichas, estado, registros, fuentes, *, proteccion_da
         elif observado and observado != "ok":
             comprobacion.add(f"{etiqueta}: el logo no pudo validarse en este ciclo; se conserva.")
         elif not logo and atributo(ficha, "elcano-gestion") == "auto-v1" and not epg_sin_identidad(nombre):
-            comprobacion.add(f"{etiqueta}: logo pendiente de acreditar por identidad.")
+            comprobacion.add(f"{etiqueta}: logo ausente tras la validación final.")
         elif not observado and nombre in pendientes_logo:
             historico.add(f"{etiqueta}: aviso de logo de una revisión anterior, sin comprobación nueva.")
     salida = ["", "## Vista publicada", f"- Fichas actuales: {len(fichas)}"]
@@ -1236,8 +1267,15 @@ def informe_vista_publicada(fichas, estado, registros, fuentes, *, proteccion_da
         dato = (f"{total} fichas examinadas" if total is not None else
                 f'{estado.get("canales", 0)} fichas en el contador anterior, sin distinguir revisión completa y parcial')
         salida += ["", "## Último mantenimiento diario", f"- {marca}: {dato}."]
-    if estado.get("cambios"):
-        salida += ["", "### Últimas reparaciones registradas", *("- " + x for x in estado["cambios"])]
+    reparaciones = reparaciones_visibles(fichas, fichas_anteriores, clave_enlace, logos) if clave_enlace else []
+    if reparaciones:
+        salida += ["", f"### Reparaciones verificadas en la vista final ({len(reparaciones)})",
+                   *("- " + detalle for detalle in reparaciones)]
+        estado["ultima_reparacion_publicada"] = {"fecha": ahora, "detalles": reparaciones}
+    elif anterior := estado.get("ultima_reparacion_publicada"):
+        fecha_anterior = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(anterior["fecha"]))
+        salida += ["", "### Reparaciones verificadas en una publicación anterior", f"- {fecha_anterior}",
+                   *("- " + detalle for detalle in anterior["detalles"])]
     for titulo, detalles in (
         ("Errores comprobados", errores), ("Programación temporalmente sin confirmar", temporal),
         ("Comprobaciones no concluyentes", comprobacion), ("Protecciones aplicadas", protecciones),
