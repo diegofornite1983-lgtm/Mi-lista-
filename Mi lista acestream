@@ -76,9 +76,11 @@ http://127.0.0.1:6878/ace/getstream?id=67121cbb722b88ce4489717e9a87a26f60184ec9
 #EXTINF:-1 tvg-id="M+ Estrenos HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Estrenos.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ ESTRENOS
 http://127.0.0.1:6878/ace/getstream?id=fe6dead974cebbb7626458a763ff0e2150dffbe0
 #EXTINF:-1 elcano-nombre-original-v1="TSsgRVNUUkVOT1MgT1AuIDI=" tvg-id="M+ Estrenos HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Estrenos.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ ESTRENOS
-http://127.0.0.1:6878/ace/getstream?id=007a97a0aff68eb9a76f7fb9d9643b1532ab0803
+http://127.0.0.1:6878/ace/getstream?id=984053fd86da52b0085947109f54a882d3177da0
 #EXTINF:-1 tvg-id="M+ Acción HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Acci%C3%B3n.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ ACCIÓN
 http://127.0.0.1:6878/ace/getstream?id=f3a6d058791f0818a3301f9d5eeb60cfb54d905d
+#EXTINF:-1 tvg-id="M+ Thriller" tvg-name="M+ Thriller" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Thriller.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ THRILLER
+http://127.0.0.1:6878/ace/getstream?id=c8a8710788e86761c4c702ee5cb7164e2a0e2d7a
 #EXTINF:-1 tvg-id="M+ Thriller" tvg-name="M+ Thriller" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Thriller.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ THRILLER
 http://127.0.0.1:6878/ace/getstream?id=eb375b7b181c1a64f2e5d0c43cf4ade885d62925
 #EXTINF:-1 tvg-id="M+ Comedia HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Comedia.png" group-title="🎬 MOVISTAR PLUS, CINE Y SERIES",M+ COMEDIA
