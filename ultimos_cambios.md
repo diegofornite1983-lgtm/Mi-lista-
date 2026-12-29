@@ -1,23 +1,30 @@
-# Resumen de cambios ELCANO - 2026-12-29 17:39:16
+# Resumen de cambios ELCANO - 2026-12-29 19:36:05
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (7)
+- M+ BALONCESTO 1080P **
+- M+ BALONCESTO 2 *
+- M+ BALONCESTO 4 1080P *
+- M+ DEPORTES 1080P **
+- M+ VAMOS 1080P **
+- SKY SPORTS LALIGA *
+- SKY SPORTS LALIGA 1080P *
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 71
+- Enlaces de Elcano incorporados a la vista: 63
 - Repeticiones exactas omitidas en la vista: 0
 - SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
 
 ## Vista publicada
-- Fichas actuales: 151
+- Fichas actuales: 143
 
 ## Último mantenimiento diario
 - 2026-12-29 09:30:18 UTC: 154 fichas examinadas.
 
-### Reparaciones verificadas en la vista final (2)
+### Reparaciones verificadas en una publicación anterior
+- 2026-12-29 16:39:21 UTC
 - ⚽ LIGA, SEGUNDA Y RFEF / SKY SPORTS LALIGA *: logo acreditado
 - ⚽ LIGA, SEGUNDA Y RFEF / SKY SPORTS LALIGA 1080P *: logo acreditado
 
@@ -43,5 +50,5 @@
 
 ## Identidad de Elcano
 - Contraste de identidad por señal y guía. Se conservan las pendientes para su revisión local.
-- Señales automáticas 71. Sin logo 0. Sin identificador EPG 3.
+- Señales automáticas 63. Sin logo 0. Sin identificador EPG 3.
 - Identidades locales corroboradas en uso 0. Las señales pendientes se conservan para el próximo sondeo del PC.
