@@ -502,6 +502,9 @@ ALIAS_LOGO_ELCANO = {
     "LA 1 TVE": "LA 1", "NAVIDAD POR M+": "M+ NAVIDAD",
     "ONETORO TV": "ONETORO", "ONE TORO": "ONETORO", "ONE TORO TV": "ONETORO",
     "DISNEY JUNIOR": "DISNEY JR",
+    "POPULAR TV MURCIA": "POPULAR TV REGION DE MURCIA",
+    "ES|POPULAR TV MURCIA": "POPULAR TV REGION DE MURCIA",
+    "TR|BEIN SPORTS 3": "BEIN SPORTS 3",
     "SKY SPORTS MAIN EVENT": "UK|SKY SPORTS MAIN EVENT",
     "UK SKY SKY DARTS": "UK|SKY SPORTS DARTS", "UK|SKY SKY DARTS": "UK|SKY SPORTS DARTS",
     "SKY SPORTS DARTS": "UK|SKY SPORTS DARTS",
@@ -1488,3 +1491,4 @@ def agrupar_vista(texto, *, entradas, identidad_original, familias, clave_enlace
             or componentes(lineas, fichas) != componentes(otras_lineas, otras)):
         raise ValueError("El orden alteró una ficha, una categoría o un comentario.")
     return nuevo
+
