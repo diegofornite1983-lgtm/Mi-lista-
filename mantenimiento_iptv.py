@@ -618,6 +618,8 @@ def asegurar_logos_elcano(texto, publicado, clave_canal, catalogos, estado, *, r
         if nombre and atributo(linea, "elcano-gestion") == "auto-v1":
             llave = clave_logo_elcano(nombre, clave_canal)
             anteriores.setdefault(llave, set()).add(atributo(linea, "tvg-logo"))
+    # El icono del XMLTV de SkySports16.mx muestra LaLiga. El picon numérico es otra imagen.
+    sky_mx = "https://images.open-epg.com/20632696.png"
     datos = estado.setdefault("logos_directos", {})
     cache = datos.setdefault("cache", {})
     verificados = estado.get("logos_publicos", {})
@@ -629,6 +631,28 @@ def asegurar_logos_elcano(texto, publicado, clave_canal, catalogos, estado, *, r
             continue
         llave = clave_logo_elcano(nombre, clave_canal)
         cid = atributo(linea, "tvg-id")
+        if llave == "SKY SPORTS LALIGA" and cid == "SkySports16.mx":
+            anteriores_sky = anteriores.get(llave,set())
+            copia = sky_mx if sky_mx in anteriores_sky and observados.get(sky_mx) != "roto" else ""
+            guia_mx = (registros or {}).get("https://www.open-epg.com/files/mexico.xml.gz", {})
+            if "Sky Sports 16.mx" in guia_mx.get("canales",{}).get(cid,()) and not guia_mx.get("fallo"):
+                if cache.get(sky_mx,{}).get("huella_tv") == "7a45ece86a24920929f52a6e1f053c8d205be4c8c76d2994eddfab27af79533d" and 0 <= ahora-cache[sky_mx].get("fecha",0)<86400 and observados.get(sky_mx) != "roto":
+                    copia = sky_mx
+                else:
+                    try:
+                        with urllib.request.urlopen(sky_mx,timeout=5) as respuesta:
+                            imagen = respuesta.read(131072)
+                        correcto = (hashlib.sha256(imagen).hexdigest() ==
+                                    "7a45ece86a24920929f52a6e1f053c8d205be4c8c76d2994eddfab27af79533d")
+                        if correcto and dimensiones_logo(imagen):
+                            cache[sky_mx] = {"estado":"ok","medida":dimensiones_logo(imagen),"fecha":ahora,"huella_tv":hashlib.sha256(imagen).hexdigest()}
+                            copia = sky_mx
+                        else:
+                            copia = ""
+                    except (OSError,ValueError):
+                        pass
+            destino[linea] = "", copia
+            continue
         otras = identidad_guia.get(cid, set()) & conocidos
         if llave == "TR|BEIN SPORTS 3" and cid in ("Beinsports.3.tr", "beIN.SPORTS.3.tr"):
             otras = otras - {"BEIN SPORTS 3", "BEINSPORTS 3"}

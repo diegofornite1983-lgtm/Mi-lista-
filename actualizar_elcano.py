@@ -2181,6 +2181,8 @@ def epg_acreditada_elcano(nombre, cid):
     nombres = {
         alias for url in URLS_EPG for alias in REGISTROS_EPG_AUTO.get(url, {}).get("canales", {}).get(cid, ())
     }
+    if es_sky_laliga(nombre) and cid == ID_EPG_SKY_MX:
+        return "Sky Sports 16.mx" in nombres
     if clave in GUIAS_REGIONALES:
         return cid in GUIAS_REGIONALES[clave] and (not nombres or any(
             identidad_epg_elcano(alias) in ({"BEINSPORTS 3", "BEIN SPORTS 3", clave}
@@ -2237,7 +2239,9 @@ def aplicar_identificaciones(texto):
             continue
         if atributo(linea, "tvg-logo") and not atributo(linea, "tvg-id"):
             if not epg_acreditada_elcano(nombre.strip(), d["cid"]):
-                continue
+                # Conservar una marca existente mientras se valida una identidad alternativa.
+                if d.get("contraste") not in {"servicio","programa","OCR y huella","forma, OCR, operador y programa XMLTV"}:
+                    continue
         visibles[i] = nombre + linea[len(linea.rstrip("\r\n")):]
         lineas[i] = poner_atributo(cab + "," + d["canal"], "tvg-id", d["cid"]) + "\n"
     return "".join(lineas), visibles
@@ -2926,7 +2930,7 @@ else:
     reporte.extend(["", "## Vista publicada", f"- Fichas actuales: {len(vista_informe)}"])
 auto_tv = [f for f in vista_informe if atributo(f[2], "elcano-gestion") == "auto-v1"]
 reporte.extend(["", "## Identidad de Elcano",
-    "- Versionado coordinado tras el desfase de scripts. Validación regional de Murcia y beIN 3 TR por guía vigente.",
+    "- Contraste de identidad por señal y guía. Se conservan las pendientes para su revisión local.",
     f"- Señales automáticas {len(auto_tv)}. Sin logo {sum(not atributo(f[2], 'tvg-logo') for f in auto_tv)}. Sin identificador EPG {sum(not atributo(f[2], 'tvg-id') for f in auto_tv)}.",
     f"- Identidades locales corroboradas en uso {len(alias_tv)}. Las señales pendientes se conservan para el próximo sondeo del PC."])
 (CARPETA_LISTAS / "ultimos_cambios.md").write_text("\n".join(reporte), encoding="utf-8")
