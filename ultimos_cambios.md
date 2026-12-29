@@ -1,18 +1,18 @@
-# Resumen de cambios ELCANO - 2026-12-29 22:05:02
+# Resumen de cambios ELCANO - 2026-12-29 22:30:23
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- NBA LEAGUE PASS **
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 68
+- Enlaces de Elcano incorporados a la vista: 67
 - Repeticiones exactas omitidas en la vista: 1
 - SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
 
 ## Vista publicada
-- Fichas actuales: 148
+- Fichas actuales: 147
 
 ## Último mantenimiento diario
 - 2026-12-29 09:30:18 UTC: 154 fichas examinadas.
@@ -32,7 +32,6 @@
 
 ### Protecciones aplicadas
 - 🎾 DEPORTES Y DAZN / LOS OTROS EVENTOS: se conserva la guía anterior con programación verificada (`Eurosport.1.es`). Identidad de la señal pendiente de reconfirmación.
-- 🏀 BALONCESTO Y NBA / NBA LEAGUE PASS **: asignación provisional o señal pendiente de confirmar.
 
 ### Avisos históricos
 - 🎾 DEPORTES Y DAZN / M+ DEPORTES 6 1080P **: aviso de logo de una revisión anterior, sin comprobación nueva.
@@ -43,5 +42,5 @@
 
 ## Identidad de Elcano
 - Revisión progresiva por señal. Windows conserva las evidencias de imagen y guía y revisa las alternativas con vídeo. La nube no genera muestras locales.
-- Señales automáticas 68. Sin logo 0. Sin identificador EPG 2.
+- Señales automáticas 67. Sin logo 0. Sin identificador EPG 1.
 - Identidades locales corroboradas en uso 1. Las señales pendientes se conservan para el próximo sondeo del PC.
