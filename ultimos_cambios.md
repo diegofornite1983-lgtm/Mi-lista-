@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-29 23:30:21
+# Resumen de cambios ELCANO - 2026-12-30 00:30:21
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- M+ BALONCESTO **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Organizacion por carpetas
 - Enlaces de Elcano incorporados a la vista: 67
