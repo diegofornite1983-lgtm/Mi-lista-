@@ -181,7 +181,7 @@ REGLAS_CARPETA_V1 = (
     (2, r'M\+ LIGA DE CAMPEONES(?: \d+)?|(?:UEFA )?CHAMPIONS LEAGUE(?: \d+)?'),
     (3, r'DAZN (?:F1|FORMULA 1|MOTOGP)(?: \d+)?|SKY (?:SPORTS? )?(?:MOTOGP|F1)(?: \d+)?|RALLY TV(?: \d+)?|F1 TV(?: PRO)?'),
     (5, r'(?:M\+|DAZN) BALONCESTO(?: \d+)?|NBA(?: LEAGUE PASS(?: \d+)?| ESPN)?|(?:EURO|EURO )LIGA(?: \d+)?'),
-    (6, r'LA [12]|LA OTRA|(?:ES \| )?GOL PLAY(?: ESPANA)?|TVE 1|RTVE 1|CUATRO|TELECINCO|A PUNT|ANTENA 3|LA SEXTA|LASEXTA|ESPORT3|TELEDEPORTE|REAL MADRID TV|NEOX|NOVA|MEGA|ENERGY|FDF|DIVINITY|BE MAD|CLAN|TV3|33|24H|CANAL SUR(?: ANDALUCIA| 2 ACCESIBLE| MAS NOTICIAS)?|TVG(?: 2)?|ETB [12]|CANAL EXTREMADURA|7TV ANDALUCIA|TV CANARIA(?: \(RTVC\))?'),
+    (6, r'LA [12]|LA OTRA|(?:ES \| )?GOL PLAY(?: ESPANA)?|TVE 1|RTVE 1|CUATRO|TELECINCO|A PUNT|ANTENA 3|LA SEXTA|LASEXTA|ESPORT3|TELEDEPORTE|REAL MADRID TV|NEOX|NOVA|MEGA|ENERGY|FDF|DIVINITY|BE MAD|CLAN|TV3|33|24H|CANAL SUR(?: ANDALUCIA| 2 ACCESIBLE| MAS NOTICIAS)?|TVG(?: 2)?|ETB [12]|CANAL EXTREMADURA|7TV ANDALUCIA|TV CANARIA(?: \(RTVC\))?|POPULAR TV(?: MURCIA| REGION DE MURCIA)'),
     (4, r'TNT SPORTS?(?: \d+)?|TYC SPORTS(?: INTERNACIONAL| PLAY)?|DIRECT SPORT(?: \d+)?|GOL TV|DAZN \d+|M\+ (?:DEPORTES|VAMOS|GOLF)(?: \d+)?|EUROSPORT \d+(?: \(SPORT TV\))?|SKY SPORTS? (?:GOLF|TENNIS)(?: \d+)?|TENNIS CHANNEL(?: \d+)?|UFC(?: \d+)?|SPORT TV\s*\+|SPORT TV\s*\d+|BEIN SPORTS(?: \d+)? TR'),
 )
 ORIGEN_CARPETA_V1 = {
@@ -189,7 +189,7 @@ ORIGEN_CARPETA_V1 = {
     'LIGA DE CAMPEONES': 2, 'CHAMPIONS': 2,
     'MOTOR': 3, 'F1': 3, 'MOTOGP': 3,
     'BALONCESTO': 5, 'NBA': 5,
-    'TDT': 6, 'TDT ESPANA': 6, 'GENERALISTAS': 6,
+    'TDT NACIONAL': 6, 'TDT AUTONOMICA': 6, 'TDT LOCAL': 6, 'TDT REGIONAL': 6, 'TDT': 6, 'TDT ESPANA': 6, 'GENERALISTAS': 6,
     'MOVISTAR': 1, 'CINE': 1, 'SERIES': 1, 'CINE Y SERIES': 1,
     'MOVISTAR PLUS, CINE Y SERIES': 1, 'INFANTIL': 1, 'INFANTILES': 1,
     'DAZN': 4, 'DEPORTES': 4, 'EUROSPORT': 4, 'GOLF': 4, 'TENIS': 4,
@@ -277,6 +277,10 @@ def ordenar_vista_elcano(automatico, personal, grupos_origen, salto='\n', *, ant
         _, _, h, url, nombre, _ = f
         k = clave_enlace_elcano(url)
         grupo, motivo = clasificar_elcano_v1(nombre, grupos_origen.get(k, ''))
+        if motivo not in ('identidad', 'excluido') and (dato := identificacion_local(k, nombre)):
+            confirmado, razon = clasificar_elcano_v1(dato["canal"])
+            if confirmado and razon == 'identidad':
+                grupo, motivo = confirmado, razon
         identidad = identidad_orden_elcano(nombre)
         if motivo == 'excluido':
             raise ValueError('El origen contiene un canal que debia estar excluido.')
@@ -831,6 +835,10 @@ def pais_y_nombre(nombre):
     if prefijo:
         codigo = next(x for x in prefijo.groups()[:3] if x)
         return ("UK" if codigo == "GB" else codigo), prefijo[4].strip()
+    if re.fullmatch(r"BEIN SPORTS(?: [23])? TR", n):
+        return "TR", re.sub(r"\s+TR$", "", n)
+    if n in ("POPULAR TV MURCIA", "POPULAR TV REGION DE MURCIA"):
+        return "ES", "POPULAR TV REGION DE MURCIA"
     for codigo, alias in PAISES_EPG.items():
         for a in sorted(alias, key=len, reverse=True):
             patron = r"(?:\s+|\s*[\[(])" + re.escape(a) + r"[\])]?\s*$"
@@ -1148,10 +1156,11 @@ def buscar_id_epg(nombre):
         # inaccesible no invalida el ID del canal ni autoriza mezclar Italia.
         return ID_EPG_GOLF_UK
 
+    if clave == "BEIN SPORTS 3 TR":
+        return guia_regional_vigente("TR|BEIN SPORTS 3")
     preferidos = {
         "BEIN SPORTS TR": ("Beinsports.tr", "beIN.SPORTS.1.tr"),
         "BEIN SPORTS 2 TR": ("Beinsports.2.tr", "beIN.SPORTS.2.tr"),
-        "BEIN SPORTS 3 TR": ("Beinsports.3.tr", "beIN.SPORTS.3.tr"),
         "SPORT TV+": ("SPORT.TV+.HD.pt", "PT | Sport TV +"),
     }
     for id_candidato in preferidos.get(clave, ()):
@@ -1195,6 +1204,10 @@ def buscar_id_epg(nombre):
             "BEIN SPORTS 3 HD",
             "BEIN SPORTS 3 TURKEY",
         ),
+        "POPULAR TV MURCIA": (
+            "POPULAR TV REGION DE MURCIA",
+            "POPULAR TV REGIÓN DE MURCIA",
+        ),
         "BEIN SPORTS TR": (
             "BEIN SPORTS HABER",
             "BEIN SPORTS TR HD",
@@ -1216,13 +1229,6 @@ def buscar_id_epg(nombre):
         if id_real:
             return id_real
 
-    if clave == "BEIN SPORTS 3 TR":
-        for id_candidato in (
-            "beIN.SPORTS.3.tr",
-            "Beinsports.3.tr",
-        ):
-            if id_candidato in IDS_EPG_DISPONIBLES:
-                return id_candidato
     if clave == "BEIN SPORTS 2 TR":
         for id_candidato in (
             "beIN.SPORTS.2.tr",
@@ -1326,7 +1332,34 @@ def registros_epg_recientes(ahora):
     )
 
 
+def guia_regional_vigente(clave):
+    ahora = time.time()
+    for cid in GUIAS_REGIONALES.get(clave, ()):
+        for url in URLS_EPG:
+            r = REGISTROS_EPG_AUTO.get(url, {})
+            fecha = r.get("fecha", 0)
+            if r.get("fallo") or r.get("intento", fecha) > fecha or not 0 <= ahora - fecha < r.get("frescura_maxima", 28800):
+                continue
+            if r.get("vigencia", {}).get(cid, 0) <= ahora:
+                continue
+            alias = {clave_epg_segura(d) for d in r.get("canales", {}).get(cid, ())}
+            if clave.startswith("TR|"):
+                if url.endswith("/epg_ripper_TR1.xml.gz") and alias & {"BEINSPORTS 3", "BEIN SPORTS 3"}:
+                    return cid
+            elif alias & {clave, "POPULAR TV REGION DE MURCIA"}:
+                return cid
+    return None
+
+
+GUIAS_REGIONALES = {
+    "TR|BEIN SPORTS 3": ("Beinsports.3.tr", "beIN.SPORTS.3.tr"),
+    "ES|POPULAR TV REGION DE MURCIA": ("Popular TV Región de Murcia", "Popular.TV.Región.de.Murcia.es"),
+}
+
+
 def epg_internacional(nombre):
+    if clave_epg_segura(nombre) in GUIAS_REGIONALES:
+        return guia_regional_vigente(clave_epg_segura(nombre))
     pais, nombre_limpio = pais_y_nombre(nombre)
     if not pais:
         return None
@@ -2047,7 +2080,7 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original="", *, solo_epg=False
         tvg_id = resolver_tvg_id(nombre_norm, nombre_original, "Bein Sports 3 TR")
         linea = poner_atributo(linea, "tvg-id", tvg_id)
         return poner_atributo(
-            linea, "tvg-logo", "https://i.ibb.co/GkX99sd/Bein3.png"
+            linea, "tvg-logo", f"{PICONS_BASE}/beIN%20SPORTS%203.png"
         )
 
     if "BEIN SPORTS TR" in nombre_norm:
@@ -2124,6 +2157,7 @@ ALIAS_IDENTIDAD_EPG_ELCANO = {
     "M+ PLUS": "MOVISTAR PLUS", "M+ 0": "MOVISTAR PLUS",
     "ESPORT 3": "ESPORT3", "ONE TORO": "ONETORO", "ONETORO TV": "ONETORO",
     "SKY SPORTS MAIN EVENT": "UK|SKY SPORTS MAIN EVENT",
+    "ES|POPULAR TV MURCIA": "POPULAR TV REGION DE MURCIA",
 }
 
 
@@ -2147,6 +2181,10 @@ def epg_acreditada_elcano(nombre, cid):
     nombres = {
         alias for url in URLS_EPG for alias in REGISTROS_EPG_AUTO.get(url, {}).get("canales", {}).get(cid, ())
     }
+    if clave in GUIAS_REGIONALES:
+        return cid in GUIAS_REGIONALES[clave] and (not nombres or any(
+            identidad_epg_elcano(alias) in ({"BEINSPORTS 3", "BEIN SPORTS 3", clave}
+            if clave.startswith("TR|") else {clave, "POPULAR TV REGION DE MURCIA"}) for alias in nombres))
     if any(identidad_epg_elcano(alias) == clave for alias in nombres):
         return True
     if pais_y_nombre(nombre)[0] and epg_internacional(nombre) == cid:
@@ -2168,6 +2206,50 @@ def aplicar_epg_origen(linea, nombre_norm, nombre):
     return poner_atributo(linea, "tvg-id", cid) if cid or actual else linea
 
 
+def identificacion_local(k, nombre):
+    # Solo la evidencia de Windows del mismo ID, alias y periodo. La nube nunca fabrica muestras.
+    if not k or k[0] != "ace":
+        return None
+    d = META_AUTO.get("identidades_tv_v1", {}).get(k[1], {})
+    if (d.get("estado") != "confirmado" or d.get("alias") != nombre
+            or not 0 <= time.time() - d.get("fecha", 0) < 86400):
+        return None
+    real = d.get("canal", "")
+    if (not re.fullmatch(r"[\w +.()|&'-]{3,80}", real) or excluido_elcano_v1(real)
+            or pais_epg_incompatible(nombre, d.get("cid", ""))
+            or not epg_acreditada_elcano(real, d.get("cid"))):
+        return None
+    if (re.fullmatch(r"NBA LEAGUE PASS(?: OP [0-9]+)?", clave_epg_segura(nombre))
+            and not re.fullmatch(r"NBA\.League\.Pass\.[0-9]+\.us2", d["cid"], re.I)):
+        return None
+    return d
+
+
+def aplicar_identificaciones(texto):
+    lineas = texto.splitlines(keepends=True)
+    visibles = {}
+    for i, linea in enumerate(lineas[:-1]):
+        if not linea.startswith("#EXTINF:") or "," not in linea:
+            continue
+        cab, nombre = linea.rstrip("\r\n").rsplit(",", 1)
+        d = identificacion_local(clave_enlace_elcano(lineas[i + 1].strip()), nombre.strip())
+        if not d or atributo(linea, "tvg-id") not in ("", d["cid"]):
+            continue
+        if atributo(linea, "tvg-logo") and not atributo(linea, "tvg-id"):
+            if not epg_acreditada_elcano(nombre.strip(), d["cid"]):
+                continue
+        visibles[i] = nombre + linea[len(linea.rstrip("\r\n")):]
+        lineas[i] = poner_atributo(cab + "," + d["canal"], "tvg-id", d["cid"]) + "\n"
+    return "".join(lineas), visibles
+
+
+def restaurar_alias(texto, visibles):
+    lineas = texto.splitlines(keepends=True)
+    for i, final in visibles.items():
+        lineas[i] = lineas[i].rsplit(",", 1)[0] + "," + final
+    return "".join(lineas)
+
+
 def validar_epg_elcano(texto):
     """Comprueba la EPG después de todas las asignaciones genéricas de la zona automática."""
     lineas = texto.splitlines(keepends=True)
@@ -2186,6 +2268,8 @@ def validar_epg_elcano(texto):
             enlace = lineas[pos + 1] if pos + 1 < len(lineas) else ""
             hash_enlace = re.search(r"[0-9a-f]{40}", enlace, re.I)
             nueva = asignar_epg_nba(linea, nombre, hash_enlace[0] if hash_enlace else None)
+        elif (regional := guia_regional_vigente(clave_epg_segura(nombre))):
+            nueva = poner_atributo(linea, "tvg-id", regional)
         elif epg_acreditada_elcano(nombre, cid):
             continue
         else:
@@ -2617,12 +2701,14 @@ cuerpo_personal = asegurar_epg_sky_final(cuerpo_personal)
 from mantenimiento_iptv import completar_senales_verificadas
 texto_nuevo_elcano = completar_senales_verificadas(texto_nuevo_elcano, EPG_VIGENTES)
 cuerpo_personal = completar_senales_verificadas(cuerpo_personal, EPG_VIGENTES, personal=True)
+texto_nuevo_elcano, alias_tv = aplicar_identificaciones(texto_nuevo_elcano)
 texto_nuevo_elcano = validar_epg_elcano(texto_nuevo_elcano)
 texto_nuevo_elcano = mantenimiento_iptv.asegurar_logos_elcano(
     texto_nuevo_elcano, vista_publicada_anterior, clave_epg_segura, catalogos_para_logos(),
     estado_mantenimiento if estado_mantenimiento is not None else {},
     registros=REGISTROS_EPG_AUTO, forzar=FORZAR_METADATOS,
 )
+texto_nuevo_elcano = restaurar_alias(texto_nuevo_elcano, alias_tv)
 if REORGANIZACION_V1:
     cuerpo_personal, renovaciones_personales_v1 = renovar_personales_elcano(
         zona_anterior, texto_nuevo_elcano, cuerpo_personal
@@ -2838,6 +2924,11 @@ if estado_mantenimiento is not None:
     estado_mantenimiento.pop("informe_logos_ciclo", None)
 else:
     reporte.extend(["", "## Vista publicada", f"- Fichas actuales: {len(vista_informe)}"])
+auto_tv = [f for f in vista_informe if atributo(f[2], "elcano-gestion") == "auto-v1"]
+reporte.extend(["", "## Identidad de Elcano",
+    "- Versionado coordinado tras el desfase de scripts. Validación regional de Murcia y beIN 3 TR por guía vigente.",
+    f"- Señales automáticas {len(auto_tv)}. Sin logo {sum(not atributo(f[2], 'tvg-logo') for f in auto_tv)}. Sin identificador EPG {sum(not atributo(f[2], 'tvg-id') for f in auto_tv)}.",
+    f"- Identidades locales corroboradas en uso {len(alias_tv)}. Las señales pendientes se conservan para el próximo sondeo del PC."])
 (CARPETA_LISTAS / "ultimos_cambios.md").write_text("\n".join(reporte), encoding="utf-8")
 
 # Copias locales fuera de GitHub, sin recuperar ni conservar canales retirados.

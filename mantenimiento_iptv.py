@@ -502,6 +502,10 @@ ALIAS_LOGO_ELCANO = {
     "LA 1 TVE": "LA 1", "NAVIDAD POR M+": "M+ NAVIDAD",
     "ONETORO TV": "ONETORO", "ONE TORO": "ONETORO", "ONE TORO TV": "ONETORO",
     "DISNEY JUNIOR": "DISNEY JR",
+    "POPULAR TV MURCIA": "POPULAR TV REGION DE MURCIA",
+    "ES|POPULAR TV REGION DE MURCIA": "POPULAR TV REGION DE MURCIA",
+    "ES|POPULAR TV MURCIA": "POPULAR TV REGION DE MURCIA",
+
     "SKY SPORTS MAIN EVENT": "UK|SKY SPORTS MAIN EVENT",
     "UK SKY SKY DARTS": "UK|SKY SPORTS DARTS", "UK|SKY SKY DARTS": "UK|SKY SPORTS DARTS",
     "SKY SPORTS DARTS": "UK|SKY SPORTS DARTS",
@@ -586,6 +590,8 @@ def asegurar_logos_elcano(texto, publicado, clave_canal, catalogos, estado, *, r
         **LOGOS_OPERADOR,
         **{n: catalogo_tv + ruta for n, ruta in LOGOS_PERMANENTES_VERIFICADOS.items()},
         **{n: catalogo_tv + ruta for n, (_, ruta) in LOGOS_SENALES_VERIFICADAS.items()},
+        "POPULAR TV REGION DE MURCIA": url_logo_catalogado("davidmuma/picons_dobleM", "master", "icon/Popular TV Región de Murcia.png"),
+        "TR|BEIN SPORTS 3": url_logo_catalogado("davidmuma/picons_dobleM", "master", "icon/beIN SPORTS 3.png"),
         "LALIGA TV BAR": url_logo_catalogado("davidmuma/picons_dobleM", "master", "icon/LaLiga TV BAR.png"),
         "UK|SKY SPORTS DARTS": catalogo_tv + "united-kingdom/sky-sports-darts-uk.png",
         "UK|SKY SPORTS MAIN EVENT": catalogo_tv + "united-kingdom/sky-sports-main-event-uk.png",
@@ -624,6 +630,8 @@ def asegurar_logos_elcano(texto, publicado, clave_canal, catalogos, estado, *, r
         llave = clave_logo_elcano(nombre, clave_canal)
         cid = atributo(linea, "tvg-id")
         otras = identidad_guia.get(cid, set()) & conocidos
+        if llave == "TR|BEIN SPORTS 3" and cid in ("Beinsports.3.tr", "beIN.SPORTS.3.tr"):
+            otras = otras - {"BEIN SPORTS 3", "BEINSPORTS 3"}
         # La guía puede revelar una contradicción. Nunca concede por sí sola una identidad.
         if otras and llave not in otras and guias_compartidas.get(llave) != cid:
             destino[linea] = "", ""
@@ -1394,7 +1402,7 @@ def identidad_orden_elcano(nombre):
         return 'LA OTRA'
     if re.fullmatch(r'TNT SPORT(?: \d+)?', nombre):
         return nombre.replace('TNT SPORT', 'TNT SPORTS', 1)
-    if nombre == 'DISNEY JUNIOR':
+    if nombre in ('DISNEY JUNIOR', 'DISNEY JR.'):
         return 'DISNEY JR'
     if nombre in ('ONE TORO', 'ONE TORO TV', 'ONETORO', 'ONETORO TV'):
         return 'ONETORO TV'
