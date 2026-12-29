@@ -1,19 +1,18 @@
-# Resumen de cambios ELCANO - 2026-12-29 13:30:40
+# Resumen de cambios ELCANO - 2026-12-29 14:30:35
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- UK SKY SKY DARTS 1080P *
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 76
+- Enlaces de Elcano incorporados a la vista: 75
 - Repeticiones exactas omitidas en la vista: 0
 - SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
-- UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (carpeta asignada por la regla provisional, con EPG de dardos confirmada en UK1 en este ciclo como `SkySp.F1.HD.uk`).
 
 ## Vista publicada
-- Fichas actuales: 155
+- Fichas actuales: 154
 
 ## Último mantenimiento diario
 - 2026-12-29 09:30:18 UTC: 154 fichas examinadas.
