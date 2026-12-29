@@ -1,32 +1,19 @@
-# Resumen de cambios ELCANO - 2026-12-29 10:30:18
+# Resumen de cambios ELCANO - 2026-12-29 11:30:22
 
-## Canales nuevos (4)
-- DAZN 2 1080P **
-- DAZN BALONCESTO 2 1080P **
-- EUROSPORT 1 1080P *
-- RALLY TV 1080P *
-
-## Canales eliminados (11)
-- DAZN BALONCESTO 1080P **
+## Canales nuevos (1)
 - M+ BALONCESTO 1080P **
-- M+ BALONCESTO 3 1080P **
-- M+ LIGA DE CAMPEONES 3 **
-- M+ LIGA DE CAMPEONES 3 1080P **
-- M+ LIGA DE CAMPEONES 4 **
-- M+ LIGA DE CAMPEONES 5 1080P **
-- M+ LIGA DE CAMPEONES 6 **
-- M+ LIGA DE CAMPEONES 6 1080P **
-- M+ LIGA DE CAMPEONES 7 1080P **
-- M+ LIGA DE CAMPEONES 9 1080P **
+
+## Canales eliminados (0)
+- Ninguno.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 75
+- Enlaces de Elcano incorporados a la vista: 76
 - Repeticiones exactas omitidas en la vista: 0
 - SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
 - UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (carpeta asignada por la regla provisional, con EPG de dardos confirmada en UK1 en este ciclo como `SkySp.F1.HD.uk`).
 
 ## Vista publicada
-- Fichas actuales: 154
+- Fichas actuales: 155
 
 ## Último mantenimiento diario
 - 2026-12-29 09:30:18 UTC: 154 fichas examinadas.
@@ -59,6 +46,7 @@
 - 🏀 BALONCESTO Y NBA / NBA LEAGUE PASS **: asignación provisional o señal pendiente de confirmar.
 
 ### Avisos históricos
+- 🎾 DEPORTES Y DAZN / M+ DEPORTES 6 1080P **: aviso de logo de una revisión anterior, sin comprobación nueva.
 - 📺 TDT ESPAÑA / ESPORT3 **: aviso de logo de una revisión anterior, sin comprobación nueva.
 - 📺 TDT ESPAÑA / ESPORT3 *: aviso de logo de una revisión anterior, sin comprobación nueva.
 - 📺 TDT ESPAÑA / ESPORT3 1080P **: aviso de logo de una revisión anterior, sin comprobación nueva.
