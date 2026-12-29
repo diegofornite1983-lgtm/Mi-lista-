@@ -1,14 +1,14 @@
-# Resumen de cambios ELCANO - 2026-12-29 22:30:23
+# Resumen de cambios ELCANO - 2026-12-29 23:30:21
 
 ## Canales nuevos (0)
 - Ninguno.
 
 ## Canales eliminados (1)
-- NBA LEAGUE PASS **
+- M+ BALONCESTO **
 
 ## Organizacion por carpetas
 - Enlaces de Elcano incorporados a la vista: 67
-- Repeticiones exactas omitidas en la vista: 1
+- Repeticiones exactas omitidas en la vista: 0
 - SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
 
 ## Vista publicada
