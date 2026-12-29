@@ -1,17 +1,17 @@
-# Resumen de cambios ELCANO - 2026-12-29 06:30:08
+# Resumen de cambios ELCANO - 2026-12-29 07:30:06
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- M+ DEPORTES 1080P **
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 29
+- Enlaces de Elcano incorporados a la vista: 28
 - Repeticiones exactas omitidas en la vista: 0
 
 ## Vista publicada
-- Fichas actuales: 108
+- Fichas actuales: 107
 
 ## Último mantenimiento diario
 - 2026-12-28 09:29:55 UTC: 137 fichas examinadas.
