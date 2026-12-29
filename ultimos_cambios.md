@@ -1,56 +1,35 @@
-# Resumen de cambios ELCANO - 2026-12-29 09:31:13
+# Resumen de cambios ELCANO - 2026-12-29 10:30:18
 
-## Canales nuevos (2)
-- M+ BALONCESTO 1080P **
-- M+ BALONCESTO 2 *
-
-## Canales eliminados (34)
-- A PUNT 1080P **
-- CUATRO 1080P **
+## Canales nuevos (4)
 - DAZN 2 1080P **
-- DAZN BALONCESTO 2 *
 - DAZN BALONCESTO 2 1080P **
-- DIRECT SPORT 1 1080P **
-- DIRECT SPORT 1080P **
-- DIRECT SPORT 2 1080P **
-- GOL TV 1080P **
-- LA 1 TVE 1080P **
-- LA 2 TVE 1080P **
-- LA OTRA 1080P **
-- LALIGA TV HYPERMOTION 1080P **
-- LALIGA TV HYPERMOTION 2 1080P **
-- LALIGA TV HYPERMOTION 3 1080P **
-- M+ DEPORTES 4 *
-- M+ DEPORTES 4 1080P *
-- M+ GOLF 1080P **
-- M+ LALIGA 2 **
-- M+ LIGA DE CAMPEONES 2 1080P **
-- NBA LEAGUE PASS *
-- REAL MADRID TV 1080P **
-- RFEF TV 1080P **
-- SKY SPORT GOLF **
-- SKY SPORT MOTOGP **
-- SKY SPORT MOTOGP 1080P **
-- SKY SPORTS LALIGA 1080P **
-- SPORT TV3 **
-- TENNIS CHANNEL 1080P **
-- TNT SPORT 1 **
-- TYC SPORTS 1080P **
-- TYSON FURY VS ANTHONY JOSHUA **
-- TYSON FURY VS ANTHONY JOSHUA - 5:00 PM - NETFLIX ESPAÑOL **
-- UFC **
+- EUROSPORT 1 1080P *
+- RALLY TV 1080P *
+
+## Canales eliminados (11)
+- DAZN BALONCESTO 1080P **
+- M+ BALONCESTO 1080P **
+- M+ BALONCESTO 3 1080P **
+- M+ LIGA DE CAMPEONES 3 **
+- M+ LIGA DE CAMPEONES 3 1080P **
+- M+ LIGA DE CAMPEONES 4 **
+- M+ LIGA DE CAMPEONES 5 1080P **
+- M+ LIGA DE CAMPEONES 6 **
+- M+ LIGA DE CAMPEONES 6 1080P **
+- M+ LIGA DE CAMPEONES 7 1080P **
+- M+ LIGA DE CAMPEONES 9 1080P **
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 84
+- Enlaces de Elcano incorporados a la vista: 75
 - Repeticiones exactas omitidas en la vista: 0
 - SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
 - UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (carpeta asignada por la regla provisional, con EPG de dardos confirmada en UK1 en este ciclo como `SkySp.F1.HD.uk`).
 
 ## Vista publicada
-- Fichas actuales: 163
+- Fichas actuales: 154
 
 ## Último mantenimiento diario
-- 2026-12-28 09:29:55 UTC: 137 fichas examinadas.
+- 2026-12-29 09:30:18 UTC: 154 fichas examinadas.
 
 ### Reparaciones verificadas en una publicación anterior
 - 2026-12-28 23:47:47 UTC
@@ -73,7 +52,14 @@
 - ⚽ LIGA, SEGUNDA Y RFEF / SKY SPORTS LALIGA *: logo ausente tras la validación final.
 - ⚽ LIGA, SEGUNDA Y RFEF / SKY SPORTS LALIGA 1080P *: logo ausente tras la validación final.
 - 🏎️ FÓRMULA 1 Y MOTOGP / RALLY TV **: ID XMLTV sin confirmar (vacío).
+- 🏎️ FÓRMULA 1 Y MOTOGP / RALLY TV 1080P *: ID XMLTV sin confirmar (vacío).
 
 ### Protecciones aplicadas
 - 🎾 DEPORTES Y DAZN / LOS OTROS EVENTOS: se conserva la guía anterior con programación verificada (`Eurosport.1.es`). Identidad de la señal pendiente de reconfirmación.
 - 🏀 BALONCESTO Y NBA / NBA LEAGUE PASS **: asignación provisional o señal pendiente de confirmar.
+
+### Avisos históricos
+- 📺 TDT ESPAÑA / ESPORT3 **: aviso de logo de una revisión anterior, sin comprobación nueva.
+- 📺 TDT ESPAÑA / ESPORT3 *: aviso de logo de una revisión anterior, sin comprobación nueva.
+- 📺 TDT ESPAÑA / ESPORT3 1080P **: aviso de logo de una revisión anterior, sin comprobación nueva.
+- 📺 TDT ESPAÑA / ESPORT3 1080P *: aviso de logo de una revisión anterior, sin comprobación nueva.
