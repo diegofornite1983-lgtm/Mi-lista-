@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-29 17:30:19
+# Resumen de cambios ELCANO - 2026-12-29 17:39:16
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -17,17 +17,9 @@
 ## Último mantenimiento diario
 - 2026-12-29 09:30:18 UTC: 154 fichas examinadas.
 
-### Reparaciones verificadas en una publicación anterior
-- 2026-12-28 23:47:47 UTC
-- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA *: logo acreditado
-- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA 1080P **: logo acreditado
-- ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA 1080P *: logo acreditado
-- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 1080P **: logo acreditado
-- 🏀 BALONCESTO Y NBA / DAZN BALONCESTO 3 *: logo acreditado
-- 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP **: logo acreditado
-- 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP 1080P **: logo acreditado
-- 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP 1080P **: logo acreditado
-- 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP 1080P **: logo acreditado
+### Reparaciones verificadas en la vista final (2)
+- ⚽ LIGA, SEGUNDA Y RFEF / SKY SPORTS LALIGA *: logo acreditado
+- ⚽ LIGA, SEGUNDA Y RFEF / SKY SPORTS LALIGA 1080P *: logo acreditado
 
 ### Programación temporalmente sin confirmar
 - ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA 5 1080P **: sin programación vigente confirmada (M+ LaLiga 5).
@@ -35,8 +27,6 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programación vigente confirmada (DAZN MotoGP).
 
 ### Comprobaciones no concluyentes
-- ⚽ LIGA, SEGUNDA Y RFEF / SKY SPORTS LALIGA *: logo ausente tras la validación final.
-- ⚽ LIGA, SEGUNDA Y RFEF / SKY SPORTS LALIGA 1080P *: logo ausente tras la validación final.
 - 🏎️ FÓRMULA 1 Y MOTOGP / RALLY TV **: ID XMLTV sin confirmar (vacío).
 - 🏎️ FÓRMULA 1 Y MOTOGP / RALLY TV 1080P *: ID XMLTV sin confirmar (vacío).
 
@@ -52,6 +42,6 @@
 - 📺 TDT ESPAÑA / ESPORT3 1080P *: aviso de logo de una revisión anterior, sin comprobación nueva.
 
 ## Identidad de Elcano
-- Versionado coordinado tras el desfase de scripts. Validación regional de Murcia y beIN 3 TR por guía vigente.
-- Señales automáticas 71. Sin logo 2. Sin identificador EPG 3.
+- Contraste de identidad por señal y guía. Se conservan las pendientes para su revisión local.
+- Señales automáticas 71. Sin logo 0. Sin identificador EPG 3.
 - Identidades locales corroboradas en uso 0. Las señales pendientes se conservan para el próximo sondeo del PC.
