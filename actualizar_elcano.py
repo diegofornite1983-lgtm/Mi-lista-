@@ -181,7 +181,7 @@ REGLAS_CARPETA_V1 = (
     (2, r'M\+ LIGA DE CAMPEONES(?: \d+)?|(?:UEFA )?CHAMPIONS LEAGUE(?: \d+)?'),
     (3, r'DAZN (?:F1|FORMULA 1|MOTOGP)(?: \d+)?|SKY (?:SPORTS? )?(?:MOTOGP|F1)(?: \d+)?|RALLY TV(?: \d+)?|F1 TV(?: PRO)?'),
     (5, r'(?:M\+|DAZN) BALONCESTO(?: \d+)?|NBA(?: LEAGUE PASS(?: \d+)?| ESPN)?|(?:EURO|EURO )LIGA(?: \d+)?'),
-    (6, r'LA [12]|LA OTRA|(?:ES \| )?GOL PLAY(?: ESPANA)?|TVE 1|RTVE 1|CUATRO|TELECINCO|A PUNT|ANTENA 3|LA SEXTA|LASEXTA|ESPORT3|TELEDEPORTE|REAL MADRID TV|NEOX|NOVA|MEGA|ENERGY|FDF|DIVINITY|BE MAD|CLAN|TV3|33|24H|CANAL SUR(?: ANDALUCIA| 2 ACCESIBLE| MAS NOTICIAS)?|TVG(?: 2)?|ETB [12]|CANAL EXTREMADURA|7TV ANDALUCIA|TV CANARIA(?: \(RTVC\))?|POPULAR TV(?: MURCIA| REGION DE MURCIA)'),
+    (6, r'LA [12]|LA OTRA|(?:ES \| )?GOL PLAY(?: ESPANA)?|TVE 1|RTVE 1|CUATRO|TELECINCO|A PUNT|ANTENA 3|LA SEXTA|LASEXTA|ESPORT3|TELEDEPORTE|REAL MADRID TV|NEOX|NOVA|MEGA|ENERGY|FDF|DIVINITY|BE MAD|CLAN|TV3|33|24H|CANAL SUR(?: ANDALUCIA| 2 ACCESIBLE| MAS NOTICIAS)?|TVG(?: 2)?|ETB [12]|CANAL EXTREMADURA|7TV ANDALUCIA|TV CANARIA(?: \(RTVC\))?'),
     (4, r'TNT SPORTS?(?: \d+)?|TYC SPORTS(?: INTERNACIONAL| PLAY)?|DIRECT SPORT(?: \d+)?|GOL TV|DAZN \d+|M\+ (?:DEPORTES|VAMOS|GOLF)(?: \d+)?|EUROSPORT \d+(?: \(SPORT TV\))?|SKY SPORTS? (?:GOLF|TENNIS)(?: \d+)?|TENNIS CHANNEL(?: \d+)?|UFC(?: \d+)?|SPORT TV\s*\+|SPORT TV\s*\d+|BEIN SPORTS(?: \d+)? TR'),
 )
 ORIGEN_CARPETA_V1 = {
@@ -831,10 +831,6 @@ def pais_y_nombre(nombre):
     if prefijo:
         codigo = next(x for x in prefijo.groups()[:3] if x)
         return ("UK" if codigo == "GB" else codigo), prefijo[4].strip()
-    if re.fullmatch(r"BEIN SPORTS(?: [23])? TR", n):
-        return "TR", re.sub(r"\s+TR$", "", n)
-    if n == "POPULAR TV MURCIA":
-        return "ES", "POPULAR TV REGION DE MURCIA"
     for codigo, alias in PAISES_EPG.items():
         for a in sorted(alias, key=len, reverse=True):
             patron = r"(?:\s+|\s*[\[(])" + re.escape(a) + r"[\])]?\s*$"
@@ -1155,7 +1151,7 @@ def buscar_id_epg(nombre):
     preferidos = {
         "BEIN SPORTS TR": ("Beinsports.tr", "beIN.SPORTS.1.tr"),
         "BEIN SPORTS 2 TR": ("Beinsports.2.tr", "beIN.SPORTS.2.tr"),
-        "BEIN SPORTS 3 TR": ("beIN.SPORTS.3.tr", "Beinsports.3.tr"),
+        "BEIN SPORTS 3 TR": ("Beinsports.3.tr", "beIN.SPORTS.3.tr"),
         "SPORT TV+": ("SPORT.TV+.HD.pt", "PT | Sport TV +"),
     }
     for id_candidato in preferidos.get(clave, ()):
@@ -1198,10 +1194,6 @@ def buscar_id_epg(nombre):
             "BEIN SPORTS 3",
             "BEIN SPORTS 3 HD",
             "BEIN SPORTS 3 TURKEY",
-        ),
-        "POPULAR TV MURCIA": (
-            "POPULAR TV REGION DE MURCIA",
-            "POPULAR TV REGIÓN DE MURCIA",
         ),
         "BEIN SPORTS TR": (
             "BEIN SPORTS HABER",
@@ -2055,7 +2047,7 @@ def aplicar_logo_y_epg(linea, nombre_norm, nombre_original="", *, solo_epg=False
         tvg_id = resolver_tvg_id(nombre_norm, nombre_original, "Bein Sports 3 TR")
         linea = poner_atributo(linea, "tvg-id", tvg_id)
         return poner_atributo(
-            linea, "tvg-logo", f"{PICONS_BASE}/beIN%20SPORTS%203.png"
+            linea, "tvg-logo", "https://i.ibb.co/GkX99sd/Bein3.png"
         )
 
     if "BEIN SPORTS TR" in nombre_norm:
@@ -2132,7 +2124,6 @@ ALIAS_IDENTIDAD_EPG_ELCANO = {
     "M+ PLUS": "MOVISTAR PLUS", "M+ 0": "MOVISTAR PLUS",
     "ESPORT 3": "ESPORT3", "ONE TORO": "ONETORO", "ONETORO TV": "ONETORO",
     "SKY SPORTS MAIN EVENT": "UK|SKY SPORTS MAIN EVENT",
-    "ES|POPULAR TV MURCIA": "POPULAR TV REGION DE MURCIA",
 }
 
 
