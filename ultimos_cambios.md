@@ -1,19 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-29 03:31:09
+# Resumen de cambios ELCANO - 2026-12-29 04:30:09
 
-## Canales nuevos (4)
-- M+ DEPORTES 3 1080P *
-- M+ DEPORTES 4 1080P *
-- M+ DEPORTES 6 1080P *
-- M+ LALIGA 2 1080P *
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (7)
-- DAZN BALONCESTO 1080P *
-- DAZN MOTOGP 1080P *
-- M+ VAMOS 2 1080P *
-- SPORT TV1 1080P *
-- SPORT TV2 1080P *
-- SPORT TV3 1080P *
-- TELEDEPORTE *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Organizacion por carpetas
 - Enlaces de Elcano incorporados a la vista: 82
