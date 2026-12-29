@@ -1,16 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-29 19:36:05
+# Resumen de cambios ELCANO - 2026-12-29 19:43:11
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (7)
-- M+ BALONCESTO 1080P **
-- M+ BALONCESTO 2 *
-- M+ BALONCESTO 4 1080P *
-- M+ DEPORTES 1080P **
-- M+ VAMOS 1080P **
-- SKY SPORTS LALIGA *
-- SKY SPORTS LALIGA 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Organizacion por carpetas
 - Enlaces de Elcano incorporados a la vista: 63
