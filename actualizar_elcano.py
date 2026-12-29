@@ -2219,12 +2219,54 @@ def identificacion_local(k, nombre):
     real = d.get("canal", "")
     if (not re.fullmatch(r"[\w +.()|&'-]{3,80}", real) or excluido_elcano_v1(real)
             or pais_epg_incompatible(nombre, d.get("cid", ""))
+            or (pais_y_nombre(nombre)[0] and d.get("pais_guia") and
+                pais_y_nombre(nombre)[0] != ("UK" if d["pais_guia"] == "GB" else d["pais_guia"]))
             or not epg_acreditada_elcano(real, d.get("cid"))):
         return None
     if (re.fullmatch(r"NBA LEAGUE PASS(?: OP [0-9]+)?", clave_epg_segura(nombre))
             and not re.fullmatch(r"NBA\.League\.Pass\.[0-9]+\.us2", d["cid"], re.I)):
         return None
     return d
+
+
+def completar_huecos_personales_tv(texto):
+    """Solo huecos, nunca sustituir una edición manual ni las señales dinámicas."""
+    lineas = texto.splitlines(keepends=True)
+    candidatas, posiciones = [], []
+    for pos, original in enumerate(lineas[:-1]):
+        if not original.startswith("#EXTINF:") or "," not in original:
+            continue
+        cab, nombre = original.rstrip("\r\n").rsplit(",", 1)
+        if nombre.strip().upper() in {"LOS OTROS EVENTOS", "PREMIER LEAGUE"}:
+            continue
+        logo, cid = atributo(cab, "tvg-logo"), atributo(cab, "tvg-id")
+        if logo and cid:
+            continue
+        enlace = lineas[pos+1].strip()
+        prueba = identificacion_local(clave_enlace_elcano(enlace), nombre.strip())
+        if not prueba or cid and cid != prueba["cid"]:
+            continue
+        if not cid and prueba["cid"] in EPG_VIGENTES:
+            lineas[pos] = poner_atributo(original.rstrip("\r\n"), "tvg-id", prueba["cid"]) + original[len(original.rstrip("\r\n")):]
+        if not logo:
+            candidatas.append(poner_atributo(cab + "," + prueba["canal"], "tvg-id", prueba["cid"]) + "\n" + enlace + "\n")
+            posiciones.append(pos)
+    if candidatas:
+        try:
+            salida = mantenimiento_iptv.asegurar_logos_elcano(
+                "".join(candidatas), "", clave_epg_segura, catalogos_para_logos(),
+                estado_mantenimiento if estado_mantenimiento is not None else {},
+                registros=REGISTROS_EPG_AUTO, forzar=FORZAR_METADATOS)
+            fichas = salida.splitlines()
+            if len(fichas) == 2*len(posiciones):
+                for i, pos in enumerate(posiciones):
+                    logo = atributo(fichas[i*2], "tvg-logo")
+                    if logo and fichas[i*2+1] == lineas[pos+1].strip():
+                        cab = lineas[pos].rstrip("\r\n")
+                        lineas[pos] = poner_atributo(cab, "tvg-logo", logo) + lineas[pos][len(cab):]
+        except (OSError, ValueError, TypeError) as error:
+            print("Logos personales pendientes de reintento", type(error).__name__)
+    return "".join(lineas)
 
 
 def aplicar_identificaciones(texto):
@@ -2240,7 +2282,7 @@ def aplicar_identificaciones(texto):
         if atributo(linea, "tvg-logo") and not atributo(linea, "tvg-id"):
             if not epg_acreditada_elcano(nombre.strip(), d["cid"]):
                 # Conservar una marca existente mientras se valida una identidad alternativa.
-                if d.get("contraste") not in {"servicio","programa","OCR y huella","forma, OCR, operador y programa XMLTV"}:
+                if d.get("contraste") not in {"servicio","programa","OCR y huella","forma, OCR, operador y programa XMLTV", "OCR, huella y programa vigente"}:
                     continue
         visibles[i] = nombre + linea[len(linea.rstrip("\r\n")):]
         lineas[i] = poner_atributo(cab + "," + d["canal"], "tvg-id", d["cid"]) + "\n"
@@ -2713,6 +2755,7 @@ texto_nuevo_elcano = mantenimiento_iptv.asegurar_logos_elcano(
     registros=REGISTROS_EPG_AUTO, forzar=FORZAR_METADATOS,
 )
 texto_nuevo_elcano = restaurar_alias(texto_nuevo_elcano, alias_tv)
+cuerpo_personal = completar_huecos_personales_tv(cuerpo_personal)
 if REORGANIZACION_V1:
     cuerpo_personal, renovaciones_personales_v1 = renovar_personales_elcano(
         zona_anterior, texto_nuevo_elcano, cuerpo_personal
@@ -2930,7 +2973,7 @@ else:
     reporte.extend(["", "## Vista publicada", f"- Fichas actuales: {len(vista_informe)}"])
 auto_tv = [f for f in vista_informe if atributo(f[2], "elcano-gestion") == "auto-v1"]
 reporte.extend(["", "## Identidad de Elcano",
-    "- Contraste de identidad por señal y guía. Se conservan las pendientes para su revisión local.",
+    "- Revisión progresiva por señal. Windows conserva las evidencias de imagen y guía y revisa las alternativas con vídeo. La nube no genera muestras locales.",
     f"- Señales automáticas {len(auto_tv)}. Sin logo {sum(not atributo(f[2], 'tvg-logo') for f in auto_tv)}. Sin identificador EPG {sum(not atributo(f[2], 'tvg-id') for f in auto_tv)}.",
     f"- Identidades locales corroboradas en uso {len(alias_tv)}. Las señales pendientes se conservan para el próximo sondeo del PC."])
 (CARPETA_LISTAS / "ultimos_cambios.md").write_text("\n".join(reporte), encoding="utf-8")

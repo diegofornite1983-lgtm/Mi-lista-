@@ -631,6 +631,13 @@ def asegurar_logos_elcano(texto, publicado, clave_canal, catalogos, estado, *, r
             continue
         llave = clave_logo_elcano(nombre, clave_canal)
         cid = atributo(linea, "tvg-id")
+        # La identidad regional del XMLTV no invalida el picon del mismo canal ya publicado.
+        # Solo admitir la URL exacta anterior, aún sujeta al catálogo y al control de roturas.
+        region = re.fullmatch(r"[A-Z]{2}\s*\|\s*(.+)", nombre)
+        if region and llave not in conocidos and llave in identidad_guia.get(cid, set()):
+            base = clave_logo_elcano(region[1], clave_canal)
+            if base in conocidos and atributo(linea, "tvg-logo") in anteriores.get(base, set()) - {""}:
+                llave = base
         if llave == "SKY SPORTS LALIGA" and cid == "SkySports16.mx":
             anteriores_sky = anteriores.get(llave,set())
             copia = sky_mx if sky_mx in anteriores_sky and observados.get(sky_mx) != "roto" else ""
