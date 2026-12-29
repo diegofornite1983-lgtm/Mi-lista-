@@ -2742,6 +2742,118 @@ def asegurar_epg_sky_final(texto):
     return "".join(salida)
 
 
+def heredar_tv(automatico, personal):
+    """Compartir solo datos contrastados. Nunca compartir el estado de reproducción."""
+    ahora = time.time()
+    memoria = META_AUTO.get("identidades_tv_v1", {})
+    previas = META_AUTO.get("herencia_tv_v1", {})
+    registro = {}
+    bloques = [texto.splitlines(keepends=True) for texto in (automatico, personal)]
+    familias = {}
+    for bloque in bloques:
+        for j, linea in enumerate(bloque[:-1]):
+            if not linea.startswith("#EXTINF:") or "," not in linea:
+                continue
+            alias = linea.rsplit(",", 1)[1].strip()
+            tipo, i = clave_enlace_elcano(bloque[j+1].strip())
+            familia = clave_epg_segura(alias)
+            if (tipo != "ace" or not familia or excluido_elcano_v1(alias)
+                    or familia in {"LOS OTROS EVENTOS", "PREMIER LEAGUE"}
+                    or atributo(linea, "epg-senal-sin-verificar") or atributo(linea, "epg-provisional")):
+                continue
+            cid = atributo(linea, "tvg-id")
+            logo = atributo(linea, "tvg-logo")
+            propia = identificacion_local((tipo, i), alias)
+            previa = previas.get(i, {})
+            if previa.get("alias") != alias:
+                previa = {}
+            familias.setdefault(familia, {})[i] = (bloque, j, alias, cid, logo, propia, previa)
+
+    def coincide(i, alias, cid, donante):
+        dato = memoria.get(i, {})
+        if dato.get("alias") != alias:
+            return False
+        # Exigir observación del receptor. El nombre y el picon calculado no son evidencia.
+        if dato.get("estado") == "confirmado":
+            return False
+        muestras = [x for x in dato.get("historial", []) if 0 <= ahora-x.get("fecha",0) < 21600]
+        if not muestras or any(x.get("ids") and x["ids"] != [cid] for x in muestras):
+            return False
+        ultima = muestras[-1]
+        if ultima.get("ids") != [cid] or not ultima.get("marcas"):
+            return False
+        a, b = set(ultima.get("firma", [])), set(donante.get("firma", []))
+        return (min(len(a),len(b)) >= 35 and len(a & b) >= .76 * max(len(a),len(b))
+                and abs(ultima["fecha"]-donante["fecha"]) <= 21600)
+
+    def picon(url, alias, d):
+        ref = mantenimiento_iptv.referencia_logo(url, {})
+        if not ref:
+            return False
+        repo, ruta = ref
+        arbol = META_AUTO.get("catalogos_logos", {}).get(repo, {}).get("archivos", {})
+        if not arbol.get(ruta):
+            return False
+        nombre = ruta.rsplit("/", 1)[-1][:-4]
+        clave = mantenimiento_iptv.clave_logo_elcano
+        return clave(nombre, clave_epg_segura) in {
+            clave(alias, clave_epg_segura), clave(d["canal"], clave_epg_segura)}
+
+    for grupo in familias.values():
+        donantes = {}
+        ids = set()
+        for i, (_, _, alias, cid, logo, propia, previa) in grupo.items():
+            if cid and cid != previa.get("tvg-id"):
+                ids.add(cid)
+            if propia:
+                ids.add(propia["cid"])
+                if propia["cid"] == cid and cid in EPG_VIGENTES:
+                    donantes[i] = propia
+            elif (cid and cid in EPG_VIGENTES and logo and not previa
+                  and epg_acreditada_elcano(alias, cid)):
+                # Referencia de catálogo para completar logo con la misma guía acreditada.
+                # Sin huella audiovisual no puede transmitir la guía a una ficha sin identificar.
+                donantes[i] = dict(canal=alias, cid=cid, fecha=int(ahora))
+        for i, (bloque, j, alias, cid, logo, propia, previa) in grupo.items():
+            cab = bloque[j].rstrip("\r\n")
+            salto = bloque[j][len(cab):]
+            vigente = {k:v for k,v in (("tvg-id",cid),("tvg-logo",logo)) if v and previa.get(k)==v}
+            if propia and previa and propia["cid"] != previa["cid"]:
+                # Retirar únicamente valores de la herencia anterior que sigan intactos.
+                if ("tvg-id" in vigente or not cid) and propia["cid"] in EPG_VIGENTES:
+                    cab = poner_atributo(cab, "tvg-id", propia["cid"])
+                    vigente.pop("tvg-id", None)
+                if "tvg-logo" in vigente:
+                    cab = re.sub(r'\btvg-logo="[^"]*"', 'tvg-logo=""', cab, count=1)
+                    vigente.pop("tvg-logo")
+                bloque[j] = cab + salto
+            if vigente:
+                registro[i] = {**{k:previa[k] for k in ("alias","cid","canal","origen","fecha")}, **vigente}
+            if len(ids) != 1 or (logo and cid) or propia or len(grupo) < 2:
+                continue
+            for origen, d in donantes.items():
+                destino = d["cid"]
+                if (i == origen or cid and cid != destino or pais_epg_incompatible(alias, destino)
+                        or not (coincide(i, alias, destino, d) or
+                                cid == destino and not previa and epg_acreditada_elcano(alias, cid))):
+                    continue
+                cambios = {}
+                if not cid:
+                    cambios["tvg-id"] = destino
+                imagen = grupo[origen][4]
+                if not logo and imagen and picon(imagen, alias, d):
+                    cambios["tvg-logo"] = imagen
+                if cambios:
+                    for atributo_tv, valor in cambios.items():
+                        cab = poner_atributo(cab, atributo_tv, valor)
+                    bloque[j] = cab + salto
+                    registro[i] = dict(vigente, **cambios, alias=alias, origen=origen, canal=d["canal"],
+                                       cid=destino, fecha=d["fecha"])
+                    break
+    META_AUTO["herencia_tv_v1"] = registro
+    return tuple("".join(b) for b in bloques)
+
+
 texto_nuevo_elcano = asegurar_epg_sky_final(texto_nuevo_elcano)
 cuerpo_personal = asegurar_epg_sky_final(cuerpo_personal)
 from mantenimiento_iptv import completar_senales_verificadas
@@ -2766,6 +2878,7 @@ if REORGANIZACION_V1:
 # ==========================================================
 # CABECERA M3U
 # ==========================================================
+texto_nuevo_elcano, cuerpo_personal = heredar_tv(texto_nuevo_elcano, cuerpo_personal)
 texto_nuevo_elcano = ajustar_guias_sky_uk(texto_nuevo_elcano)
 
 # Conservar las fuentes originales y solo las adicionales utilizadas.
