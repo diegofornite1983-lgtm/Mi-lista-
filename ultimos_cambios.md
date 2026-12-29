@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-29 15:12:25
+# Resumen de cambios ELCANO - 2026-12-29 15:31:26
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -7,12 +7,12 @@
 - Ninguno.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 73
+- Enlaces de Elcano incorporados a la vista: 72
 - Repeticiones exactas omitidas en la vista: 0
 - SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
 
 ## Vista publicada
-- Fichas actuales: 153
+- Fichas actuales: 152
 
 ## Último mantenimiento diario
 - 2026-12-29 09:30:18 UTC: 154 fichas examinadas.
