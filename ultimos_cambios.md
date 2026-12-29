@@ -1,18 +1,18 @@
-# Resumen de cambios ELCANO - 2026-12-29 15:31:26
+# Resumen de cambios ELCANO - 2026-12-29 16:57:05
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- M+ VAMOS 2 *
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 72
+- Enlaces de Elcano incorporados a la vista: 71
 - Repeticiones exactas omitidas en la vista: 0
 - SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
 
 ## Vista publicada
-- Fichas actuales: 152
+- Fichas actuales: 151
 
 ## Último mantenimiento diario
 - 2026-12-29 09:30:18 UTC: 154 fichas examinadas.
@@ -50,3 +50,8 @@
 - 📺 TDT ESPAÑA / ESPORT3 *: aviso de logo de una revisión anterior, sin comprobación nueva.
 - 📺 TDT ESPAÑA / ESPORT3 1080P **: aviso de logo de una revisión anterior, sin comprobación nueva.
 - 📺 TDT ESPAÑA / ESPORT3 1080P *: aviso de logo de una revisión anterior, sin comprobación nueva.
+
+## Identidad de Elcano
+- Versionado coordinado tras el desfase de scripts. Validación regional de Murcia y beIN 3 TR por guía vigente.
+- Señales automáticas 71. Sin logo 2. Sin identificador EPG 3.
+- Identidades locales corroboradas en uso 0. Las señales pendientes se conservan para el próximo sondeo del PC.
