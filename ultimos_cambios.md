@@ -1,18 +1,18 @@
-# Resumen de cambios ELCANO - 2026-12-29 14:30:35
+# Resumen de cambios ELCANO - 2026-12-29 14:51:10
 
 ## Canales nuevos (0)
 - Ninguno.
 
 ## Canales eliminados (1)
-- UK SKY SKY DARTS 1080P *
+- M+ BALONCESTO **
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 75
+- Enlaces de Elcano incorporados a la vista: 73
 - Repeticiones exactas omitidas en la vista: 0
 - SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
 
 ## Vista publicada
-- Fichas actuales: 154
+- Fichas actuales: 152
 
 ## Último mantenimiento diario
 - 2026-12-29 09:30:18 UTC: 154 fichas examinadas.
