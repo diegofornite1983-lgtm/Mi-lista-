@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-29 16:57:05
+# Resumen de cambios ELCANO - 2026-12-29 17:30:19
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- M+ VAMOS 2 *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Organizacion por carpetas
 - Enlaces de Elcano incorporados a la vista: 71
