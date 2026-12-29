@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-29 00:47:43
+# Resumen de cambios ELCANO - 2026-12-29 01:30:07
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- DAZN 2 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Organizacion por carpetas
 - Enlaces de Elcano incorporados a la vista: 47
@@ -18,7 +18,8 @@
 ## Último mantenimiento diario
 - 2026-12-28 09:29:55 UTC: 137 fichas examinadas.
 
-### Reparaciones verificadas en la vista final (9)
+### Reparaciones verificadas en una publicación anterior
+- 2026-12-28 23:47:47 UTC
 - ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA *: logo acreditado
 - ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA 1080P **: logo acreditado
 - ⚽ LIGA, SEGUNDA Y RFEF / M+ LALIGA 1080P *: logo acreditado
