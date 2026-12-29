@@ -625,6 +625,16 @@ def asegurar_logos_elcano(texto, publicado, clave_canal, catalogos, estado, *, r
     verificados = estado.get("logos_publicos", {})
     observados = estado.setdefault("informe_logos_ciclo", {})
     destino = {}
+    def vinculadas(bloque):
+        lineas = bloque.splitlines()
+        for j, cabecera in enumerate(lineas[:-1]):
+            if not cabecera.startswith("#EXTINF:"):
+                continue
+            id_ace = re.fullmatch(r"(?:acestream://|https?://[^\s]+?[?&]id=)([0-9a-f]{40})(?:[?&#]\S*)?", lineas[j+1].strip(), re.I)
+            if id_ace:
+                yield cabecera, id_ace[1].lower()
+    previas_id = {i: cab for cab, i in vinculadas(publicado) if atributo(cab, "elcano-gestion") == "auto-v1"}
+    actuales_id = dict(vinculadas(texto))
     for linea in texto.splitlines():
         nombre = ficha_logo(linea)
         if not nombre or epg_sin_identidad(nombre):
@@ -636,7 +646,10 @@ def asegurar_logos_elcano(texto, publicado, clave_canal, catalogos, estado, *, r
         region = re.fullmatch(r"[A-Z]{2}\s*\|\s*(.+)", nombre)
         if region and llave not in conocidos and llave in identidad_guia.get(cid, set()):
             base = clave_logo_elcano(region[1], clave_canal)
-            if base in conocidos and atributo(linea, "tvg-logo") in anteriores.get(base, set()) - {""}:
+            anterior = previas_id.get(actuales_id.get(linea), "")
+            if (base in conocidos and anterior and atributo(anterior, "tvg-logo")
+                    and clave_logo_elcano(ficha_logo(anterior), clave_canal) == base
+                    and atributo(anterior, "tvg-id") in ("", cid)):
                 llave = base
         if llave == "SKY SPORTS LALIGA" and cid == "SkySports16.mx":
             anteriores_sky = anteriores.get(llave,set())
