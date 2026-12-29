@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-29 14:51:10
+# Resumen de cambios ELCANO - 2026-12-29 15:12:25
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- M+ BALONCESTO **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Organizacion por carpetas
 - Enlaces de Elcano incorporados a la vista: 73
@@ -12,7 +12,7 @@
 - SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
 
 ## Vista publicada
-- Fichas actuales: 152
+- Fichas actuales: 153
 
 ## Último mantenimiento diario
 - 2026-12-29 09:30:18 UTC: 154 fichas examinadas.
