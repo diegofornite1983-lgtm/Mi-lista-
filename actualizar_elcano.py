@@ -2208,6 +2208,48 @@ def aplicar_epg_origen(linea, nombre_norm, nombre):
     return poner_atributo(linea, "tvg-id", cid) if cid or actual else linea
 
 
+def equivalencia_catalogo_tv(nombre, cid=""):
+    """Solo una coincidencia canónica, explícita y vigente. La sigla sola no acredita una identidad."""
+    def forma(s):
+        base=identidad_epg_elcano(s)
+        return re.sub(r"\s+"," ",re.sub(r"\b(?:TELEVISION|TELEVISAO)\b","TV",base)).strip()
+    clave=forma(nombre)
+    if (len(clave)<4 or clave in {"NBA LEAGUE PASS","SPORTS","CANAL","DIRECTO","PREMIER LEAGUE","LOS OTROS EVENTOS"}
+            or excluido_elcano_v1(nombre) or " VS " in clave or " OP " in clave):
+        return None
+    if not hasattr(equivalencia_catalogo_tv,"indice"):
+        ahora=time.time()
+        opciones={}
+        archivos=META_AUTO.get("catalogos_logos",{}).get("davidmuma/picons_dobleM",{}).get("archivos",{})
+        nombres={}
+        for ruta in archivos:
+            if re.fullmatch(r"icon/[^/]+\.png",ruta):
+                nombres.setdefault(forma(ruta[5:-4]),set()).add(ruta[5:-4])
+        for url,registro in REGISTROS_EPG_AUTO.items():
+            fecha=registro.get("fecha",0)
+            if ("/davidmuma/" not in url or registro.get("fallo") or registro.get("intento",fecha)>fecha
+                    or not 0<=ahora-fecha<registro.get("frescura_maxima",28800)):continue
+            for k,aliases in registro.get("canales",{}).items():
+                if registro.get("vigencia",{}).get(k,0)<=ahora:continue
+                marcas=nombres.get(forma(k),set())
+                if len(marcas)!=1:continue
+                marca=next(iter(marcas))
+                for alias in (k,*aliases):
+                    a=forma(alias)
+                    if not a or re.findall(r"\b\d+\b",a)!=re.findall(r"\b\d+\b",forma(marca)):continue
+                    if ("BAR" in a.split())!=("BAR" in forma(marca).split()):continue
+                    opciones.setdefault(a,set()).add((marca,k))
+        equivalencia_catalogo_tv.indice=opciones
+    pares=equivalencia_catalogo_tv.indice.get(clave,set())
+    if len(pares)!=1:return None
+    canal,k=next(iter(pares))
+    if (cid and k!=cid or pais_epg_incompatible(nombre,k) or not epg_acreditada_elcano(canal,k)
+            or not (epg_acreditada_elcano(nombre,k) or forma(canal)==clave)):
+        return None
+    return dict(canal=canal,cid=k,contraste="catálogo y XMLTV exactos")
+
+
+
 def identificacion_local(k, nombre):
     # Solo la evidencia de Windows del mismo ID, alias y periodo. La nube nunca fabrica muestras.
     if not k or k[0] != "ace":
@@ -2244,6 +2286,8 @@ def completar_huecos_personales_tv(texto):
             continue
         enlace = lineas[pos+1].strip()
         prueba = identificacion_local(clave_enlace_elcano(enlace), nombre.strip())
+        if not prueba:
+            prueba=equivalencia_catalogo_tv(nombre.strip(),cid)
         if not prueba:
             # Buscar cada hueco por separado. Una marca exacta no acredita una guía.
             alias = nombre.strip()
@@ -2287,12 +2331,14 @@ def aplicar_identificaciones(texto):
             continue
         cab, nombre = linea.rstrip("\r\n").rsplit(",", 1)
         d = identificacion_local(clave_enlace_elcano(lineas[i + 1].strip()), nombre.strip())
+        if not d and not atributo(linea,"tvg-logo") and not atributo(linea,"tvg-id"):
+            d=equivalencia_catalogo_tv(nombre.strip())
         if not d or atributo(linea, "tvg-id") not in ("", d["cid"]):
             continue
         if atributo(linea, "tvg-logo") and not atributo(linea, "tvg-id"):
             if not epg_acreditada_elcano(nombre.strip(), d["cid"]):
                 # Conservar una marca existente mientras se valida una identidad alternativa.
-                if d.get("contraste") not in {"servicio","programa","OCR y huella","forma, OCR, operador y programa XMLTV", "OCR, huella y programa vigente"}:
+                if d.get("contraste") not in {"servicio","programa","OCR y huella","forma, OCR, operador y programa XMLTV", "OCR, huella y programa vigente","picon, rótulo y guía corroborados","OCR, huella y voz local"}:
                     continue
         visibles[i] = nombre + linea[len(linea.rstrip("\r\n")):]
         lineas[i] = poner_atributo(cab + "," + d["canal"], "tvg-id", d["cid"]) + "\n"
