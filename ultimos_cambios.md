@@ -34,8 +34,6 @@
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programación vigente confirmada (DAZN MotoGP).
 
 ### Comprobaciones no concluyentes
-- ⚽ LIGA, SEGUNDA Y RFEF / RFEF TV 1080P *: ID XMLTV sin confirmar (vacío).
-- ⚽ LIGA, SEGUNDA Y RFEF / RFEF TV 1080P *: logo ausente tras la validación final.
 - 🎾 DEPORTES Y DAZN / ALEXANDER ZVEREV VS CARLOS ALCARAZ **: ID XMLTV sin confirmar (vacío).
 - 🎾 DEPORTES Y DAZN / ALEXANDER ZVEREV VS CARLOS ALCARAZ **: logo ausente tras la validación final.
 - 🏎️ FÓRMULA 1 Y MOTOGP / RALLY TV **: ID XMLTV sin confirmar (vacío).
@@ -50,5 +48,5 @@
 
 ## Identidad de Elcano
 - Revisión progresiva por señal. Windows conserva las evidencias de imagen y guía y revisa las alternativas con vídeo. La nube no genera muestras locales.
-- Señales automáticas 92. Sin logo 4. Sin identificador EPG 6.
-- Identidades locales corroboradas en uso 0. Las señales pendientes se conservan para el próximo sondeo del PC.
+- Señales automáticas 92. Sin logo 3. Sin identificador EPG 5.
+- Identidades locales corroboradas en uso 1. Las señales pendientes se conservan para el próximo sondeo del PC.

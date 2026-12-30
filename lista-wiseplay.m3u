@@ -258,7 +258,7 @@ acestream://c26c612aff7f3789e2810bda4c4da4499fd7abfe
 acestream://ffa4a929aca8f08bbf1a3cdd057dc561a9f27612
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="LALIGA TV HYPERMOTION 3 *" tvg-id="LaLiga TV Hypermotion 3" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/LaLiga%20TV%20Hypermotion%203.png" group-title="⚽ LIGA, SEGUNDA Y RFEF",LALIGA TV HYPERMOTION 3 *
 acestream://57d166fd59f3c7393a354f11911163897ef2b593
-#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="RFEF TV 1080P *" tvg-id="" group-title="⚽ LIGA, SEGUNDA Y RFEF",RFEF TV 1080P *
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Primera%20Federaci%C3%B3n.png" elcano-gestion="auto-v1" tvg-name="RFEF TV 1080P *" tvg-id="Primera Federación" group-title="⚽ LIGA, SEGUNDA Y RFEF",RFEF TV 1080P *
 acestream://f6953f55d8bc785aead6505f1f8e9c408f292ea2
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="SKY SPORTS LALIGA 1080P *" tvg-id="SkySports16.mx" tvg-logo="https://images.open-epg.com/20632696.png" group-title="⚽ LIGA, SEGUNDA Y RFEF",SKY SPORTS LALIGA 1080P *
 acestream://7b0f97e8d2ec4dcbdd44a8f31f6953731c015eaa
