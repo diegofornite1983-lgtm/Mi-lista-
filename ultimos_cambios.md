@@ -1,13 +1,13 @@
-# Resumen de cambios ELCANO - 2026-12-30 18:43:24
+# Resumen de cambios ELCANO - 2026-12-30 19:43:31
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- M+ LIGA DE CAMPEONES 6 1080P *
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 97
+- Enlaces de Elcano incorporados a la vista: 96
 - Repeticiones exactas omitidas en la vista: 0
 - ALEXANDER ZVEREV VS CARLOS ALCARAZ ** -> 🎾 DEPORTES Y DAZN (evento temporal)
 - ALEXANDER ZVEREV VS CARLOS ALCARAZ ** -> 🎾 DEPORTES Y DAZN (evento temporal)
@@ -16,7 +16,7 @@
 - UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (carpeta asignada por la regla provisional, con EPG de dardos confirmada en UK1 en este ciclo como `SkySp.F1.HD.uk`).
 
 ## Vista publicada
-- Fichas actuales: 177
+- Fichas actuales: 176
 
 ## Último mantenimiento diario
 - 2026-12-30 09:44:16 UTC: 168 fichas examinadas.
@@ -48,5 +48,5 @@
 
 ## Identidad de Elcano
 - Revisión progresiva por señal. Windows conserva las evidencias de imagen y guía y revisa las alternativas con vídeo. La nube no genera muestras locales.
-- Señales automáticas 97. Sin logo 4. Sin identificador EPG 6.
+- Señales automáticas 96. Sin logo 4. Sin identificador EPG 6.
 - Identidades locales corroboradas en uso 0. Las señales pendientes se conservan para el próximo sondeo del PC.
