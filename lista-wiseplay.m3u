@@ -389,7 +389,7 @@ acestream://00094591d191e04d807f7bb941aebb71550178a9
 acestream://17a9a4296258cb93e73e9d895799ee1c40aa0f4c
 #EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%20MotoGP.png" tvg-id="DAZN MotoGP" group-title="🏎️ FÓRMULA 1 Y MOTOGP",DAZN MOTOGP [SHICKAT]
 acestream://2a05a020dfe97aaa0665bb7551022868b2a88b36
-#EXTINF:-1 elcano-gestion="auto-v1" tvg-name="RALLY TV 1080P *" tvg-id="DE | Rally TV" group-title="🏎️ FÓRMULA 1 Y MOTOGP",RALLY TV 1080P *
+#EXTINF:-1 tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Rally%20TV.png" elcano-gestion="auto-v1" tvg-name="RALLY TV 1080P *" tvg-id="DE | Rally TV" group-title="🏎️ FÓRMULA 1 Y MOTOGP",RALLY TV 1080P *
 acestream://929049f1a841721e79a998958008dabc3cdcd306
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="RALLY TV **" tvg-id="" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Rally%20TV.png" group-title="🏎️ FÓRMULA 1 Y MOTOGP",RALLY TV **
 acestream://8eef0575d9051bb1aeb5dba09290916963820c77
