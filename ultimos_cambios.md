@@ -1,23 +1,30 @@
-# Resumen de cambios ELCANO - 2026-12-30 22:33:43
+# Resumen de cambios ELCANO - 2026-12-30 23:44:27
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (2)
-- M+ BALONCESTO 2 1080P *
-- M+ BALONCESTO 4 1080P *
+## Canales eliminados (13)
+- ALEXANDER ZVEREV VS CARLOS ALCARAZ **
+- DAZN LALIGA 2 **
+- DAZN MOTOGP 1080P *
+- LALIGA TV HYPERMOTION 3 *
+- M+ BALONCESTO 5 1080P *
+- M+ DEPORTES 1080P **
+- M+ GOLF *
+- M+ LALIGA 4 1080P **
+- M+ LIGA DE CAMPEONES *
+- M+ VAMOS 2 *
+- M+ VAMOS 3 *
+- RFEF TV 1080P *
+- SKY SPORTS MAIN EVENT 1080P *
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 92
+- Enlaces de Elcano incorporados a la vista: 76
 - Repeticiones exactas omitidas en la vista: 0
-- ALEXANDER ZVEREV VS CARLOS ALCARAZ ** -> 🎾 DEPORTES Y DAZN (evento temporal)
-- ALEXANDER ZVEREV VS CARLOS ALCARAZ ** -> 🎾 DEPORTES Y DAZN (evento temporal)
-- ALEXANDER ZVEREV VS CARLOS ALCARAZ ** -> 🎾 DEPORTES Y DAZN (evento temporal)
-- SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
 - UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (carpeta asignada por la regla provisional, con EPG de dardos confirmada en UK1 en este ciclo como `SkySp.F1.HD.uk`).
 
 ## Vista publicada
-- Fichas actuales: 172
+- Fichas actuales: 156
 
 ## Último mantenimiento diario
 - 2026-12-30 09:44:16 UTC: 168 fichas examinadas.
@@ -28,14 +35,12 @@
 - ⚽ LIGA, SEGUNDA Y RFEF / SKY SPORTS LALIGA 1080P *: logo acreditado
 
 ### Programación temporalmente sin confirmar
+- 🎾 DEPORTES Y DAZN / ⭐️ DAZN 3: sin programación vigente confirmada (DAZN 3 HD).
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programación vigente confirmada (DAZN 4 HD).
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP 1080P **: sin programación vigente confirmada (DAZN MotoGP).
-- 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP 1080P *: sin programación vigente confirmada (DAZN MotoGP).
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programación vigente confirmada (DAZN MotoGP).
 
 ### Comprobaciones no concluyentes
-- 🎾 DEPORTES Y DAZN / ALEXANDER ZVEREV VS CARLOS ALCARAZ **: ID XMLTV sin confirmar (vacío).
-- 🎾 DEPORTES Y DAZN / ALEXANDER ZVEREV VS CARLOS ALCARAZ **: logo ausente tras la validación final.
 - 🏎️ FÓRMULA 1 Y MOTOGP / RALLY TV **: ID XMLTV sin confirmar (vacío).
 - 🏎️ FÓRMULA 1 Y MOTOGP / RALLY TV 1080P *: ID XMLTV sin confirmar (vacío).
 
@@ -48,5 +53,5 @@
 
 ## Identidad de Elcano
 - Revisión progresiva por señal. Windows conserva las evidencias de imagen y guía y revisa las alternativas con vídeo. La nube no genera muestras locales.
-- Señales automáticas 92. Sin logo 3. Sin identificador EPG 5.
-- Identidades locales corroboradas en uso 1. Las señales pendientes se conservan para el próximo sondeo del PC.
+- Señales automáticas 76. Sin logo 0. Sin identificador EPG 2.
+- Identidades locales corroboradas en uso 0. Las señales pendientes se conservan para el próximo sondeo del PC.
