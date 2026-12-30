@@ -1,18 +1,19 @@
-# Resumen de cambios ELCANO - 2026-12-30 11:43:19
+# Resumen de cambios ELCANO - 2026-12-30 12:43:26
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (2)
+- M+ VAMOS **
+- NBA LEAGUE PASS **
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 88
+- Enlaces de Elcano incorporados a la vista: 85
 - Repeticiones exactas omitidas en la vista: 0
 - UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (carpeta asignada por la regla provisional, con EPG de dardos confirmada en UK1 en este ciclo como `SkySp.F1.HD.uk`).
 
 ## Vista publicada
-- Fichas actuales: 168
+- Fichas actuales: 165
 
 ## Último mantenimiento diario
 - 2026-12-30 09:44:16 UTC: 168 fichas examinadas.
@@ -36,12 +37,11 @@
 ### Protecciones aplicadas
 - ⚽ LIGA, SEGUNDA Y RFEF / SKY SPORTS LALIGA **: asignación provisional o señal pendiente de confirmar.
 - 🎾 DEPORTES Y DAZN / LOS OTROS EVENTOS: se conserva la guía anterior con programación verificada (`Eurosport.1.es`). Identidad de la señal pendiente de reconfirmación.
-- 🏀 BALONCESTO Y NBA / NBA LEAGUE PASS **: asignación provisional o señal pendiente de confirmar.
 
 ### Avisos históricos
 - 🎬 MOVISTAR PLUS, CINE Y SERIES / DISNEY JR *: aviso de logo de una revisión anterior, sin comprobación nueva.
 
 ## Identidad de Elcano
 - Revisión progresiva por señal. Windows conserva las evidencias de imagen y guía y revisa las alternativas con vídeo. La nube no genera muestras locales.
-- Señales automáticas 88. Sin logo 2. Sin identificador EPG 4.
+- Señales automáticas 85. Sin logo 2. Sin identificador EPG 3.
 - Identidades locales corroboradas en uso 0. Las señales pendientes se conservan para el próximo sondeo del PC.
