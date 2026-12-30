@@ -1,39 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-30 10:44:16
+# Resumen de cambios ELCANO - 2026-12-30 11:43:19
 
-## Canales nuevos (16)
-- BEIN SPORTS 3 TR *
-- DAZN LALIGA 2 1080P *
-- DISNEY JR *
-- LALIGA TV HYPERMOTION 2 *
-- LALIGA TV HYPERMOTION 2 1080P *
-- M+ GOLF *
-- M+ GOLF 2 1080P *
-- M+ LIGA DE CAMPEONES 2 1080P *
-- M+ LIGA DE CAMPEONES 3 *
-- M+ LIGA DE CAMPEONES 3 1080P *
-- M+ LIGA DE CAMPEONES 5 1080P *
-- M+ LIGA DE CAMPEONES 6 1080P *
-- M+ LIGA DE CAMPEONES 7 1080P *
-- M+ LIGA DE CAMPEONES 8 1080P *
-- REAL MADRID TV 1080P *
-- RFEF TV 1080P *
+## Canales nuevos (0)
+- Ninguno.
 
-## Canales eliminados (15)
-- DAZN BALONCESTO 3 1080P *
-- ESPORT3 1080P *
-- M+ DEPORTES *
-- M+ DEPORTES 3 *
-- M+ DEPORTES 4 *
-- M+ DEPORTES 6 1080P *
-- M+ LIGA DE CAMPEONES **
-- M+ VAMOS *
-- M+ VAMOS 3 *
-- NBA LEAGUE PASS *
-- RALLY TV 1080P *
-- SKY SPORT GOLF **
-- SKY SPORTS LALIGA 1080P *
-- SKY SPORTS MAIN EVENT *
-- SKY SPORTS MAIN EVENT 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Organizacion por carpetas
 - Enlaces de Elcano incorporados a la vista: 88
@@ -66,6 +37,9 @@
 - ⚽ LIGA, SEGUNDA Y RFEF / SKY SPORTS LALIGA **: asignación provisional o señal pendiente de confirmar.
 - 🎾 DEPORTES Y DAZN / LOS OTROS EVENTOS: se conserva la guía anterior con programación verificada (`Eurosport.1.es`). Identidad de la señal pendiente de reconfirmación.
 - 🏀 BALONCESTO Y NBA / NBA LEAGUE PASS **: asignación provisional o señal pendiente de confirmar.
+
+### Avisos históricos
+- 🎬 MOVISTAR PLUS, CINE Y SERIES / DISNEY JR *: aviso de logo de una revisión anterior, sin comprobación nueva.
 
 ## Identidad de Elcano
 - Revisión progresiva por señal. Windows conserva las evidencias de imagen y guía y revisa las alternativas con vídeo. La nube no genera muestras locales.
