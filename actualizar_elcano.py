@@ -2244,9 +2244,19 @@ def completar_huecos_personales_tv(texto):
             continue
         enlace = lineas[pos+1].strip()
         prueba = identificacion_local(clave_enlace_elcano(enlace), nombre.strip())
-        if not prueba or cid and cid != prueba["cid"]:
+        if not prueba:
+            # Buscar cada hueco por separado. Una marca exacta no acredita una guía.
+            alias = nombre.strip()
+            if excluido_elcano_v1(alias) or mantenimiento_iptv.clave_evento_dinamico(original):
+                continue
+            exactas = epg_exactas_vigentes(alias) if not cid else set()
+            guia = next(iter(exactas)) if len(exactas) == 1 else ""
+            if guia and not epg_acreditada_elcano(alias, guia):
+                guia = ""
+            prueba = {"canal": alias, "cid": cid or guia}
+        if cid and cid != prueba["cid"]:
             continue
-        if not cid and prueba["cid"] in EPG_VIGENTES:
+        if not cid and prueba["cid"] and prueba["cid"] in EPG_VIGENTES:
             lineas[pos] = poner_atributo(original.rstrip("\r\n"), "tvg-id", prueba["cid"]) + original[len(original.rstrip("\r\n")):]
         if not logo:
             candidatas.append(poner_atributo(cab + "," + prueba["canal"], "tvg-id", prueba["cid"]) + "\n" + enlace + "\n")
@@ -2462,7 +2472,13 @@ def normalizar_linea_personal(linea):
         aplicada = poner_atributo(aplicada, "tvg-logo", logo_puesto.group(1))
     if id_puesto:
         aplicada = poner_atributo(aplicada, "tvg-id", id_puesto.group(1))
-    return completar_metadatos(aplicada, nombre, personal=True).rstrip("\r\n") + fin_linea
+    completa = completar_metadatos(aplicada, nombre, personal=True).rstrip("\r\n")
+    # Una sugerencia genérica nunca demuestra por sí misma la identidad de una señal nueva.
+    if not id_puesto and atributo(completa, "tvg-id") and not epg_acreditada_elcano(nombre, atributo(completa, "tvg-id")):
+        completa = poner_atributo(completa, "tvg-id", "")
+    if not logo_puesto:
+        completa = re.sub(r' +tvg-logo="[^"]*"', '', completa, count=1)
+    return completa + fin_linea
 
 
 def ajustar_guias_sky_uk(texto):

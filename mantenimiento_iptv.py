@@ -651,6 +651,14 @@ def asegurar_logos_elcano(texto, publicado, clave_canal, catalogos, estado, *, r
                     and clave_logo_elcano(ficha_logo(anterior), clave_canal) == base
                     and atributo(anterior, "tvg-id") in ("", cid)):
                 llave = base
+            # Una guía regional confirmada puede llevar prefijo de país y la marca no.
+            # Exigir ficha del mismo ID, nombre original idéntico y un único picon de dobleM.
+            elif (base in conocidos and anterior and clave_logo_elcano(ficha_logo(anterior), clave_canal) == base
+                  and atributo(anterior, "tvg-id") == cid and not atributo(anterior, "tvg-logo")
+                  and clave_logo_elcano(atributo(linea, "tvg-name"), clave_canal) == base
+                  and len(indice.get(base, {}).get("davidmuma/picons_dobleM", {})) == 1
+                  and not any(k.endswith("|" + base) and k != llave for k in conocidos)):
+                llave = base
         if llave == "SKY SPORTS LALIGA" and cid == "SkySports16.mx":
             anteriores_sky = anteriores.get(llave,set())
             copia = sky_mx if sky_mx in anteriores_sky and observados.get(sky_mx) != "roto" else ""
