@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-30 03:16:05
+# Resumen de cambios ELCANO - 2026-12-30 04:20:14
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- DAZN BALONCESTO 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Organizacion por carpetas
 - Enlaces de Elcano incorporados a la vista: 50
