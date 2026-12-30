@@ -1461,7 +1461,7 @@ def identidad_agrupacion(nombre, identidad_original):
 
 
 def agrupar_vista(texto, *, entradas, identidad_original, familias, clave_enlace,
-                 origen_elcano, resultados=None):
+                 origen_elcano, resultados=None, resoluciones=None):
     """Conserva las posiciones de los comentarios que separan las fichas."""
     lineas, fichas = entradas(texto)
     resultados = resultados or {}
@@ -1478,6 +1478,17 @@ def agrupar_vista(texto, *, entradas, identidad_original, familias, clave_enlace
         if nombre_orden_elcano(ficha[4]) == "M+ LALIGA BAR":
             return 5
         return 4 if estado == "no_reproduce" else 3
+
+    def prioridad(ficha):
+        fuente = orden_fuente(ficha)
+        plus = nombre_orden_elcano(ficha[4]) == "M+ PLUS"
+        if resoluciones is None:
+            return (plus, fuente)
+        enlace = clave_enlace(ficha[3])
+        if resultados.get(enlace) == "reproduce":
+            # Solo cuenta la altura medida. Una señal OK sin medida precede a las pendientes.
+            return (0, -resoluciones.get(enlace, 0), fuente, plus)
+        return (2 if resultados.get(enlace) == "no_reproduce" else 1, fuente, plus)
 
     for carpeta, seccion in groupby(fichas, key=lambda ficha: ficha[5]):
         seccion = list(seccion)
@@ -1507,10 +1518,7 @@ def agrupar_vista(texto, *, entradas, identidad_original, familias, clave_enlace
         for familia in familias_ordenadas:
             grupo = familias_presentes[familia]
             for identidad in sorted(grupo, key=grupo.get):
-                ordenadas.extend(sorted(grupos[identidad], key=lambda ficha: (
-                    identidad == "MOVISTAR PLUS" and nombre_orden_elcano(ficha[4]) == "M+ PLUS",
-                    orden_fuente(ficha),
-                )))
+                ordenadas.extend(sorted(grupos[identidad], key=prioridad))
         for hueco, ficha in zip(seccion, ordenadas, strict=True):
             posiciones[hueco[0]] = (hueco[1], lineas[ficha[0]:ficha[1]])
 
