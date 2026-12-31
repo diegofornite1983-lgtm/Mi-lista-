@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-31 00:43:34
+# Resumen de cambios ELCANO - 2026-12-31 01:42:56
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -12,7 +12,7 @@
 - UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (carpeta asignada por la regla provisional, con EPG de dardos confirmada en UK1 en este ciclo como `SkySp.F1.HD.uk`).
 
 ## Vista publicada
-- Fichas actuales: 156
+- Fichas actuales: 149
 
 ## Último mantenimiento diario
 - 2026-12-30 09:44:16 UTC: 168 fichas examinadas.
