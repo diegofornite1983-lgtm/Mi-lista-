@@ -1,11 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-31 14:43:47
+# Resumen de cambios ELCANO - 2026-12-31 15:43:41
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (2)
-- DAZN BALONCESTO 1080P **
-- DAZN BALONCESTO 3 1080P **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Organizacion por carpetas
 - Enlaces de Elcano incorporados a la vista: 24
@@ -17,10 +16,8 @@
 ## Último mantenimiento diario
 - 2026-12-31 10:43:38 UTC: 85 fichas examinadas.
 
-### Reparaciones verificadas en una publicación anterior
-- 2026-12-29 16:39:21 UTC
-- ⚽ LIGA, SEGUNDA Y RFEF / SKY SPORTS LALIGA *: logo acreditado
-- ⚽ LIGA, SEGUNDA Y RFEF / SKY SPORTS LALIGA 1080P *: logo acreditado
+### Reparaciones verificadas en la vista final (1)
+- ⚽ LIGA, SEGUNDA Y RFEF / RFEF TV 1080P **: logo acreditado
 
 ### Programación temporalmente sin confirmar
 - 🎾 DEPORTES Y DAZN / DAZN 3 1080P **: sin programación vigente confirmada (DAZN 3 HD).
@@ -29,15 +26,11 @@
 - 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programación vigente confirmada (DAZN 4 HD).
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programación vigente confirmada (DAZN MotoGP).
 
-### Comprobaciones no concluyentes
-- ⚽ LIGA, SEGUNDA Y RFEF / RFEF TV 1080P **: ID XMLTV sin confirmar (vacío).
-- ⚽ LIGA, SEGUNDA Y RFEF / RFEF TV 1080P **: logo ausente tras la validación final.
-
 ### Protecciones aplicadas
 - ⚽ LIGA, SEGUNDA Y RFEF / SKY SPORTS LALIGA **: asignación provisional o señal pendiente de confirmar.
 - 🎾 DEPORTES Y DAZN / LOS OTROS EVENTOS: se conserva la guía anterior con programación verificada (`Eurosport.1.es`). Identidad de la señal pendiente de reconfirmación.
 
 ## Identidad de Elcano
 - Revisión progresiva por señal. Windows conserva las evidencias de imagen y guía y revisa las alternativas con vídeo. La nube no genera muestras locales.
-- Señales automáticas 24. Sin logo 1. Sin identificador EPG 1.
+- Señales automáticas 24. Sin logo 0. Sin identificador EPG 0.
 - Identidades locales corroboradas en uso 0. Las señales pendientes se conservan para el próximo sondeo del PC.
