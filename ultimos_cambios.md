@@ -1,31 +1,38 @@
-# Resumen de cambios ELCANO - 2026-12-31 02:43:30
+# Resumen de cambios ELCANO - 2026-12-31 03:43:41
 
-## Canales nuevos (12)
+## Canales nuevos (0)
+- Ninguno.
+
+## Canales eliminados (20)
 - BEIN SPORTS 3 TR *
-- DAZN MOTOGP 1080P *
+- DAZN 1 *
+- DAZN LALIGA *
+- DISNEY JR *
+- LALIGA TV HYPERMOTION *
+- LALIGA TV HYPERMOTION 1080P *
+- M+ BALONCESTO 3 1080P *
+- M+ DEPORTES *
 - M+ DEPORTES 3 *
 - M+ DEPORTES 3 1080P *
 - M+ DEPORTES 4 *
-- M+ DEPORTES 4 1080P *
 - M+ GOLF 2 1080P *
 - M+ LALIGA 2 1080P *
 - M+ LIGA DE CAMPEONES 2 1080P *
+- M+ LIGA DE CAMPEONES 3 *
+- M+ LIGA DE CAMPEONES 7 1080P *
+- M+ VAMOS 1080P *
 - NBA LEAGUE PASS *
-- SKY SPORTS MAIN EVENT *
+- REAL MADRID TV 1080P *
 - SPORT TV4 1080P *
 
-## Canales eliminados (2)
-- DAZN BALONCESTO 3 *
-- DAZN BALONCESTO 3 1080P *
-
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 87
+- Enlaces de Elcano incorporados a la vista: 66
 - Repeticiones exactas omitidas en la vista: 0
 - SKY SPORTS MAIN EVENT * -> 🎾 DEPORTES Y DAZN (categoria de origen)
 - UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (carpeta asignada por la regla provisional, con EPG de dardos confirmada en UK1 en este ciclo como `SkySp.F1.HD.uk`).
 
 ## Vista publicada
-- Fichas actuales: 146
+- Fichas actuales: 125
 
 ## Último mantenimiento diario
 - 2026-12-30 09:44:16 UTC: 168 fichas examinadas.
@@ -48,13 +55,11 @@
 
 ### Protecciones aplicadas
 - 🎾 DEPORTES Y DAZN / LOS OTROS EVENTOS: se conserva la guía anterior con programación verificada (`Eurosport.1.es`). Identidad de la señal pendiente de reconfirmación.
-- 🏀 BALONCESTO Y NBA / NBA LEAGUE PASS *: asignación provisional o señal pendiente de confirmar.
 
 ### Avisos históricos
-- 🎬 MOVISTAR PLUS, CINE Y SERIES / DISNEY JR *: aviso de logo de una revisión anterior, sin comprobación nueva.
 - 🎾 DEPORTES Y DAZN / SKY SPORT GOLF **: aviso de logo de una revisión anterior, sin comprobación nueva.
 
 ## Identidad de Elcano
 - Revisión progresiva por señal. Windows conserva las evidencias de imagen y guía y revisa las alternativas con vídeo. La nube no genera muestras locales.
-- Señales automáticas 87. Sin logo 0. Sin identificador EPG 3.
+- Señales automáticas 66. Sin logo 0. Sin identificador EPG 2.
 - Identidades locales corroboradas en uso 0. Las señales pendientes se conservan para el próximo sondeo del PC.
