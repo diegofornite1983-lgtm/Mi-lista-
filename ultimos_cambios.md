@@ -1,17 +1,18 @@
-# Resumen de cambios ELCANO - 2026-12-31 13:43:40
+# Resumen de cambios ELCANO - 2026-12-31 14:43:47
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (2)
+- DAZN BALONCESTO 1080P **
+- DAZN BALONCESTO 3 1080P **
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 26
+- Enlaces de Elcano incorporados a la vista: 24
 - Repeticiones exactas omitidas en la vista: 0
 
 ## Vista publicada
-- Fichas actuales: 85
+- Fichas actuales: 83
 
 ## Último mantenimiento diario
 - 2026-12-31 10:43:38 UTC: 85 fichas examinadas.
@@ -38,5 +39,5 @@
 
 ## Identidad de Elcano
 - Revisión progresiva por señal. Windows conserva las evidencias de imagen y guía y revisa las alternativas con vídeo. La nube no genera muestras locales.
-- Señales automáticas 26. Sin logo 1. Sin identificador EPG 1.
+- Señales automáticas 24. Sin logo 1. Sin identificador EPG 1.
 - Identidades locales corroboradas en uso 0. Las señales pendientes se conservan para el próximo sondeo del PC.
