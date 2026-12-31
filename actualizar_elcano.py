@@ -2804,6 +2804,204 @@ def asegurar_epg_sky_final(texto):
     return "".join(salida)
 
 
+def alias_historico_tv(nombre):
+    # No retirar operadores, regiones, diales, BAR ni etiquetas desconocidas.
+    base = re.sub(r"\[\s*SHICKAT\s*\]", " ", normalizar(nombre))
+    base = re.sub(r"\b(?:4320|1440|576|540|480|360)P\b", " ", base)
+    return clave_epg_segura(base)
+
+
+def herencia_historica_tv(familias, memoria, registro, ahora):
+    """Contrastar confirmaciones originales, nunca convertir una herencia en observación."""
+    estado = estado_mantenimiento or {}
+    categorias = estado.get("categorias_informe", {})
+    archivo = dict(META_AUTO.get("confirmaciones_tv_v1") or {})
+    # Conservar la procedencia por ID si una ficha personal desaparece de la vista.
+    inversas = {v: k for k, v in CARPETAS_PRESENTACION_V1.items()}
+    ubicaciones = {}
+    for grupo in familias.values():
+        for i, (bloque, j, alias, *_) in grupo.items():
+            carpeta = atributo(bloque[j], "group-title")
+            if carpeta == GROUP_TITLE:
+                carpeta = clasificar_elcano_v1(alias, grupos_origen_v1.get(("ace", i), ""))[0]
+            if carpeta:
+                ubicaciones[i] = alias_historico_tv(alias), inversas.get(carpeta, carpeta)
+    # Conservar también el último resultado válido que el sondeo guardó antes de un fallo.
+    for origen, obs in memoria.items():
+        if not re.fullmatch("[a-f0-9]{40}", origen) or not isinstance(obs, dict):
+            continue
+        if obs.get("estado") != "confirmado":
+            obs = dict(obs.get("ultima_valida") or {}, alias=obs.get("alias"))
+        if (isinstance(obs.get("fecha"), (int, float)) and 0 < obs["fecha"] <= ahora
+                and obs["fecha"] > archivo.get(origen, {}).get("fecha", 0)
+                and all(isinstance(obs.get(k), str) and obs[k] for k in ("alias", "cid", "canal"))):
+            archivo[origen] = {k: obs[k] for k in ("alias", "fecha", "cid", "canal", "pais_guia",
+                                    "contraste", "operadores", "cuadros") if k in obs}
+        ficha = archivo.get(origen)
+        if ficha and origen in ubicaciones and alias_historico_tv(ficha["alias"]) == ubicaciones[origen][0]:
+            ficha.setdefault("categoria", ubicaciones[origen][1])
+    indice, vigentes = {}, {}
+    for origen, d in archivo.items():
+        clave = alias_historico_tv(d["alias"])
+        if (len(clave) < 3 or clave in {"DIRECTO", "CANAL", "SPORTS", "EVENTOS", "TV", "PREMIER LEAGUE",
+                "LOS OTROS EVENTOS"} or re.search(r"\bVS\b|\d{1,2}:\d{2}|^NBA LEAGUE PASS\b", clave)):
+            continue
+        indice.setdefault(clave, {})[origen] = d
+
+    for grupo in familias.values():
+        for _, _, alias, cid, _, propia, previa in grupo.values():
+            if cid and cid != previa.get("tvg-id") and cid in EPG_VIGENTES:
+                vigentes.setdefault(alias_historico_tv(alias), set()).add(cid)
+
+    def region(p):
+        return "UK" if p == "GB" else p
+
+    def seleccionar(i, alias, cab, cid, logo, opciones):
+        firmas = {(d["cid"], identidad_epg_elcano(d["canal"])) for d in opciones.values()}
+        operadores = {normalizar(o) for d in opciones.values() for o in d.get("operadores", ()) if o}
+        paises = {region(d["pais_guia"]) for d in opciones.values() if d.get("pais_guia")}
+        origen, d = max(opciones.items(), key=lambda par: par[1]["fecha"])
+        destino, real = d["cid"], d["canal"]
+        dato = memoria.get(i, {})
+        if alias_historico_tv(dato.get("alias", "")) != alias_historico_tv(alias):
+            dato = {}
+        operadores.update(normalizar(o) for o in dato.get("operadores", ()) if o)
+        paises.update(region(p) for p in (pais_y_nombre(alias)[0], pais_y_nombre(real)[0],
+                                           dato.get("pais_guia")) if p)
+        if (vigentes.get(alias_historico_tv(alias), set()) - {destino}
+                or len(firmas) != 1 or len(operadores) > 1 or len(paises) > 1
+                or pais_epg_incompatible(alias, destino) or pais_epg_incompatible(real, destino)
+                or (cid and cid != destino) or dato.get("cid") not in (None, "", destino)
+                or any(x.get("ids") and destino not in x["ids"] for x in dato.get("historial", ())
+                       if x.get("fecha", 0) >= d["fecha"])):
+            return None, "identidades, operadores o señales incompatibles"
+        if (not re.fullmatch(r"[\w +.()|&'-]{3,80}", real) or excluido_elcano_v1(real)
+                or re.search(r'["\\\r\n]', destino)):
+            return None, "identidad histórica no apta"
+        # Una guía caducada no autoriza a saltar a otra región o a un canal numerado.
+        def territorio(k):
+            sufijo = re.search(r"\.([a-z]{2})\d*$", k, re.I)
+            return region(sufijo[1].upper() if sufijo else pais_y_nombre(k)[0])
+        def vigente(k):
+            return (k in EPG_VIGENTES and epg_acreditada_elcano(real, k)
+                    and any(r.get("vigencia", {}).get(k, 0) > ahora and r.get("canales", {}).get(k)
+                            for r in registros_epg_recientes(ahora)))
+        if territorio(destino):
+            paises.add(territorio(destino))
+        if len(paises) > 1:
+            return None, "región histórica contradictoria"
+        if not vigente(destino):
+            alternativas = {k for k in epg_exactas_vigentes(real) if territorio(k) in paises
+                            and not pais_epg_incompatible(alias, k) and vigente(k)
+                            and re.findall(r"\b\d+\b", clave_epg_segura(real)) ==
+                                re.findall(r"\b\d+\b", clave_epg_segura(re.sub(r"\.[a-z]{2}\d*$", "", k, flags=re.I)))
+                            and identidad_epg_elcano(re.sub(r"\.[a-z]{2}\d*$", "", k, flags=re.I)) ==
+                                identidad_epg_elcano(real)}
+            if len(alternativas) != 1 or cid or i in registro or len(paises) != 1:
+                return None, "sin guía vigente corroborada"
+            destino = next(iter(alternativas))
+            d = dict(d, cid=destino)
+        grupo = atributo(cab, "group-title")
+        carpeta, motivo = clasificar_elcano_v1(alias, grupos_origen_v1.get(("ace", i), ""))
+        actual = carpeta if grupo == GROUP_TITLE else inversas.get(grupo, grupo)
+        anterior = d.get("categoria") or categorias.get(GROUP_TITLE + " / " + d["alias"])
+        anterior = inversas.get(anterior, anterior)
+        canonica, razon = clasificar_elcano_v1(real)
+        if (motivo == "evento temporal" or (actual and any(g and g != actual for g in (canonica, anterior)))
+                or mantenimiento_iptv.clave_evento_dinamico(cab)):
+            return None, "categoría incompatible o dinámica"
+        exactas = epg_exactas_vigentes(alias)
+        if exactas and (destino not in exactas or (len(exactas) > 1 and not cid and
+                any(not epg_acreditada_elcano(real, otro) for otro in exactas))):
+            return None, "guía del receptor distinta"
+        # Una guía extranjera sin marca territorial o un operador alternativo requieren
+        # pruebas del receptor. No adivinar una variante a partir de un nombre comercial.
+        directa = epg_acreditada_elcano(alias, destino)
+        catalogo = equivalencia_catalogo_tv(real, destino)
+        prueba = any(x.get("ids") == [destino] and x.get("marcas") for x in dato.get("historial", ()))
+        if (not directa and not prueba and not cid and catalogo and
+                any(identidad_epg_elcano(o) in identidad_epg_elcano(real).split()
+                    and identidad_epg_elcano(o) not in alias_historico_tv(alias).split() for o in operadores)):
+            return None, "operador de la guía sin acreditar en destino"
+        if (not cid and not prueba and not pais_y_nombre(alias)[0] and
+                any(territorio(otro) and territorio(otro) not in paises for otro in exactas)):
+            return None, "varias regiones sin distinguir"
+        if not (directa or prueba or cid == destino):
+            if not ((catalogo or (territorio(destino) in paises and destino in epg_exactas_vigentes(real)))
+                    and len(paises) == 1 and motivo == razon == "identidad"
+                    and actual == canonica == anterior and d.get("cuadros", 0) >= 2
+                    and d.get("contraste") and len(operadores) == 1):
+                return None, "falta contraste independiente de la variante"
+        if (not prueba and not cid and identidad_orden_elcano(alias) in EPG_SIN_FEED_CONFIRMADO
+                and not pais_y_nombre(alias)[0]):
+            return None, "variante sin confirmar"
+        if logo:
+            ref = mantenimiento_iptv.referencia_logo(logo, estado.get("logos_publicos", {}))
+            if ref and ref[0] == "davidmuma/picons_dobleM" and (
+                    mantenimiento_iptv.clave_logo_elcano(Path(ref[1]).stem, clave_epg_segura)
+                    != mantenimiento_iptv.clave_logo_elcano(real, clave_epg_segura)):
+                return None, "marca previa distinta"
+        return (origen, d), ""
+
+    pendientes, marcas, aceptadas = {}, [], {}
+    for grupo in familias.values():
+        for i, (bloque, j, alias, _, _, propia, previa) in grupo.items():
+            cab = bloque[j].rstrip("\r\n")
+            salto = bloque[j][len(cab):]
+            cid, logo = atributo(cab, "tvg-id"), atributo(cab, "tvg-logo")
+            heredada = previa.get("historica") and not propia
+            if propia or (cid and logo and not heredada):
+                continue
+            opciones = indice.get(alias_historico_tv(alias), {})
+            if not opciones:
+                pendientes[i] = "sin antecedente confirmado compatible"
+                continue
+            try:
+                par, motivo = seleccionar(i, alias, cab, "" if heredada and cid == previa.get("tvg-id") else cid,
+                                          logo, opciones)
+            except (TypeError, ValueError, KeyError, AttributeError):
+                par, motivo = None, "evidencia incompleta"
+            if not par:
+                pendientes[i] = motivo
+                if heredada and i in registro:
+                    registro[i]["historica"] = True
+                continue
+            origen, d = par
+            if heredada and previa["cid"] != d["cid"]:
+                pendientes[i] = "esperando confirmación propia ante cambio de guía"
+                continue
+            if not logo:
+                marcas.append(poner_atributo(cab.rsplit(",", 1)[0] + "," + d["canal"], "tvg-id", d["cid"])
+                              + "\n" + bloque[j+1].strip() + "\n")
+            aceptadas[i] = bloque, j, alias, cab, salto, cid, logo, origen, d
+    logos = {}
+    if marcas:
+        try:
+            salida = mantenimiento_iptv.asegurar_logos_elcano("".join(marcas), "", clave_epg_segura,
+                catalogos_para_logos(), estado, registros=REGISTROS_EPG_AUTO, forzar=False).splitlines()
+            for h, url in zip(salida[::2], salida[1::2]):
+                logos[clave_enlace_elcano(url)[1]] = atributo(h, "tvg-logo")
+        except (OSError, ValueError, TypeError):
+            pass  # La falta temporal de una imagen no bloquea la guía ni la publicación.
+    for i, (bloque, j, alias, cab, salto, cid, logo, origen, d) in aceptadas.items():
+        cambios = {}
+        if not cid:
+            cambios["tvg-id"] = d["cid"]
+        if not logo:
+            if logos.get(i):
+                cambios["tvg-logo"] = logos[i]
+            else:
+                pendientes[i] = "logo pendiente de validación"
+        for k, valor in cambios.items():
+            cab = poner_atributo(cab, k, valor)
+        if cambios or i in registro:
+            bloque[j] = cab + salto
+            registro[i] = {**registro.get(i, {}), **cambios, "alias": alias, "origen": origen,
+                           "canal": d["canal"], "cid": d["cid"], "fecha": d["fecha"], "historica": True}
+    META_AUTO["confirmaciones_tv_v1"] = archivo
+    META_AUTO["pendientes_herencia_tv_v1"] = pendientes
+
+
 def heredar_tv(automatico, personal):
     """Compartir solo datos contrastados. Nunca compartir el estado de reproducción."""
     ahora = time.time()
@@ -2912,6 +3110,7 @@ def heredar_tv(automatico, personal):
                     registro[i] = dict(vigente, **cambios, alias=alias, origen=origen, canal=d["canal"],
                                        cid=destino, fecha=d["fecha"])
                     break
+    herencia_historica_tv(familias, memoria, registro, ahora)
     META_AUTO["herencia_tv_v1"] = registro
     return tuple("".join(b) for b in bloques)
 
