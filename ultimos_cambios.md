@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2026-12-31 17:43:41
+# Resumen de cambios ELCANO - 2026-12-31 18:44:36
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -21,9 +21,6 @@
 - ⚽ LIGA, SEGUNDA Y RFEF / RFEF TV 1080P **: logo acreditado
 
 ### Programación temporalmente sin confirmar
-- 🎾 DEPORTES Y DAZN / DAZN 3 1080P **: sin programación vigente confirmada (DAZN 3 HD).
-- 🎾 DEPORTES Y DAZN / ⭐️ DAZN 3: sin programación vigente confirmada (DAZN 3 HD).
-- 🎾 DEPORTES Y DAZN / ⭐️ DAZN 4: sin programación vigente confirmada (DAZN 4 HD).
 - 🏎️ FÓRMULA 1 Y MOTOGP / DAZN MOTOGP [SHICKAT]: sin programación vigente confirmada (DAZN MotoGP).
 
 ### Protecciones aplicadas
