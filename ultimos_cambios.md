@@ -1,25 +1,7 @@
-# Resumen de cambios ELCANO - 2026-12-31 08:43:32
+# Resumen de cambios ELCANO - 2026-12-31 09:43:35
 
-## Canales nuevos (19)
-- DAZN 2 **
-- DAZN 3 1080P **
-- DAZN BALONCESTO 1080P **
-- DAZN BALONCESTO 2 1080P **
-- DAZN BALONCESTO 3 1080P **
-- DAZN LALIGA **
-- LALIGA TV HYPERMOTION 2 1080P **
-- M+ BALONCESTO 2 1080P **
-- M+ BALONCESTO 3 1080P **
-- M+ DEPORTES **
-- M+ DEPORTES 2 1080P **
-- M+ DEPORTES 8 1080P **
-- M+ LALIGA 2 **
-- M+ LIGA DE CAMPEONES 3 1080P **
-- M+ LIGA DE CAMPEONES 4 **
-- M+ LIGA DE CAMPEONES 6 1080P **
-- M+ LIGA DE CAMPEONES 8 **
-- RFEF TV 1080P **
-- SKY SPORTS LALIGA **
+## Canales nuevos (0)
+- Ninguno.
 
 ## Canales eliminados (0)
 - Ninguno.
