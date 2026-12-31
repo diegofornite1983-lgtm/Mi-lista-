@@ -1,22 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-30 23:44:27
+# Resumen de cambios ELCANO - 2026-12-31 00:43:34
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (13)
-- ALEXANDER ZVEREV VS CARLOS ALCARAZ **
-- DAZN LALIGA 2 **
-- DAZN MOTOGP 1080P *
-- LALIGA TV HYPERMOTION 3 *
-- M+ BALONCESTO 5 1080P *
-- M+ DEPORTES 1080P **
-- M+ GOLF *
-- M+ LALIGA 4 1080P **
-- M+ LIGA DE CAMPEONES *
-- M+ VAMOS 2 *
-- M+ VAMOS 3 *
-- RFEF TV 1080P *
-- SKY SPORTS MAIN EVENT 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Organizacion por carpetas
 - Enlaces de Elcano incorporados a la vista: 76
