@@ -1,10 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-31 16:43:42
+# Resumen de cambios ELCANO - 2026-12-31 17:43:41
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (1)
-- M+ DEPORTES 8 1080P **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Organizacion por carpetas
 - Enlaces de Elcano incorporados a la vista: 23
