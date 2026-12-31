@@ -430,10 +430,6 @@ http://100.90.204.66:6878/ace/getstream?id=ec28a638349fc7f34a11bae7c55e8f06c3e7e
 # ==========================================
 #EXTINF:-1 tvg-id="La 1 HD" tvg-logo="https://i.ibb.co/Vf2GT70/la1.png" group-title="📺 TDT ESPAÑA",LA 1
 http://100.90.204.66:6878/ace/getstream?id=9c079e1bbd01814c107e89187b8c24ba0ac306dd
-#EXTINF:-1 tvg-id="Cuatro HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Cuatro.png" group-title="📺 TDT ESPAÑA",CUATRO 1080P
-http://100.90.204.66:6878/ace/getstream?id=9083f6411d8c6f41546d01f8fbeefb812e8ae1a9
-#EXTINF:-1 tvg-id="Telecinco HD" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/telecinco-es.png" group-title="📺 TDT ESPAÑA",TELECINCO 1080P
-http://100.90.204.66:6878/ace/getstream?id=89d11458b0c935e8d017a2bef7d08db1c24b26ec
 #EXTINF:-1 tvg-id="La Sexta HD" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/La%20Sexta.png" group-title="📺 TDT ESPAÑA",LA SEXTA
 http://100.90.204.66:6878/ace/getstream?id=6fa8e5288e9b91c926134362f7c01320f3eb7ecf
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="ESPORT3 1080P *" tvg-id="Esport 3" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Esport%203.png" group-title="📺 TDT ESPAÑA",ESPORT3 1080P *
@@ -454,4 +450,4 @@ http://100.90.204.66:6878/ace/getstream?id=4b1b04ebbe568dd80933290baee04180a8dab
 http://100.90.204.66:6878/ace/getstream?id=5ae7238d59f5ee27fcc4be8f3b4c219b3146d270
 #EXTINF:-1 elcano-gestion="auto-v1" tvg-name="TELEDEPORTE **" tvg-id="Teledeporte" tvg-logo="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" group-title="📺 TDT ESPAÑA",TELEDEPORTE **
 http://100.90.204.66:6878/ace/getstream?id=22a05ce7459b1a933b86c1fe3d7f527ba12bf891
-# Ultima sincronizacion: 2026-12-31 02:01:59
+# Ultima sincronizacion: 2026-12-31 02:10:56
