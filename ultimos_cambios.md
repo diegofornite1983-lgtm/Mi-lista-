@@ -1,12 +1,10 @@
-# Resumen de cambios ELCANO - 2026-12-31 10:43:36
+# Resumen de cambios ELCANO - 2026-12-31 11:43:38
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (3)
-- M+ LIGA DE CAMPEONES 6 1080P **
-- M+ LIGA DE CAMPEONES 8 **
-- NBA LEAGUE PASS *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Organizacion por carpetas
 - Enlaces de Elcano incorporados a la vista: 26
@@ -16,7 +14,7 @@
 - Fichas actuales: 85
 
 ## Último mantenimiento diario
-- 2026-12-30 09:44:16 UTC: 168 fichas examinadas.
+- 2026-12-31 10:43:38 UTC: 85 fichas examinadas.
 
 ### Reparaciones verificadas en una publicación anterior
 - 2026-12-29 16:39:21 UTC
