@@ -1,17 +1,19 @@
-# Resumen de cambios ELCANO - 2026-12-31 09:43:35
+# Resumen de cambios ELCANO - 2026-12-31 10:43:36
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (3)
+- M+ LIGA DE CAMPEONES 6 1080P **
+- M+ LIGA DE CAMPEONES 8 **
+- NBA LEAGUE PASS *
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 29
+- Enlaces de Elcano incorporados a la vista: 26
 - Repeticiones exactas omitidas en la vista: 0
 
 ## Vista publicada
-- Fichas actuales: 88
+- Fichas actuales: 85
 
 ## Último mantenimiento diario
 - 2026-12-30 09:44:16 UTC: 168 fichas examinadas.
@@ -35,9 +37,8 @@
 ### Protecciones aplicadas
 - ⚽ LIGA, SEGUNDA Y RFEF / SKY SPORTS LALIGA **: asignación provisional o señal pendiente de confirmar.
 - 🎾 DEPORTES Y DAZN / LOS OTROS EVENTOS: se conserva la guía anterior con programación verificada (`Eurosport.1.es`). Identidad de la señal pendiente de reconfirmación.
-- 🏀 BALONCESTO Y NBA / NBA LEAGUE PASS *: asignación provisional o señal pendiente de confirmar.
 
 ## Identidad de Elcano
 - Revisión progresiva por señal. Windows conserva las evidencias de imagen y guía y revisa las alternativas con vídeo. La nube no genera muestras locales.
-- Señales automáticas 29. Sin logo 1. Sin identificador EPG 2.
+- Señales automáticas 26. Sin logo 1. Sin identificador EPG 1.
 - Identidades locales corroboradas en uso 0. Las señales pendientes se conservan para el próximo sondeo del PC.
