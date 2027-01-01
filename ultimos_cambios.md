@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2027-01-01 17:44:03
+# Resumen de cambios ELCANO - 2027-01-01 18:45:05
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -14,8 +14,10 @@
 
 ## Vista publicada
 - Fichas actuales: 83
-- XMLTV · sin detalle horario · 82
+- XMLTV · franja sin título específico · 26 · DAZN 2 **, DAZN 3 1080P **, DAZN BALONCESTO 2 1080P **, LALIGA TV HYPERMOTION 2 1080P **, LALIGA TV HYPERMOTION [SHICKAT], M+ BALONCESTO **, M+ BALONCESTO 2 1080P **, M+ BALONCESTO 3 1080P **, M+ DEPORTES 2 1080P **, M+ LALIGA 2 **, M+ LALIGA 2 [SHICKAT], M+ LALIGA HDR, M+ LALIGA HDR (SOLO EVENTOS) [SHICKAT], M+ LIGA DE CAMPEONES 3 1080P **, M+ LIGA DE CAMPEONES 4 **, ⭐️ DAZN 2, ⭐️ DAZN 3, ⭐️ DAZN 4, ⭐️ M+ DEPORTES 2, ⭐️ M+ DEPORTES 3, ⭐️ M+ DEPORTES 4, ⭐️ M+ DEPORTES 5, ⭐️ M+ DEPORTES 6, ⭐️ M+ LALIGA 2, ⭐️ M+ LIGA DE CAMPEONES 2, ⭐️ M+ LIGA DE CAMPEONES 4
+- XMLTV · sin detalle horario · 1
 - XMLTV · sin programación confirmada · 1 · DAZN MOTOGP [SHICKAT]
+- XMLTV · título en curso · 55
 
 ## Último mantenimiento diario
 - 2027-01-01 10:43:57 UTC: 83 fichas examinadas.
