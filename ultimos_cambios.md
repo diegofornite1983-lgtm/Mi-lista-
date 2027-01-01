@@ -1,20 +1,20 @@
-# Resumen de cambios ELCANO - 2027-01-01 20:44:06
+# Resumen de cambios ELCANO - 2027-01-01 21:44:08
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- M+ LALIGA 2 **
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 24
+- Enlaces de Elcano incorporados a la vista: 23
 - Repeticiones exactas omitidas en la vista: 0
 - Señales con herencia acreditada en la vista: 1.
 - DAZN MOTOGP [SHICKAT] · sin programación confirmada
 
 ## Vista publicada
-- Fichas actuales: 83
-- XMLTV · franja sin título específico · 26 · DAZN 2 **, DAZN 3 1080P **, DAZN BALONCESTO 2 1080P **, LALIGA TV HYPERMOTION 2 1080P **, LALIGA TV HYPERMOTION [SHICKAT], M+ BALONCESTO **, M+ BALONCESTO 2 1080P **, M+ BALONCESTO 3 1080P **, M+ DEPORTES 2 1080P **, M+ LALIGA 2 **, M+ LALIGA 2 [SHICKAT], M+ LALIGA HDR, M+ LALIGA HDR (SOLO EVENTOS) [SHICKAT], M+ LIGA DE CAMPEONES 3 1080P **, M+ LIGA DE CAMPEONES 4 **, ⭐️ DAZN 2, ⭐️ DAZN 3, ⭐️ DAZN 4, ⭐️ M+ DEPORTES 2, ⭐️ M+ DEPORTES 3, ⭐️ M+ DEPORTES 4, ⭐️ M+ DEPORTES 5, ⭐️ M+ DEPORTES 6, ⭐️ M+ LALIGA 2, ⭐️ M+ LIGA DE CAMPEONES 2, ⭐️ M+ LIGA DE CAMPEONES 4
+- Fichas actuales: 82
+- XMLTV · franja sin título específico · 25 · DAZN 2 **, DAZN 3 1080P **, DAZN BALONCESTO 2 1080P **, LALIGA TV HYPERMOTION 2 1080P **, LALIGA TV HYPERMOTION [SHICKAT], M+ BALONCESTO **, M+ BALONCESTO 2 1080P **, M+ BALONCESTO 3 1080P **, M+ DEPORTES 2 1080P **, M+ LALIGA 2 [SHICKAT], M+ LALIGA HDR, M+ LALIGA HDR (SOLO EVENTOS) [SHICKAT], M+ LIGA DE CAMPEONES 3 1080P **, M+ LIGA DE CAMPEONES 4 **, ⭐️ DAZN 2, ⭐️ DAZN 3, ⭐️ DAZN 4, ⭐️ M+ DEPORTES 2, ⭐️ M+ DEPORTES 3, ⭐️ M+ DEPORTES 4, ⭐️ M+ DEPORTES 5, ⭐️ M+ DEPORTES 6, ⭐️ M+ LALIGA 2, ⭐️ M+ LIGA DE CAMPEONES 2, ⭐️ M+ LIGA DE CAMPEONES 4
 - XMLTV · sin detalle horario · 1
 - XMLTV · sin programación confirmada · 1 · DAZN MOTOGP [SHICKAT]
 - XMLTV · título en curso · 55
@@ -35,5 +35,5 @@
 
 ## Identidad de Elcano
 - Revisión progresiva por señal. Windows conserva las evidencias de imagen y guía y revisa las alternativas con vídeo. La nube no genera muestras locales.
-- Señales automáticas 24. Sin logo 0. Sin identificador EPG 0.
+- Señales automáticas 23. Sin logo 0. Sin identificador EPG 0.
 - Identidades locales corroboradas en uso 0. Las señales pendientes se conservan para el próximo sondeo del PC.
