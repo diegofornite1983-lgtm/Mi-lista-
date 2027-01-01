@@ -1,7 +1,7 @@
-# Resumen de cambios ELCANO - 2027-01-01 08:43:52
+# Resumen de cambios ELCANO - 2027-01-01 09:43:54
 
-## Canales nuevos (1)
-- M+ BALONCESTO **
+## Canales nuevos (0)
+- Ninguno.
 
 ## Canales eliminados (0)
 - Ninguno.
