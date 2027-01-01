@@ -328,11 +328,24 @@ EVENTOS_DINAMICOS = {"LOS OTROS EVENTOS": "otros", "PREMIER LEAGUE": "premier"}
 
 
 def clave_evento_dinamico(linea):
-    if (linea.startswith("#EXTINF:")
-            and atributo(linea, "group-title") == "🎾 DEPORTES Y DAZN"
-            and not atributo(linea, "elcano-gestion")):
-        return EVENTOS_DINAMICOS.get(linea.rsplit(",", 1)[-1].strip().upper())
-    return None
+    if not linea.startswith("#EXTINF:"):
+        return None
+    nombre = linea.rsplit(",",1)[-1].strip().upper()
+    # La identidad dinámica no depende de la carpeta, origen, resolución ni estrellas.
+    nombre = " ".join(re.sub(r"(?<!\S)(?:\[(?:SHICKAT)\]|4K|F?HD|UHD|\d{3,4}P)(?=\s|$)", " ",
+                              re.sub(r"[*⭐★\ufe0f]"," ",nombre)).split())
+    return EVENTOS_DINAMICOS.get(nombre) or ("dinamico" if atributo(linea,"epg-evento")=="1" else None)
+
+
+def ocultar_guia_evento(linea, vetadas):
+    # La base personal queda recuperable. No se publica como guía actual.
+    clave = clave_evento_dinamico(linea)
+    actual = atributo(linea, "tvg-id")
+    if not clave or not actual or actual not in vetadas:
+        return linea
+    if clave!="otros" and not atributo(linea,"epg-evento-dinamico"):
+        linea=poner(linea,"epg-evento-base",actual)
+    return re.sub(r'\s+(?:tvg-id|epg-evento-dinamico|epg-evento-provisional)="[^"]*"', "", linea, flags=re.I)
 
 
 def es_evento_dinamico(linea):
@@ -349,7 +362,7 @@ def retirar_epg_evento(linea):
         return poner(limpia, "epg-evento-provisional", "1") if atributo(limpia, "tvg-id") else limpia
     if not marca:
         return linea
-    anterior = atributo(linea, "epg-evento-base") if clave == "premier" else ""
+    anterior = atributo(linea, "epg-evento-base") if clave != "otros" else ""
     limpia = re.sub(r'\s+(?:tvg-id|epg-evento-dinamico|epg-evento-base)="[^"]*"', "", linea, flags=re.I)
     return poner(limpia, "tvg-id", anterior) if anterior else limpia
 
@@ -364,7 +377,7 @@ def poner_epg_evento(linea, cid):
         return poner(poner(linea, "epg-evento-dinamico", "1"), "tvg-id", cid)
     if not clave or actual == cid:
         return linea
-    if actual:
+    if actual and not atributo(linea,"epg-evento-dinamico"):
         linea = poner(linea, "epg-evento-base", actual)
     linea = poner(linea, "epg-evento-dinamico", "1")
     return poner(linea, "tvg-id", cid)

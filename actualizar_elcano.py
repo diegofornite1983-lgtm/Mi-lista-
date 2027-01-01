@@ -2264,7 +2264,7 @@ def identificacion_local(k, nombre):
     if not k or k[0] != "ace":
         return None
     d = META_AUTO.get("identidades_tv_v1", {}).get(k[1], {})
-    if (d.get("estado") != "confirmado" or not misma_designacion_tv(d.get("alias"), nombre)
+    if (d.get("dinamica") or d.get("estado") != "confirmado" or not misma_designacion_tv(d.get("alias"), nombre)
             or not 0 <= time.time() - d.get("fecha", 0) < 86400):
         return None
     real = d.get("canal", "")
@@ -2288,7 +2288,7 @@ def completar_huecos_personales_tv(texto):
         if not original.startswith("#EXTINF:") or "," not in original:
             continue
         cab, nombre = original.rstrip("\r\n").rsplit(",", 1)
-        if nombre.strip().upper() in {"LOS OTROS EVENTOS", "PREMIER LEAGUE"}:
+        if mantenimiento_iptv.clave_evento_dinamico(original):
             continue
         logo, cid = atributo(cab, "tvg-logo"), atributo(cab, "tvg-id")
         if logo and cid:
@@ -3175,7 +3175,7 @@ def heredar_tv(automatico, personal):
             tipo, i = clave_enlace_elcano(bloque[j+1].strip())
             familia = clave_epg_segura(alias)
             if (tipo != "ace" or not familia or excluido_elcano_v1(alias)
-                    or familia in {"LOS OTROS EVENTOS", "PREMIER LEAGUE"}
+                    or mantenimiento_iptv.clave_evento_dinamico(linea)
                     or atributo(linea, "epg-senal-sin-verificar") or atributo(linea, "epg-provisional")):
                 continue
             cid = atributo(linea, "tvg-id")
@@ -3300,6 +3300,24 @@ if REORGANIZACION_V1:
 # ==========================================================
 # CABECERA M3U
 # ==========================================================
+def aplicar_vetos_dinamicos(texto):
+    # También en el relevo. No convertir una observación pasada en identificación nueva.
+    memoria = META_AUTO.get("identidades_tv_v1", {})
+    lineas, fichas = entradas_formato_elcano(texto)
+    for pos, _, h, url, nombre, _ in fichas:
+        clave = mantenimiento_iptv.clave_evento_dinamico(h)
+        if not clave:
+            continue
+        tipo, i = clave_enlace_elcano(url)
+        dato = memoria.get(i,{})
+        if (tipo=="ace" and dato.get("dinamica")==clave and
+                misma_designacion_tv(dato.get("alias"), nombre)):
+            lineas[pos] = mantenimiento_iptv.ocultar_guia_evento(lineas[pos],dato.get("vetos",{}))
+    return "".join(lineas)
+
+
+texto_nuevo_elcano = aplicar_vetos_dinamicos(texto_nuevo_elcano)
+cuerpo_personal = aplicar_vetos_dinamicos(cuerpo_personal)
 texto_nuevo_elcano, cuerpo_personal = heredar_tv(texto_nuevo_elcano, cuerpo_personal)
 texto_nuevo_elcano = ajustar_guias_sky_uk(texto_nuevo_elcano)
 # Fotografía de campos esperados antes de construir las vistas y derivadas.
