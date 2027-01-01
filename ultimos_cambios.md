@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2027-01-01 13:43:59
+# Resumen de cambios ELCANO - 2027-01-01 14:44:09
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -9,9 +9,13 @@
 ## Organizacion por carpetas
 - Enlaces de Elcano incorporados a la vista: 24
 - Repeticiones exactas omitidas en la vista: 0
+- Señales con herencia acreditada en la vista: 1.
+- DAZN MOTOGP [SHICKAT] · sin programación confirmada
 
 ## Vista publicada
 - Fichas actuales: 83
+- XMLTV · sin detalle horario · 82
+- XMLTV · sin programación confirmada · 1 · DAZN MOTOGP [SHICKAT]
 
 ## Último mantenimiento diario
 - 2027-01-01 10:43:57 UTC: 83 fichas examinadas.
