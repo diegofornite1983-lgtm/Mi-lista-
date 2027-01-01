@@ -1,17 +1,17 @@
-# Resumen de cambios ELCANO - 2027-01-01 07:43:51
+# Resumen de cambios ELCANO - 2027-01-01 08:43:52
 
-## Canales nuevos (0)
-- Ninguno.
+## Canales nuevos (1)
+- M+ BALONCESTO **
 
 ## Canales eliminados (0)
 - Ninguno.
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 23
+- Enlaces de Elcano incorporados a la vista: 24
 - Repeticiones exactas omitidas en la vista: 0
 
 ## Vista publicada
-- Fichas actuales: 82
+- Fichas actuales: 83
 
 ## Último mantenimiento diario
 - 2026-12-31 10:43:38 UTC: 85 fichas examinadas.
@@ -29,5 +29,5 @@
 
 ## Identidad de Elcano
 - Revisión progresiva por señal. Windows conserva las evidencias de imagen y guía y revisa las alternativas con vídeo. La nube no genera muestras locales.
-- Señales automáticas 23. Sin logo 0. Sin identificador EPG 0.
+- Señales automáticas 24. Sin logo 0. Sin identificador EPG 0.
 - Identidades locales corroboradas en uso 0. Las señales pendientes se conservan para el próximo sondeo del PC.
