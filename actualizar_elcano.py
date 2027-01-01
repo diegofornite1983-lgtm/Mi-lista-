@@ -2891,7 +2891,57 @@ def herencia_historica_tv(familias, memoria, registro, ahora):
             ficha.setdefault("categoria", ubicaciones[origen][1])
     indice, vigentes = {}, {}
     recientes = tuple(registros_epg_recientes(ahora))
+    # Una segunda publicación coincidente, picon verificado y XMLTV inequívoco.
+    # No contar datos heredados, una etiqueta manual o una imagen aislada como prueba.
+    publicadas_antes = {clave_enlace_elcano(url)[1]:(nombre,atributo(h,"tvg-id"),atributo(h,"tvg-logo"))
+        for _,_,h,url,nombre,_ in entradas_formato_elcano(vista_publicada_anterior)[1]
+        if clave_enlace_elcano(url)[0]=="ace"}
+    publicos = estado.get("logos_publicos",{})
+    catalogos = META_AUTO.get("catalogos_logos",{})
+    for grupo in familias.values():
+        for i,(bloque,j,alias,cid,logo,propia,previa) in grupo.items():
+            if (not cid or not logo or propia or previa or i in registro or i in archivo
+                    or memoria.get(i,{}).get("conflicto") or cid not in EPG_VIGENTES
+                    or i not in ubicaciones or i not in publicadas_antes
+                    or identidad_orden_elcano(alias) in EPG_SIN_FEED_CONFIRMADO
+                    or mantenimiento_iptv.clave_evento_dinamico(bloque[j])
+                    or clasificar_elcano_v1(alias)[1]=="evento temporal"):
+                continue
+            previo,guia,marca=publicadas_antes[i]
+            if ((cid,logo)!=(guia,marca) or not misma_designacion_tv(alias,previo)
+                    or estado.get("informe_logos_ciclo",{}).get(logo)=="roto"):
+                continue
+            ref=mantenimiento_iptv.referencia_logo(logo,publicos)
+            if not ref:
+                continue
+            propietario,ruta=ref
+            arbol=catalogos.get(propietario,{})
+            huella=arbol.get("archivos",{}).get(ruta)
+            if (not huella or arbol.get("fallos") or publicos.get(propietario+"/"+ruta,{}).get("sha")!=huella
+                    or not epg_acreditada_elcano(alias,cid)):
+                continue
+            nombre=Path(ruta).stem
+            clave=mantenimiento_iptv.clave_logo_elcano
+            if (clave(nombre,clave_epg_segura)!=clave(alias,clave_epg_segura)
+                    or pais_epg_incompatible(nombre,cid)
+                    or not epg_acreditada_elcano(nombre,cid)
+                    or epg_exactas_vigentes(alias)!={cid}):
+                continue
+            fuentes=[r for r in recientes if r.get("vigencia",{}).get(cid,0)>ahora and r.get("canales",{}).get(cid)]
+            if not fuentes or any(not any(identidad_epg_elcano(x)==identidad_epg_elcano(alias)
+                                        for x in r["canales"][cid]) for r in fuentes):
+                continue
+            archivo[i]=dict(alias=alias,canal=nombre,cid=cid,categoria=ubicaciones[i][1],
+                            fecha=int(max(r["fecha"] for r in fuentes)),pais_guia=pais_y_nombre(alias)[0] or "",
+                            contraste="catálogo verificado y XMLTV",picon_verificado=huella,fuente_logo=[propietario,ruta])
     for origen, d in archivo.items():
+        if d.get("picon_verificado"):
+            # Revalidar la procedencia aunque el emisor original ya no esté en la lista.
+            propietario,ruta=d["fuente_logo"]
+            donante=memoria.get(origen,{})
+            if (donante.get("conflicto") or catalogos.get(propietario,{}).get("archivos",{}).get(ruta)!=d["picon_verificado"]
+                    or (origen in ubicaciones and alias_historico_tv(d["alias"])!=ubicaciones[origen][0])):
+                continue
         clave = alias_historico_tv(d["alias"])
         if (len(clave) < 3 or clave in {"DIRECTO", "CANAL", "SPORTS", "EVENTOS", "TV", "PREMIER LEAGUE",
                 "LOS OTROS EVENTOS"} or re.search(r"\bVS\b|\d{1,2}:\d{2}|^NBA LEAGUE PASS\b", clave)):
@@ -3052,6 +3102,11 @@ def herencia_historica_tv(familias, memoria, registro, ahora):
             if propia or (cid and logo and not heredada):
                 continue
             opciones = indice.get(alias_historico_tv(alias), {})
+            if any(d.get("picon_verificado") for d in opciones.values()):
+                exactas = epg_exactas_vigentes(alias)
+                opciones = {k:d for k,d in opciones.items() if not d.get("picon_verificado") or
+                            (k!=i and exactas=={d["cid"]} and epg_acreditada_elcano(alias,d["cid"])
+                             and not memoria.get(i,{}).get("conflicto"))}
             if not opciones:
                 pendientes[i] = "sin antecedente confirmado compatible"
                 continue
