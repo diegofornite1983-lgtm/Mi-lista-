@@ -1270,6 +1270,68 @@ def reparaciones_visibles(fichas, anteriores, clave_enlace, logos):
     return sorted(cambios)
 
 
+def cobertura_tv(cid, registros, fuentes, ahora):
+    if not cid:
+        return "sin identificador"
+    guias = [registros[u] for u in fuentes if u in registros and cid in registros[u].get("canales",{})]
+    if not guias:
+        return "sin correspondencia XMLTV"
+    recientes = [r for r in guias if not r.get("fallo") and r.get("intento",0)<=r.get("fecha",0)
+                 and 0<=ahora-r.get("fecha",0)<r.get("frescura_maxima",28800)]
+    if not recientes:
+        return "fuente sin actualizar"
+    tramos = [v for r in recientes for v in r.get("franjas_v1",{}).get(cid,())]
+    en_curso = [tipo for inicio,fin,tipo in tramos if inicio<=ahora<fin]
+    if any(en_curso):
+        return "título en curso"
+    if en_curso:
+        return "franja sin título específico"
+    if not any(r.get("vigencia",{}).get(cid,0)>ahora for r in recientes):
+        return "sin programación confirmada"
+    if any("franjas_v1" not in r for r in recientes):
+        return "sin detalle horario"
+    return "programación futura sin franja actual"
+
+
+def control_vista_tv(fuentes, vistas, clave, registros, urls, meta, estado, ahora):
+    """Solo motivos y tiempos en el estado privado. Los enlaces nunca salen al informe."""
+    def mapa(fichas):
+        return {clave(url)[1]: (atributo(h, "tvg-id"), atributo(h, "tvg-logo"))
+                for _, _, h, url, _, _ in fichas if clave(url)[0] == "ace"}
+    fuente = mapa(fuentes)
+    mapas = [mapa(f) for f in vistas]
+    diferencias = {}
+    retenidas = meta.get("reservas_tv_v1", {})
+    motivos = meta.get("pendientes_herencia_tv_v1", {})
+    for i, (cid, logo) in mapas[0].items():
+        previo = fuente.get(i)
+        causas = []
+        if previo and previo != (cid,logo):
+            causas.append("cambio entre origen y vista")
+        if not logo:
+            causas.append("logo pendiente")
+        elif estado.get("informe_logos_ciclo",{}).get(logo)=="roto":
+            causas.append("logo roto")
+        if not cid:
+            causas.append("identidad EPG pendiente")
+        elif cobertura_tv(cid,registros,urls,ahora) in ("fuente sin actualizar","sin correspondencia XMLTV","sin programación confirmada"):
+            causas.append(cobertura_tv(cid,registros,urls,ahora))
+        investigacion = meta.get("identidades_tv_v1",{}).get(i,{})
+        if investigacion.get("conflicto"):
+            causas.append("identidad contradictoria")
+        if i in retenidas:
+            causas.append("metadatos conservados")
+        if i in motivos and (not logo or not cid or "incompatible" in motivos[i] or "contradictoria" in motivos[i]):
+            causas.append(motivos[i])
+        if causas:
+            diferencias[i] = causas
+    for i in set(fuente) | set().union(*(set(x) for x in mapas)):
+        if i not in mapas[0] or any(m.get(i)!=mapas[0][i] for m in mapas[1:]):
+            diferencias.setdefault(i,[]).append("discrepancia de variantes")
+    estado["control_tv_v1"] = {"fecha":int(ahora),"total":len(mapas[0]),"motivos":diferencias}
+    return diferencias
+
+
 def informe_vista_publicada(fichas, estado, registros, fuentes, *, proteccion_dardos, ahora=None,
                            fichas_anteriores=(), clave_enlace=None):
     ahora = time.time() if ahora is None else ahora
@@ -1315,11 +1377,18 @@ def informe_vista_publicada(fichas, estado, registros, fuentes, *, proteccion_da
             errores.add(f"{etiqueta}: la última comprobación del logo devolvió un error definitivo.")
         elif observado and observado != "ok":
             comprobacion.add(f"{etiqueta}: el logo no pudo validarse en este ciclo; se conserva.")
-        elif not logo and atributo(ficha, "elcano-gestion") == "auto-v1" and not epg_sin_identidad(nombre):
+        elif not logo and not epg_sin_identidad(nombre):
             comprobacion.add(f"{etiqueta}: logo ausente tras la validación final.")
         elif not observado and nombre in pendientes_logo:
             historico.add(f"{etiqueta}: aviso de logo de una revisión anterior, sin comprobación nueva.")
     salida = ["", "## Vista publicada", f"- Fichas actuales: {len(fichas)}"]
+    grupos_tv = {}
+    for _, _, ficha, _, nombre, grupo in fichas:
+        tipo = cobertura_tv(atributo(ficha, "tvg-id"), registros, fuentes, ahora)
+        grupos_tv.setdefault(tipo, []).append(nombre)
+    for tipo, nombres in sorted(grupos_tv.items()):
+        detalle = "" if tipo in ("título en curso","sin detalle horario") else " · " + ", ".join(sorted(set(nombres)))
+        salida.append(f"- XMLTV · {tipo} · {len(nombres)}{detalle}")
     fecha = estado.get("fecha_diaria", 0)
     if fecha:
         marca = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(fecha))
