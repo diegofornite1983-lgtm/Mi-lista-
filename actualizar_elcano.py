@@ -2975,7 +2975,8 @@ def herencia_historica_tv(familias, memoria, registro, ahora):
                 or len(firmas) != 1 or len(operadores) > 1 or len(paises) > 1
                 or pais_epg_incompatible(alias, destino) or pais_epg_incompatible(real, destino)
                 or (cid and cid != destino) or dato.get("cid") not in (None, "", destino)
-                or any(x.get("ids") and destino not in x["ids"] for x in dato.get("historial", ())
+                or dato.get("conflicto")
+                or any(x.get("ganadora") and destino != x["ganadora"] for x in dato.get("historial", ())
                        if x.get("fecha", 0) >= d["fecha"])):
             return None, "identidades, operadores o señales incompatibles"
         if (not re.fullmatch(r"[\w +.()|&'-]{3,80}", real) or excluido_elcano_v1(real)
@@ -3042,7 +3043,12 @@ def herencia_historica_tv(familias, memoria, registro, ahora):
             ref = mantenimiento_iptv.referencia_logo(logo, estado.get("logos_publicos", {}))
             if ref and ref[0] == "davidmuma/picons_dobleM" and (
                     mantenimiento_iptv.clave_logo_elcano(Path(ref[1]).stem, clave_epg_segura)
-                    != mantenimiento_iptv.clave_logo_elcano(real, clave_epg_segura)):
+                    != mantenimiento_iptv.clave_logo_elcano(real, clave_epg_segura)
+                    and not (prueba and len(paises)==1 and re.match(r"^[A-Z]{2}\s*\|",real)
+                             and region(pais_y_nombre(real)[0]) in paises
+                             and mantenimiento_iptv.clave_logo_elcano(Path(ref[1]).stem,clave_epg_segura)
+                             == mantenimiento_iptv.clave_logo_elcano(pais_y_nombre(real)[1],clave_epg_segura)
+                             == mantenimiento_iptv.clave_logo_elcano(alias,clave_epg_segura))):
                 return None, "marca previa distinta"
         return (origen, d), ""
 
@@ -3062,10 +3068,17 @@ def herencia_historica_tv(familias, memoria, registro, ahora):
         origen = previa.get("origen")
         d = opciones.get(origen, {})
         cid = previa.get("cid")
+        dato = memoria.get(i,{})
         if (not cid or d.get("cid") != cid or d.get("canal") != previa.get("canal")
+                or dato.get("conflicto") or dato.get("cid") not in (None,"",cid)
+                or any(h.get("ganadora") not in (None,"",cid) for h in dato.get("historial",())
+                       if h.get("fecha",0)>=previa.get("fecha",0))
+                or pais_epg_incompatible(alias,cid) or pais_epg_incompatible(d["canal"],cid)
+                or len({region(p) for p in (pais_y_nombre(alias)[0],dato.get("pais_guia"),d.get("pais_guia")) if p})>1
+                or len({normalizar(o) for x in (dato,d) for o in x.get("operadores",()) if o})>1
                 or not misma_designacion_tv(nombre, alias) or atributo(anterior,"tvg-id") != cid
                 or atributo(cab,"tvg-id") not in ("",cid)
-                or epg_exactas_vigentes(alias) - {cid}):
+                or (epg_exactas_vigentes(alias) and cid not in epg_exactas_vigentes(alias))):
             return cab
         # Una guía que se ha reasignado a otro canal no es una caída.
         for r in recientes:
@@ -3117,7 +3130,9 @@ def herencia_historica_tv(familias, memoria, registro, ahora):
                 par, motivo = None, "evidencia incompleta"
             if not par:
                 pendientes[i] = motivo
-                if heredada and motivo == "sin guía vigente corroborada":
+                if heredada and motivo in {"sin guía vigente corroborada","falta contraste independiente de la variante",
+                        "variante sin confirmar","operador de la guía sin acreditar en destino",
+                        "varias regiones sin distinguir","evidencia incompleta"}:
                     bloque[j] = conservar(i,cab,alias,previa,opciones) + salto
                 if heredada and i in registro:
                     registro[i]["historica"] = True
@@ -3126,6 +3141,11 @@ def herencia_historica_tv(familias, memoria, registro, ahora):
             if heredada and previa["cid"] != d["cid"]:
                 pendientes[i] = "esperando confirmación propia ante cambio de guía"
                 continue
+            if heredada and not logo:
+                cab=conservar(i,cab,alias,previa,opciones)
+                logo=atributo(cab,"tvg-logo")
+                reservas.pop(i,None)
+                if logo:bloque[j]=cab+salto
             if not logo:
                 marcas.append(poner_atributo(cab.rsplit(",", 1)[0] + "," + d["canal"], "tvg-id", d["cid"])
                               + "\n" + bloque[j+1].strip() + "\n")
