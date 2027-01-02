@@ -1,4 +1,4 @@
-# Resumen de cambios ELCANO - 2027-01-02 18:45:24
+# Resumen de cambios ELCANO - 2027-01-02 19:44:34
 
 ## Canales nuevos (0)
 - Ninguno.
@@ -20,10 +20,10 @@
 
 ## Vista publicada
 - Fichas actuales: 127
-- XMLTV · franja sin título específico · 23 · DAZN BALONCESTO 2 1080P **, LALIGA TV HYPERMOTION 3 1080P **, M+ BALONCESTO 2 *, M+ BALONCESTO 2 1080P *, M+ BALONCESTO 3 1080P *, M+ BALONCESTO 4 1080P *, M+ BALONCESTO 5 1080P **, M+ DEPORTES 2 **, M+ DEPORTES 3 **, M+ LALIGA 2 [SHICKAT], M+ LALIGA 4 **, M+ LALIGA 4 1080P **, ⭐️ DAZN 3, ⭐️ DAZN 4, ⭐️ M+ DEPORTES 2, ⭐️ M+ DEPORTES 3, ⭐️ M+ DEPORTES 4, ⭐️ M+ DEPORTES 5, ⭐️ M+ DEPORTES 6, ⭐️ M+ LALIGA 2, ⭐️ M+ LIGA DE CAMPEONES 2, ⭐️ M+ LIGA DE CAMPEONES 4
+- XMLTV · franja sin título específico · 22 · LALIGA TV HYPERMOTION 3 1080P **, M+ BALONCESTO 2 *, M+ BALONCESTO 2 1080P *, M+ BALONCESTO 3 1080P *, M+ BALONCESTO 4 1080P *, M+ BALONCESTO 5 1080P **, M+ DEPORTES 2 **, M+ DEPORTES 3 **, M+ LALIGA 2 [SHICKAT], M+ LALIGA 4 **, M+ LALIGA 4 1080P **, ⭐️ DAZN 3, ⭐️ DAZN 4, ⭐️ M+ DEPORTES 2, ⭐️ M+ DEPORTES 3, ⭐️ M+ DEPORTES 4, ⭐️ M+ DEPORTES 5, ⭐️ M+ DEPORTES 6, ⭐️ M+ LALIGA 2, ⭐️ M+ LIGA DE CAMPEONES 2, ⭐️ M+ LIGA DE CAMPEONES 4
 - XMLTV · sin identificador · 4 · LOS OTROS EVENTOS, NBA LEAGUE PASS **, NBA LEAGUE PASS 1080P **, RALLY TV **
 - XMLTV · sin programación confirmada · 1 · DAZN MOTOGP [SHICKAT]
-- XMLTV · título en curso · 99
+- XMLTV · título en curso · 100
 
 ## Último mantenimiento diario
 - 2027-01-02 10:44:21 UTC: 133 fichas examinadas.
