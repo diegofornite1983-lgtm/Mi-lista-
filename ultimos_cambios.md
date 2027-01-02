@@ -1,13 +1,10 @@
-# Resumen de cambios ELCANO - 2027-01-02 09:44:15
+# Resumen de cambios ELCANO - 2027-01-02 10:44:27
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (4)
-- M+ DEPORTES **
-- M+ GOLF 1080P **
-- REAL MADRID TV 1080P *
-- SKY SPORT TENNIS 1080P **
+## Canales eliminados (0)
+- Ninguno.
 
 ## Organizacion por carpetas
 - Enlaces de Elcano incorporados a la vista: 79
