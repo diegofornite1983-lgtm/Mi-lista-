@@ -1,13 +1,13 @@
-# Resumen de cambios ELCANO - 2027-01-02 12:45:29
+# Resumen de cambios ELCANO - 2027-01-02 13:44:31
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (1)
+- DAZN LALIGA 2 **
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 74
+- Enlaces de Elcano incorporados a la vista: 73
 - Repeticiones exactas omitidas en la vista: 0
 - SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
 - UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (carpeta asignada por la regla provisional, con EPG de dardos confirmada en UK1 en este ciclo como `SkySp.F1.HD.uk`).
@@ -20,12 +20,12 @@
 - NBA LEAGUE PASS ** · identidad EPG pendiente
 
 ## Vista publicada
-- Fichas actuales: 133
-- XMLTV · franja sin título específico · 31 · DAZN 1 *, DAZN 2 **, DAZN 2 1080P **, DAZN LALIGA 2 **, DAZN LALIGA 2 1080P *, M+ BALONCESTO 1080P **, M+ BALONCESTO 2 *, M+ BALONCESTO 2 1080P **, M+ BALONCESTO 4 1080P *, M+ BALONCESTO 5 1080P *, M+ BALONCESTO 5 1080P **, M+ DEPORTES 2 **, M+ DEPORTES 3 **, M+ LALIGA 2 [SHICKAT], M+ LALIGA 4 **, M+ LALIGA 4 1080P **, M+ LALIGA HDR, M+ LALIGA HDR (SOLO EVENTOS) [SHICKAT], PREMIER LEAGUE, ⭐️ DAZN 1, ⭐️ DAZN 2, ⭐️ DAZN 4, ⭐️ M+ DEPORTES 2, ⭐️ M+ DEPORTES 3, ⭐️ M+ DEPORTES 4, ⭐️ M+ DEPORTES 5, ⭐️ M+ DEPORTES 6, ⭐️ M+ LALIGA 2, ⭐️ M+ LIGA DE CAMPEONES 2, ⭐️ M+ LIGA DE CAMPEONES 4
+- Fichas actuales: 132
+- XMLTV · franja sin título específico · 27 · DAZN 2 **, DAZN 2 1080P **, DAZN LALIGA 2 1080P *, M+ BALONCESTO 1080P **, M+ BALONCESTO 2 *, M+ BALONCESTO 2 1080P **, M+ BALONCESTO 4 1080P *, M+ BALONCESTO 5 1080P *, M+ BALONCESTO 5 1080P **, M+ DEPORTES 2 **, M+ DEPORTES 3 **, M+ LALIGA 2 [SHICKAT], M+ LALIGA 4 **, M+ LALIGA 4 1080P **, M+ LALIGA HDR, M+ LALIGA HDR (SOLO EVENTOS) [SHICKAT], ⭐️ DAZN 2, ⭐️ DAZN 4, ⭐️ M+ DEPORTES 2, ⭐️ M+ DEPORTES 3, ⭐️ M+ DEPORTES 4, ⭐️ M+ DEPORTES 5, ⭐️ M+ DEPORTES 6, ⭐️ M+ LALIGA 2, ⭐️ M+ LIGA DE CAMPEONES 2, ⭐️ M+ LIGA DE CAMPEONES 4
 - XMLTV · programación futura sin franja actual · 1 · ⭐️ DAZN 3
 - XMLTV · sin identificador · 5 · LOS OTROS EVENTOS, NBA LEAGUE PASS *, NBA LEAGUE PASS **, RALLY TV **, RALLY TV 1080P *
 - XMLTV · sin programación confirmada · 1 · DAZN MOTOGP [SHICKAT]
-- XMLTV · título en curso · 95
+- XMLTV · título en curso · 98
 
 ## Último mantenimiento diario
 - 2027-01-02 10:44:21 UTC: 133 fichas examinadas.
@@ -53,5 +53,5 @@
 
 ## Identidad de Elcano
 - Revisión progresiva por señal. Windows conserva las evidencias de imagen y guía y revisa las alternativas con vídeo. La nube no genera muestras locales.
-- Señales automáticas 74. Sin logo 0. Sin identificador EPG 4.
+- Señales automáticas 73. Sin logo 0. Sin identificador EPG 4.
 - Identidades locales corroboradas en uso 0. Las señales pendientes se conservan para el próximo sondeo del PC.
