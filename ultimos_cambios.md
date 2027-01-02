@@ -1,13 +1,10 @@
-# Resumen de cambios ELCANO - 2027-01-02 11:44:21
+# Resumen de cambios ELCANO - 2027-01-02 12:45:29
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (4)
-- DAZN 2 1080P *
-- NBA LEAGUE PASS 1080P **
-- SKY SPORTS LALIGA *
-- SKY SPORTS LALIGA 1080P *
+## Canales eliminados (0)
+- Ninguno.
 
 ## Organizacion por carpetas
 - Enlaces de Elcano incorporados a la vista: 74
@@ -24,10 +21,11 @@
 
 ## Vista publicada
 - Fichas actuales: 133
-- XMLTV · franja sin título específico · 38 · DAZN 1 *, DAZN 2 **, DAZN 2 1080P **, DAZN LALIGA, DAZN LALIGA *, DAZN LALIGA **, DAZN LALIGA 1080P *, DAZN LALIGA 1080P **, DAZN LALIGA 2 **, DAZN LALIGA 2 1080P *, DAZN LALIGA [SHICKAT], M+ BALONCESTO 1080P **, M+ BALONCESTO 2 *, M+ BALONCESTO 2 1080P **, M+ BALONCESTO 4 1080P *, M+ BALONCESTO 5 1080P *, M+ BALONCESTO 5 1080P **, M+ DEPORTES 2 **, M+ DEPORTES 3 **, M+ LALIGA 2 [SHICKAT], M+ LALIGA 4 **, M+ LALIGA 4 1080P **, M+ LALIGA HDR, M+ LALIGA HDR (SOLO EVENTOS) [SHICKAT], PREMIER LEAGUE, ⭐️ DAZN 1, ⭐️ DAZN 2, ⭐️ DAZN 3, ⭐️ DAZN 4, ⭐️ M+ DEPORTES 2, ⭐️ M+ DEPORTES 3, ⭐️ M+ DEPORTES 4, ⭐️ M+ DEPORTES 5, ⭐️ M+ DEPORTES 6, ⭐️ M+ LALIGA 2, ⭐️ M+ LIGA DE CAMPEONES 2, ⭐️ M+ LIGA DE CAMPEONES 4
+- XMLTV · franja sin título específico · 31 · DAZN 1 *, DAZN 2 **, DAZN 2 1080P **, DAZN LALIGA 2 **, DAZN LALIGA 2 1080P *, M+ BALONCESTO 1080P **, M+ BALONCESTO 2 *, M+ BALONCESTO 2 1080P **, M+ BALONCESTO 4 1080P *, M+ BALONCESTO 5 1080P *, M+ BALONCESTO 5 1080P **, M+ DEPORTES 2 **, M+ DEPORTES 3 **, M+ LALIGA 2 [SHICKAT], M+ LALIGA 4 **, M+ LALIGA 4 1080P **, M+ LALIGA HDR, M+ LALIGA HDR (SOLO EVENTOS) [SHICKAT], PREMIER LEAGUE, ⭐️ DAZN 1, ⭐️ DAZN 2, ⭐️ DAZN 4, ⭐️ M+ DEPORTES 2, ⭐️ M+ DEPORTES 3, ⭐️ M+ DEPORTES 4, ⭐️ M+ DEPORTES 5, ⭐️ M+ DEPORTES 6, ⭐️ M+ LALIGA 2, ⭐️ M+ LIGA DE CAMPEONES 2, ⭐️ M+ LIGA DE CAMPEONES 4
+- XMLTV · programación futura sin franja actual · 1 · ⭐️ DAZN 3
 - XMLTV · sin identificador · 5 · LOS OTROS EVENTOS, NBA LEAGUE PASS *, NBA LEAGUE PASS **, RALLY TV **, RALLY TV 1080P *
 - XMLTV · sin programación confirmada · 1 · DAZN MOTOGP [SHICKAT]
-- XMLTV · título en curso · 89
+- XMLTV · título en curso · 95
 
 ## Último mantenimiento diario
 - 2027-01-02 10:44:21 UTC: 133 fichas examinadas.
