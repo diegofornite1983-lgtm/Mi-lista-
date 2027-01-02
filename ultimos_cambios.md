@@ -1,19 +1,22 @@
-# Resumen de cambios ELCANO - 2027-01-02 08:44:20
+# Resumen de cambios ELCANO - 2027-01-02 09:44:15
 
 ## Canales nuevos (0)
 - Ninguno.
 
-## Canales eliminados (0)
-- Ninguno.
+## Canales eliminados (4)
+- M+ DEPORTES **
+- M+ GOLF 1080P **
+- REAL MADRID TV 1080P *
+- SKY SPORT TENNIS 1080P **
 
 ## Organizacion por carpetas
-- Enlaces de Elcano incorporados a la vista: 83
+- Enlaces de Elcano incorporados a la vista: 79
 - Repeticiones exactas omitidas en la vista: 0
 - SKY SPORTS MAIN EVENT 1080P * -> 🎾 DEPORTES Y DAZN (categoria de origen)
 - UK SKY SKY DARTS 1080P * -> 🎾 DEPORTES Y DAZN (carpeta asignada por la regla provisional, con EPG de dardos confirmada en UK1 en este ciclo como `SkySp.F1.HD.uk`).
 - Señales con herencia acreditada en la vista: 3.
 - DAZN MOTOGP [SHICKAT] · sin programación confirmada
-- RALLY TV 1080P * · identidad EPG pendiente, identidades, operadores o señales incompatibles
+- RALLY TV 1080P * · identidad EPG pendiente, falta contraste independiente de la variante
 - RALLY TV ** · identidad EPG pendiente, falta contraste independiente de la variante
 - LOS OTROS EVENTOS · identidad EPG pendiente
 - NBA LEAGUE PASS 1080P ** · identidad EPG pendiente
@@ -21,11 +24,11 @@
 - NBA LEAGUE PASS ** · identidad EPG pendiente
 
 ## Vista publicada
-- Fichas actuales: 142
-- XMLTV · franja sin título específico · 43 · DAZN 1 *, DAZN 2 **, DAZN 2 1080P *, DAZN 2 1080P **, DAZN LALIGA, DAZN LALIGA *, DAZN LALIGA **, DAZN LALIGA 1080P *, DAZN LALIGA 1080P **, DAZN LALIGA 2 **, DAZN LALIGA 2 1080P *, DAZN LALIGA [SHICKAT], M+ BALONCESTO 1080P **, M+ BALONCESTO 2 *, M+ BALONCESTO 2 1080P **, M+ BALONCESTO 4 1080P *, M+ BALONCESTO 5 1080P *, M+ BALONCESTO 5 1080P **, M+ DEPORTES 2 **, M+ DEPORTES 3 **, M+ LALIGA 2 [SHICKAT], M+ LALIGA 4 **, M+ LALIGA 4 1080P **, M+ LALIGA HDR, M+ LALIGA HDR (SOLO EVENTOS) [SHICKAT], M+ VAMOS 2 1080P **, M+ VAMOS 3 **, M+ VAMOS 3 1080P *, PREMIER LEAGUE, ⭐️ DAZN 1, ⭐️ DAZN 2, ⭐️ DAZN 3, ⭐️ DAZN 4, ⭐️ M+ DEPORTES 2, ⭐️ M+ DEPORTES 3, ⭐️ M+ DEPORTES 4, ⭐️ M+ DEPORTES 5, ⭐️ M+ DEPORTES 6, ⭐️ M+ LALIGA 2, ⭐️ M+ LIGA DE CAMPEONES 2, ⭐️ M+ LIGA DE CAMPEONES 4
+- Fichas actuales: 138
+- XMLTV · franja sin título específico · 40 · DAZN 1 *, DAZN 2 **, DAZN 2 1080P *, DAZN 2 1080P **, DAZN LALIGA, DAZN LALIGA *, DAZN LALIGA **, DAZN LALIGA 1080P *, DAZN LALIGA 1080P **, DAZN LALIGA 2 **, DAZN LALIGA 2 1080P *, DAZN LALIGA [SHICKAT], M+ BALONCESTO 1080P **, M+ BALONCESTO 2 *, M+ BALONCESTO 2 1080P **, M+ BALONCESTO 4 1080P *, M+ BALONCESTO 5 1080P *, M+ BALONCESTO 5 1080P **, M+ DEPORTES 2 **, M+ DEPORTES 3 **, M+ LALIGA 2 [SHICKAT], M+ LALIGA 4 **, M+ LALIGA 4 1080P **, M+ LALIGA HDR, M+ LALIGA HDR (SOLO EVENTOS) [SHICKAT], PREMIER LEAGUE, ⭐️ DAZN 1, ⭐️ DAZN 2, ⭐️ DAZN 3, ⭐️ DAZN 4, ⭐️ M+ DEPORTES 2, ⭐️ M+ DEPORTES 3, ⭐️ M+ DEPORTES 4, ⭐️ M+ DEPORTES 5, ⭐️ M+ DEPORTES 6, ⭐️ M+ LALIGA 2, ⭐️ M+ LIGA DE CAMPEONES 2, ⭐️ M+ LIGA DE CAMPEONES 4
 - XMLTV · sin identificador · 6 · LOS OTROS EVENTOS, NBA LEAGUE PASS *, NBA LEAGUE PASS **, NBA LEAGUE PASS 1080P **, RALLY TV **, RALLY TV 1080P *
 - XMLTV · sin programación confirmada · 1 · DAZN MOTOGP [SHICKAT]
-- XMLTV · título en curso · 92
+- XMLTV · título en curso · 91
 
 ## Último mantenimiento diario
 - 2027-01-01 10:43:57 UTC: 83 fichas examinadas.
@@ -54,5 +57,5 @@
 
 ## Identidad de Elcano
 - Revisión progresiva por señal. Windows conserva las evidencias de imagen y guía y revisa las alternativas con vídeo. La nube no genera muestras locales.
-- Señales automáticas 83. Sin logo 0. Sin identificador EPG 5.
+- Señales automáticas 79. Sin logo 0. Sin identificador EPG 5.
 - Identidades locales corroboradas en uso 1. Las señales pendientes se conservan para el próximo sondeo del PC.
